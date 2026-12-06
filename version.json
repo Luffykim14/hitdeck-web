@@ -1,5 +1,5 @@
 {
-  "version": "0.4.5",
+  "version": "0.5.0",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "이미지 버튼이 PC 화면에서 단색으로 보이던 버그 수정"
+  "notes": "히트덱 계정 출시 — 카카오 로그인 + 프리셋 클라우드 자동 백업·동기화 (무료: 프리셋 1개·버튼 20개)"
 }
