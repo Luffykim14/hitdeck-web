@@ -1,5 +1,5 @@
 {
-  "version": "0.4.4",
+  "version": "0.4.5",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "버튼 타일 개편 — 제목이 곧 버튼(타일 안 글자), 버튼 이미지 지원"
+  "notes": "이미지 버튼이 PC 화면에서 단색으로 보이던 버그 수정"
 }
