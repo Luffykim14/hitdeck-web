@@ -1,5 +1,5 @@
 {
-  "version": "0.6.1",
+  "version": "0.6.2",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "주간 모드에서 동작 선택 메뉴가 안 보이던 문제 수정"
+  "notes": "완전 자동 업데이트 — 이제 새 버전이 나오면 알아서 설치됩니다 (트레이 메뉴에서 끌 수 있어요)"
 }
