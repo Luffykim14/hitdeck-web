@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>히트덱 — 스트림덱 없이, 키보드와 폰이 매크로 덱이 됩니다</title>
+<meta name="description" content="단축키 하나로 자주 쓰는 문구 자동 입력, 프로그램 실행, 사이트 열기. 남는 폰은 버튼패드로. 설치 없이 바로 쓰는 무료 윈도우 프로그램 히트덱.">
+<meta property="og:title" content="히트덱 — 내 키보드와 폰이 스트림덱이 됩니다">
+<meta property="og:description" content="반복 입력은 히트덱에게. 단축키·폰 버튼패드·치트시트 오버레이까지, 무료로.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #0F0F14;
+    --panel: #17171C;
+    --card: #1D1D24;
+    --line: #2B2B34;
+    --accent: #5A63F2;
+    --accent-soft: rgba(90, 99, 242, .14);
+    --hit: #FF7A59;
+    --text: #F2F2F5;
+    --sub: #9A9AA5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
+    line-height: 1.6; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* ───── 네비게이션 ───── */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15, 15, 20, .82); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; height: 62px; gap: 26px; }
+  .logo { font-weight: 800; font-size: 18px; letter-spacing: .3px; }
+  .logo em { font-style: normal; color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 14px; color: var(--sub); }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent); color: #fff; font-size: 13.5px; font-weight: 700;
+    padding: 9px 18px; border-radius: 10px; transition: .15s;
+  }
+  .nav-cta:hover { background: #6E76FF; }
+  @media (max-width: 760px) { .nav-links { display: none; } .nav-cta { margin-left: auto; } }
+
+  /* ───── 히어로 ───── */
+  .hero { padding: 92px 0 70px; text-align: center; position: relative; }
+  .hero::before {
+    content: ''; position: absolute; inset: -40% -20% auto;  height: 560px;
+    background: radial-gradient(ellipse at center, rgba(90,99,242,.22), transparent 65%);
+    pointer-events: none;
+  }
+  .label {
+    display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 2.5px;
+    color: var(--accent); margin-bottom: 18px;
+  }
+  h1 { font-size: clamp(30px, 5.4vw, 52px); font-weight: 800; line-height: 1.25; }
+  h1 .hit { color: var(--hit); }
+  .hero p.sub {
+    margin: 20px auto 0; max-width: 560px; color: var(--sub);
+    font-size: clamp(15px, 2.2vw, 17.5px);
+  }
+  .cta-row { margin-top: 36px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-main {
+    background: var(--accent); color: #fff; font-size: 16.5px; font-weight: 700;
+    padding: 16px 34px; border-radius: 14px; transition: .15s;
+    box-shadow: 0 10px 34px rgba(90,99,242,.35);
+  }
+  .btn-main:hover { background: #6E76FF; transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid var(--line); color: var(--text); font-size: 16.5px;
+    padding: 16px 30px; border-radius: 14px; transition: .15s; background: var(--panel);
+  }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .trust { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .chip {
+    font-size: 12.5px; color: var(--sub); background: var(--panel);
+    border: 1px solid var(--line); padding: 7px 14px; border-radius: 99px;
+  }
+
+  /* 히어로 키보드 비주얼 */
+  .keys { margin: 58px auto 0; display: flex; gap: 10px; justify-content: center; }
+  .key {
+    width: 74px; height: 74px; border-radius: 16px; background: var(--card);
+    border: 1px solid var(--line); border-bottom-width: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    font-size: 11px; color: var(--sub); transition: .2s;
+  }
+  .key b { font-size: 21px; }
+  .key.lit { background: linear-gradient(160deg, #FF7A59, #FFB347); border-color: #FF7A59; color: #fff; }
+  .key.lit2 { background: linear-gradient(160deg, #5A63F2, #7B86FF); border-color: #5A63F2; color: #fff; }
+  .key:hover { transform: translateY(-5px); }
+  @media (max-width: 560px) { .key { width: 58px; height: 58px; } .key b { font-size: 16px; } }
+
+  /* ───── 섹션 공통 ───── */
+  section { padding: 84px 0; }
+  .sec-label { text-align: center; }
+  h2 { font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; text-align: center; line-height: 1.35; }
+  .sec-sub { text-align: center; color: var(--sub); margin-top: 12px; font-size: 15.5px; }
+  .reveal { opacity: 0; transform: translateY(26px); transition: .6s ease; }
+  .reveal.on { opacity: 1; transform: none; }
+
+  /* ───── 문제 제기 ───── */
+  .pain { background: var(--panel); border-block: 1px solid var(--line); }
+  .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+  @media (max-width: 760px) { .pain-grid { grid-template-columns: 1fr; } }
+  .pain-card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+  }
+  .pain-card .emo { font-size: 26px; }
+  .pain-card h3 { font-size: 16.5px; margin: 12px 0 8px; }
+  .pain-card p { font-size: 13.5px; color: var(--sub); }
+
+  /* ───── 무기 그리드 ───── */
+  .weapons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 46px; }
+  @media (max-width: 860px) { .weapons { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .weapons { grid-template-columns: 1fr; } }
+  .weapon {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 26px 22px; transition: .2s;
+  }
+  .weapon:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .weapon .ic {
+    width: 46px; height: 46px; border-radius: 13px; background: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center; font-size: 21px;
+  }
+  .weapon h3 { font-size: 16px; margin: 15px 0 7px; }
+  .weapon p { font-size: 13.5px; color: var(--sub); }
+  .weapon .tag {
+    display: inline-block; margin-top: 12px; font-size: 11px; font-weight: 700;
+    color: var(--hit); background: rgba(255,122,89,.12); padding: 4px 10px; border-radius: 99px;
+  }
+
+  /* ───── 사용법 3단계 ───── */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 46px; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+  .step { text-align: center; padding: 30px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+  .step .num {
+    width: 40px; height: 40px; margin: 0 auto; border-radius: 99px;
+    background: var(--accent); color: #fff; font-weight: 800; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step h3 { font-size: 16.5px; margin: 16px 0 8px; }
+  .step p { font-size: 13.5px; color: var(--sub); }
+
+  /* ───── 폰 연동 ───── */
+  .phone-sec { background: var(--panel); border-block: 1px solid var(--line); }
+  .phone-flex { display: flex; align-items: center; gap: 60px; margin-top: 46px; justify-content: center; flex-wrap: wrap; }
+  .phone-mock {
+    width: 230px; border-radius: 34px; border: 3px solid #2E2E38; background: #0C0C10;
+    padding: 18px 14px 26px; flex: none;
+  }
+  .pm-head { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; margin-bottom: 12px; }
+  .pm-head em { font-style: normal; color: var(--accent); }
+  .pm-dot { width: 7px; height: 7px; border-radius: 99px; background: #2E8B57; margin-left: auto; }
+  .pm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pm-btn {
+    border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+    padding: 16px 6px; text-align: center; font-size: 11px; font-weight: 600;
+  }
+  .pm-btn span { display: block; font-size: 17px; margin-bottom: 4px; }
+  .pm-btn.c1 { background: #4650D8; border-color: #4650D8; }
+  .pm-btn.c2 { background: #D85A41; border-color: #D85A41; }
+  .pm-btn.c3 { background: #2E8B57; border-color: #2E8B57; }
+  .phone-points { max-width: 380px; }
+  .phone-points li { list-style: none; display: flex; gap: 12px; margin-bottom: 20px; font-size: 14.5px; }
+  .phone-points li b { display: block; font-size: 15.5px; margin-bottom: 3px; }
+  .phone-points li p { color: var(--sub); font-size: 13.5px; }
+  .pp-ic {
+    flex: none; width: 38px; height: 38px; border-radius: 11px; background: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center; font-size: 17px;
+  }
+
+  /* ───── 다운로드 ───── */
+  .dl-box {
+    margin-top: 46px; background: linear-gradient(150deg, #1A1B2E, #141420);
+    border: 1px solid #3A3F77; border-radius: 24px; padding: 52px 30px; text-align: center;
+  }
+  .dl-note {
+    margin: 28px auto 0; max-width: 560px; text-align: left;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 20px; font-size: 13px; color: var(--sub);
+  }
+  .dl-note b { color: var(--text); }
+  .req { margin-top: 18px; font-size: 12.5px; color: var(--sub); }
+
+  /* ───── FAQ ───── */
+  .faq-list { max-width: 720px; margin: 44px auto 0; }
+  details {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 22px; margin-bottom: 10px;
+  }
+  summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; position: relative; padding-right: 26px; }
+  summary::after { content: '+'; position: absolute; right: 2px; color: var(--accent); font-size: 18px; }
+  details[open] summary::after { content: '−'; }
+  details p { margin-top: 12px; font-size: 14px; color: var(--sub); }
+
+  /* ───── 푸터 ───── */
+  footer { border-top: 1px solid var(--line); padding: 36px 0 46px; text-align: center; color: var(--sub); font-size: 13px; }
+  footer .logo { font-size: 15px; margin-bottom: 8px; }
+
+  /* 광고 슬롯 (애드센스 승인 후 교체) */
+  .ad-slot { max-width: 1080px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="#">⚡ HIT<em>DECK</em></a>
+    <div class="nav-links">
+      <a href="#weapons">기능</a>
+      <a href="#how">사용법</a>
+      <a href="#phone">폰 연동</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+    <a class="nav-cta" href="#download">무료 다운로드</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="label">KEYBOARD IS ENOUGH</div>
+    <h1>스트림덱, 꼭 사야 할까요?<br><span class="hit">지금 쓰는 키보드와 폰</span>이면 충분합니다</h1>
+    <p class="sub">자주 쓰는 문구 자동 입력, 프로그램 실행, 사이트 열기 —
+    단축키 하나로 끝내고, 남는 폰은 버튼패드로 쓰세요.</p>
+    <div class="cta-row">
+      <a class="btn-main" href="download/HitDeck.exe" download>⬇ 무료 다운로드 <small style="font-weight:400">v0.3.0</small></a>
+      <a class="btn-ghost" href="#weapons">기능 구경하기</a>
+    </div>
+    <div class="trust">
+      <span class="chip">💾 설치 과정 없음 · 파일 하나</span>
+      <span class="chip">🇰🇷 100% 한국어</span>
+      <span class="chip">📱 폰 연동 무료</span>
+      <span class="chip">🪟 Windows 10/11</span>
+    </div>
+    <div class="keys">
+      <div class="key"><b>⌨</b>인사말</div>
+      <div class="key lit2"><b>🚀</b>정산엑셀</div>
+      <div class="key"><b>🌐</b>쿠팡윙</div>
+      <div class="key lit"><b>⚡</b>응대문구</div>
+      <div class="key"><b>⌨</b>계좌번호</div>
+    </div>
+  </div>
+</header>
+
+<!-- 광고 슬롯: 애드센스 승인 후 이 주석 자리에 광고 코드 삽입 (1/2) -->
+
+<section class="pain">
+  <div class="wrap">
+    <div class="sec-label label">WHY HITDECK?</div>
+    <h2>오늘도 같은 걸 몇 번이나 타이핑했나요?</h2>
+    <p class="sec-sub">하루 20번의 복붙, 1년이면 7,000번입니다.</p>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="emo">💬</div>
+        <h3>고객 응대가 반복되는 분</h3>
+        <p>인사말, 배송 안내, 교환·환불 안내… 매번 찾아서 복사하지 말고 단축키 하나로 입력하세요.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="emo">🏷️</div>
+        <h3>쇼핑몰을 운영하는 분</h3>
+        <p>쿠팡윙, 스마트스토어, 정산 시트… 매일 여는 사이트와 프로그램을 버튼 하나에 담으세요.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="emo">🏢</div>
+        <h3>사무 업무가 많은 분</h3>
+        <p>주소, 계좌번호, 사업자번호, 메일 서명 — 자주 쓰는 정보를 어떤 프로그램에서든 즉시 입력.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="weapons">
+  <div class="wrap">
+    <div class="sec-label label">OUR WEAPONS</div>
+    <h2>히트덱의 무기 9가지</h2>
+    <p class="sec-sub">전부 기본 탑재. 추가 결제 없음.</p>
+    <div class="weapons">
+      <div class="weapon reveal">
+        <div class="ic">📱</div>
+        <h3>폰 버튼패드</h3>
+        <p>남는 폰·태블릿이 스트림덱으로. QR 찍으면 끝 — 앱 설치도 필요 없습니다.</p>
+        <span class="tag">시그니처</span>
+      </div>
+      <div class="weapon reveal">
+        <div class="ic">⌨</div>
+        <h3>텍스트 자동 입력</h3>
+        <p>한글·이모지까지 어떤 프로그램에서든 즉시 입력. 긴 글은 붙여넣기 모드로 더 빠르게.</p>
+      </div>
+      <div class="weapon reveal">
+        <div class="ic">🪄</div>
+        <h3>특수 키 토큰</h3>
+        <p>아이디{TAB}비밀번호{ENTER} — 탭 이동과 엔터까지 한 번에 입력되는 매크로.</p>
+        <span class="tag">강력</span>
+      </div>
+      <div class="weapon reveal">
+        <div class="ic">✨</div>
+        <h3>스마트 변수</h3>
+        <p>{날짜} {시간} {요일}을 쓰면 입력하는 순간의 실제 값으로 자동 변환됩니다.</p>
+      </div>
+      <div class="weapon reveal">
+        <div class="ic">📌</div>
+        <h3>치트시트 오버레이</h3>
+        <p>등록한 단축키 목록이 항상 화면 위에. 투명도 조절, 자리 고정까지.</p>
+      </div>
+      <div class="weapon reveal">
+        <div class="ic">🔎</div>
+        <h3>빠른 실행 팔레트</h3>
+        <p>Ctrl+Shift+Space를 누르고 버튼 이름만 치면 바로 실행. 단축키를 못 외워도 OK.</p>
+      </div>
+      <div class="weapon reveal">
+        <div class="ic">🎨</div>
+        <h3>버튼 색상 &amp; 프리셋</h3>
+        <p>용도별 프리셋과 8색 버튼으로 한눈에 구분. 업무용·개인용을 깔끔하게.</p>
+      </div>
+      <div class="weapon reveal">
+        <div class="ic">📤</div>
+        <h3>프리셋 공유</h3>
+        <p>.hitdeck 파일로 내보내서 팀원 PC에 그대로. 우리 팀 응대 문구를 1분 만에 통일.</p>
+      </div>
+      <div class="weapon reveal">
+        <div class="ic">📊</div>
+        <h3>절약 통계</h3>
+        <p>히트덱이 대신 입력해 준 글자 수를 집계. 오늘 아낀 시간을 숫자로 확인하세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="pain">
+  <div class="wrap">
+    <div class="sec-label label">HOW IT WORKS</div>
+    <h2>3분이면 충분합니다</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">1</div>
+        <h3>다운로드 &amp; 실행</h3>
+        <p>설치 과정 없이 파일 하나를 더블클릭하면 바로 시작됩니다.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">2</div>
+        <h3>버튼 등록</h3>
+        <p>자주 쓰는 문구·프로그램·사이트를 버튼으로 만들고 단축키를 지정하세요.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">3</div>
+        <h3>누르면 실행</h3>
+        <p>어떤 프로그램을 쓰고 있어도 단축키·폰 터치 한 번이면 즉시 실행됩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="phone">
+  <div class="wrap">
+    <div class="sec-label label">PHONE PAD</div>
+    <h2>서랍 속 공기계, 오늘부터 스트림덱입니다</h2>
+    <p class="sec-sub">같은 와이파이에 연결하고 QR만 찍으세요.</p>
+    <div class="phone-flex">
+      <div class="phone-mock reveal">
+        <div class="pm-head">⚡ HIT<em>DECK</em> 버튼패드 <span class="pm-dot"></span></div>
+        <div class="pm-grid">
+          <div class="pm-btn c1"><span>⌨</span>인사말</div>
+          <div class="pm-btn"><span>🚀</span>정산엑셀</div>
+          <div class="pm-btn c2"><span>⚡</span>응대문구</div>
+          <div class="pm-btn"><span>🌐</span>쿠팡윙</div>
+          <div class="pm-btn c3"><span>⌨</span>계좌번호</div>
+          <div class="pm-btn"><span>⌨</span>배송안내</div>
+        </div>
+      </div>
+      <ul class="phone-points reveal">
+        <li><div class="pp-ic">📷</div><div><b>QR 찍으면 연결 끝</b><p>PC의 히트덱에서 '폰 연동'을 켜고 폰 카메라로 QR을 찍으면 바로 버튼패드가 열립니다.</p></div></li>
+        <li><div class="pp-ic">📲</div><div><b>앱 설치 필요 없음</b><p>폰 브라우저로 작동하니 아이폰·안드로이드·태블릿 뭐든 OK.</p></div></li>
+        <li><div class="pp-ic">🔒</div><div><b>내 와이파이 안에서만</b><p>데이터는 집·사무실 네트워크 밖으로 나가지 않습니다.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="phone-sec">
+  <div class="wrap">
+    <div class="sec-label label">DOWNLOAD</div>
+    <h2>지금 무료로 시작하세요</h2>
+    <div class="dl-box reveal">
+      <a class="btn-main" href="download/HitDeck.exe" download>⬇ HitDeck.exe 다운로드 <small style="font-weight:400">(v0.3.0 · 약 66MB)</small></a>
+      <div class="req">Windows 10 / 11 (64비트) · 설치 과정 없음 · 베타 기간 무료</div>
+      <div class="dl-note">
+        <b>⚠ 처음 실행할 때 파란 경고창(Windows SmartScreen)이 뜰 수 있어요.</b><br>
+        아직 서명 인증서를 적용하기 전이라 나타나는 표준 안내입니다.
+        <b>"추가 정보" → "실행"</b>을 누르면 정상 실행됩니다. 정식 버전에서는 사라질 예정이에요.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 광고 슬롯: 애드센스 승인 후 이 주석 자리에 광고 코드 삽입 (2/2) -->
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-label label">FAQ</div>
+    <h2>자주 묻는 질문</h2>
+    <div class="faq-list">
+      <details class="reveal">
+        <summary>정말 무료인가요?</summary>
+        <p>네, 베타 기간 동안 모든 기능이 무료입니다. 정식 버전에서 일부 고급 기능이 유료가 될 수 있지만, 베타 사용자에게는 혜택을 드릴 예정이에요.</p>
+      </details>
+      <details class="reveal">
+        <summary>다운로드했는데 경고창이 떠요.</summary>
+        <p>Windows SmartScreen의 표준 안내입니다. "추가 정보"를 누른 뒤 "실행"을 선택하면 됩니다. 백신 프로그램이 검사하는 경우 잠시 기다리면 실행됩니다.</p>
+      </details>
+      <details class="reveal">
+        <summary>폰 연동이 안 돼요.</summary>
+        <p>① 폰과 PC가 같은 와이파이(공유기)에 연결되어 있는지 확인하세요. ② 서버를 켤 때 나온 Windows 방화벽 창에서 "액세스 허용"을 눌렀는지 확인하세요. ③ 공유기 설정의 'AP 격리(사생활 보호)' 기능이 켜져 있으면 꺼야 합니다.</p>
+      </details>
+      <details class="reveal">
+        <summary>입력한 문구나 데이터는 어디에 저장되나요?</summary>
+        <p>모든 데이터는 내 PC 안(내 문서의 앱 데이터 폴더)에만 저장됩니다. 외부 서버로 전송되지 않아요. 폰 버튼패드도 내 와이파이 안에서만 작동합니다.</p>
+      </details>
+      <details class="reveal">
+        <summary>비밀번호를 등록해도 되나요?</summary>
+        <p>버튼 내용은 PC에 일반 텍스트로 저장되므로, 공용 PC에서는 비밀번호 등록을 권하지 않아요. 개인 PC에서 사용하신다면 편의와 보안을 저울질해서 결정해 주세요.</p>
+      </details>
+      <details class="reveal">
+        <summary>맥(Mac)은 지원하나요?</summary>
+        <p>현재는 Windows 10/11 전용입니다. 맥 버전은 수요를 보고 검토할 예정이에요.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">⚡ HIT<em style="font-style:normal;color:var(--accent)">DECK</em></div>
+    <div>ⓒ 2026 히트랩스 (HitLabs). All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // 스크롤 등장 애니메이션
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
