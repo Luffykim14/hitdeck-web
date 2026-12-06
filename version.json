@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.6.1",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "대규모 업데이트! 버튼 동작 6종 추가(단축키 보내기·미디어 제어·파일 열기·창 닫기·프리셋 이동·매크로) + 새 브랜드 디자인 적용"
+  "notes": "주간 모드에서 동작 선택 메뉴가 안 보이던 문제 수정"
 }
