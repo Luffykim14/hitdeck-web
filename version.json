@@ -1,5 +1,5 @@
 {
-  "version": "0.4.3",
+  "version": "0.4.4",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "주간/야간 모드 수정(배경·글자까지 완전 적용), 앱 내 자동 업데이트, 버튼 크기 소/중/대, 화면 꺼짐 방지"
+  "notes": "버튼 타일 개편 — 제목이 곧 버튼(타일 안 글자), 버튼 이미지 지원"
 }
