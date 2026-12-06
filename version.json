@@ -1,5 +1,5 @@
 {
-  "version": "0.5.1",
+  "version": "0.6.0",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "새 공식 앱 아이콘 적용 — 작업표시줄·바탕화면·폰 홈화면 아이콘이 새 디자인으로 바뀝니다"
+  "notes": "대규모 업데이트! 버튼 동작 6종 추가(단축키 보내기·미디어 제어·파일 열기·창 닫기·프리셋 이동·매크로) + 새 브랜드 디자인 적용"
 }
