@@ -112,10 +112,14 @@ async function check(quiet){
   const tick=()=>{if(n<=0){goPad(row.url);return;}$('autoMsg').textContent=n+'초 후 자동으로 연결돼요…';n--;autoTimer=setTimeout(tick,1000);};
   tick();
 }
+const NATIVE=(typeof window.HitDeckApp!=='undefined'&&window.HitDeckApp.login);
 $('kakaoBtn').onclick=async()=>{
+  // 앱(v1.4.0+) 안에서는 폰의 카카오톡으로 바로 로그인
+  if(NATIVE){window.HitDeckApp.login('kakao');return;}
   await sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:SELF}});
 };
 $('googleBtn').onclick=async()=>{
+  if(NATIVE){window.HitDeckApp.login('google');return;}
   // 앱 안에서는 구글이 웹뷰 로그인을 막아 크롬으로 열림 → 로그인 후 handoff=1 페이지가 앱으로 세션을 넘겨줌
   await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:IN_APP?SELF+'?handoff=1':SELF,queryParams:{prompt:'select_account'}}});
 };
