@@ -1,5 +1,5 @@
 {
-  "version": "0.13.0",
+  "version": "0.13.1",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "영어·일본어 지원! ⚙ 설정 → 언어에서 자동/한국어/English/日本語를 고를 수 있어요(폰 패드도 같은 언어). 매크로에 영어 토큰({date} {time})도 돼요"
+  "notes": "덱 갤러리가 언어별로 바뀌었어요 — 영어·일본어 추천 덱 5개씩 추가, 내가 공유한 덱은 내 앱 언어 갤러리에 올라가요"
 }

@@ -338,7 +338,7 @@ async function promo(){
 (async()=>{
   try{ const v=await fetch('version.json?v='+Date.now()).then(r=>r.json()); if(v.version) APPV='v'+v.version; }catch(e){}
   try{
-    const r=await fetch(SB+'/rest/v1/shared_decks?select=id,title,description,author,button_count,downloads,featured,created_at,data&order=featured.desc,downloads.desc,created_at.desc&limit=300',{headers:H});
+    const r=await fetch(SB+'/rest/v1/shared_decks?select=id,title,description,author,button_count,downloads,featured,created_at,data&lang=eq.'+(document.documentElement.lang||'ko')+'&order=featured.desc,downloads.desc,created_at.desc&limit=300',{headers:H});
     decks=await r.json(); if(!Array.isArray(decks)) throw 0;
     river(); chips(); render();
   }catch(e){$('status').innerHTML='덱 목록을 못 불러왔어요. 인터넷 연결을 확인하고 <a href="javascript:location.reload()" style="color:var(--indigo);font-weight:700">새로고침</a>해 주세요.';}
