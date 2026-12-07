@@ -32,6 +32,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,246,238,.9);backdrop
 .logo-mark i{border-radius:3px}
 .logo-mark i:nth-child(1){background:var(--indigo)}.logo-mark i:nth-child(2){background:var(--yellow)}
 .logo-mark i:nth-child(3){background:var(--mint)}.logo-mark i:nth-child(4){background:var(--coral)}
+.logo-word{height:22px;width:auto;display:block}
 .logo small{font-weight:600;color:var(--sub);font-size:11px;margin-left:2px}
 .nav-menu{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:#55555f}
 .nav-menu a:hover,.nav-menu a.on{color:var(--indigo)}
@@ -197,7 +198,7 @@ dialog::backdrop{background:rgba(23,23,28,.55);backdrop-filter:blur(6px)}
 <body>
 
 <header><div class="wrap nav">
-  <a class="logo" href="./"><span class="logo-mark"><i></i><i></i><i></i><i></i></span>히트덱 <small>by Sinabro Labs</small></a>
+  <a class="logo" href="./"><span class="logo-mark"><i></i><i></i><i></i><i></i></span><img class="logo-word" src="logo-light.png" alt="히트덱 HITDECK"> <small>by Sinabro Labs</small></a>
   <nav class="nav-menu"><a href="./#actions">기능</a><a href="./#phonepad">폰 패드</a><a class="on" href="gallery.html">덱 갤러리</a><a href="icons.html">아이콘</a><a href="./#pricing">요금</a></nav>
   <a class="btn-nav" href="./download/HitDeck.exe" download>무료 다운로드</a>
 </div></header>
@@ -273,7 +274,7 @@ function win(d,max){
   let tiles=shown.map(b=>tile(b)).join('');
   if(over) tiles+=`<div class="tile more">+${btns.length-(max-1)}</div>`;
   const au=d.author||'히트덱';
-  return `<div class="win"><div class="wb"><span>⚡ 히트덱</span><span class="pill">${APPV}</span><span class="sp"></span><span class="av">${esc(au[0])}</span><span class="nm">${esc(au)}</span><span class="dot"></span><span class="dot"></span><span class="dot x"></span></div>
+  return `<div class="win"><div class="wb"><img src="logo-dark.png" alt="HITDECK" style="height:2.9cqw;width:auto;display:block"><span class="pill">${APPV}</span><span class="sp"></span><span class="av">${esc(au[0])}</span><span class="nm">${esc(au)}</span><span class="dot"></span><span class="dot"></span><span class="dot x"></span></div>
   <div class="wbody"><div class="wside"><b>프리셋</b><div class="wrow on">${esc(d.title)}</div><div class="wrow">+ 새 프리셋</div></div><div class="wgrid">${tiles}</div></div></div>`;
 }
 function typeChips(d){const set=new Map();(d.data?.Buttons||[]).forEach(b=>{const t=TYPES[b.Type];if(t)set.set(b.Type,(set.get(b.Type)||0)+1)});
