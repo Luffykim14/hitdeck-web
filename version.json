@@ -1,5 +1,5 @@
 {
-  "version": "0.12.1",
+  "version": "0.12.2",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "처음 실행하면 주요 버튼 옆에 주황 안내 딱지가 떠요(목록·빈 칸·타일·프리셋 메뉴·폰 연결·설정). 다시 보려면 ⚙ → 처음 안내 다시 보기"
+  "notes": "무료는 20칸 뒤에 🔒 Pro 칸이 보여요(Pro는 폰 화면만큼 칸이 늘어나요). 두 번·길게 누르기는 Pro 기능으로 바뀌었어요. 설정의 절약 통계는 없앴어요"
 }
