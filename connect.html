@@ -55,7 +55,7 @@ p{font-size:14px;color:var(--sub);line-height:1.6}
     </div>
     <div id="s-none">
       <p><b id="noneName"></b>님, 아직 PC 주소가 없어요.</p>
-      <p style="margin-top:10px">PC 히트덱에서 <b>이 폰과 같은 계정</b>으로 로그인한 뒤<br><b>[📱 폰 연동]</b>을 켜 주세요. (v0.7.2 이상)</p>
+      <p style="margin-top:10px">PC 히트덱에서 <b>이 폰과 같은 계정</b>으로 로그인한 뒤<br><b>[📱 폰 연동]</b>을 켜 주세요. (v0.7.3 이상)</p>
       <button class="btn btn-go" id="refreshBtn">다시 확인</button>
       <p class="foot" id="pollMsg">5초마다 자동으로 다시 확인해요…</p>
       <p class="foot"><a href="#" id="logoutLink">다른 계정으로 로그인</a></p>
@@ -96,8 +96,9 @@ async function check(quiet){
   }
   const nm=nameOf(session);
   let row=null;
-  try{const {data}=await sb.from('pad_endpoints').select('url,updated_at').maybeSingle();row=data;}catch(e){}
-  if(!row||!row.url){$('noneName').textContent=nm;show('s-none');pollTimer=setTimeout(()=>check(true),5000);return;}
+  let err='';
+  try{const r=await sb.from('pad_endpoints').select('url,updated_at').maybeSingle();row=r.data;if(r.error)err=(r.error.code||'')+' '+(r.error.message||'');}catch(e){err=String(e);}
+  if(!row||!row.url){$('noneName').textContent=nm;$('pollMsg').textContent=err?('서버 응답 오류: '+err.slice(0,80)+' — 5초 후 다시 확인'):'5초마다 자동으로 다시 확인해요…';show('s-none');pollTimer=setTimeout(()=>check(true),5000);return;}
   const ageMin=(Date.now()-new Date(row.updated_at).getTime())/60000;
   if(ageMin>10){
     pollTimer=setTimeout(()=>check(true),5000);
@@ -121,7 +122,7 @@ $('googleBtn').onclick=async()=>{
 $('refreshBtn').onclick=check;
 $('refreshBtn2').onclick=()=>{clearTimeout(autoTimer);check();};
 $('refreshBtn3').onclick=check;
-$('logoutLink').onclick=async(e)=>{e.preventDefault();await sb.auth.signOut();check();};
+$('logoutLink').onclick=async(e)=>{e.preventDefault();await sb.auth.signOut({scope:'local'});check();};
 (async()=>{
   // 앱이 딥링크로 받은 세션 (구글 로그인 복귀)
   if(Q.get('at')&&Q.get('rt')){
