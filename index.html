@@ -1,18 +1,19 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{if(localStorage.getItem('hd_lang'))return;if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var l=(navigator.language||'').slice(0,2).toLowerCase();if(!l||l==='ko')return;location.replace((l==='ja'?'ja/':'en/')+location.pathname.split('/').pop().replace('index.html','')+location.hash);}catch(e){}})();</script><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>히트덱 — 매일 반복하는 입력, 버튼 하나로 끝내세요</title>
-<meta name="description" content="히트덱은 내 폰을 PC용 버튼패드로 만들어주는 무료 프로그램입니다. 자주 쓰는 문구·프로그램·단축키·매크로를 버튼 하나로 실행하세요.">
-<meta property="og:title" content="히트덱 — 매일 반복하는 입력, 버튼 하나로 끝내세요">
-<meta property="og:description" content="내 폰이 PC의 버튼패드가 됩니다. 텍스트 입력·프로그램 실행·단축키·매크로를 버튼 하나로. 무료.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="og-image.png">
-<link rel="icon" href="favicon.ico?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<meta content="히트덱은 내 폰을 PC용 버튼패드로 만들어주는 무료 프로그램입니다. 자주 쓰는 문구·프로그램·단축키·매크로를 버튼 하나로 실행하세요." name="description"/>
+<meta content="히트덱 — 매일 반복하는 입력, 버튼 하나로 끝내세요" property="og:title"/>
+<meta content="내 폰이 PC의 버튼패드가 됩니다. 텍스트 입력·프로그램 실행·단축키·매크로를 버튼 하나로. 무료." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="og-image.png" property="og:image"/>
+<link href="favicon.ico?v=2" rel="icon"/>
+<link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
 <style>
 :root{
   --cream:#FFF6EE; --cream2:#FBEDE0; --white:#FFFFFF;
@@ -217,325 +218,307 @@ details p{margin-top:12px;font-size:14px;color:#5c5c66}
 footer{padding:46px 0 56px;color:var(--sub);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
 </style>
-</head>
+<style>.lang-sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-left:14px;white-space:nowrap}.lang-sw a{color:var(--sub,#8A8694);text-decoration:none}.lang-sw a.on{color:var(--ink,#2B2B33)}.lang-sw i{font-style:normal;color:var(--line,#ddd)}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:11.5px}}</style><link href="https://luffykim14.github.io/hitdeck-web/" hreflang="ko" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/en/" hreflang="en" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/ja/" hreflang="ja" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/" hreflang="x-default" rel="alternate"/></head>
 <body>
-
 <header>
-  <div class="wrap nav">
-    <a class="logo" href="#">
-      <span class="logo-mark"><i></i><i></i><i></i><i></i></span><img class="logo-word" src="logo-light.png" alt="히트덱 HITDECK"> <small>by Sinabro Labs</small>
-    </a>
-    <nav class="nav-menu">
-      <a href="#actions">기능</a>
-      <a href="#phonepad">폰 패드</a>
-      <a href="gallery.html">덱 갤러리</a>
-      <a href="icons.html">아이콘</a>
-      <a href="#pricing">요금</a>
-    </nav>
-    <a class="btn-nav" href="download/HitDeck.exe" download>무료 다운로드</a>
-  </div>
+<div class="wrap nav">
+<a class="logo" href="#">
+<span class="logo-mark"><i></i><i></i><i></i><i></i></span><img alt="히트덱 HITDECK" class="logo-word" src="logo-light.png"/> <small>by Sinabro Labs</small>
+</a>
+<nav class="nav-menu">
+<a href="#actions">기능</a>
+<a href="#phonepad">폰 패드</a>
+<a href="gallery.html">덱 갤러리</a>
+<a href="icons.html">아이콘</a>
+<a href="#pricing">요금</a>
+</nav><span class="lang-sw"><a class="on" href="./" hreflang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어</a><i>·</i><a href="en/" hreflang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English</a><i>·</i><a href="ja/" hreflang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語</a></span>
+<a class="btn-nav" download="" href="download/HitDeck.exe">무료 다운로드</a>
+</div>
 </header>
-
 <!-- hero -->
 <div class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">SINABRO LABS · 생산성 도구</span>
-      <h1>매일 반복하는 입력,<br><span class="pt">버튼 하나</span>로 끝내세요</h1>
-      <p class="hero-sub">히트덱은 자주 쓰는 문구·프로그램·단축키·매크로를 버튼에 담아두고, PC와 <b>내 폰</b>에서 눌러 쓰는 무료 버튼패드입니다. 별도 장비 없이, 쓰던 폰이 그대로 스트림덱이 됩니다.</p>
-      <div class="hero-cta">
-        <a class="btn-big" href="download/HitDeck.exe" download>무료 다운로드<small>Windows 10/11 · v0.12.6 · 약 71MB</small></a>
-        <a class="btn-ghost" href="#how">1분 만에 시작하기</a>
-      </div>
-      <p class="hero-note">설치 즉시 무료로 사용 · 회원가입 없이 시작 가능</p>
-    </div>
-    <div class="hero-visual">
-      <div class="phone">
-        <div class="notch"></div>
-        <div class="phone-screen">
-          <div class="phone-head"><b style="display:flex;align-items:center;gap:5px"><img src="logo-dark.png" alt="HITDECK" style="height:12px;width:auto"> 패드</b><span>연결됨</span></div>
-          <div class="pgrid">
-            <div class="pbtn t1">⌨</div><div class="pbtn t2">🚀</div><div class="pbtn t3">🌐</div>
-            <div class="pbtn t4">⚡</div><div class="pbtn t1">⌘</div><div class="pbtn t2">🎵</div>
-            <div class="pbtn t3">📁</div><div class="pbtn t4">📑</div><div class="pbtn t5">+ 추가</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="wrap hero-grid">
+<div>
+<span class="eyebrow">SINABRO LABS · 생산성 도구</span>
+<h1>매일 반복하는 입력,<br/><span class="pt">버튼 하나</span>로 끝내세요</h1>
+<p class="hero-sub">히트덱은 자주 쓰는 문구·프로그램·단축키·매크로를 버튼에 담아두고, PC와 <b>내 폰</b>에서 눌러 쓰는 무료 버튼패드입니다. 별도 장비 없이, 쓰던 폰이 그대로 버튼패드가 됩니다.</p>
+<div class="hero-cta">
+<a class="btn-big" download="" href="download/HitDeck.exe">무료 다운로드<small>Windows 10/11 · v0.13.0 · 약 71MB</small></a>
+<a class="btn-ghost" href="#how">1분 만에 시작하기</a>
 </div>
-
+<p class="hero-note">설치 즉시 무료로 사용 · 회원가입 없이 시작 가능</p>
+</div>
+<div class="hero-visual">
+<div class="phone">
+<div class="notch"></div>
+<div class="phone-screen">
+<div class="phone-head"><b style="display:flex;align-items:center;gap:5px"><img alt="HITDECK" src="logo-dark.png" style="height:12px;width:auto"/> 패드</b><span>연결됨</span></div>
+<div class="pgrid">
+<div class="pbtn t1">⌨</div><div class="pbtn t2">🚀</div><div class="pbtn t3">🌐</div>
+<div class="pbtn t4">⚡</div><div class="pbtn t1">⌘</div><div class="pbtn t2">🎵</div>
+<div class="pbtn t3">📁</div><div class="pbtn t4">📑</div><div class="pbtn t5">+ 추가</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 <!-- stats -->
 <div class="stats">
-  <div class="wrap">
-    <div><b><em>9종</em></b><span>버튼 동작</span></div>
-    <div><b><em>0원</em></b><span>시작 비용</span></div>
-    <div><b>폰 = 패드</b><span>장비 구매 불필요</span></div>
-    <div><b>자동</b><span>업데이트 · 클라우드 백업</span></div>
-  </div>
+<div class="wrap">
+<div><b><em>9종</em></b><span>버튼 동작</span></div>
+<div><b><em>0원</em></b><span>시작 비용</span></div>
+<div><b>폰 = 패드</b><span>장비 구매 불필요</span></div>
+<div><b>자동</b><span>업데이트 · 클라우드 백업</span></div>
 </div>
-
+</div>
 <!-- why -->
 <section>
-  <div class="wrap">
-    <span class="sec-label">WHY HITDECK?</span>
-    <h2>하루에도 수십 번,<br><span class="pt2">같은 일을 반복하고 있다면</span></h2>
-    <div class="pains">
-      <div class="pain">
-        <div class="row"><span>😩 같은 인사말·주소·계좌번호를 매일 다시 타이핑해요</span><span>하루 평균 40회+</span></div>
-        <div class="bar"><i style="width:86%;background:var(--coral)"></i></div>
-      </div>
-      <div class="pain">
-        <div class="row"><span>🖱 쓰는 프로그램이 많아서 찾아 켜는 데 시간이 가요</span><span>탐색 시간 낭비</span></div>
-        <div class="bar"><i style="width:68%;background:var(--yellow)"></i></div>
-      </div>
-      <div class="pain">
-        <div class="row"><span>💸 스트림덱은 사고 싶은데 20만 원이 넘어요</span><span>히트덱은 0원</span></div>
-        <div class="bar"><i style="width:94%;background:var(--indigo)"></i></div>
-      </div>
-    </div>
-  </div>
+<div class="wrap">
+<span class="sec-label">WHY HITDECK?</span>
+<h2>하루에도 수십 번,<br/><span class="pt2">같은 일을 반복하고 있다면</span></h2>
+<div class="pains">
+<div class="pain">
+<div class="row"><span>😩 같은 인사말·주소·계좌번호를 매일 다시 타이핑해요</span><span>하루 평균 40회+</span></div>
+<div class="bar"><i style="width:86%;background:var(--coral)"></i></div>
+</div>
+<div class="pain">
+<div class="row"><span>🖱 쓰는 프로그램이 많아서 찾아 켜는 데 시간이 가요</span><span>탐색 시간 낭비</span></div>
+<div class="bar"><i style="width:68%;background:var(--yellow)"></i></div>
+</div>
+<div class="pain">
+<div class="row"><span>💸 버튼패드 장비는 사고 싶은데 20만 원이 넘어요</span><span>히트덱은 0원</span></div>
+<div class="bar"><i style="width:94%;background:var(--indigo)"></i></div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- steps -->
 <section id="how" style="background:var(--cream);padding-bottom:40px">
-  <div class="wrap">
-    <span class="sec-label">HOW IT WORKS</span>
-    <h2>설치부터 실행까지 <span class="pt">1분</span></h2>
-
-    <div class="step">
-      <div>
-        <span class="step-tag">STEP 01</span>
-        <h3>다운로드하고 실행</h3>
-        <p>설치 과정 없이 내려받아 바로 실행하는 단일 파일입니다. 광고도, 번들 프로그램도 없습니다.</p>
-        <ul>
-          <li>Windows 10/11 (64비트) 지원</li>
-          <li>앱 안에서 자동 업데이트 — 재다운로드 불필요</li>
-        </ul>
-      </div>
-      <div class="vis">
-        <div class="card-mock">
-          <div class="bar-top"><i></i><i></i><i></i></div>
-          <div class="inner">
-            <div class="dl-row">
-              <div class="dl-ic"><i></i><i></i><i></i><i></i></div>
-              <div><b>HitDeck.exe</b><br><small>68MB · 무료</small></div>
-            </div>
-            <div class="prog"><i></i></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="vis">
-        <div class="card-mock">
-          <div class="bar-top"><i></i><i></i><i></i></div>
-          <div class="inner">
-            <div class="form-line"><label>제목</label><div class="f">아침 인사</div></div>
-            <div class="form-line"><label>동작</label>
-              <div class="chiprow">
-                <span class="chip on">⌨ 텍스트</span><span class="chip">🚀 앱 실행</span><span class="chip">⌘ 단축키</span><span class="chip">⚡ 매크로</span>
-              </div>
-            </div>
-            <div class="form-line"><label>입력될 텍스트</label><div class="f">좋은 아침입니다! 오늘도 잘 부탁드려요 😊</div></div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <span class="step-tag">STEP 02</span>
-        <h3>버튼 만들기</h3>
-        <p>버튼에 제목을 붙이고 동작을 고르면 끝. 색상과 이미지로 꾸밀 수도 있습니다.</p>
-        <ul>
-          <li>9가지 동작 중 선택 — 텍스트·앱·웹·단축키·미디어·매크로…</li>
-          <li>버튼마다 전역 단축키 지정 가능</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="step">
-      <div>
-        <span class="step-tag">STEP 03</span>
-        <h3>QR 찍고 폰 연결</h3>
-        <p>같은 와이파이에서 QR 코드를 찍으면 내 폰이 바로 버튼패드가 됩니다. 앱 설치도 필요 없습니다.</p>
-        <ul>
-          <li>홈 화면에 추가하면 전체화면 앱처럼 사용</li>
-          <li>일반폰·폴더블·태블릿 자동 맞춤 그리드</li>
-        </ul>
-      </div>
-      <div class="vis">
-        <div class="card-mock">
-          <div class="bar-top"><i></i><i></i><i></i></div>
-          <div class="inner"><div class="qr-wrap">
-            <div class="qr"></div>
-            <div><b style="font-size:15px">폰 카메라로 스캔</b><br><small style="color:var(--sub);font-size:12.5px">hitdeck.local:51740<br>같은 와이파이면 즉시 연결</small></div>
-          </div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="vis">
-        <div class="card-mock" style="max-width:340px">
-          <div class="bar-top"><i></i><i></i><i></i></div>
-          <div class="inner" style="display:flex;justify-content:center;padding:28px">
-            <div class="mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <span class="step-tag">STEP 04</span>
-        <h3>누르면 PC에서 실행</h3>
-        <p>폰에서 버튼을 누르는 순간 PC에서 동작합니다. 게임·방송·업무 중 어디서든.</p>
-        <ul>
-          <li>사용 중 폰 화면 자동 꺼짐 방지</li>
-          <li>주간/야간 모드 지원</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
+<div class="wrap">
+<span class="sec-label">HOW IT WORKS</span>
+<h2>설치부터 실행까지 <span class="pt">1분</span></h2>
+<div class="step">
+<div>
+<span class="step-tag">STEP 01</span>
+<h3>다운로드하고 실행</h3>
+<p>설치 과정 없이 내려받아 바로 실행하는 단일 파일입니다. 광고도, 번들 프로그램도 없습니다.</p>
+<ul>
+<li>Windows 10/11 (64비트) 지원</li>
+<li>앱 안에서 자동 업데이트 — 재다운로드 불필요</li>
+</ul>
+</div>
+<div class="vis">
+<div class="card-mock">
+<div class="bar-top"><i></i><i></i><i></i></div>
+<div class="inner">
+<div class="dl-row">
+<div class="dl-ic"><i></i><i></i><i></i><i></i></div>
+<div><b>HitDeck.exe</b><br/><small>68MB · 무료</small></div>
+</div>
+<div class="prog"><i></i></div>
+</div>
+</div>
+</div>
+</div>
+<div class="step">
+<div class="vis">
+<div class="card-mock">
+<div class="bar-top"><i></i><i></i><i></i></div>
+<div class="inner">
+<div class="form-line"><label>제목</label><div class="f">아침 인사</div></div>
+<div class="form-line"><label>동작</label>
+<div class="chiprow">
+<span class="chip on">⌨ 텍스트</span><span class="chip">🚀 앱 실행</span><span class="chip">⌘ 단축키</span><span class="chip">⚡ 매크로</span>
+</div>
+</div>
+<div class="form-line"><label>입력될 텍스트</label><div class="f">좋은 아침입니다! 오늘도 잘 부탁드려요 😊</div></div>
+</div>
+</div>
+</div>
+<div>
+<span class="step-tag">STEP 02</span>
+<h3>버튼 만들기</h3>
+<p>버튼에 제목을 붙이고 동작을 고르면 끝. 색상과 이미지로 꾸밀 수도 있습니다.</p>
+<ul>
+<li>9가지 동작 중 선택 — 텍스트·앱·웹·단축키·미디어·매크로…</li>
+<li>버튼마다 전역 단축키 지정 가능</li>
+</ul>
+</div>
+</div>
+<div class="step">
+<div>
+<span class="step-tag">STEP 03</span>
+<h3>QR 찍고 폰 연결</h3>
+<p>같은 와이파이에서 QR 코드를 찍으면 내 폰이 바로 버튼패드가 됩니다. 앱 설치도 필요 없습니다.</p>
+<ul>
+<li>홈 화면에 추가하면 전체화면 앱처럼 사용</li>
+<li>일반폰·폴더블·태블릿 자동 맞춤 그리드</li>
+</ul>
+</div>
+<div class="vis">
+<div class="card-mock">
+<div class="bar-top"><i></i><i></i><i></i></div>
+<div class="inner"><div class="qr-wrap">
+<div class="qr"></div>
+<div><b style="font-size:15px">폰 카메라로 스캔</b><br/><small style="color:var(--sub);font-size:12.5px">hitdeck.local:51740<br/>같은 와이파이면 즉시 연결</small></div>
+</div></div>
+</div>
+</div>
+</div>
+<div class="step">
+<div class="vis">
+<div class="card-mock" style="max-width:340px">
+<div class="bar-top"><i></i><i></i><i></i></div>
+<div class="inner" style="display:flex;justify-content:center;padding:28px">
+<div class="mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+</div>
+<div>
+<span class="step-tag">STEP 04</span>
+<h3>누르면 PC에서 실행</h3>
+<p>폰에서 버튼을 누르는 순간 PC에서 동작합니다. 게임·방송·업무 중 어디서든.</p>
+<ul>
+<li>사용 중 폰 화면 자동 꺼짐 방지</li>
+<li>주간/야간 모드 지원</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
-
 <!-- actions -->
 <section id="actions">
-  <div class="wrap">
-    <span class="sec-label">9 ACTIONS</span>
-    <h2>버튼에 담을 수 있는 <span class="pt">9가지 동작</span></h2>
-    <p class="sec-sub">전부 PC와 폰 버튼패드에서 똑같이 동작합니다</p>
-    <div class="acts">
-      <div class="act"><div class="ic c1">⌨</div><b>텍스트 자동 입력</b><span>인사말, 주소, 계좌번호, 자주 쓰는 답변을 한 번에 입력. 한글·이모지 완벽 지원.</span></div>
-      <div class="act"><div class="ic c2">🚀</div><b>프로그램 실행</b><span>설치된 프로그램 목록에서 골라서 등록. 경로를 몰라도 이름으로 찾아요.</span></div>
-      <div class="act"><div class="ic c3">🌐</div><b>웹사이트 열기</b><span>자주 가는 사이트를 버튼 하나로. 관리자 페이지, 스토어센터, 유튜브…</span></div>
-      <div class="act"><div class="ic c4">⌘</div><b>단축키 보내기<span class="new">NEW</span></b><span>OBS 녹화 시작, 복사·붙여넣기 등 어떤 키 조합이든 활성 프로그램에 전송.</span></div>
-      <div class="act"><div class="ic c2">🎵</div><b>미디어 제어<span class="new">NEW</span></b><span>재생/일시정지, 다음 곡, 볼륨, 음소거 — 유튜브·스포티파이·멜론 제어.</span></div>
-      <div class="act"><div class="ic c1">📁</div><b>파일/폴더 열기<span class="new">NEW</span></b><span>다운로드 폴더, 작업 문서, 정산 엑셀을 바로 열어요.</span></div>
-      <div class="act"><div class="ic c3">📑</div><b>프리셋 이동<span class="new">NEW</span></b><span>업무용 → 방송용 → 게임용 프리셋을 버튼으로 전환. 폰 패드도 함께 바뀜.</span></div>
-      <div class="act"><div class="ic c4">✕</div><b>활성 창 닫기<span class="new">NEW</span></b><span>지금 보고 있는 창을 바로 닫기. 보스키로도 쓸 수 있어요.</span></div>
-      <div class="act"><div class="ic c2">⚡</div><b>다중 동작 (매크로)<span class="new">NEW</span></b><span>"카톡 켜고 → 1초 대기 → 인사말 입력"처럼 여러 동작을 한 버튼에.</span></div>
-    </div>
-  </div>
+<div class="wrap">
+<span class="sec-label">9 ACTIONS</span>
+<h2>버튼에 담을 수 있는 <span class="pt">9가지 동작</span></h2>
+<p class="sec-sub">전부 PC와 폰 버튼패드에서 똑같이 동작합니다</p>
+<div class="acts">
+<div class="act"><div class="ic c1">⌨</div><b>텍스트 자동 입력</b><span>인사말, 주소, 계좌번호, 자주 쓰는 답변을 한 번에 입력. 한글·이모지 완벽 지원.</span></div>
+<div class="act"><div class="ic c2">🚀</div><b>프로그램 실행</b><span>설치된 프로그램 목록에서 골라서 등록. 경로를 몰라도 이름으로 찾아요.</span></div>
+<div class="act"><div class="ic c3">🌐</div><b>웹사이트 열기</b><span>자주 가는 사이트를 버튼 하나로. 관리자 페이지, 스토어센터, 유튜브…</span></div>
+<div class="act"><div class="ic c4">⌘</div><b>단축키 보내기<span class="new">NEW</span></b><span>OBS 녹화 시작, 복사·붙여넣기 등 어떤 키 조합이든 활성 프로그램에 전송.</span></div>
+<div class="act"><div class="ic c2">🎵</div><b>미디어 제어<span class="new">NEW</span></b><span>재생/일시정지, 다음 곡, 볼륨, 음소거 — 유튜브·스포티파이·멜론 제어.</span></div>
+<div class="act"><div class="ic c1">📁</div><b>파일/폴더 열기<span class="new">NEW</span></b><span>다운로드 폴더, 작업 문서, 정산 엑셀을 바로 열어요.</span></div>
+<div class="act"><div class="ic c3">📑</div><b>프리셋 이동<span class="new">NEW</span></b><span>업무용 → 방송용 → 게임용 프리셋을 버튼으로 전환. 폰 패드도 함께 바뀜.</span></div>
+<div class="act"><div class="ic c4">✕</div><b>활성 창 닫기<span class="new">NEW</span></b><span>지금 보고 있는 창을 바로 닫기. 보스키로도 쓸 수 있어요.</span></div>
+<div class="act"><div class="ic c2">⚡</div><b>다중 동작 (매크로)<span class="new">NEW</span></b><span>"카톡 켜고 → 1초 대기 → 인사말 입력"처럼 여러 동작을 한 버튼에.</span></div>
+</div>
+</div>
 </section>
-
 <!-- phonepad -->
 <section class="pp" id="phonepad">
-  <div class="wrap">
-    <span class="sec-label">PHONE PAD</span>
-    <h2>쓰던 폰이 그대로 <span class="pt">버튼패드</span>가 됩니다</h2>
-    <p class="sec-sub">20만 원짜리 장비 대신, 서랍 속 공기계도 좋아요</p>
-    <div class="pp-feats">
-      <div class="ppf"><em>📱</em><b>앱 설치 불필요</b><span>QR 찍으면 브라우저로 바로</span></div>
-      <div class="ppf"><em>⛶</em><b>자동 전체화면</b><span>홈 화면 추가 시 앱처럼 실행</span></div>
-      <div class="ppf"><em>🔆</em><b>화면 꺼짐 방지</b><span>사용 중엔 패드가 항상 켜짐</span></div>
-      <div class="ppf"><em>📐</em><b>기기 맞춤 그리드</b><span>일반폰·폴더블·태블릿 자동 대응</span></div>
-    </div>
-    <div style="text-align:center;margin-top:34px">
-      <a class="btn-big" style="background:#17171C;box-shadow:0 8px 24px rgba(23,23,28,.25)" href="download/HitDeckPad.apk" download>🤖 안드로이드 전용 앱 받기<small>히트덱 패드 v1.0.0 · 카톡·구글 바로 로그인 · QR 연결</small></a>
-      <p style="margin-top:12px;font-size:12.5px;color:var(--sub)">설치 시 "출처를 알 수 없는 앱" 안내가 나오면 [무시하고 설치]를 눌러 주세요. 구글 플레이 심사 중이에요!</p>
-      <p style="margin-top:14px;font-size:13px;color:var(--sub)"><b style="color:var(--ink)">🍎 아이폰은?</b> Safari로 패드 주소에 접속한 뒤 공유 버튼 → <b>"홈 화면에 추가"</b>를 누르면 앱처럼 전체화면으로 열려요.</p>
-    </div>
-  </div>
+<div class="wrap">
+<span class="sec-label">PHONE PAD</span>
+<h2>쓰던 폰이 그대로 <span class="pt">버튼패드</span>가 됩니다</h2>
+<p class="sec-sub">20만 원짜리 장비 대신, 서랍 속 공기계도 좋아요</p>
+<div class="pp-feats">
+<div class="ppf"><em>📱</em><b>앱 설치 불필요</b><span>QR 찍으면 브라우저로 바로</span></div>
+<div class="ppf"><em>⛶</em><b>자동 전체화면</b><span>홈 화면 추가 시 앱처럼 실행</span></div>
+<div class="ppf"><em>🔆</em><b>화면 꺼짐 방지</b><span>사용 중엔 패드가 항상 켜짐</span></div>
+<div class="ppf"><em>📐</em><b>기기 맞춤 그리드</b><span>일반폰·폴더블·태블릿 자동 대응</span></div>
+</div>
+<div style="text-align:center;margin-top:34px">
+<a class="btn-big" download="" href="download/HitDeckPad.apk" style="background:#17171C;box-shadow:0 8px 24px rgba(23,23,28,.25)">🤖 안드로이드 전용 앱 받기<small>히트덱 패드 v1.0.0 · 카톡·구글 바로 로그인 · QR 연결</small></a>
+<p style="margin-top:12px;font-size:12.5px;color:var(--sub)">설치 시 "출처를 알 수 없는 앱" 안내가 나오면 [무시하고 설치]를 눌러 주세요. 구글 플레이 심사 중이에요!</p>
+<p style="margin-top:14px;font-size:13px;color:var(--sub)"><b style="color:var(--ink)">🍎 아이폰은?</b> Safari로 패드 주소에 접속한 뒤 공유 버튼 → <b>"홈 화면에 추가"</b>를 누르면 앱처럼 전체화면으로 열려요.</p>
+</div>
+</div>
 </section>
-
 <!-- pricing -->
 <section id="pricing">
-  <div class="wrap">
-    <span class="sec-label">PRICING</span>
-    <h2>부담 없이 시작하고,<br>필요할 때 <span class="pt">업그레이드</span></h2>
-    <div class="price">
-      <div class="pcard">
-        <h3>무료</h3>
-        <div class="amt">0원</div>
-        <div class="desc">개인 사용에 충분한 시작</div>
-        <ul>
-          <li>프리셋 1개 · 버튼 20개</li>
-          <li>9가지 동작 전부 사용 가능</li>
-          <li>폰 버튼패드 무제한</li>
-          <li>카카오·구글 로그인 · 클라우드 백업</li>
-          <li class="na">프리셋 무제한</li>
-          <li class="na">두 번·길게 누르기</li>
-        </ul>
-      </div>
-      <div class="pcard pro">
-        <span class="badge">COMING SOON</span>
-        <h3>Pro</h3>
-        <div class="amt">4,200원 <small>/ 월 · 곧 출시</small></div>
-        <div class="desc">본격적으로 쓰는 분들을 위해</div>
-        <ul>
-          <li>프리셋 무제한</li>
-          <li>버튼 무제한 (폰 화면만큼 칸이 늘어나요)</li>
-          <li>한 버튼에 동작 3개 (한 번·두 번·길게)</li>
-          <li>광고 없음</li>
-          <li>새 기능 우선 제공</li>
-        </ul>
-      </div>
-    </div>
-    <p style="text-align:center;margin-top:18px;font-size:13px;color:var(--sub)">카카오로 로그인하면 프리셋이 계정에 자동 백업되고, PC를 바꿔도 그대로 복원됩니다.</p>
-  </div>
+<div class="wrap">
+<span class="sec-label">PRICING</span>
+<h2>부담 없이 시작하고,<br/>필요할 때 <span class="pt">업그레이드</span></h2>
+<div class="price">
+<div class="pcard">
+<h3>무료</h3>
+<div class="amt">0원</div>
+<div class="desc">개인 사용에 충분한 시작</div>
+<ul>
+<li>프리셋 1개 · 버튼 20개</li>
+<li>9가지 동작 전부 사용 가능</li>
+<li>폰 버튼패드 무제한</li>
+<li>카카오·구글 로그인 · 클라우드 백업</li>
+<li class="na">프리셋 무제한</li>
+<li class="na">두 번·길게 누르기</li>
+</ul>
+</div>
+<div class="pcard pro">
+<span class="badge">COMING SOON</span>
+<h3>Pro</h3>
+<div class="amt">4,200원 <small>/ 월 · 곧 출시</small></div>
+<div class="desc">본격적으로 쓰는 분들을 위해</div>
+<ul>
+<li>프리셋 무제한</li>
+<li>버튼 무제한 (폰 화면만큼 칸이 늘어나요)</li>
+<li>한 버튼에 동작 3개 (한 번·두 번·길게)</li>
+<li>광고 없음</li>
+<li>새 기능 우선 제공</li>
+</ul>
+</div>
+</div>
+<p style="text-align:center;margin-top:18px;font-size:13px;color:var(--sub)">카카오로 로그인하면 프리셋이 계정에 자동 백업되고, PC를 바꿔도 그대로 복원됩니다.</p>
+</div>
 </section>
-
 <!-- second product -->
 <section class="prod2" id="browser">
-  <div class="wrap">
-    <span class="sec-label">SINABRO LABS TOOLS</span>
-    <h2>히트랩스의 두 번째 도구</h2>
-    <div class="prod2-card">
-      <div>
-        <h3>히트랩 <span>브라우저 세팅</span></h3>
-        <p>아침마다 여는 창들을 매일 같은 자리에, 클릭 한 번으로. 울트라와이드 모니터에 브라우저 3분할 + 카카오톡·메모 등 자주 쓰는 프로그램까지 프리셋 하나로 실행합니다.</p>
-        <div class="tags">
-          <span class="tag">창 자동 배치</span><span class="tag">울트라와이드 최적화</span><span class="tag">프로그램 동시 실행</span><span class="tag">아침 루틴 1초 완성</span>
-        </div>
-      </div>
-      <div><span class="soon">곧 공개 🚀</span></div>
-    </div>
-  </div>
+<div class="wrap">
+<span class="sec-label">SINABRO LABS TOOLS</span>
+<h2>히트랩스의 두 번째 도구</h2>
+<div class="prod2-card">
+<div>
+<h3>히트랩 <span>브라우저 세팅</span></h3>
+<p>아침마다 여는 창들을 매일 같은 자리에, 클릭 한 번으로. 울트라와이드 모니터에 브라우저 3분할 + 카카오톡·메모 등 자주 쓰는 프로그램까지 프리셋 하나로 실행합니다.</p>
+<div class="tags">
+<span class="tag">창 자동 배치</span><span class="tag">울트라와이드 최적화</span><span class="tag">프로그램 동시 실행</span><span class="tag">아침 루틴 1초 완성</span>
+</div>
+</div>
+<div><span class="soon">곧 공개 🚀</span></div>
+</div>
+</div>
 </section>
-
 <!-- faq -->
 <section id="faq" style="background:var(--cream)">
-  <div class="wrap">
-    <span class="sec-label">FAQ</span>
-    <h2>자주 묻는 질문</h2>
-    <div class="faq-first"></div>
-    <details>
-      <summary>다운로드할 때 Windows 경고(SmartScreen)가 떠요</summary>
-      <p>히트덱은 아직 유료 코드서명 인증서를 적용하기 전이라, 처음 받는 파일에 Windows가 "알 수 없는 게시자" 경고를 보여줄 수 있어요. <b>[추가 정보] → [실행]</b>을 누르면 정상 실행됩니다. 한 번 설치한 뒤에는 앱 내 자동 업데이트로 받기 때문에 경고 없이 업데이트돼요.</p>
-    </details>
-    <details>
-      <summary>정말 무료인가요?</summary>
-      <p>네. 프리셋 1개·버튼 20개까지는 기간 제한 없이 무료입니다. 9가지 동작과 폰 버튼패드도 전부 무료 범위에 포함돼요. 더 많은 프리셋·버튼이 필요할 때만 Pro(월 4,200원, 곧 출시)를 고려하시면 됩니다.</p>
-    </details>
-    <details>
-      <summary>폰이 연결되지 않아요</summary>
-      <p>PC와 폰이 <b>같은 와이파이</b>에 연결되어 있는지 확인해 주세요. 회사 네트워크 등 기기 간 통신이 막힌 환경에서는 연결되지 않을 수 있어요. 공유기 환경(집·사무실 일반 와이파이)에서는 대부분 바로 연결됩니다.</p>
-    </details>
-    <details>
-      <summary>내 프리셋 데이터는 안전한가요?</summary>
-      <p>프리셋은 기본적으로 내 PC에만 저장됩니다. 카카오로 로그인하면 내 계정 전용 공간에 암호화 통신(HTTPS)으로 백업되며, 다른 사용자는 접근할 수 없도록 서버 규칙(행 단위 보안)으로 차단되어 있어요.</p>
-    </details>
-    <details>
-      <summary>스트림덱 하드웨어와 뭐가 다른가요?</summary>
-      <p>전용 장비 없이 쓰던 폰을 패드로 쓰는 것이 가장 큰 차이예요. 장비 구매 비용(약 20만 원)이 들지 않고, 버튼 수도 기기 제한 없이 추가할 수 있습니다. 물리 버튼의 손맛이 꼭 필요하지 않다면 히트덱으로 충분합니다.</p>
-    </details>
-  </div>
+<div class="wrap">
+<span class="sec-label">FAQ</span>
+<h2>자주 묻는 질문</h2>
+<div class="faq-first"></div>
+<details>
+<summary>다운로드할 때 Windows 경고(SmartScreen)가 떠요</summary>
+<p>히트덱은 아직 유료 코드서명 인증서를 적용하기 전이라, 처음 받는 파일에 Windows가 "알 수 없는 게시자" 경고를 보여줄 수 있어요. <b>[추가 정보] → [실행]</b>을 누르면 정상 실행됩니다. 한 번 설치한 뒤에는 앱 내 자동 업데이트로 받기 때문에 경고 없이 업데이트돼요.</p>
+</details>
+<details>
+<summary>정말 무료인가요?</summary>
+<p>네. 프리셋 1개·버튼 20개까지는 기간 제한 없이 무료입니다. 9가지 동작과 폰 버튼패드도 전부 무료 범위에 포함돼요. 더 많은 프리셋·버튼이 필요할 때만 Pro(월 4,200원, 곧 출시)를 고려하시면 됩니다.</p>
+</details>
+<details>
+<summary>폰이 연결되지 않아요</summary>
+<p>PC와 폰이 <b>같은 와이파이</b>에 연결되어 있는지 확인해 주세요. 회사 네트워크 등 기기 간 통신이 막힌 환경에서는 연결되지 않을 수 있어요. 공유기 환경(집·사무실 일반 와이파이)에서는 대부분 바로 연결됩니다.</p>
+</details>
+<details>
+<summary>내 프리셋 데이터는 안전한가요?</summary>
+<p>프리셋은 기본적으로 내 PC에만 저장됩니다. 카카오로 로그인하면 내 계정 전용 공간에 암호화 통신(HTTPS)으로 백업되며, 다른 사용자는 접근할 수 없도록 서버 규칙(행 단위 보안)으로 차단되어 있어요.</p>
+</details>
+<details>
+<summary>전용 버튼패드 장비와 뭐가 다른가요?</summary>
+<p>전용 장비 없이 쓰던 폰을 패드로 쓰는 것이 가장 큰 차이예요. 장비 구매 비용(약 20만 원)이 들지 않고, 버튼 수도 기기 제한 없이 추가할 수 있습니다. 물리 버튼의 손맛이 꼭 필요하지 않다면 히트덱으로 충분합니다.</p>
+</details>
+</div>
 </section>
-
 <!-- final cta -->
 <section style="padding-top:40px">
-  <div class="final">
-    <h2>오늘부터 반복 작업은<br>버튼에게 맡기세요</h2>
-    <p>다운로드 후 1분이면 첫 버튼을 누를 수 있습니다</p>
-    <a class="btn-white" href="download/HitDeck.exe" download>무료 다운로드<small>v0.12.6 · Windows 10/11 · 약 71MB</small></a>
-  </div>
+<div class="final">
+<h2>오늘부터 반복 작업은<br/>버튼에게 맡기세요</h2>
+<p>다운로드 후 1분이면 첫 버튼을 누를 수 있습니다</p>
+<a class="btn-white" download="" href="download/HitDeck.exe">무료 다운로드<small>v0.13.0 · Windows 10/11 · 약 71MB</small></a>
+</div>
 </section>
-
 <footer>
-  <div class="wrap">
-    <span>© Sinabro Labs · 히트덱 v0.12.6 · <a href="https://sinabroad.com/" target="_blank" rel="noopener" style="text-decoration:underline">시나브로 랩스</a></span>
-    <span><a href="#how" style="text-decoration:underline">사용 방법</a> · <a href="#faq" style="text-decoration:underline">FAQ</a> · <a href="#browser" style="text-decoration:underline">브라우저 세팅</a> · <a href="privacy.html" style="text-decoration:underline">개인정보처리방침</a></span>
-  </div>
+<div class="wrap">
+<span>© Sinabro Labs · 히트덱 v0.13.0 · <a href="https://sinabroad.com/" rel="noopener" style="text-decoration:underline" target="_blank">시나브로 랩스</a></span>
+<span><a href="#how" style="text-decoration:underline">사용 방법</a> · <a href="#faq" style="text-decoration:underline">FAQ</a> · <a href="#browser" style="text-decoration:underline">브라우저 세팅</a> · <a href="privacy.html" style="text-decoration:underline">개인정보처리방침</a></span>
+</div>
 </footer>
-
 </body>
 </html>

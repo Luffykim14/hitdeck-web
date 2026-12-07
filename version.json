@@ -1,5 +1,5 @@
 {
-  "version": "0.12.6",
+  "version": "0.13.0",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "폰 패드에서 글자 크기가 바뀌지 않던 문제를 고쳤어요(모든 폰에서 버튼 크기에 맞춰 계산). PC를 업데이트하면 폰 화면도 자동으로 새로고침돼요. Pro 요금 월 4,200원 안내"
+  "notes": "영어·일본어 지원! ⚙ 설정 → 언어에서 자동/한국어/English/日本語를 고를 수 있어요(폰 패드도 같은 언어). 매크로에 영어 토큰({date} {time})도 돼요"
 }
