@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head><base href="../"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>デッキギャラリー — HitDeck</title>
+<meta content="HitDeckユーザーが共有したボタンのデッキ。動画編集・事務・音楽のデッキをそのまま自分のHitDeckへ。" name="description"/>
+<link href="favicon.ico?v=2" rel="icon"/>
+<link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+<style>
+:root{
+  --cream:#FFF6EE; --cream2:#FBEDE0; --white:#FFFFFF;
+  --indigo:#4F5BFF; --indigo-d:#3D47E8; --coral:#FF633D; --yellow:#FFC531; --mint:#2ED3A3;
+  --ink:#2B2B33; --ink2:#17171C; --sub:#8A8A95; --line:#EDE2D4;
+  --win:#17171C; --winbar:#121217; --winpanel:#1E1E24; --wintile:#26262E; --wintext:#F2F2F5; --winsub:#9A9AA5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* header — 홈과 동일 */
+header{position:sticky;top:0;z-index:50;background:rgba(255,246,238,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:#fff;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;padding:4px}
+.logo-mark i{border-radius:3px}
+.logo-mark i:nth-child(1){background:var(--indigo)}.logo-mark i:nth-child(2){background:var(--yellow)}
+.logo-mark i:nth-child(3){background:var(--mint)}.logo-mark i:nth-child(4){background:var(--coral)}
+.logo-word{height:22px;width:auto;display:block}
+.logo small{font-weight:600;color:var(--sub);font-size:11px;margin-left:2px}
+.nav-menu{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:#55555f}
+.nav-menu a:hover,.nav-menu a.on{color:var(--indigo)}
+.btn-nav{background:var(--indigo);color:#fff;font-weight:700;font-size:14px;padding:10px 20px;border-radius:999px;transition:.2s}
+.btn-nav:hover{background:var(--indigo-d)}
+@media(max-width:760px){.nav-menu{display:none}}
+
+/* hero */
+.hero{padding:76px 0 0;overflow:hidden;position:relative}
+.hero h1{font-size:clamp(46px,8.2vw,104px);line-height:.98;font-weight:900;letter-spacing:-.045em;max-width:12ch}
+.hero p{margin:26px 0 30px;font-size:clamp(16px,1.6vw,19px);color:#55555f;max-width:34em}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:54px}
+.btn-big{display:inline-flex;align-items:center;gap:8px;background:var(--ink2);color:#fff;padding:16px 30px;border-radius:16px;font-weight:800;font-size:16px;transition:.2s;border:0}
+.btn-big:hover{background:#000;transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;padding:15px 24px;border-radius:16px;font-weight:700;font-size:15px;color:var(--ink);border:1.5px solid #e3d6c6;background:#fff;transition:.2s}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+
+/* 타일 강 — 실제 덱 버튼들이 흘러간다 */
+.river{position:relative;transform:rotate(-2.5deg) scale(1.08);margin:0 -40px 0;padding:10px 0 34px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.row{display:flex;gap:12px;width:max-content;margin-bottom:12px;animation:slide var(--dur,70s) linear infinite}
+.row.rev{animation-direction:reverse}
+.row:hover{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.rt{width:96px;height:96px;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:14px;line-height:1.15;padding:8px;flex:none;word-break:keep-all;overflow:hidden}
+.rt small{font-weight:600;font-size:9.5px;opacity:.78;margin-top:5px}
+.rt img{width:100%;height:100%;object-fit:cover;border-radius:17px}
+.river-empty{height:120px}
+
+/* 검색 + 필터 */
+.tools{position:sticky;top:64px;z-index:40;background:rgba(255,246,238,.92);backdrop-filter:blur(12px);padding:14px 0;border-bottom:1px solid var(--line)}
+.tools .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #e3d6c6;border-radius:999px;padding:0 18px;height:50px;transition:.15s}
+.search:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(79,91,255,.12)}
+.search svg{width:18px;height:18px;flex:none;color:var(--sub)}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:16px;background:none;color:var(--ink)}
+.search input::placeholder{color:#b6b0a8}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid #e3d6c6;background:#fff;border-radius:999px;padding:0 15px;height:40px;font-weight:700;font-size:13.5px;color:#55555f;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+.chip i{width:9px;height:9px;border-radius:99px;background:var(--c,#ccc)}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.on{background:var(--ink2);color:#fff;border-color:var(--ink2)}
+
+/* 섹션 공통 */
+section.block{padding:64px 0 10px}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.h2row{display:flex;align-items:baseline;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.h2row span{color:var(--sub);font-weight:600;font-size:15px}
+.tag-feat{display:inline-block;background:var(--yellow);color:#4a3a00;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;transform:translateY(-6px)}
+
+/* 히트덱 창 미리보기 — 실제 앱 화면 구조 그대로 */
+.win{container-type:inline-size;background:var(--win);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(23,23,28,.22),0 0 0 1px #2a2a33;transition:transform .25s}
+.wb{display:flex;align-items:center;gap:1.4cqw;background:var(--winbar);padding:1.9cqw 2.8cqw;color:var(--wintext);font-size:2.6cqw;font-weight:800}
+.wb .pill{background:var(--wintile);color:var(--winsub);font-size:1.9cqw;font-weight:600;padding:.4cqw 1.6cqw;border-radius:99px}
+.wb .sp{flex:1}
+.wb .av{width:4.6cqw;height:4.6cqw;border-radius:99px;background:var(--indigo);display:inline-flex;align-items:center;justify-content:center;font-size:2.2cqw;color:#fff}
+.wb .nm{font-size:2.2cqw;font-weight:600;max-width:16cqw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wb .dot{width:1.4cqw;height:1.4cqw;border-radius:99px;background:var(--winsub);margin-left:1cqw}
+.wb .dot.x{background:var(--coral)}
+.wbody{display:grid;grid-template-columns:22cqw 1fr}
+.wside{background:var(--winpanel);padding:2.6cqw 1.8cqw;border-right:1px solid #2a2a33;min-height:100%}
+.wside b{display:block;color:var(--wintext);font-size:2.3cqw;margin:0 0 1.8cqw .8cqw}
+.wrow{color:var(--winsub);font-size:2.1cqw;font-weight:600;padding:1.4cqw 1.6cqw;border-radius:1.6cqw;margin-bottom:.6cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrow.on{background:var(--wintile);color:var(--wintext)}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.1cqw;padding:2.8cqw;align-content:start}
+.tile{aspect-ratio:1;border-radius:2.6cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.4cqw;font-weight:800;font-size:2.55cqw;line-height:1.15;overflow:hidden;word-break:keep-all}
+.tile small{font-weight:600;font-size:1.75cqw;margin-top:1cqw;opacity:.8}
+.tile img{width:100%;height:100%;object-fit:cover;border-radius:2.6cqw}
+.tile.ic svg,.rt.ic svg{width:44%;height:44%}
+.tile.ic em,.rt.ic em{font-style:normal;font-weight:700;font-size:1.9cqw;margin-top:1cqw;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rt.ic em{font-size:10.5px;margin-top:5px}
+.tile.more{background:transparent;border:2px dashed #3a3a46;color:var(--winsub);font-size:2.4cqw}
+.tile.ghost{background:var(--wintile);color:var(--winsub);font-size:2cqw;font-weight:600}
+
+/* 대표 덱 */
+.lead{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;background:#fff;border-radius:30px;padding:32px;margin-bottom:22px;border:1px solid var(--line)}
+.lead .win{box-shadow:0 30px 60px rgba(23,23,28,.26),0 0 0 1px #2a2a33}
+.lead h3{font-size:clamp(28px,3vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:10px 0 12px}
+.lead p{color:#55555f;font-size:16px;margin-bottom:18px;max-width:30em}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--sub);font-weight:600}
+.meta .who{color:var(--ink);font-weight:800}
+.meta .n{background:var(--cream);padding:3px 10px;border-radius:999px}
+.types{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px}
+.types span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#55555f;background:var(--cream);padding:5px 11px;border-radius:999px}
+.types i{width:8px;height:8px;border-radius:99px;background:var(--c)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:15px;background:var(--indigo);color:#fff;transition:.15s}
+.btn:hover{background:var(--indigo-d);transform:translateY(-1px)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid #e3d6c6}
+.btn.line:hover{border-color:var(--ink);background:#fff}
+@media(max-width:860px){.lead{grid-template-columns:1fr;padding:18px}}
+
+/* 덱 카드 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:24px;padding:14px 14px 18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:#d9c9b4}
+.card:hover .win{transform:translateY(-3px)}
+.card h3{font-size:19px;font-weight:800;letter-spacing:-.01em;padding:4px 6px 0}
+.card .meta{padding:0 6px}
+.card p{font-size:14px;color:#5c5c66;padding:0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.card .acts{padding:0 6px}
+.card .btn{padding:12px 18px;font-size:14px;flex:1}
+.empty{background:#fff;border:1.5px dashed #e3d6c6;border-radius:24px;padding:48px 24px;text-align:center;color:#55555f;font-size:16px}
+.empty b{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+.status{padding:30px 0;text-align:center;color:var(--sub)}
+
+/* 추천/광고 슬롯 (ads.json) */
+.promo{margin:40px 0 0}
+.promo a{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 22px}
+.promo .sq{width:54px;height:54px;border-radius:16px;background:var(--c,var(--mint))}
+.promo b{display:block;font-size:17px;font-weight:800}
+.promo span{font-size:14px;color:#5c5c66}
+.promo em{font-style:normal;font-size:11px;font-weight:700;color:var(--sub);margin-left:8px;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.promo .go{font-weight:800;color:var(--indigo);white-space:nowrap}
+.adsense{margin:28px auto 0;min-height:0;text-align:center}
+
+/* 내 덱 올리기 */
+.share{background:var(--ink2);color:#fff;margin-top:70px;padding:72px 0}
+.share h2{color:#fff}
+.share .lede{color:#b9b9c4;font-size:17px;margin:14px 0 36px;max-width:36em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:#1E1E24;border-radius:22px;padding:24px;border:1px solid #2a2a33}
+.step b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;background:var(--yellow);color:#4a3a00;font-size:15px;margin-bottom:16px}
+.step h4{font-size:19px;font-weight:800;margin-bottom:6px;color:#fff}
+.step p{color:#b9b9c4;font-size:14.5px}
+.share .note{margin-top:26px;color:#9a9aa5;font-size:13.5px}
+.share .note b{color:var(--yellow);font-weight:700}
+.getapp{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:30px;border-top:1px solid #2a2a33}
+.getapp p{color:#b9b9c4;font-size:15px}
+.getapp a{background:var(--yellow);color:#4a3a00;font-weight:800;padding:14px 24px;border-radius:14px}
+
+footer{padding:28px 0;font-size:12.5px;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a:hover{color:var(--indigo)}
+
+/* 미리보기 */
+dialog{border:0;border-radius:28px;padding:0;max-width:min(960px,94vw);width:100%;background:#fff;color:var(--ink);box-shadow:0 40px 100px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(23,23,28,.55);backdrop-filter:blur(6px)}
+.dlg{display:grid;grid-template-columns:1.15fr .85fr;gap:0;max-height:88vh}
+.dlg-l{padding:28px;background:var(--cream);border-radius:28px 0 0 28px;display:flex;flex-direction:column;gap:18px;overflow:auto}
+.dlg-r{padding:28px;overflow:auto;display:flex;flex-direction:column}
+.dlg h3{font-size:28px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:6px 0 10px}
+.dlg p.desc{color:#55555f;font-size:15px;margin-bottom:18px}
+.blist{list-style:none;margin:6px 0 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.blist li{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;font-size:14px;padding:8px 10px;border-radius:12px;background:var(--cream)}
+.blist i{width:14px;height:14px;border-radius:5px;background:var(--c)}
+.blist span{color:var(--sub);font-size:12.5px;font-weight:600;text-align:right;max-width:46%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dlg .acts{margin-top:auto}
+.dlg .hint{font-size:13px;color:var(--sub);margin-top:12px}
+.dlg .hint b{color:var(--ink)}
+.close{position:absolute;right:16px;top:14px;width:38px;height:38px;border-radius:99px;border:0;background:rgba(0,0,0,.06);font-size:20px;line-height:1}
+.close:hover{background:rgba(0,0,0,.12)}
+@media(max-width:800px){.dlg{grid-template-columns:1fr;max-height:92vh}.dlg-l{border-radius:28px 28px 0 0}}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink2);color:#fff;padding:13px 20px;border-radius:14px;font-size:14.5px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media(prefers-reduced-motion:reduce){.row{animation:none}.river{transform:none;margin:0}.win,.btn,.btn-big,.btn-ghost{transition:none}}
+</style>
+<style>.lang-sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-left:14px;white-space:nowrap}.lang-sw a{color:var(--sub,#8A8694);text-decoration:none}.lang-sw a.on{color:var(--ink,#2B2B33)}.lang-sw i{font-style:normal;color:var(--line,#ddd)}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:11.5px}}</style><link href="https://luffykim14.github.io/hitdeck-web/gallery.html" hreflang="ko" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/en/gallery.html" hreflang="en" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/ja/gallery.html" hreflang="ja" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/gallery.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="ja/"><span class="logo-mark"><i></i><i></i><i></i><i></i></span><img alt="HitDeck" class="logo-word" src="logo-light.png"/> <small>by Sinabro Labs</small></a>
+<nav class="nav-menu"><a href="ja/#actions">機能</a><a href="ja/#phonepad">スマホパッド</a><a class="on" href="ja/gallery.html">デッキギャラリー</a><a href="ja/icons.html">アイコン</a><a href="ja/#pricing">料金</a></nav><span class="lang-sw"><a href="gallery.html" hreflang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어</a><i>·</i><a href="en/gallery.html" hreflang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English</a><i>·</i><a class="on" href="ja/gallery.html" hreflang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語</a></span>
+<a class="btn-nav" download="" href="./download/HitDeck.exe">無料ダウンロード</a>
+</div></header>
+<section class="hero">
+<div class="wrap">
+<h1>ボタンのデッキは<br/>作らずに<br/>取り込もう。</h1>
+<p>HitDeckユーザーが共有したデッキです。動画編集、事務作業、音楽 — 気に入ったデッキをクリックひとつで自分のHitDeckへ。カードに見える画面が、そのままあなたのHitDeckになります。</p>
+<div class="hero-cta"><a class="btn-big" href="ja/gallery.html#decks">デッキを見る</a><a class="btn-ghost" href="ja/gallery.html#share">自分のデッキを投稿</a></div>
+</div>
+<div aria-hidden="true" class="river" id="river"><div class="river-empty"></div></div>
+</section>
+<div class="tools"><div class="wrap">
+<label class="search"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input aria-label="デッキを検索" id="q" placeholder="Premiere、Photoshop、事務…"/></label>
+<div class="chips" id="chips"></div>
+</div></div>
+<section class="block" id="featSec"><div class="wrap">
+<div class="h2row"><h2>よく使われるデッキ<span class="tag-feat">おすすめ</span></h2><span>HitDeckチームが選んだデッキです</span></div>
+<div id="lead"></div>
+<div class="grid" id="feat"></div>
+</div></section>
+<div class="wrap"><div class="promo" id="promo"></div><div class="adsense" id="adsense"></div></div>
+<section class="block" id="decks"><div class="wrap">
+<div class="h2row"><h2>すべてのデッキ</h2><span id="cnt"></span></div>
+<div class="grid" id="all"></div>
+<div class="status" id="status">デッキを読み込み中…</div>
+</div></section>
+<section class="share" id="share"><div class="wrap">
+<h2>自分のデッキも投稿できます</h2>
+<p class="lede">よくできたデッキは、ひとりで使うのはもったいない。HitDeckアプリで3回押すだけで、このページとアプリの［デッキギャラリー］にすぐ公開されます。</p>
+<div class="steps">
+<div class="step"><b>1</b><h4>HitDeckにログイン</h4><p>右上の［ログイン］からKakaoまたはGoogleで。投稿者名として表示されます。</p></div>
+<div class="step"><b>2</b><h4>［デッキを共有］を押す</h4><p>左のプリセット一覧の下にあります。今見ているプリセットがまるごと投稿されます。</p></div>
+<div class="step"><b>3</b><h4>名前と説明を書く</h4><p>どんな作業に使うデッキか、1行で十分です。投稿するとすぐにここに表示されます。</p></div>
+</div>
+<p class="note"><b>共有する前に確認を。</b> テキストボタンにパスワード・口座番号・住所などの個人情報が入っていたら、消してから投稿してください。投稿したデッキは誰でも見られます。</p>
+<div class="getapp"><p>まだHitDeckがない方は、まずダウンロード。Windows 10/11、無料。</p><a download="" href="./download/HitDeck.exe">HitDeckをダウンロード</a></div>
+</div></section>
+<div class="wrap"><footer><span>© Sinabro Labs · HitDeck</span><span><a href="ja/#how">使い方</a> <a href="ja/#faq">FAQ</a> <a href="./privacy.html">プライバシーポリシー（韓国語）</a> <a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></span></footer></div>
+<dialog id="dlg"><button aria-label="閉じる" class="close" id="dlgClose">×</button><div class="dlg" id="dlgBody"></div></dialog>
+<div class="toast" id="toast"></div>
+<script>
+const SB='https://oahaxkyxdwudkqyojzty.supabase.co', KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
+const H={apikey:KEY,Authorization:'Bearer '+KEY};
+const BRAND=['#4F5BFF','#FFC531','#2ED3A3','#FF633D'];
+const TYPES={SendKeys:['ショートカット','#4F5BFF'],RunApp:['アプリ','#FFC531'],OpenUrl:['Webサイト','#2ED3A3'],MediaKey:['メディア','#FF633D'],TypeText:['テキスト','#7B4FBF'],OpenFile:['ファイル/フォルダー','#2E8B8B'],CloseWindow:['ウィンドウを閉じる','#C2426E'],GoProfile:['プリセット切り替え','#8A8A95'],Multi:['マルチアクション','#2B2B33']};
+const MEDIA={playpause:'再生/停止',next:'次の曲',prev:'前の曲',stop:'停止',mute:'ミュート',volup:'音量 +',voldown:'音量 −'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let decks=[], filterType='', APPV='v0.10.0';
+
+function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
+function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'メディア'; return (TYPES[b.Type]||[''])[0]; }
+function what(b){ // 미리보기 목록용 — 이 버튼이 하는 일
+  switch(b.Type){case 'SendKeys':return sub(b);case 'RunApp':return (b.Payload||'').split(/[\\/]/).pop();case 'OpenUrl':try{return new URL(b.Payload).hostname.replace(/^www\./,'')}catch(e){return b.Payload}
+  case 'MediaKey':return MEDIA[b.Payload]||'メディア';case 'TypeText':return 'テキスト入力';case 'OpenFile':return (b.Payload||'').split(/[\\/]/).pop();default:return (TYPES[b.Type]||['動作'])[0]}
+}
+function tileCss(b){const bg=b.ColorHex||'#FFF6EE';return `background:${esc(bg)};color:${dark(bg)?'#fff':'#1B1D26'}`}
+function tile(b,cls='tile'){ if(b.ImageBase64) return `<div class="${cls}" style="padding:0;background:#26262E"><img src="data:image/png;base64,${b.ImageBase64}" alt=""></div>`;
+  if(b.Icon) return `<div class="${cls} ic" style="${tileCss(b)}"><svg><use href="icons/sprite.svg#i-${esc(b.Icon)}"/></svg><em>${esc(b.Title)}</em></div>`;
+  return `<div class="${cls}" style="${tileCss(b)}">${esc(b.Title)}<small>${esc(sub(b))}</small></div>`}
+
+function win(d,max){
+  const btns=d.data?.Buttons||[]; const over=max&&btns.length>max; const shown=over?btns.slice(0,max-1):btns;
+  let tiles=shown.map(b=>tile(b)).join('');
+  if(over) tiles+=`<div class="tile more">+${btns.length-(max-1)}</div>`;
+  const au=d.author||'HitDeck';
+  return `<div class="win"><div class="wb"><img src="logo-dark.png" alt="HITDECK" style="height:2.9cqw;width:auto;display:block"><span class="pill">${APPV}</span><span class="sp"></span><span class="av">${esc(au[0])}</span><span class="nm">${esc(au)}</span><span class="dot"></span><span class="dot"></span><span class="dot x"></span></div>
+  <div class="wbody"><div class="wside"><b>プリセット</b><div class="wrow on">${esc(d.title)}</div><div class="wrow">+ 新しいプリセット</div></div><div class="wgrid">${tiles}</div></div></div>`;
+}
+function typeChips(d){const set=new Map();(d.data?.Buttons||[]).forEach(b=>{const t=TYPES[b.Type];if(t)set.set(b.Type,(set.get(b.Type)||0)+1)});
+  return '<div class="types">'+[...set].map(([k,n])=>`<span><i style="--c:${TYPES[k][1]}"></i>${TYPES[k][0]} ${n}</span>`).join('')+'</div>'}
+function meta(d){return `<div class="meta"><span class="who">${esc(d.author||'HitDeck')}</span><span class="n">ボタン${d.button_count}個</span>${d.downloads>0?`<span>${d.downloads}명이 받아갔어요</span>`:''}</div>`}
+
+function card(d){return `<article class="card" data-id="${d.id}" tabindex="0" role="button" aria-label="${esc(d.title)}のプレビュー">${win(d,8)}<h3>${esc(d.title)}</h3>${meta(d)}<p>${esc(d.description)}</p>
+  <div class="acts"><button class="btn" data-dl="${d.id}">デッキを入手</button><button class="btn line" data-open="${d.id}">プレビュー</button></div></article>`}
+function lead(d){return `<div class="lead" data-id="${d.id}"><div>${win(d,12)}</div><div><div class="meta"><span class="n" style="background:var(--yellow);color:#4a3a00">いちおし</span></div><h3>${esc(d.title)}</h3><p>${esc(d.description)}</p>${meta(d)}${typeChips(d)}
+  <div class="acts"><button class="btn" data-dl="${d.id}">デッキを入手</button><button class="btn line" data-open="${d.id}">ボタンをひとつずつ見る</button></div></div></div>`}
+
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  const f=decks.filter(d=>(!q||[d.title,d.description,d.author].join(' ').toLowerCase().includes(q))&&(!filterType||(d.data?.Buttons||[]).some(b=>b.Type===filterType)));
+  const feat=f.filter(d=>d.featured), rest=(q||filterType)?f:f.filter(d=>!d.featured);
+  $('featSec').style.display=(feat.length&&!q&&!filterType)?'':'none';
+  $('lead').innerHTML=feat[0]?lead(feat[0]):''; $('feat').innerHTML=feat.slice(1).map(card).join('');
+  $('all').innerHTML=rest.map(card).join('');
+  $('cnt').textContent=rest.length?`${rest.length}件`:'';
+  $('decks').style.display=(f.length&&!rest.length)?'none':'';
+  if(!f.length){$('all').innerHTML=`<div class="empty" style="grid-column:1/-1"><b>${q?`'${esc(q)}'에 맞는 덱이 아직 없어요`:'まだデッキがありません'}</b>最初に投稿してみませんか？下の「自分のデッキも投稿できます」をご覧ください。</div>`}
+  $('status').textContent='';
+  document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=e=>{e.stopPropagation();download(b.dataset.dl)});
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=e=>{e.stopPropagation();open(b.dataset.open)});
+  document.querySelectorAll('.card').forEach(c=>{c.onclick=()=>open(c.dataset.id);c.onkeydown=e=>{if(e.key==='Enter')open(c.dataset.id)}});
+}
+function river(){
+  const all=decks.flatMap(d=>d.data?.Buttons||[]); if(!all.length)return;
+  const rows=[[],[],[]]; all.forEach((b,i)=>rows[i%3].push(b));
+  $('river').innerHTML=rows.map((r,i)=>{ let seq=r; while(seq.length<14) seq=seq.concat(r); const html=seq.map(b=>tile(b,'rt')).join('');
+    return `<div class="row ${i===1?'rev':''}" style="--dur:${[64,84,72][i]}s">${html}${html}</div>`}).join('');
+}
+function chips(){const present=new Set(decks.flatMap(d=>(d.data?.Buttons||[]).map(b=>b.Type)));
+  $('chips').innerHTML=`<button class="chip on" data-t="">すべて</button>`+Object.entries(TYPES).filter(([k])=>present.has(k)).map(([k,[n,c]])=>`<button class="chip" data-t="${k}"><i style="--c:${c}"></i>${n}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filterType=c.dataset.t;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));render()});
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2400)}
+async function download(id){
+  const d=decks.find(x=>x.id===id); if(!d) return;
+  const blob=new Blob([JSON.stringify(d.data)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(d.title||'deck').replace(/[\\/:*?"<>|]/g,'_')+'.hitdeck'; a.click();
+  toast('ダウンロードしました。HitDeckの左にある［読み込み］で開いてください');
+  try{await fetch(SB+'/rest/v1/rpc/bump_deck_downloads',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({deck_id:id})});d.downloads++;render()}catch(e){}
+}
+function open(id){
+  const d=decks.find(x=>x.id===id); if(!d) return;
+  const list=(d.data?.Buttons||[]).map(b=>`<li><i style="--c:${esc(b.ColorHex||'#FFF6EE')}"></i>${esc(b.Title)}<span>${esc(what(b))}</span></li>`).join('');
+  $('dlgBody').innerHTML=`<div class="dlg-l">${win(d)}<div class="meta">${meta(d).replace('<div class="meta">','').replace(/<\/div>$/,'')}</div></div>
+  <div class="dlg-r"><div class="meta">${d.featured?'<span class="n" style="background:var(--yellow);color:#4a3a00">おすすめ</span>':''}</div><h3>${esc(d.title)}</h3><p class="desc">${esc(d.description)}</p>${typeChips(d)}<ul class="blist">${list}</ul>
+  <div class="acts"><button class="btn" data-dl="${d.id}">デッキを入手 (.hitdeck)</button></div><p class="hint">HitDeckアプリならもっとかんたん。左の<b>［デッキギャラリー］</b>でこのデッキを選んで［取り込む］。</p></div>`;
+  $('dlgBody').querySelector('[data-dl]').onclick=()=>download(d.id);
+  $('dlg').showModal();
+}
+$('dlgClose').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('q').addEventListener('input',render);
+
+async function promo(){
+  try{const r=await fetch('ads.json?v='+Date.now(),{cache:'no-store'});const a=await r.json();
+    const items=(a.web?.enabled&&a.web.slots?.gallery)||[]; const it=items[Math.floor(Math.random()*items.length)];
+    if(it) $('promo').innerHTML=`<a href="${esc(it.href)}" ${/^https?:/.test(it.href)?'target="_blank" rel="noopener"':''}><div class="sq" style="--c:${esc(it.color||'#2ED3A3')}"></div><div><b>${esc(it.title)}<em>${esc(it.label||'おすすめ')}</em></b><span>${esc(it.text)}</span></div><span class="go">${esc(it.cta||'見てみる')}</span></a>`;
+    if(a.web?.adsense?.client){ // 애드센스 승인 후 ads.json에 client/slot만 넣으면 표시됨
+      const s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(a.web.adsense.client);s.crossOrigin='anonymous';document.head.appendChild(s);
+      $('adsense').innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(a.web.adsense.client)}" data-ad-slot="${esc(a.web.adsense.slots?.gallery||'')}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+      (window.adsbygoogle=window.adsbygoogle||[]).push({});
+    }
+  }catch(e){}
+}
+
+(async()=>{
+  try{ const v=await fetch('version.json?v='+Date.now()).then(r=>r.json()); if(v.version) APPV='v'+v.version; }catch(e){}
+  try{
+    const r=await fetch(SB+'/rest/v1/shared_decks?select=id,title,description,author,button_count,downloads,featured,created_at,data&order=featured.desc,downloads.desc,created_at.desc&limit=300',{headers:H});
+    decks=await r.json(); if(!Array.isArray(decks)) throw 0;
+    river(); chips(); render();
+  }catch(e){$('status').innerHTML='デッキの一覧を読み込めませんでした。インターネット接続を確認して<a href="javascript:location.reload()" style="color:var(--indigo);font-weight:700">再読み込み</a>してください。';}
+  promo();
+})();
+</script>
+</body>
+</html>
