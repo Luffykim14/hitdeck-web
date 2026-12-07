@@ -7,7 +7,8 @@
       "slots": {
         "gallery": "",
         "icons": ""
-      }
+      },
+      "note": "애드센스 승인 후 client에 ca-pub-5873052582499478, slots에 광고 단위 ID. 비어 있으면 표시 안 함."
     },
     "slots": {
       "gallery": [
@@ -55,9 +56,10 @@
     ]
   },
   "android": {
-    "enabled": false,
-    "admob_app_id": "",
-    "banner_unit_id": "",
-    "note": "애드몹 계정 만들고 앱 ID·배너 단위 ID를 넣은 뒤 enabled를 true로. 앱 쪽 코드는 준비돼 있음."
+    "enabled": true,
+    "test_mode": true,
+    "admob_app_id": "ca-app-pub-5873052582499478~9825296690",
+    "banner_unit_id": "ca-app-pub-5873052582499478/8731319834",
+    "note": "test_mode=true면 구글 테스트 배너가 나옴(비공개 테스트 기간). 정식 출시 후 test_mode를 false로 바꾸면 실제 광고. enabled=false면 배너 자체를 숨김."
   }
 }
