@@ -2307,10 +2307,6 @@
   "en": "Full screen",
   "ja": "全画面"
  },
- "기본 (맑은 고딕)": {
-  "en": "Default (Malgun Gothic)",
-  "ja": "標準（Malgun Gothic）"
- },
  "검은 고딕 (굵고 힘있게)": {
   "en": "Black Han Sans (bold and strong)",
   "ja": "Black Han Sans（太く力強く）"
@@ -2666,5 +2662,9 @@
  "해당 프로그램 창이 앞에 떠 있을 때 눌러야 해요": {
   "en": "Press it while that app's window is in front",
   "ja": "そのアプリのウィンドウが前面にあるときに押してください"
+ },
+ "기본 (Pretendard)": {
+  "en": "Default (Pretendard)",
+  "ja": "標準（Pretendard）"
  }
 }
