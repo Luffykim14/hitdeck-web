@@ -2666,5 +2666,9 @@
  "기본 (Pretendard)": {
   "en": "Default (Pretendard)",
   "ja": "標準（Pretendard）"
+ },
+ "글자 크기: ": {
+  "en": "Text size: ",
+  "ja": "文字サイズ: "
  }
 }
