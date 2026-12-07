@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>덱 갤러리 — 히트덱</title>
+<meta name="description" content="히트덱 사용자들이 공유한 버튼 덱 모음. 사무·영상 편집·포토샵·미디어 덱을 클릭 한 번으로 내 히트덱에 가져오세요.">
+<style>
+:root{--cream:#FFF6EE;--ink:#1B1D26;--sub:#8A8694;--indigo:#4F5BFF;--yellow:#FFC531;--mint:#2ED3A3;--coral:#FF633D;--card:#FFFFFF;--line:#F0E5D8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:1080px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+.mark{width:32px;height:32px;border-radius:9px;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px}
+.mark i{border-radius:3px}.mark i:nth-child(1){background:var(--indigo)}.mark i:nth-child(2){background:var(--yellow)}.mark i:nth-child(3){background:var(--mint)}.mark i:nth-child(4){background:var(--coral)}
+.top nav a{font-size:14px;color:var(--sub);text-decoration:none;margin-left:18px}
+.hero{max-width:1080px;margin:10px auto 0;padding:24px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.hero p{color:var(--sub);margin-top:8px;max-width:640px}
+.how{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:13.5px;color:var(--sub)}
+.how b{color:var(--ink)}
+.bar{display:flex;gap:10px;align-items:center;max-width:1080px;margin:18px auto 0;padding:0 24px}
+.bar input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:#fff}
+.sec{max-width:1080px;margin:26px auto 0;padding:0 24px}
+.sec h2{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sec h2 .tag{font-size:11px;background:var(--yellow);color:var(--ink);border-radius:99px;padding:2px 9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px rgba(27,29,38,.04)}
+.card .t{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card .t .star{font-size:10px;background:var(--yellow);border-radius:99px;padding:2px 8px}
+.card .m{font-size:12px;color:var(--sub)}
+.card .d{font-size:13.5px;color:#4a4a55;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;border-radius:8px;padding:3px 8px;color:#fff;font-weight:700}
+.btns{display:flex;gap:8px;margin-top:4px}
+.btn{flex:1;padding:11px 0;border:0;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;background:var(--indigo);color:#fff}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--sub)}
+.empty{color:var(--sub);padding:30px 0;text-align:center}
+.foot{max-width:1080px;margin:40px auto;padding:0 24px;font-size:12px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="./"><span class="mark"><i></i><i></i><i></i><i></i></span>히트덱</a>
+  <nav><a href="./">홈</a><a href="./#how">사용 방법</a><a href="https://sinabroad.com/" target="_blank" rel="noopener">시나브로 랩스 ↗</a></nav>
+</div>
+
+<div class="hero">
+  <h1>덱 갤러리</h1>
+  <p>히트덱 사용자들이 공유한 버튼 덱이에요. 마음에 드는 덱을 내 히트덱에 가져와서 바로 쓰세요.</p>
+  <div class="how">
+    <b>가져오는 법</b> ① PC 히트덱 왼쪽 <b>[덱 갤러리]</b>에서 고르고 [가져오기] — 제일 쉬워요 &nbsp;·&nbsp;
+    ② 여기서 <b>.hitdeck 파일</b>을 받아 히트덱 [가져오기]로 열기 &nbsp;·&nbsp;
+    내 덱을 올리려면 히트덱 왼쪽 <b>[덱 공유]</b>
+  </div>
+</div>
+
+<div class="bar"><input id="q" placeholder="덱 이름·설명·올린 사람으로 찾기 (예: 프리미어, 포토샵)"></div>
+
+<div class="sec" id="featSec"><h2>자주 쓰는 덱 <span class="tag">추천</span></h2><div class="grid" id="feat"></div></div>
+<div class="sec" id="allSec"><h2>전체 덱 <span id="cnt" style="font-size:13px;color:var(--sub);font-weight:600"></span></h2><div class="grid" id="all"></div></div>
+<div class="empty" id="status">불러오는 중…</div>
+
+<div class="foot">© Sinabro Labs · 공유된 덱의 내용은 올린 사람에게 책임이 있어요. 문제가 있는 덱은 문의해 주세요.</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SB='https://oahaxkyxdwudkqyojzty.supabase.co', KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
+const H={apikey:KEY,Authorization:'Bearer '+KEY};
+const TYPE_KO={TypeText:'텍스트',RunApp:'앱',OpenUrl:'웹',SendKeys:'단축키',MediaKey:'미디어',OpenFile:'파일',CloseWindow:'창닫기',GoProfile:'프리셋',Multi:'다중'};
+let decks=[];
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function card(d){
+  const btns=(d.data&&d.data.Buttons)||[];
+  const chips=btns.slice(0,8).map(b=>`<span class="chip" style="background:${esc(b.ColorHex||'#4F5BFF')}">${esc(b.Title||'')}</span>`).join('')+(btns.length>8?`<span class="chip" style="background:#C9C2B8">+${btns.length-8}</span>`:'');
+  return `<div class="card"><div class="t">${d.featured?'<span class="star">추천</span>':''}${esc(d.title)}</div>
+  <div class="m">${esc(d.author||'')} · 버튼 ${d.button_count}개 · 다운로드 ${d.downloads}</div>
+  <div class="d">${esc(d.description||'')}</div><div class="chips">${chips}</div>
+  <div class="btns"><button class="btn" data-id="${d.id}">.hitdeck 받기</button></div></div>`;
+}
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  const f=decks.filter(d=>!q||[d.title,d.description,d.author].join(' ').toLowerCase().includes(q));
+  const feat=f.filter(d=>d.featured), rest=q?f:f.filter(d=>!d.featured);
+  $('feat').innerHTML=feat.map(card).join(''); $('featSec').style.display=feat.length?'':'none';
+  $('all').innerHTML=rest.map(card).join(''); $('allSec').style.display=rest.length?'':'none';
+  $('cnt').textContent=rest.length?`${rest.length}개`:'';
+  $('status').textContent=f.length?'':'찾는 덱이 없어요.';
+  document.querySelectorAll('.btn[data-id]').forEach(b=>b.onclick=()=>download(b.dataset.id));
+}
+async function download(id){
+  const d=decks.find(x=>x.id===id); if(!d) return;
+  const blob=new Blob([JSON.stringify(d.data)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(d.title||'deck').replace(/[\\/:*?"<>|]/g,'_')+'.hitdeck'; a.click();
+  toast('받았어요! 히트덱 [가져오기]로 열면 돼요');
+  try{await fetch(SB+'/rest/v1/rpc/bump_deck_downloads',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({deck_id:id})});d.downloads++;render();}catch(e){}
+}
+(async()=>{
+  try{
+    const r=await fetch(SB+'/rest/v1/shared_decks?select=id,title,description,author,button_count,downloads,featured,created_at,data&order=featured.desc,downloads.desc,created_at.desc&limit=300',{headers:H});
+    decks=await r.json(); if(!Array.isArray(decks)) throw 0;
+    render();
+  }catch(e){$('status').textContent='목록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.';}
+})();
+$('q').addEventListener('input',render);
+</script>
+</body>
+</html>
