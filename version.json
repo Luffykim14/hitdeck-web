@@ -1,5 +1,5 @@
 {
-  "version": "0.7.2",
+  "version": "0.7.3",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "로그인 만료 시 다시 로그인하도록 안내 + 폰 자동 연결 안정화"
+  "notes": "폰 자동 연결 오류 수정 (서버 권한) + 한 기기에서 로그아웃해도 다른 기기는 유지"
 }
