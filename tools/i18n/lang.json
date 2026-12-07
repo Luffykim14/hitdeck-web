@@ -2786,5 +2786,13 @@
  "링크를 복사했어요. 카톡이나 메일에 붙여 넣어 보내세요": {
   "en": "Link copied. Paste it into a message or email",
   "ja": "リンクをコピーしました。メッセージやメールに貼り付けて送ってください"
+ },
+ "🚪 이 폰에서 로그아웃": {
+  "en": "🚪 Sign out on this phone",
+  "ja": "🚪 このスマホからログアウト"
+ },
+ "한 번 더 누르면 로그아웃돼요 (PC는 그대로)": {
+  "en": "Tap again to sign out (your PC stays signed in)",
+  "ja": "もう一度タップでログアウト（PCはそのまま）"
  }
 }

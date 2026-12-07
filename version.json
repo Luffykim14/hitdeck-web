@@ -1,13 +1,13 @@
 {
-  "version": "0.14.1",
+  "version": "0.14.2",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "sha256": "a9eeffec79af2448d0ce941202b5c5c57bfd394aed25d957eff170c6de7cd541",
-  "notes": "폰 패드 오른쪽 위 ⋮ 메뉴(화면 모드·글자 크기·버튼 크기·Pro·PC 링크 보내기) · 영어·일본어 패드가 멈추던 문제 수정",
+  "sha256": "5285b17a7639813623d4d48b40b8d51ef223916e3ab959826cea7ff53d27a3c6",
+  "notes": "폰 패드 ⋮ 메뉴에 '이 폰에서 로그아웃' 추가 (두 번 눌러 확인, PC는 그대로)",
   "android": {
-    "versionCode": 12,
+    "versionCode": 13,
     "apk": "https://luffykim14.github.io/hitdeck-web/download/HitDeckPad.apk",
-    "notes": "오른쪽 위 ⋮ 메뉴에서 화면 모드·글자 크기·버튼 크기를 바꾸고, PC 프로그램 링크를 카톡·메일로 보낼 수 있어요.",
-    "notes_en": "Use the ⋮ menu (top right) to change theme, text size and button size, and to send the PC program link.",
-    "notes_ja": "右上の⋮メニューで画面モード・文字サイズ・ボタンサイズを変更でき、PCプログラムのリンクも送れます。"
+    "notes": "⋮ 메뉴에서 이 폰만 로그아웃할 수 있어요. PC는 그대로예요.",
+    "notes_en": "You can now sign out on this phone from the ⋮ menu. Your PC stays signed in.",
+    "notes_ja": "⋮メニューからこのスマホだけログアウトできます。PCはそのままです。"
   }
 }
