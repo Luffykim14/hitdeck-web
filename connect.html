@@ -139,6 +139,12 @@ $('logoutLink').onclick=async(e)=>{e.preventDefault();await sb.auth.signOut({sco
     try{await sb.auth.setSession({access_token:Q.get('at'),refresh_token:Q.get('rt')});}catch(e){}
     history.replaceState(null,'',SELF);
   }
+  // 폰 패드 ⋮ → 로그아웃 (브라우저로 연 경우)
+  if(Q.get('logout')==='1'){
+    try{await sb.auth.signOut({scope:'local'});}catch(e){}
+    try{localStorage.removeItem('padUrl');}catch(e){}
+    history.replaceState(null,'',SELF);
+  }
   check();
 })();
 </script>
