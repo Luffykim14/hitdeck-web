@@ -2794,5 +2794,221 @@
  "한 번 더 누르면 로그아웃돼요 (PC는 그대로)": {
   "en": "Tap again to sign out (your PC stays signed in)",
   "ja": "もう一度タップでログアウト（PCはそのまま）"
+ },
+ "+ 추가": {
+  "en": "+ Add",
+  "ja": "+ 追加"
+ },
+ "Ctrl+Enter 저장 · Esc 닫기": {
+  "en": "Ctrl+Enter to save · Esc to close",
+  "ja": "Ctrl+Enterで保存 · Escで閉じる"
+ },
+ "PNG · JPG · 로고": {
+  "en": "PNG · JPG · logo",
+  "ja": "PNG · JPG · ロゴ"
+ },
+ "{0}줄": {
+  "en": "{0} lines",
+  "ja": "{0}行"
+ },
+ "경로를 몰라도 돼요. [설치된 프로그램]에서 이름으로 고르면 자동으로 채워져요.": {
+  "en": "No need to know the path. Pick it by name from [Installed programs].",
+  "ja": "パスが分からなくても大丈夫。［インストール済みのプログラム］から名前で選べます。"
+ },
+ "글자": {
+  "en": "Text",
+  "ja": "文字"
+ },
+ "기본 브라우저에서 새 탭으로 열려요.": {
+  "en": "Opens in a new tab of your default browser.",
+  "ja": "既定のブラウザーの新しいタブで開きます。"
+ },
+ "길게": {
+  "en": "Hold",
+  "ja": "長押し"
+ },
+ "내 이미지": {
+  "en": "My image",
+  "ja": "自分の画像"
+ },
+ "눌러서 고르기": {
+  "en": "Click to choose",
+  "ja": "クリックして選ぶ"
+ },
+ "단축키": {
+  "en": "Hotkey",
+  "ja": "ショートカット"
+ },
+ "두 번": {
+  "en": "Double",
+  "ja": "ダブル"
+ },
+ "모양": {
+  "en": "Look",
+  "ja": "見た目"
+ },
+ "미디어 제어": {
+  "en": "Media control",
+  "ja": "メディア操作"
+ },
+ "바꾸기": {
+  "en": "Change",
+  "ja": "変更"
+ },
+ "버튼 편집": {
+  "en": "Edit button",
+  "ja": "ボタンを編集"
+ },
+ "버튼 하나로 다른 프리셋으로 바로 바꿔요. 폰 패드도 함께 바뀌어요.": {
+  "en": "Switch to another preset with one button. The phone pad switches too.",
+  "ja": "ボタンひとつで別のプリセットに切り替えます。スマホパッドも一緒に切り替わります。"
+ },
+ "버튼을 누르면": {
+  "en": "When pressed",
+  "ja": "押したとき"
+ },
+ "버튼을 누르면 지금 앞에 있는 창이 닫혀요 (Alt+F4와 같아요).": {
+  "en": "Closes the window in front (same as Alt+F4).",
+  "ja": "前面のウィンドウを閉じます（Alt+F4と同じ）。"
+ },
+ "버튼이 이 이미지로 채워져요 (폰 패드에도 반영)": {
+  "en": "The button is filled with this image (phone pad too)",
+  "ja": "ボタンがこの画像で埋まります（スマホパッドにも反映）"
+ },
+ "변경": {
+  "en": "Change",
+  "ja": "変更"
+ },
+ "보낼 단축키": {
+  "en": "Shortcut to send",
+  "ja": "送るショートカット"
+ },
+ "비워 두면 ⚙ 설정의 기본 글꼴·크기를 따라요.": {
+  "en": "Leave empty to use the default font and size from ⚙ Settings.",
+  "ja": "空欄なら⚙設定の既定フォント・サイズになります。"
+ },
+ "비워 두면 이름 글자가 버튼에 표시돼요": {
+  "en": "Leave empty to show the name on the button",
+  "ja": "空欄ならボタンに名前が表示されます"
+ },
+ "비워 두면 이름만 크게 보여요": {
+  "en": "Leave empty to show just the name",
+  "ja": "空欄なら名前だけ大きく表示"
+ },
+ "비워 두면 클릭(폰 패드 포함)으로만 실행돼요.": {
+  "en": "Leave empty to run it by click (or phone pad) only.",
+  "ja": "空欄ならクリック（スマホパッド含む）でのみ実行されます。"
+ },
+ "사용 중 · 바꾸기": {
+  "en": "In use · Change",
+  "ja": "使用中 · 変更"
+ },
+ "새 버튼": {
+  "en": "New button",
+  "ja": "新しいボタン"
+ },
+ "색상": {
+  "en": "Color",
+  "ja": "色"
+ },
+ "설정 안 됨 · 예: 다음 곡": {
+  "en": "Not set · e.g. Next track",
+  "ja": "未設定 · 例：次の曲"
+ },
+ "설정 안 됨 · 예: 이전 곡": {
+  "en": "Not set · e.g. Previous track",
+  "ja": "未設定 · 例：前の曲"
+ },
+ "실제 버튼과 똑같이 보여요": {
+  "en": "Looks exactly like the real button",
+  "ja": "実際のボタンと同じ見た目です"
+ },
+ "실행 인수 (선택)": {
+  "en": "Arguments (optional)",
+  "ja": "引数（任意）"
+ },
+ "실행할 동작 (한 줄에 하나씩, 위에서부터 차례대로)": {
+  "en": "Actions to run (one per line, top to bottom)",
+  "ja": "実行する動作（1行に1つ、上から順に）"
+ },
+ "아이콘": {
+  "en": "Icon",
+  "ja": "アイコン"
+ },
+ "아이콘 색은 버튼 색에 맞춰 자동으로 바뀌어요": {
+  "en": "The icon color adapts to the button color",
+  "ja": "アイコンの色はボタンの色に合わせて自動で変わります"
+ },
+ "아이콘·이미지 빼기": {
+  "en": "Remove icon/image",
+  "ja": "アイコン・画像を外す"
+ },
+ "여기를 누르고 보낼 키 조합을 누르세요": {
+  "en": "Click here, then press the keys to send",
+  "ja": "ここをクリックして、送るキーを押してください"
+ },
+ "여기를 누르고 키 조합을 누르세요 (Ctrl·Alt·Win 중 하나 포함)": {
+  "en": "Click here, then press a key combo (with Ctrl, Alt or Win)",
+  "ja": "ここをクリックしてキーを押してください（Ctrl・Alt・Winのいずれかを含む）"
+ },
+ "여러 동작": {
+  "en": "Multiple actions",
+  "ja": "複数の動作"
+ },
+ "이 동작의 이름이에요": {
+  "en": "The name of this action",
+  "ja": "この動作の名前です"
+ },
+ "이름": {
+  "en": "Name",
+  "ja": "名前"
+ },
+ "이름 없음": {
+  "en": "Untitled",
+  "ja": "名前なし"
+ },
+ "이름을 입력해 주세요!": {
+  "en": "Please enter a name!",
+  "ja": "名前を入力してください！"
+ },
+ "자주 쓰는 단축키 (화면 캡처처럼 직접 누를 수 없는 조합)": {
+  "en": "Common shortcuts (for combos you can’t press directly, like screen capture)",
+  "ja": "よく使うショートカット（画面キャプチャなど直接押せない組み合わせ）"
+ },
+ "전역 단축키": {
+  "en": "Global hotkey",
+  "ja": "グローバルショートカット"
+ },
+ "제스처": {
+  "en": "Gestures",
+  "ja": "ジェスチャー"
+ },
+ "제스처·단축키": {
+  "en": "Gestures & hotkey",
+  "ja": "ジェスチャー・ショートカット"
+ },
+ "지금 앞에 있는 프로그램으로 이 키 조합을 보내요. (예: OBS 녹화 Ctrl+F9, 복사 Ctrl+C)": {
+  "en": "Sends this key combo to the app in front. (e.g. OBS record Ctrl+F9, copy Ctrl+C)",
+  "ja": "前面のアプリにこのキーを送ります。（例：OBS録画 Ctrl+F9、コピー Ctrl+C）"
+ },
+ "키 조합을 누르세요…": {
+  "en": "Press a key combo…",
+  "ja": "キーを押してください…"
+ },
+ "키보드로도 이 버튼을 눌러요": {
+  "en": "Press this button from your keyboard too",
+  "ja": "キーボードからもこのボタンを押せます"
+ },
+ "텍스트 입력": {
+  "en": "Type text",
+  "ja": "文字入力"
+ },
+ "파일·폴더 열기": {
+  "en": "Open file/folder",
+  "ja": "ファイル・フォルダーを開く"
+ },
+ "한 번": {
+  "en": "Single",
+  "ja": "1回"
  }
 }
