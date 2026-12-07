@@ -1,5 +1,5 @@
 {
-  "version": "0.6.4",
+  "version": "0.6.5",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "사용법 안내(?) 버튼 추가 — 주간/야간 모드는 설정(⚙)으로 이동했어요"
+  "notes": "화면 캡처 등 자주 쓰는 단축키를 선택만으로 등록할 수 있어요"
 }
