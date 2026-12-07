@@ -1,5 +1,5 @@
 {
-  "version": "0.13.1",
+  "version": "0.13.2",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "덱 갤러리가 언어별로 바뀌었어요 — 영어·일본어 추천 덱 5개씩 추가, 내가 공유한 덱은 내 앱 언어 갤러리에 올라가요"
+  "notes": "기본 글꼴을 Pretendard로 바꿨어요 — 앱 화면·버튼·오버레이·폰 패드 모두 더 또렷하고 깔끔하게"
 }
