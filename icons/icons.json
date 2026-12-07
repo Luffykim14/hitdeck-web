@@ -1,0 +1,1022 @@
+[
+ {
+  "name": "copy",
+  "ko": "복사",
+  "en": "Copy",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "ctrl+c 복제"
+ },
+ {
+  "name": "paste",
+  "ko": "붙여넣기",
+  "en": "Paste",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "ctrl+v 클립보드"
+ },
+ {
+  "name": "cut",
+  "ko": "잘라내기",
+  "en": "Cut",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "ctrl+x 가위"
+ },
+ {
+  "name": "undo",
+  "ko": "실행 취소",
+  "en": "Undo",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "ctrl+z 되돌리기"
+ },
+ {
+  "name": "redo",
+  "ko": "다시 실행",
+  "en": "Redo",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "ctrl+y ctrl+shift+z"
+ },
+ {
+  "name": "save",
+  "ko": "저장",
+  "en": "Save",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "ctrl+s 디스켓"
+ },
+ {
+  "name": "trash",
+  "ko": "삭제",
+  "en": "Delete",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "휴지통 지우기"
+ },
+ {
+  "name": "search",
+  "ko": "검색",
+  "en": "Search",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "찾기 돋보기"
+ },
+ {
+  "name": "refresh",
+  "ko": "새로고침",
+  "en": "Refresh",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "f5 갱신"
+ },
+ {
+  "name": "settings",
+  "ko": "설정",
+  "en": "Settings",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "톱니 환경설정"
+ },
+ {
+  "name": "lock",
+  "ko": "잠금",
+  "en": "Lock",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "win+l 자물쇠"
+ },
+ {
+  "name": "unlock",
+  "ko": "잠금 해제",
+  "en": "Unlock",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "열기"
+ },
+ {
+  "name": "power",
+  "ko": "전원",
+  "en": "Power",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "종료 끄기"
+ },
+ {
+  "name": "home",
+  "ko": "홈",
+  "en": "Home",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "집 처음"
+ },
+ {
+  "name": "folder",
+  "ko": "폴더",
+  "en": "Folder",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "탐색기 디렉터리"
+ },
+ {
+  "name": "file",
+  "ko": "문서",
+  "en": "File",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "파일 페이지"
+ },
+ {
+  "name": "download",
+  "ko": "다운로드",
+  "en": "Download",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "내려받기"
+ },
+ {
+  "name": "upload",
+  "ko": "업로드",
+  "en": "Upload",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "올리기"
+ },
+ {
+  "name": "link",
+  "ko": "링크",
+  "en": "Link",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "주소 연결"
+ },
+ {
+  "name": "share",
+  "ko": "공유",
+  "en": "Share",
+  "cat": "basic",
+  "catKo": "기본 동작",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "보내기"
+ },
+ {
+  "name": "play",
+  "ko": "재생",
+  "en": "Play",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "playpause 시작"
+ },
+ {
+  "name": "pause",
+  "ko": "일시정지",
+  "en": "Pause",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "멈춤"
+ },
+ {
+  "name": "stop",
+  "ko": "정지",
+  "en": "Stop",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "중지"
+ },
+ {
+  "name": "next",
+  "ko": "다음 곡",
+  "en": "Next",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "다음 트랙 skip"
+ },
+ {
+  "name": "prev",
+  "ko": "이전 곡",
+  "en": "Previous",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "이전 트랙"
+ },
+ {
+  "name": "mute",
+  "ko": "음소거",
+  "en": "Mute",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "소리 끄기"
+ },
+ {
+  "name": "volume-up",
+  "ko": "볼륨 올리기",
+  "en": "Volume up",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "소리 크게"
+ },
+ {
+  "name": "volume-down",
+  "ko": "볼륨 내리기",
+  "en": "Volume down",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "소리 작게"
+ },
+ {
+  "name": "mic",
+  "ko": "마이크",
+  "en": "Mic",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "녹음 말하기"
+ },
+ {
+  "name": "mic-off",
+  "ko": "마이크 끄기",
+  "en": "Mic off",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "음소거 회의"
+ },
+ {
+  "name": "headphones",
+  "ko": "헤드폰",
+  "en": "Headphones",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "이어폰 음악"
+ },
+ {
+  "name": "camera",
+  "ko": "카메라",
+  "en": "Camera",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "사진 촬영"
+ },
+ {
+  "name": "video",
+  "ko": "비디오",
+  "en": "Video",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "영상 캠 회의"
+ },
+ {
+  "name": "record",
+  "ko": "녹화",
+  "en": "Record",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "rec 방송"
+ },
+ {
+  "name": "music",
+  "ko": "음악",
+  "en": "Music",
+  "cat": "media",
+  "catKo": "미디어",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "노래 음표"
+ },
+ {
+  "name": "screenshot",
+  "ko": "화면 캡처",
+  "en": "Screenshot",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "win+shift+s 스크린샷"
+ },
+ {
+  "name": "fullscreen",
+  "ko": "전체 화면",
+  "en": "Fullscreen",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "f11 최대화"
+ },
+ {
+  "name": "close-window",
+  "ko": "창 닫기",
+  "en": "Close window",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "alt+f4 종료"
+ },
+ {
+  "name": "minimize",
+  "ko": "최소화",
+  "en": "Minimize",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "내리기"
+ },
+ {
+  "name": "switch-window",
+  "ko": "창 전환",
+  "en": "Switch window",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "alt+tab"
+ },
+ {
+  "name": "desktop",
+  "ko": "바탕화면",
+  "en": "Desktop",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "win+d 모니터"
+ },
+ {
+  "name": "monitor",
+  "ko": "모니터",
+  "en": "Monitor",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "화면 디스플레이"
+ },
+ {
+  "name": "laptop",
+  "ko": "노트북",
+  "en": "Laptop",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "컴퓨터"
+ },
+ {
+  "name": "keyboard",
+  "ko": "키보드",
+  "en": "Keyboard",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "자판 단축키"
+ },
+ {
+  "name": "mouse",
+  "ko": "마우스",
+  "en": "Mouse",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "클릭"
+ },
+ {
+  "name": "brightness",
+  "ko": "밝기",
+  "en": "Brightness",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "해 주간 모드"
+ },
+ {
+  "name": "dark-mode",
+  "ko": "다크 모드",
+  "en": "Dark mode",
+  "cat": "screen",
+  "catKo": "창·화면",
+  "color": "#2B2B33",
+  "glyph": "#FFFFFF",
+  "kw": "달 야간 모드"
+ },
+ {
+  "name": "mail",
+  "ko": "메일",
+  "en": "Mail",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "이메일 편지"
+ },
+ {
+  "name": "chat",
+  "ko": "채팅",
+  "en": "Chat",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "메신저 대화 말풍선"
+ },
+ {
+  "name": "bell",
+  "ko": "알림",
+  "en": "Notification",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "종"
+ },
+ {
+  "name": "phone",
+  "ko": "전화",
+  "en": "Phone",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "통화"
+ },
+ {
+  "name": "globe",
+  "ko": "인터넷",
+  "en": "Internet",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "지구 웹 사이트"
+ },
+ {
+  "name": "browser",
+  "ko": "브라우저",
+  "en": "Browser",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "웹 창 탭"
+ },
+ {
+  "name": "bookmark",
+  "ko": "북마크",
+  "en": "Bookmark",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "즐겨찾기"
+ },
+ {
+  "name": "star",
+  "ko": "별",
+  "en": "Star",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "즐겨찾기 추천"
+ },
+ {
+  "name": "heart",
+  "ko": "하트",
+  "en": "Heart",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "좋아요"
+ },
+ {
+  "name": "user",
+  "ko": "사용자",
+  "en": "User",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "프로필 계정"
+ },
+ {
+  "name": "users",
+  "ko": "사람들",
+  "en": "People",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "팀 그룹"
+ },
+ {
+  "name": "calendar",
+  "ko": "달력",
+  "en": "Calendar",
+  "cat": "web",
+  "catKo": "소통·웹",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "일정 캘린더"
+ },
+ {
+  "name": "pen",
+  "ko": "펜",
+  "en": "Pen",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "쓰기 편집"
+ },
+ {
+  "name": "brush",
+  "ko": "브러시",
+  "en": "Brush",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "붓 그리기"
+ },
+ {
+  "name": "eraser",
+  "ko": "지우개",
+  "en": "Eraser",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "지우기"
+ },
+ {
+  "name": "palette",
+  "ko": "팔레트",
+  "en": "Palette",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "색상 물감"
+ },
+ {
+  "name": "layers",
+  "ko": "레이어",
+  "en": "Layers",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "겹 포토샵"
+ },
+ {
+  "name": "crop",
+  "ko": "자르기",
+  "en": "Crop",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "크롭 잘라내기"
+ },
+ {
+  "name": "rotate",
+  "ko": "회전",
+  "en": "Rotate",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "돌리기"
+ },
+ {
+  "name": "zoom-in",
+  "ko": "확대",
+  "en": "Zoom in",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "ctrl++ 크게"
+ },
+ {
+  "name": "zoom-out",
+  "ko": "축소",
+  "en": "Zoom out",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "ctrl+- 작게"
+ },
+ {
+  "name": "text",
+  "ko": "텍스트",
+  "en": "Text",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "글자 입력"
+ },
+ {
+  "name": "image",
+  "ko": "이미지",
+  "en": "Image",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "사진 그림"
+ },
+ {
+  "name": "film",
+  "ko": "영상 클립",
+  "en": "Film",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "프리미어 편집"
+ },
+ {
+  "name": "eyedropper",
+  "ko": "스포이드",
+  "en": "Eyedropper",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "색 추출"
+ },
+ {
+  "name": "grid",
+  "ko": "격자",
+  "en": "Grid",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "모눈 정렬"
+ },
+ {
+  "name": "magic",
+  "ko": "자동 보정",
+  "en": "Auto fix",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "마법봉 효과"
+ },
+ {
+  "name": "split",
+  "ko": "컷 편집",
+  "en": "Split",
+  "cat": "edit",
+  "catKo": "편집·디자인",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "자르기 분할 ctrl+k"
+ },
+ {
+  "name": "calculator",
+  "ko": "계산기",
+  "en": "Calculator",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "calc 계산"
+ },
+ {
+  "name": "table",
+  "ko": "표",
+  "en": "Table",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "엑셀 스프레드시트"
+ },
+ {
+  "name": "chart-bar",
+  "ko": "막대 차트",
+  "en": "Bar chart",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "통계 분석"
+ },
+ {
+  "name": "chart-line",
+  "ko": "그래프",
+  "en": "Line chart",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "추세 상승"
+ },
+ {
+  "name": "files",
+  "ko": "문서 묶음",
+  "en": "Files",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "파일들 서류"
+ },
+ {
+  "name": "checklist",
+  "ko": "체크리스트",
+  "en": "Checklist",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "할 일 완료"
+ },
+ {
+  "name": "clock",
+  "ko": "시계",
+  "en": "Clock",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "시간"
+ },
+ {
+  "name": "timer",
+  "ko": "타이머",
+  "en": "Timer",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "스톱워치 뽀모도로"
+ },
+ {
+  "name": "alarm",
+  "ko": "알람",
+  "en": "Alarm",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "기상 알림"
+ },
+ {
+  "name": "note",
+  "ko": "메모",
+  "en": "Note",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "메모장 노트"
+ },
+ {
+  "name": "pin",
+  "ko": "핀",
+  "en": "Pin",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "고정 압정"
+ },
+ {
+  "name": "flag",
+  "ko": "깃발",
+  "en": "Flag",
+  "cat": "work",
+  "catKo": "업무·데이터",
+  "color": "#FFF6EE",
+  "glyph": "#1B1D26",
+  "kw": "표시 중요"
+ },
+ {
+  "name": "bolt",
+  "ko": "번개",
+  "en": "Bolt",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "빠름 히트덱"
+ },
+ {
+  "name": "rocket",
+  "ko": "로켓",
+  "en": "Rocket",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "출시 시작"
+ },
+ {
+  "name": "fire",
+  "ko": "불꽃",
+  "en": "Fire",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "인기 핫"
+ },
+ {
+  "name": "sparkles",
+  "ko": "반짝",
+  "en": "Sparkles",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "ai 새로움"
+ },
+ {
+  "name": "trophy",
+  "ko": "트로피",
+  "en": "Trophy",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "우승 상"
+ },
+ {
+  "name": "gift",
+  "ko": "선물",
+  "en": "Gift",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "이벤트"
+ },
+ {
+  "name": "coffee",
+  "ko": "커피",
+  "en": "Coffee",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "휴식 카페"
+ },
+ {
+  "name": "car",
+  "ko": "자동차",
+  "en": "Car",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "드라이브 내비"
+ },
+ {
+  "name": "plane",
+  "ko": "비행기",
+  "en": "Plane",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "여행 보내기"
+ },
+ {
+  "name": "cart",
+  "ko": "장바구니",
+  "en": "Cart",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "쇼핑 구매"
+ },
+ {
+  "name": "card",
+  "ko": "카드",
+  "en": "Card",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "결제 신용카드"
+ },
+ {
+  "name": "money",
+  "ko": "돈",
+  "en": "Money",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#2ED3A3",
+  "glyph": "#1B1D26",
+  "kw": "지폐 매출"
+ },
+ {
+  "name": "gamepad",
+  "ko": "게임",
+  "en": "Game",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#FFC531",
+  "glyph": "#1B1D26",
+  "kw": "게임패드 플레이"
+ },
+ {
+  "name": "robot",
+  "ko": "로봇",
+  "en": "Robot",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#4F5BFF",
+  "glyph": "#FFFFFF",
+  "kw": "ai 자동화 봇"
+ },
+ {
+  "name": "map-pin",
+  "ko": "위치",
+  "en": "Location",
+  "cat": "fun",
+  "catKo": "그 외",
+  "color": "#FF633D",
+  "glyph": "#FFFFFF",
+  "kw": "지도 핀"
+ }
+]

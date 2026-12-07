@@ -1,0 +1,63 @@
+{
+  "_설명": "히트덱 광고/추천 설정. 이 파일만 고치면 홈페이지·PC 앱·폰 앱에 반영돼요. Pro 사용자는 전부 숨겨요.",
+  "web": {
+    "enabled": true,
+    "adsense": {
+      "client": "",
+      "slots": {
+        "gallery": "",
+        "icons": ""
+      }
+    },
+    "slots": {
+      "gallery": [
+        {
+          "title": "히트랩 브라우저 세팅",
+          "label": "무료",
+          "text": "아침마다 크롬 창을 자동으로 배치해요. 히트덱과 같은 팀이 만들었어요.",
+          "href": "./#browser",
+          "cta": "보러 가기",
+          "color": "#2ED3A3"
+        },
+        {
+          "title": "히트덱 Pro",
+          "label": "준비 중",
+          "text": "프리셋 무제한, 버튼 무제한, 광고 없음. 출시되면 가장 먼저 알려드려요.",
+          "href": "./#pricing",
+          "cta": "요금 보기",
+          "color": "#4F5BFF"
+        }
+      ]
+    }
+  },
+  "pc": {
+    "enabled": true,
+    "interval_minutes": 30,
+    "items": [
+      {
+        "title": "히트덱 Pro가 준비 중이에요",
+        "text": "프리셋·버튼 무제한, 광고 없음",
+        "href": "https://luffykim14.github.io/hitdeck-web/#pricing",
+        "color": "#4F5BFF"
+      },
+      {
+        "title": "덱 갤러리",
+        "text": "다른 사람이 만든 덱을 그대로 가져와요",
+        "href": "https://luffykim14.github.io/hitdeck-web/gallery.html",
+        "color": "#FFC531"
+      },
+      {
+        "title": "히트랩 브라우저 세팅",
+        "text": "아침 크롬 창 자동 배치, 무료",
+        "href": "https://luffykim14.github.io/hitdeck-web/#browser",
+        "color": "#2ED3A3"
+      }
+    ]
+  },
+  "android": {
+    "enabled": false,
+    "admob_app_id": "",
+    "banner_unit_id": "",
+    "note": "애드몹 계정 만들고 앱 ID·배너 단위 ID를 넣은 뒤 enabled를 true로. 앱 쪽 코드는 준비돼 있음."
+  }
+}
