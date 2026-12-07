@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>히트덱 패드 연결</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--cream:#FFF6EE;--ink:#1B1D26;--sub:#8A8694;--indigo:#4F5BFF;--yellow:#FFC531;--mint:#2ED3A3;--coral:#FF633D;--card:#FFFFFF;--line:#F0E5D8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px 28px;text-align:center;box-shadow:0 10px 40px rgba(27,29,38,.07)}
+.mark{width:64px;height:64px;border-radius:18px;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;padding:9px;margin:0 auto 18px}
+.mark i{border-radius:7px}.mark i:nth-child(1){background:var(--indigo)}.mark i:nth-child(2){background:var(--yellow)}.mark i:nth-child(3){background:var(--mint)}.mark i:nth-child(4){background:var(--coral)}
+h1{font-size:21px;font-weight:800;margin-bottom:8px}
+p{font-size:14px;color:var(--sub);line-height:1.6}
+.btn{display:block;width:100%;margin-top:22px;padding:15px 0;border:0;border-radius:14px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-kakao{background:#FEE500;color:#191919}
+.btn-go{background:var(--indigo);color:#fff;box-shadow:0 8px 20px rgba(79,91,255,.3)}
+.btn-ghost{background:none;border:1.5px solid var(--line);color:var(--sub);font-weight:600;margin-top:10px}
+.spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--indigo);border-radius:50%;margin:16px auto 0;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.addr{margin-top:14px;font-size:13px;color:var(--ink);background:var(--cream);border-radius:10px;padding:10px;word-break:break-all;font-weight:600}
+.warn{color:var(--coral);font-weight:600}
+.foot{margin-top:20px;font-size:12px;color:var(--sub)}
+.foot a{color:var(--sub)}
+#state>div{display:none}#state>div.on{display:block}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="mark"><i></i><i></i><i></i><i></i></div>
+  <h1>히트덱 패드</h1>
+  <div id="state">
+    <div id="s-loading" class="on"><p>확인 중…</p><div class="spin"></div></div>
+    <div id="s-login">
+      <p>로그인하면 QR·주소 입력 없이<br>내 PC를 자동으로 찾아 연결돼요.</p>
+      <button class="btn btn-kakao" id="kakaoBtn">카카오로 로그인</button>
+      <p class="foot">PC 히트덱과 같은 카카오 계정을 사용하세요</p>
+    </div>
+    <div id="s-found">
+      <p><b id="foundName"></b>님, PC를 찾았어요!</p>
+      <div class="addr" id="foundAddr"></div>
+      <button class="btn btn-go" id="goBtn">패드 열기 →</button>
+      <p class="foot" id="autoMsg">잠시 후 자동으로 연결돼요…</p>
+      <button class="btn btn-ghost" id="refreshBtn2">주소 다시 확인</button>
+    </div>
+    <div id="s-none">
+      <p><b id="noneName"></b>님, 아직 PC 주소가 없어요.</p>
+      <p style="margin-top:10px">PC에서 <b>히트덱</b>을 켜고 로그인한 뒤<br><b>[📱 폰 연동]</b>을 켜 주세요. (v0.7.0 이상)</p>
+      <button class="btn btn-go" id="refreshBtn">다시 확인</button>
+      <p class="foot"><a href="#" id="logoutLink">다른 계정으로 로그인</a></p>
+    </div>
+    <div id="s-stale">
+      <p><b id="staleName"></b>님, 저장된 주소가 있지만<br><span class="warn">PC가 꺼져 있는 것 같아요.</span></p>
+      <div class="addr" id="staleAddr"></div>
+      <button class="btn btn-go" id="goBtn2">그래도 연결해 보기</button>
+      <button class="btn btn-ghost" id="refreshBtn3">다시 확인</button>
+    </div>
+  </div>
+  <p class="foot">문제가 있으면 앱의 뒤로가기로 주소 직접 입력 화면을 쓸 수 있어요 · <a href="https://luffykim14.github.io/hitdeck-web/">히트덱 홈</a></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const SB_URL='https://oahaxkyxdwudkqyojzty.supabase.co';
+const SB_KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
+const sb=window.supabase.createClient(SB_URL,SB_KEY);
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('#state>div').forEach(d=>d.classList.remove('on'));$(id).classList.add('on');}
+function nameOf(s){try{return s.user.user_metadata.name||s.user.user_metadata.full_name||'히트덱 사용자';}catch(e){return '히트덱 사용자';}}
+let autoTimer=null;
+function goPad(url){try{localStorage.setItem('padUrl',url);}catch(e){} location.href=url;}
+async function check(){
+  show('s-loading');
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){show('s-login');return;}
+  const nm=nameOf(session);
+  let row=null;
+  try{const {data}=await sb.from('pad_endpoints').select('url,updated_at').maybeSingle();row=data;}catch(e){}
+  if(!row||!row.url){$('noneName').textContent=nm;show('s-none');return;}
+  const ageMin=(Date.now()-new Date(row.updated_at).getTime())/60000;
+  if(ageMin>20){
+    $('staleName').textContent=nm;$('staleAddr').textContent=row.url;show('s-stale');
+    $('goBtn2').onclick=()=>goPad(row.url);
+    return;
+  }
+  $('foundName').textContent=nm;$('foundAddr').textContent=row.url;show('s-found');
+  $('goBtn').onclick=()=>{clearTimeout(autoTimer);goPad(row.url);};
+  let n=2;
+  const tick=()=>{if(n<=0){goPad(row.url);return;}$('autoMsg').textContent=n+'초 후 자동으로 연결돼요…';n--;autoTimer=setTimeout(tick,1000);};
+  tick();
+}
+$('kakaoBtn').onclick=async()=>{
+  await sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname}});
+};
+$('refreshBtn').onclick=check;
+$('refreshBtn2').onclick=()=>{clearTimeout(autoTimer);check();};
+$('refreshBtn3').onclick=check;
+$('logoutLink').onclick=async(e)=>{e.preventDefault();await sb.auth.signOut();check();};
+check();
+</script>
+</body>
+</html>
