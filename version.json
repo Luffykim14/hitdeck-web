@@ -1,5 +1,5 @@
 {
-  "version": "0.7.3",
+  "version": "0.8.0",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "폰 자동 연결 오류 수정 (서버 권한) + 한 기기에서 로그아웃해도 다른 기기는 유지"
+  "notes": "오른쪽 '버튼 추가' 목록 — 계산기·단축키·미디어·웹사이트·내 PC 프로그램을 클릭 한 번으로 추가 (스토어 앱도 지원)"
 }
