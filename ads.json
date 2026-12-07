@@ -23,7 +23,7 @@
         {
           "title": "히트덱 Pro",
           "label": "준비 중",
-          "text": "프리셋 무제한, 버튼 무제한, 광고 없음. 출시되면 가장 먼저 알려드려요.",
+          "text": "월 4,200원 — 프리셋·버튼 무제한, 한 버튼에 동작 3개, 광고 없음. 출시되면 가장 먼저 알려드려요.",
           "href": "./#pricing",
           "cta": "요금 보기",
           "color": "#4F5BFF"
@@ -37,7 +37,7 @@
     "items": [
       {
         "title": "히트덱 Pro가 준비 중이에요",
-        "text": "프리셋·버튼 무제한, 광고 없음",
+        "text": "월 4,200원 · 프리셋·버튼 무제한 · 광고 없음",
         "href": "https://luffykim14.github.io/hitdeck-web/#pricing",
         "color": "#4F5BFF"
       },
