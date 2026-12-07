@@ -2674,5 +2674,45 @@
  "투명": {
   "en": "Clear",
   "ja": "透明"
+ },
+ "관리자 권한으로 실행": {
+  "en": "Run as administrator",
+  "ja": "管理者として実行"
+ },
+ "게임·관리자 프로그램 안에서 버튼이 안 먹을 때 켜세요. 켜면 히트덱이 다시 시작돼요.": {
+  "en": "Turn this on if buttons don’t work inside games or admin apps. HitDeck will restart.",
+  "ja": "ゲームや管理者権限のアプリでボタンが効かないときにオンにしてください。HitDeckが再起動します。"
+ },
+ "지금 창은 관리자 권한이라 윈도우가 입력을 막고 있어요. ⚙ 설정 → '관리자 권한으로 실행'을 켜 주세요.": {
+  "en": "This window runs as administrator, so Windows is blocking input. Turn on ⚙ Settings → “Run as administrator”.",
+  "ja": "このウィンドウは管理者権限のため、Windowsが入力をブロックしています。⚙ 設定 →「管理者として実行」をオンにしてください。"
+ },
+ "되돌리기": {
+  "en": "Undo",
+  "ja": "元に戻す"
+ },
+ "다시 하기": {
+  "en": "Redo",
+  "ja": "やり直す"
+ },
+ "관리자 권한 확인을 취소해서 지금은 일반 권한으로 실행 중이에요. 다음에 히트덱을 켤 때 다시 물어볼게요.": {
+  "en": "You cancelled the administrator prompt, so HitDeck is running normally for now. It will ask again next time it starts.",
+  "ja": "管理者の確認がキャンセルされたため、今は通常の権限で動いています。次回起動時にもう一度確認します。"
+ },
+ "다시 할 작업이 없어요": {
+  "en": "Nothing to redo",
+  "ja": "やり直す操作がありません"
+ },
+ "되돌릴 작업이 없어요": {
+  "en": "Nothing to undo",
+  "ja": "元に戻す操作がありません"
+ },
+ "↪ 다시 했어요 (Ctrl+Z로 되돌리기)": {
+  "en": "↪ Redone (Ctrl+Z to undo)",
+  "ja": "↪ やり直しました（Ctrl+Zで元に戻す）"
+ },
+ "↩ 되돌렸어요 (Ctrl+Y로 다시 하기)": {
+  "en": "↩ Undone (Ctrl+Y to redo)",
+  "ja": "↩ 元に戻しました（Ctrl+Yでやり直す）"
  }
 }
