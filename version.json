@@ -1,13 +1,13 @@
 {
-  "version": "0.14.0",
+  "version": "0.14.1",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "sha256": "8e048671c02e868b0453ba34a077183eb777f9e8ff5b79382c124f33567faee7",
-  "notes": "Ctrl+Z 되돌리기·Ctrl+Y 다시 하기 · 업데이트 파일 지문 검사 · 내 PC에 저장되는 설정 암호화 · 관리자 권한으로 실행(게임·관리자 프로그램용)",
+  "sha256": "a9eeffec79af2448d0ce941202b5c5c57bfd394aed25d957eff170c6de7cd541",
+  "notes": "폰 패드 오른쪽 위 ⋮ 메뉴(화면 모드·글자 크기·버튼 크기·Pro·PC 링크 보내기) · 영어·일본어 패드가 멈추던 문제 수정",
   "android": {
-    "versionCode": 11,
+    "versionCode": 12,
     "apk": "https://luffykim14.github.io/hitdeck-web/download/HitDeckPad.apk",
-    "notes": "앱 안에서 바로 업데이트할 수 있어요. 이제 새 버전이 나오면 이 창이 떠요.",
-    "notes_en": "You can now update right inside the app. This window appears whenever a new version is out.",
-    "notes_ja": "アプリ内でそのままアップデートできるようになりました。新しいバージョンが出るとこの画面が表示されます。"
+    "notes": "오른쪽 위 ⋮ 메뉴에서 화면 모드·글자 크기·버튼 크기를 바꾸고, PC 프로그램 링크를 카톡·메일로 보낼 수 있어요.",
+    "notes_en": "Use the ⋮ menu (top right) to change theme, text size and button size, and to send the PC program link.",
+    "notes_ja": "右上の⋮メニューで画面モード・文字サイズ・ボタンサイズを変更でき、PCプログラムのリンクも送れます。"
   }
 }
