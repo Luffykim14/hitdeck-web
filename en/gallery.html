@@ -270,7 +270,7 @@ function win(d,max){
 }
 function typeChips(d){const set=new Map();(d.data?.Buttons||[]).forEach(b=>{const t=TYPES[b.Type];if(t)set.set(b.Type,(set.get(b.Type)||0)+1)});
   return '<div class="types">'+[...set].map(([k,n])=>`<span><i style="--c:${TYPES[k][1]}"></i>${TYPES[k][0]} ${n}</span>`).join('')+'</div>'}
-function meta(d){return `<div class="meta"><span class="who">${esc(d.author||'HitDeck')}</span><span class="n">${d.button_count} buttons</span>${d.downloads>0?`<span>${d.downloads}명이 받아갔어요</span>`:''}</div>`}
+function meta(d){return `<div class="meta"><span class="who">${esc(d.author||'HitDeck')}</span><span class="n">${d.button_count} buttons</span>${d.downloads>0?`<span>${d.downloads} downloads</span>`:''}</div>`}
 
 function card(d){return `<article class="card" data-id="${d.id}" tabindex="0" role="button" aria-label="Preview ${esc(d.title)}">${win(d,8)}<h3>${esc(d.title)}</h3>${meta(d)}<p>${esc(d.description)}</p>
   <div class="acts"><button class="btn" data-dl="${d.id}">Get deck</button><button class="btn line" data-open="${d.id}">Preview</button></div></article>`}
@@ -286,7 +286,7 @@ function render(){
   $('all').innerHTML=rest.map(card).join('');
   $('cnt').textContent=rest.length?`${rest.length}`:'';
   $('decks').style.display=(f.length&&!rest.length)?'none':'';
-  if(!f.length){$('all').innerHTML=`<div class="empty" style="grid-column:1/-1"><b>${q?`'${esc(q)}'에 맞는 덱이 아직 없어요`:'No decks yet'}</b>Want to be the first? See 'You can share your deck too' below.</div>`}
+  if(!f.length){$('all').innerHTML=`<div class="empty" style="grid-column:1/-1"><b>${q?`No decks match '${esc(q)}' yet`:'No decks yet'}</b>Want to be the first? See 'You can share your deck too' below.</div>`}
   $('status').textContent='';
   document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=e=>{e.stopPropagation();download(b.dataset.dl)});
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=e=>{e.stopPropagation();open(b.dataset.open)});
