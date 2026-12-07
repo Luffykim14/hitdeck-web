@@ -1,5 +1,5 @@
 {
-  "version": "0.6.5",
+  "version": "0.7.0",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "화면 캡처 등 자주 쓰는 단축키를 선택만으로 등록할 수 있어요"
+  "notes": "폰 앱에서 카카오 로그인만 하면 주소 입력 없이 자동 연결돼요"
 }
