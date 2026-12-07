@@ -19,6 +19,13 @@ for k,(en,ja) in zip(keys,T):
     if KEYSRC[k].endswith('@js'):   # 스크립트 안 문자열: 영어 아포스트로피가 따옴표를 깨지 않게
         en=re.sub(r"(?<=[A-Za-z])'(?=[A-Za-z])","\u2019",en)
     DICT['en'][norm(k)]=en; DICT['ja'][norm(k)]=ja
+# 추출기가 못 잡는 중첩 템플릿 문자열 (직접 등록)
+EXTRA_JS={
+ "<span>${d.downloads}명이 받아갔어요</span>":("<span>${d.downloads} downloads</span>","<span>${d.downloads}人が入手</span>"),
+ "'${esc(q)}'에 맞는 덱이 아직 없어요":("No decks match '${esc(q)}' yet","「${esc(q)}」に合うデッキはまだありません"),
+}
+for k,(en,ja) in EXTRA_JS.items():
+    DICT['en'][k]=en; DICT['ja'][k]=ja
 PAGES=['index.html','gallery.html','icons.html']
 LABEL={'ko':'한국어','en':'English','ja':'日本語'}
 ICON_NAMES={}
