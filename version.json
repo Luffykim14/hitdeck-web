@@ -1,5 +1,5 @@
 {
-  "version": "0.12.2",
+  "version": "0.12.3",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "무료는 20칸 뒤에 🔒 Pro 칸이 보여요(Pro는 폰 화면만큼 칸이 늘어나요). 두 번·길게 누르기는 Pro 기능으로 바뀌었어요. 설정의 절약 통계는 없앴어요"
+  "notes": "오버레이 투명도·색을 바꾸면 바로 보여요(저장 전 미리보기). 오버레이 가로가 가장 긴 줄에 딱 맞춰져요. 버튼 추가 안내 문구가 잘리던 문제 수정"
 }
