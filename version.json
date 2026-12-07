@@ -1,5 +1,12 @@
 {
   "version": "0.13.2",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "기본 글꼴을 Pretendard로 바꿨어요 — 앱 화면·버튼·오버레이·폰 패드 모두 더 또렷하고 깔끔하게"
+  "notes": "기본 글꼴을 Pretendard로 바꿨어요 — 앱 화면·버튼·오버레이·폰 패드 모두 더 또렷하고 깔끔하게",
+  "android": {
+    "versionCode": 11,
+    "apk": "https://luffykim14.github.io/hitdeck-web/download/HitDeckPad.apk",
+    "notes": "앱 안에서 바로 업데이트할 수 있어요. 이제 새 버전이 나오면 이 창이 떠요.",
+    "notes_en": "You can now update right inside the app. This window appears whenever a new version is out.",
+    "notes_ja": "アプリ内でそのままアップデートできるようになりました。新しいバージョンが出るとこの画面が表示されます。"
+  }
 }
