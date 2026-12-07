@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.7.1",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "폰 앱에서 카카오 로그인만 하면 주소 입력 없이 자동 연결돼요"
+  "notes": "폰 앱 자동 연결이 바로 되도록 개선 + 구글 로그인 추가"
 }
