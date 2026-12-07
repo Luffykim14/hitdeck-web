@@ -1,5 +1,5 @@
 {
-  "version": "0.6.2",
+  "version": "0.6.3",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "완전 자동 업데이트 — 이제 새 버전이 나오면 알아서 설치됩니다 (트레이 메뉴에서 끌 수 있어요)"
+  "notes": "버튼 글자색이 배경색에 맞춰 자동으로 또렷하게 보이도록 개선 (PC·폰패드)"
 }
