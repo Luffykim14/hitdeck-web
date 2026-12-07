@@ -1,5 +1,5 @@
 {
-  "version": "0.6.3",
+  "version": "0.6.4",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "버튼 글자색이 배경색에 맞춰 자동으로 또렷하게 보이도록 개선 (PC·폰패드)"
+  "notes": "사용법 안내(?) 버튼 추가 — 주간/야간 모드는 설정(⚙)으로 이동했어요"
 }
