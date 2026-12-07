@@ -1,5 +1,5 @@
 {
-  "version": "0.7.1",
+  "version": "0.7.2",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "폰 앱 자동 연결이 바로 되도록 개선 + 구글 로그인 추가"
+  "notes": "로그인 만료 시 다시 로그인하도록 안내 + 폰 자동 연결 안정화"
 }
