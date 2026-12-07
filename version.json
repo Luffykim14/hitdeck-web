@@ -1,7 +1,7 @@
 {
-  "version": "0.13.2",
+  "version": "0.13.3",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "기본 글꼴을 Pretendard로 바꿨어요 — 앱 화면·버튼·오버레이·폰 패드 모두 더 또렷하고 깔끔하게",
+  "notes": "폰 패드 글자를 더 크게 — 기본 크기를 키웠고, 최대로 하면 버튼을 꽉 채워요(넘치면 딱 맞게 자동 조절)",
   "android": {
     "versionCode": 11,
     "apk": "https://luffykim14.github.io/hitdeck-web/download/HitDeckPad.apk",
