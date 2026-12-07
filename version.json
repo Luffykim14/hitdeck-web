@@ -1,7 +1,7 @@
 {
-  "version": "0.13.4",
+  "version": "0.13.6",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "폰 패드 위쪽 Aa 버튼으로 폰에서도 글자 크기를 따로 바꿀 수 있어요(작게~최대, 폰마다 기억)",
+  "notes": "버튼 색에 '투명' 추가(아이콘·이미지만 떠 보이게) · 폰 패드 Aa 버튼으로 글자 크기 따로 조절 · 두 번·길게 누르기 동작 기본값을 텍스트 입력으로",
   "android": {
     "versionCode": 11,
     "apk": "https://luffykim14.github.io/hitdeck-web/download/HitDeckPad.apk",
