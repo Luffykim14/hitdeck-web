@@ -1,7 +1,8 @@
 {
-  "version": "0.13.6",
+  "version": "0.14.0",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "notes": "버튼 색에 '투명' 추가(아이콘·이미지만 떠 보이게) · 폰 패드 Aa 버튼으로 글자 크기 따로 조절 · 두 번·길게 누르기 동작 기본값을 텍스트 입력으로",
+  "sha256": "8e048671c02e868b0453ba34a077183eb777f9e8ff5b79382c124f33567faee7",
+  "notes": "Ctrl+Z 되돌리기·Ctrl+Y 다시 하기 · 업데이트 파일 지문 검사 · 내 PC에 저장되는 설정 암호화 · 관리자 권한으로 실행(게임·관리자 프로그램용)",
   "android": {
     "versionCode": 11,
     "apk": "https://luffykim14.github.io/hitdeck-web/download/HitDeckPad.apk",
