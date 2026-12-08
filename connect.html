@@ -83,7 +83,7 @@ const SB_KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
 const IN_APP=/HitDeckPad/.test(navigator.userAgent);
 const Q=new URLSearchParams(location.search);
-const SELF=location.origin+location.pathname;
+const SELF=new URL('connect.html',location.href).href.split(/[?#]/)[0]; /* 주소 끝의 .html이 빠져 보이는 호스팅에서도 로그인 복귀 주소는 항상 connect.html */
 const $=id=>document.getElementById(id);
 function show(id){document.querySelectorAll('#state>div').forEach(d=>d.classList.remove('on'));$(id).classList.add('on');}
 function nameOf(s){try{return s.user.user_metadata.name||s.user.user_metadata.full_name||T('히트덱 사용자');}catch(e){return T('히트덱 사용자');}}
