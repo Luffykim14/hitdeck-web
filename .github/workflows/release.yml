@@ -1,0 +1,31 @@
+name: PC 설치 파일 릴리스 발행
+
+# rel/vX.Y.Z 브랜치에 HitDeck.exe 를 올리면 → 깃허브 릴리스(vX.Y.Z)로 발행하고 임시 브랜치는 지운다.
+# (설치 파일을 홈페이지 git 기록에 계속 쌓지 않기 위해 — v0.15.1부터)
+on:
+  push:
+    branches: [ "rel/**" ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 릴리스 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME#rel/}"
+          SHA=$(sha256sum HitDeck.exe | cut -d' ' -f1)
+          echo "tag=$TAG sha256=$SHA"
+          NOTES="HitDeck $TAG — SHA-256: $SHA"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" HitDeck.exe --clobber
+          else
+            gh release create "$TAG" HitDeck.exe --title "HitDeck $TAG" --notes "$NOTES" --target main --latest
+          fi
+      - name: 임시 브랜치 지우기
+        run: git push origin --delete "$GITHUB_REF_NAME"
