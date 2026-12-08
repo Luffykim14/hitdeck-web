@@ -1,6 +1,6 @@
 {
-  "version": "0.24.0",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.24.0/HitDeck.exe",
-  "sha256": "82ccd11e4034ed3769b8cceb84299d6c2ea1fbbc8f04d858a45d0ccc9fca684f",
-  "notes": "밖에서도 모든 기능 — 폰이 다른 와이파이·LTE에 있어도 버튼·트랙패드·키보드·PC 화면 보기를 모두 쓸 수 있어요([📱 폰 연동] → \"밖에서도 연결하기\", 프로). 로그인 계정을 바꾸면 인터넷 연결도 곧바로 새 계정으로 다시 이어져요."
+  "version": "0.24.1",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.24.1/HitDeck.exe",
+  "sha256": "425ac9f85794fbbbbd93dfcb9bbde9d643e6aa913a9db1827f794a81a8e57a39",
+  "notes": "밖에서도 모든 기능 — 폰이 다른 와이파이·LTE에 있어도 버튼·트랙패드·키보드·PC 화면 보기를 모두 쓸 수 있어요([📱 폰 연동] → \"밖에서도 연결하기\", 프로). 와이파이로 쓰다가 데이터로 바뀌면 자동으로 인터넷 연결로 넘어가요."
 }
