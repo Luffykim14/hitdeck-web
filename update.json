@@ -1,6 +1,6 @@
 {
-  "version": "0.15.2",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.15.2/HitDeck.exe",
-  "sha256": "97dffd4c022b2bd541c0fe93dae89c5f495c7286df41afd8e47b03abc9087000",
-  "notes": "글자가 더 또렷하게 보여요 — 작은 글씨 선명도 개선, 화면 배율(125%·150%)에서도 흐려지지 않게"
+  "version": "0.16.0",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.16.0/HitDeck.exe",
+  "sha256": "f3b2767ac5788d78550f0d5aaf534a7c5a16798fe55ecd42fbcd365dc29f99c2",
+  "notes": "새 버튼: 토글·타이머·스톱워치·효과음·소리 출력 전환·PC 깨우기·명령어 / 바로 쓰는 덱 7종(회의·오피스·발표·유튜브·한국인 필수·PC 전원·타이머) / 문제 보내기 · 앱 안에서 계정 삭제"
 }
