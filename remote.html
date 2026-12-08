@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17171C">
+<title>히트덱 패드 — 인터넷으로 연결</title>
+<link rel="icon" href="favicon.ico">
+<style>
+  html, body { height:100%; margin:0; background:#17171C; color:#F2F2F5; font-family:-apple-system, 'Pretendard', 'Malgun Gothic', system-ui, sans-serif; }
+  #box { min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px; box-sizing:border-box; text-align:center; }
+  h1 { font-size:20px; margin:0 0 10px; }
+  p { font-size:14px; line-height:1.6; color:#A9A9B6; margin:6px 0; max-width:340px; }
+  .btn { display:inline-block; margin-top:18px; padding:14px 22px; border-radius:14px; background:#4F5BFF; color:#fff; font-weight:700; font-size:15px; border:0; text-decoration:none; }
+  .btn.ghost { background:#26262E; color:#F2F2F5; margin-left:6px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#4F5BFF; margin:0 auto 18px; animation:pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform:scale(1.8); opacity:.35; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation:none; } }
+  iframe { position:fixed; inset:0; width:100%; height:100%; border:0; display:none; background:#17171C; }
+</style>
+</head>
+<body>
+<div id="box">
+  <div class="dot" id="dot"></div>
+  <h1 id="title"></h1>
+  <p id="text"></p>
+  <div id="acts"></div>
+</div>
+<iframe id="pad" title="HitDeck"></iframe>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+/* 히트덱 인터넷 중계 (PC v0.23.0 이상).
+   폰이 PC와 같은 와이파이에 없을 때: 같은 계정으로 중계 서버의 "내 방"에 들어가 PC에 요청을 보내고 답을 받는다.
+   패드 화면 자체도 PC에서 받아 오므로 PC 버전과 항상 맞는다. 방은 서버 규칙으로 본인 계정만 들어갈 수 있다. */
+const SB_URL = 'https://oahaxkyxdwudkqyojzty.supabase.co';
+const SB_KEY = 'sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
+const qs = new URLSearchParams(location.search);
+const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);   // 개발 시험 전용 (실제 주소에서는 무시)
+const RT = (LOCAL && qs.get('rt')) || SB_URL.replace('https://', 'wss://') + '/realtime/v1/websocket?apikey=' + SB_KEY + '&vsn=1.0.0';
+
+const LANG = (navigator.language || 'ko').slice(0, 2);
+const TR = {
+  ko: { conn: ['PC에 연결하는 중…', '인터넷 중계로 내 PC를 찾고 있어요.'],
+        login: ['로그인이 필요해요', 'PC와 같은 계정으로 로그인하면 연결할 수 있어요.'],
+        nopc: ['PC를 찾지 못했어요', 'PC의 히트덱이 켜져 있고, [📱 폰 연동] 창에서 "밖에서도 연결하기"가 켜져 있는지 확인해 주세요. 프로 기능이에요.'],
+        denied: ['연결할 수 없어요', '서버가 이 계정의 연결을 받지 않았어요. 다시 로그인해 보세요.'],
+        retry: '다시 시도', goLogin: '로그인하기', wifi: '같은 와이파이로 연결' },
+  en: { conn: ['Connecting to your PC…', 'Looking for your PC through the internet relay.'],
+        login: ['Sign in needed', 'Sign in with the same account as your PC to connect.'],
+        nopc: ['Couldn’t find your PC', 'Make sure HitDeck is running on your PC and "Connect from anywhere" is turned on in the [📱 Phone link] window. This is a Pro feature.'],
+        denied: ['Can’t connect', 'The server didn’t accept this account. Try signing in again.'],
+        retry: 'Try again', goLogin: 'Sign in', wifi: 'Connect on the same Wi-Fi' },
+  ja: { conn: ['PCに接続中…', 'インターネット中継でPCを探しています。'],
+        login: ['ログインが必要です', 'PCと同じアカウントでログインすると接続できます。'],
+        nopc: ['PCが見つかりません', 'PCのHitDeckが起動していて、［📱 スマホ連携］画面の「外からも接続」がオンになっているか確認してください。プロの機能です。'],
+        denied: ['接続できません', 'サーバーがこのアカウントの接続を受け付けませんでした。もう一度ログインしてください。'],
+        retry: '再試行', goLogin: 'ログイン', wifi: '同じWi-Fiで接続' },
+};
+const S = TR[LANG] || TR.ko;
+document.documentElement.lang = TR[LANG] ? LANG : 'ko';
+const $ = (id) => document.getElementById(id);
+function show(kind) {
+  $('box').style.display = 'flex'; $('pad').style.display = 'none';
+  $('dot').style.display = kind === 'conn' ? 'block' : 'none';
+  $('title').textContent = S[kind][0]; $('text').textContent = S[kind][1];
+  const a = $('acts'); a.innerHTML = '';
+  const add = (label, fn, ghost) => { const b = document.createElement('button'); b.className = 'btn' + (ghost ? ' ghost' : ''); b.textContent = label; b.onclick = fn; a.appendChild(b); };
+  if (kind === 'login') add(S.goLogin, () => { location.href = 'connect.html'; });
+  if (kind === 'nopc' || kind === 'denied') { add(S.retry, start); add(S.wifi, () => { location.href = 'connect.html'; }, true); }
+}
+
+let sb = null;
+async function auth() {
+  if (LOCAL && qs.get('tok')) return { token: qs.get('tok'), uid: qs.get('uid') };
+  const { data: { session } } = await sb.auth.getSession();
+  return session ? { token: session.access_token, uid: session.user.id } : null;
+}
+
+/* ── 중계 서버와 주고받기 (Phoenix 채널 규약, vsn 1.0.0) ── */
+let ws = null, joined = false, topic = '', seq = 0, refNo = 1, hb = 0, connecting = null;
+const pending = new Map();
+function connect() {
+  return new Promise(async (resolve, reject) => {
+    let a; try { a = await auth(); } catch (e) { reject(new Error('login')); return; }
+    if (!a) { reject(new Error('login')); return; }
+    topic = 'realtime:pad:' + a.uid;
+    joined = false;
+    const w = new WebSocket(RT); ws = w;
+    const fail = setTimeout(() => { reject(new Error('timeout')); try { w.close(); } catch (e) {} }, 8000);
+    w.onopen = () => w.send(JSON.stringify({ topic, event: 'phx_join',
+      payload: { config: { broadcast: { ack: false, self: false }, presence: { enabled: false }, private: true }, access_token: a.token }, ref: '1', join_ref: '1' }));
+    w.onmessage = (e) => {
+      let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+      if (m.topic !== topic) return;
+      if (m.event === 'phx_reply' && m.ref === '1') {
+        clearTimeout(fail);
+        if (m.payload && m.payload.status === 'ok') { joined = true; resolve(); } else { reject(new Error('denied')); try { w.close(); } catch (x) {} }
+        return;
+      }
+      if (m.event === 'broadcast' && m.payload && m.payload.event === 'res') {
+        const r = m.payload.payload || {}, p = pending.get(String(r.i));
+        if (p) { pending.delete(String(r.i)); clearTimeout(p.t); p.ok(r); }
+      }
+    };
+    w.onclose = () => { if (ws === w) joined = false; pending.forEach(p => { clearTimeout(p.t); p.no(new Error('closed')); }); pending.clear(); };
+    w.onerror = () => { clearTimeout(fail); reject(new Error('ws')); };
+  });
+}
+async function ensure() {
+  if (ws && ws.readyState === 1 && joined) return;
+  if (!connecting) connecting = connect().finally(() => { connecting = null; });
+  await connecting;
+}
+function wrap(r) {
+  const b64 = r.e === 'b64';
+  return { ok: r.s >= 200 && r.s < 300, status: r.s,
+    text: async () => b64 ? atob(r.b) : r.b,
+    json: async () => JSON.parse(r.b),
+    dataUrl: async () => 'data:' + String(r.t || '').split(';')[0] + ';base64,' + (b64 ? r.b : btoa(unescape(encodeURIComponent(r.b)))) };
+}
+function rfetch(path) {
+  return ensure().then(() => new Promise((ok, no) => {
+    const i = String(++seq);
+    const t = setTimeout(() => { pending.delete(i); no(new Error('timeout')); }, 7000);
+    pending.set(i, { ok: (r) => ok(wrap(r)), no, t });
+    try { ws.send(JSON.stringify({ topic, event: 'broadcast', payload: { type: 'broadcast', event: 'req', payload: { i, p: path } }, ref: String(++refNo), join_ref: '1' })); }
+    catch (e) { clearTimeout(t); pending.delete(i); no(e); }
+  }));
+}
+clearInterval(hb);
+hb = setInterval(() => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++refNo) })); }, 25000);
+/* 로그인 토큰은 1시간짜리 → 40분마다 연결을 닫아 다음 요청 때 새 토큰으로 다시 들어가게 한다 */
+setInterval(() => { try { if (ws) ws.close(); } catch (e) {} }, 40 * 60 * 1000);
+
+window.HD_RELAY = { fetch: rfetch, base: location.origin + location.pathname.replace(/[^/]*$/, '') };
+/* 앱(결제 결과)이 이 창에 알려 주는 것을 패드 화면으로 넘긴다 */
+window.hdPurchased = (ok, msg) => { try { const w = $('pad').contentWindow; if (w && w.hdPurchased) w.hdPurchased(ok, msg); } catch (e) {} };
+
+async function start() {
+  show('conn');
+  try {
+    if (!sb && !(LOCAL && qs.get('tok'))) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } });
+    const r = await rfetch('/pad');
+    if (!r.ok) throw new Error('http ' + r.status);
+    let html = await r.text();
+    /* 패드 화면이 이 창의 중계 통로를 쓰게 한다 (화면의 첫 스크립트보다 먼저) */
+    html = html.replace('<script>', '<script>window.HD_RELAY=parent.HD_RELAY;<\/script><script>');
+    const f = $('pad');
+    f.srcdoc = html;
+    f.style.display = 'block';
+    $('box').style.display = 'none';
+  } catch (e) {
+    show(e.message === 'login' ? 'login' : e.message === 'denied' ? 'denied' : 'nopc');
+  }
+}
+start();
+</script>
+</body>
+</html>
