@@ -196,7 +196,7 @@
   "コマンド実行"
  ],
  "폴더": [
-  "Folder",
+  "Folders",
   "フォルダ"
  ],
  "슬라이더": [
@@ -467,9 +467,9 @@
   "Your images and GIFs",
   "自分の画像とGIF"
  ],
- "버튼에 내 사진을 넣거나 움직이는 GIF를 올려요. 아이콘은 1,552개 중에서 골라도 돼요.": [
-  "Put your own photo or an animated GIF on a button. Or choose from 1,552 icons.",
-  "ボタンに自分の写真や動くGIFを載せられます。1,552個のアイコンから選ぶこともできます。"
+ "버튼에 내 사진을 넣거나 움직이는 GIF를 올려요. 아이콘은 3,996개 중에서 골라도 돼요.": [
+  "Put your own photo or an animated GIF on a button. Or choose from 3,996 icons.",
+  "ボタンに自分の写真や動くGIFを載せられます。3,996個のアイコンから選ぶこともできます。"
  ],
  "홈 화면 위젯": [
   "Home screen widget",
@@ -744,7 +744,7 @@
   "外からも接続（インターネット中継）"
  ],
  "명령어 실행 버튼": [
-  "Run-command buttons",
+  "Command buttons",
   "コマンド実行ボタン"
  ],
  "유료 요금제는 구글 플레이에서 매달 결제되는 구독으로 준비하고 있어요. 구독은 언제든 해지할 수 있고, 산 이용권은 같은 계정의 PC와 폰에서 함께 쓰여요. 테마는 따로 살 수도 있어요. 자세한 내용은 <a href=\"terms.html\">이용약관과 환불 정책</a>에서 볼 수 있어요.": [
@@ -763,9 +763,9 @@
   "Browse decks",
   "デッキを見る"
  ],
- "아이콘 1,552개": [
-  "1,552 icons",
-  "アイコン1,552個"
+ "아이콘 3,996개": [
+  "3,996 icons",
+  "アイコン3,996個"
  ],
  "버튼에 바로 쓰는 아이콘이에요. 이름으로 찾아 골라요.": [
   "Icons ready to use on your buttons. Search by name.",
@@ -970,5 +970,305 @@
  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-image-bold.png\"/>움직이는 GIF 버튼": [
   "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-image-bold.png\"/>Animated GIF buttons",
   "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-image-bold.png\"/>動くGIFボタン"
+ ],
+ "그래픽카드로 압축한 영상으로 보내서 1초 최대 60장, 동영상처럼 부드러워요. 폰에 뜬 PC 화면에서 누른 자리가 그대로 클릭돼요. 두 손가락으로 확대하고 옮기고, 길게 누르면 오른쪽 클릭. 모니터가 여러 대면 골라서 봐요.": [
+  "Your PC screen arrives as video compressed by your graphics card, up to 60 frames per second and smooth like a movie. Tap a spot on the PC screen on your phone and it clicks right there. Pinch to zoom and pan, long-press to right-click. If you have several monitors, pick the one to view.",
+  "グラフィックカードで圧縮した映像で送るので、最大毎秒60コマ、動画のようになめらかです。スマホに映ったPC画面で押した場所がそのままクリックされます。2本指で拡大・移動、長押しで右クリック。モニターが複数あれば選んで見られます。"
+ ],
+ "요금제 자세히 비교": [
+  "Compare plans in detail",
+  "プランを詳しく比較"
+ ],
+ "<span class=\"vh\">기능</span>": [
+  "<span class=\"vh\">Feature</span>",
+  "<span class=\"vh\">機能</span>"
+ ],
+ "무료<small>0원</small>": [
+  "Free<small>$0</small>",
+  "無料<small>0円</small>"
+ ],
+ "스탠다드<small>월 5,500원</small>": [
+  "Standard<small>₩5,500 / month</small>",
+  "スタンダード<small>月額 ₩5,500</small>"
+ ],
+ "프로<small>월 16,500원</small>": [
+  "Pro<small>₩16,500 / month</small>",
+  "プロ<small>月額 ₩16,500</small>"
+ ],
+ "덱 기본": [
+  "Deck basics",
+  "デッキの基本"
+ ],
+ "프리셋": [
+  "Presets",
+  "プリセット"
+ ],
+ "1개": [
+  "1",
+  "1個"
+ ],
+ "무제한": [
+  "Unlimited",
+  "無制限"
+ ],
+ "버튼": [
+  "Buttons",
+  "ボタン"
+ ],
+ "20개": [
+  "20",
+  "20個"
+ ],
+ "기본 동작 (텍스트·프로그램·단축키·미디어·웹)": [
+  "Basic actions (text, apps, shortcuts, media, web)",
+  "基本アクション(テキスト・アプリ・ショートカット・メディア・Web)"
+ ],
+ "토글·타이머·여러 동작 묶기": [
+  "Toggles, timers, multi-action buttons",
+  "トグル・タイマー・複数アクションのまとめ"
+ ],
+ "버튼 모음·덱 갤러리·아이콘 3,996개·글꼴": [
+  "Button library, deck gallery, 3,996 icons, fonts",
+  "ボタン集・デッキギャラリー・アイコン3,996個・フォント"
+ ],
+ "버튼 고급": [
+  "Advanced buttons",
+  "高度なボタン"
+ ],
+ "두 번·길게 누르기 (한 버튼에 동작 셋)": [
+  "Double press and long press (three actions on one button)",
+  "ダブル押し・長押し(1つのボタンに3つのアクション)"
+ ],
+ "슬라이더 (볼륨·마이크)": [
+  "Sliders (volume, mic)",
+  "スライダー(音量・マイク)"
+ ],
+ "실시간 칸 (시계·날씨·PC 상태)": [
+  "Live tiles (clock, weather, PC status)",
+  "リアルタイム枠(時計・天気・PCの状態)"
+ ],
+ "큰 버튼 (2칸 이상)": [
+  "Large buttons (2 cells or more)",
+  "大きいボタン(2マス以上)"
+ ],
+ "폰 패드": [
+  "Phone pad",
+  "スマホパッド"
+ ],
+ "폰 버튼패드 (같은 와이파이)": [
+  "Phone button pad (same Wi-Fi)",
+  "スマホのボタンパッド(同じWi-Fi)"
+ ],
+ "패드 보기 모드 (기본·크게 보기·촘촘하게)": [
+  "Pad view modes (standard, large, compact)",
+  "パッドの表示モード(標準・大きく・ぎっしり)"
+ ],
+ "폰 홈 화면 위젯": [
+  "Phone home screen widget",
+  "スマホのホーム画面ウィジェット"
+ ],
+ "기기별 프리셋 (이 폰엔 이 프리셋만)": [
+  "Per-device presets (this phone shows this preset)",
+  "端末ごとのプリセット(このスマホにはこのプリセット)"
+ ],
+ "폰으로 PC 다루기": [
+  "Control your PC from your phone",
+  "スマホでPCを操作"
+ ],
+ "트랙패드·폰 키보드 입력": [
+  "Trackpad and phone keyboard input",
+  "トラックパッド・スマホキーボード入力"
+ ],
+ "폰으로 PC 화면 보기·조작 (영상, 1초 최대 60장)": [
+  "View and control your PC screen (video, up to 60 fps)",
+  "スマホでPC画面を見て操作(映像、最大毎秒60コマ)"
+ ],
+ "화질 모드·PC 소리 듣기·PC 화면 가리기": [
+  "Quality modes, PC sound, hide PC screen",
+  "画質モード・PCの音を聞く・PC画面を隠す"
+ ],
+ "밖에서도 연결 (LTE·다른 와이파이)": [
+  "Connect from anywhere (LTE, other Wi-Fi)",
+  "外出先からも接続(LTE・別のWi-Fi)"
+ ],
+ "꾸미기·계정": [
+  "Look and account",
+  "見た目・アカウント"
+ ],
+ "테마": [
+  "Themes",
+  "テーマ"
+ ],
+ "기본 테마": [
+  "Default theme",
+  "基本テーマ"
+ ],
+ "테마 따로 구매": [
+  "Buy themes separately",
+  "テーマを個別購入"
+ ],
+ "클라우드 백업·계정별 프리셋": [
+  "Cloud backup, presets per account",
+  "クラウドバックアップ・アカウントごとのプリセット"
+ ],
+ "광고": [
+  "Ads",
+  "広告"
+ ],
+ "표시": [
+  "Shown",
+  "表示"
+ ],
+ "없음": [
+  "None",
+  "なし"
+ ],
+ "유료 기능을 쓰는 PC": [
+  "PCs using paid features",
+  "有料機能を使うPC"
+ ],
+ "등록 2대 · 동시 1대": [
+  "2 registered · 1 at a time",
+  "登録2台・同時に1台"
+ ],
+ "히트덱 | 매일 반복하는 입력, 버튼 하나로 끝내세요": [
+  "HitDeck | Repetitive typing, done with one button",
+  "HitDeck | 毎日くり返す入力を、ボタンひとつで"
+ ],
+ "히트덱 사용자들이 공유한 덱이에요. 영상 편집, 사무, 음악까지 마음에 드는 덱을 클릭 한 번에 내 히트덱으로 담아요. 카드에 보이는 화면이 그대로 내 히트덱이 돼요.": [
+  "Decks shared by HitDeck users for video editing, office work, music and more. Add any deck you like to your HitDeck in one click. What you see on the card is exactly what you get.",
+  "HitDeckユーザーが共有したデッキです。動画編集、事務、音楽まで、気に入ったデッキをワンクリックで自分のHitDeckに追加できます。カードに見える画面がそのまま自分のHitDeckになります。"
+ ],
+ "덱 갤러리 | 히트덱": [
+  "Deck gallery | HitDeck",
+  "デッキギャラリー | HitDeck"
+ ],
+ "아이콘 102종 | 히트덱": [
+  "102 icons | HitDeck",
+  "アイコン102種 | HitDeck"
+ ],
+ "✕": [
+  "✕",
+  "✕"
+ ],
+ "아이콘 3,996종 | 히트덱": [
+  "3,996 icons | HitDeck",
+  "アイコン3,996種 | HitDeck"
+ ],
+ "히트덱 버튼에 바로 붙이는 무료 아이콘 3,996종. 색을 고르고 클릭하면 PNG로 받아요. 앱에서는 [아이콘 고르기]로 바로.": [
+  "3,996 free icons to put straight on your HitDeck buttons. Pick a color and click to download a PNG. In the app, use [Pick an icon].",
+  "HitDeckのボタンにそのまま使える無料アイコン3,996種。色を選んでクリックするとPNGでダウンロード。アプリでは［アイコンを選ぶ］からすぐに。"
+ ],
+ "버튼에 붙일 아이콘 3,996개, 전부 무료.": [
+  "3,996 icons for your buttons, all free.",
+  "ボタンに使えるアイコン3,996個、すべて無料。"
+ ],
+ "히트덱 팀이 그린 아이콘 102개에 Phosphor 아이콘 3,894개를 더했어요. 위에서 색을 고르고 아이콘을 누르면 그 색의 버튼 이미지(PNG)가 바로 받아져요. 앱 안 [아이콘 고르기]에도 똑같이 들어 있어요.": [
+  "102 icons drawn by the HitDeck team plus 3,894 Phosphor icons. Pick a color above, then click an icon to download a button image (PNG) in that color. The same icons are in [Pick an icon] in the app.",
+  "HitDeckチームが描いた102個に、Phosphorアイコン3,894個を加えました。上で色を選んでアイコンを押すと、その色のボタン画像（PNG）がすぐにダウンロードされます。アプリの［アイコンを選ぶ］にも同じものが入っています。"
+ ],
+ "히트덱 아이콘 묶음 받기<small>PNG 204장 · 약 0.9MB</small>": [
+  "Download HitDeck icons<small>204 PNGs · about 0.9MB</small>",
+  "HitDeckアイコンをまとめてダウンロード<small>PNG 204枚 · 約0.9MB</small>"
+ ],
+ "히트덱 아이콘 102개는 시나브로 랩스가 만들었고, 개인·상업 용도 모두 무료예요. 아이콘 자체를 되팔거나 묶음으로 재배포하는 것만 하지 말아 주세요. 나머지 3,894개는 <a href=\"https://phosphoricons.com\" rel=\"noopener\" target=\"_blank\">Phosphor Icons</a>(MIT 라이선스)예요. <a href=\"icons/LICENSE-phosphor.txt\">라이선스 전문</a>": [
+  "The 102 HitDeck icons were made by Sinabro Labs and are free for personal and commercial use. Just please don't resell them or redistribute them as a pack. The other 3,894 are <a href=\"https://phosphoricons.com\" rel=\"noopener\" target=\"_blank\">Phosphor Icons</a> (MIT license). <a href=\"icons/LICENSE-phosphor.txt\">Full license</a>",
+  "HitDeckアイコン102個はSinabro Labsが制作したもので、個人・商用を問わず無料です。アイコンそのものの転売や、セットでの再配布だけはご遠慮ください。残りの3,894個は<a href=\"https://phosphoricons.com\" rel=\"noopener\" target=\"_blank\">Phosphor Icons</a>（MITライセンス）です。<a href=\"icons/LICENSE-phosphor.txt\">ライセンス全文</a>"
+ ],
+ "더 보기": [
+  "Show more",
+  "もっと見る"
+ ],
+ "모양": [
+  "Style",
+  "スタイル"
+ ],
+ "분류": [
+  "Category",
+  "分類"
+ ],
+ "전체 모양": [
+  "All styles",
+  "すべてのスタイル"
+ ],
+ "기본 선": [
+  "Regular",
+  "標準"
+ ],
+ "굵은 선": [
+  "Bold",
+  "太線"
+ ],
+ "채움": [
+  "Fill",
+  "塗り"
+ ],
+ "두 겹": [
+  "Duotone",
+  "2トーン"
+ ],
+ "가는 선": [
+  "Thin",
+  "細線"
+ ],
+ "기본 동작": [
+  "Basics",
+  "基本操作"
+ ],
+ "업무·데이터": [
+  "Work & data",
+  "仕事・データ"
+ ],
+ "창·화면": [
+  "Windows & screen",
+  "ウィンドウ・画面"
+ ],
+ "소통·웹": [
+  "Chat & web",
+  "コミュニケーション・Web"
+ ],
+ "편집·디자인": [
+  "Edit & design",
+  "編集・デザイン"
+ ],
+ "그 외": [
+  "Other",
+  "その他"
+ ],
+ "<button class=\"chip${cat===c?' on':''}\" data-c=\"${esc(c)}\" type=\"button\">${c?esc(c):'전체 분류'}<small>${n.toLocaleString()}</small></button>": [
+  "<button class=\"chip${cat===c?' on':''}\" data-c=\"${esc(c)}\" type=\"button\">${c?esc(c):'All categories'}<small>${n.toLocaleString()}</small></button>",
+  "<button class=\"chip${cat===c?' on':''}\" data-c=\"${esc(c)}\" type=\"button\">${c?esc(c):'すべての分類'}<small>${n.toLocaleString()}</small></button>"
+ ],
+ "<button class=\"ic\" data-n=\"${i.name}\" style=\"--bg:${bgOf(i)};--fg:${fgOf(i)}\" title=\"${esc(i.ko)} 받기\" type=\"button\"><span class=\"t\">${g}</span><b>${esc(i.ko)}</b></button>": [
+  "<button class=\"ic\" data-n=\"${i.name}\" style=\"--bg:${bgOf(i)};--fg:${fgOf(i)}\" title=\"Download ${esc(i.ko)}\" type=\"button\"><span class=\"t\">${g}</span><b>${esc(i.ko)}</b></button>",
+  "<button class=\"ic\" data-n=\"${i.name}\" style=\"--bg:${bgOf(i)};--fg:${fgOf(i)}\" title=\"${esc(i.ko)}をダウンロード\" type=\"button\"><span class=\"t\">${g}</span><b>${esc(i.ko)}</b></button>"
+ ],
+ "${list.length.toLocaleString()}개": [
+  "${list.length.toLocaleString()} icons",
+  "${list.length.toLocaleString()}個"
+ ],
+ "더 보기 (${left.toLocaleString()}개 남음)": [
+  "Show more (${left.toLocaleString()} left)",
+  "もっと見る（残り${left.toLocaleString()}個）"
+ ],
+ "'${$('q').value.trim()}'에 맞는 아이콘이 없어요. 다른 말로 찾아볼까요?": [
+  "No icons match '${$('q').value.trim()}'. Try another word?",
+  "「${$('q').value.trim()}」に合うアイコンがありません。別の言葉で探してみましょうか？"
+ ],
+ "'${ic.ko}' 받았어요. 버튼 편집에서 [이미지 선택]으로 넣으면 돼요": [
+  "Downloaded '${ic.ko}'. Add it with [Choose image] in the button editor",
+  "「${ic.ko}」をダウンロードしました。ボタン編集の［画像を選択］で設定できます"
+ ],
+ "받지 못했어요. 잠시 뒤 다시 눌러 주세요": [
+  "Download failed. Please try again in a moment",
+  "ダウンロードできませんでした。少し待ってからもう一度押してください"
+ ],
+ "실시간 정보": [
+  "Live info",
+  "リアルタイム情報"
+ ],
+ "<b>직업별</b><button class=\"jchip on\" data-j=\"\">모두</button>": [
+  "<b>By job</b><button class=\"jchip on\" data-j=\"\">All</button>",
+  "<b>職業別</b><button class=\"jchip on\" data-j=\"\">すべて</button>"
  ]
 }

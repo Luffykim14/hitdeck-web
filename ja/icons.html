@@ -4,8 +4,8 @@
 <head><base href="../"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>アイコン102種 — HitDeck</title>
-<meta content="HitDeckのボタンにそのまま使える無料アイコン102種。色を選んでクリックするとPNGでダウンロード。アプリでは［アイコンを選ぶ］からすぐに。" name="description"/>
+<title>アイコン3,996種 | HitDeck</title>
+<meta content="HitDeckのボタンにそのまま使える無料アイコン3,996種。色を選んでクリックするとPNGでダウンロード。アプリでは［アイコンを選ぶ］からすぐに。" name="description"/>
 <link href="favicon.ico?v=2" rel="icon"/>
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
 <style>
@@ -58,6 +58,19 @@ h1{font-size:clamp(42px,6.6vw,84px);line-height:1;font-weight:900;letter-spacing
 .ic svg{width:48%;height:48%}
 .ic b{font-size:12.5px;font-weight:700;color:#55555f}
 .ic:hover b{color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips+.chips{margin-top:10px}
+.chip{font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;border:1.5px solid #e3d6c6;background:#fff;color:#55555f}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.chip small{font-weight:600;opacity:.6;margin-left:4px}
+.cnt{margin-top:22px;font-size:14px;color:var(--sub);font-weight:600}
+.ic .g{width:48%;height:48%;background:var(--fg);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ic b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.more{text-align:center;margin-top:28px}
+.more button{font-size:15px;font-weight:800;padding:14px 30px;border-radius:999px;border:0;background:var(--indigo);color:#fff}
+.more button:hover{background:var(--indigo-d)}
+.lic a{color:#fff;text-decoration:underline}
 .empty{padding:40px 0;color:var(--sub)}
 
 .how{background:var(--ink2);color:#fff;margin-top:70px;padding:64px 0}
@@ -84,10 +97,10 @@ footer{padding:28px 0;font-size:12.5px;color:var(--sub);display:flex;justify-con
 </div></header>
 <div class="wrap hero">
 <div>
-<h1>ボタンに使えるアイコン102個、すべて無料。</h1>
-<p>HitDeckチームが描いたアイコンです。上で色を選んでアイコンを押すと、その色のボタン画像（PNG）がすぐにダウンロードされます。HitDeck v0.10.0からは、アプリの［アイコンを選ぶ］でもっとかんたんに使えます。</p>
+<h1>ボタンに使えるアイコン3,996個、すべて無料。</h1>
+<p>HitDeckチームが描いた102個に、Phosphorアイコン3,894個を加えました。上で色を選んでアイコンを押すと、その色のボタン画像（PNG）がすぐにダウンロードされます。アプリの［アイコンを選ぶ］にも同じものが入っています。</p>
 </div>
-<a class="zip" download="" href="icons/hitdeck-icons.zip">まとめてダウンロード<small>PNG 204枚 · 約0.9MB</small></a>
+<a class="zip" download="" href="icons/hitdeck-icons.zip">HitDeckアイコンをまとめてダウンロード<small>PNG 204枚 · 約0.9MB</small></a>
 </div>
 <div class="tools"><div class="wrap">
 <label class="search"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input aria-label="アイコンを検索" id="q" placeholder="コピー、キャプチャ、会議、音楽…"/></label>
@@ -102,7 +115,7 @@ footer{padding:28px 0;font-size:12.5px;color:var(--sub);display:flex;justify-con
 <label class="custom" title="自分で選ぶ"><input id="cc" type="color" value="#7B4FBF"/></label>
 </div>
 </div></div>
-<div class="wrap" id="sections"></div>
+<div class="wrap"><div aria-label="スタイル" class="chips" id="styles"></div><div aria-label="分類" class="chips" id="cats"></div><p class="cnt" id="cnt"></p><div class="wall" id="wall"></div><div class="more"><button id="more" type="button">もっと見る</button></div></div>
 <div class="wrap empty" id="status">アイコンを読み込み中…</div>
 <section class="how"><div class="wrap">
 <h2>HitDeckで使う2つの方法</h2>
@@ -110,7 +123,7 @@ footer{padding:28px 0;font-size:12.5px;color:var(--sub);display:flex;justify-con
 <div class="way"><h3>アプリで選ぶ</h3><p>ボタンを編集するときに<b>［アイコンを選ぶ］</b>を押します。ボタンの色を変えるとアイコンの色も自動で合わせられ、スマホパッドにも同じように表示されます。（v0.10.0以降）</p></div>
 <div class="way"><h3>PNGでダウンロード</h3><p>ここでダウンロードしたPNGを、ボタン編集の<b>［画像を選択］</b>で設定します。ほかのアプリやプレゼン資料に使ってもかまいません。</p></div>
 </div>
-<p class="lic">アイコンはSinabro Labsが制作したもので、個人・商用を問わず無料です。アイコンそのものの転売や、セットでの再配布だけはご遠慮ください。</p>
+<p class="lic">HitDeckアイコン102個はSinabro Labsが制作したもので、個人・商用を問わず無料です。アイコンそのものの転売や、セットでの再配布だけはご遠慮ください。残りの3,894個は<a href="https://phosphoricons.com" rel="noopener" target="_blank">Phosphor Icons</a>（MITライセンス）です。<a href="icons/LICENSE-phosphor.txt">ライセンス全文</a></p>
 </div></section>
 <div class="wrap"><footer><span>© Sinabro Labs · HitDeck</span><span><a href="ja/#how">使い方</a> <a href="ja/#faq">FAQ</a> <a href="ja/privacy.html">プライバシーポリシー（韓国語）</a> <a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></span></footer></div>
 <div class="toast" id="toast"></div>
@@ -118,37 +131,73 @@ footer{padding:28px 0;font-size:12.5px;color:var(--sub);display:flex;justify-con
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let icons=[], symbols={}, color='';
+let icons=[], symbols={}, color='', style='', cat='', shown=0;
+const PAGE=240;
+const STY=[['','すべてのスタイル'],['hitdeck','HitDeck'],['line','標準'],['bold','太線'],['fill','塗り'],['duo','2トーン'],['thin','細線']];
+const CATC={basic:['#4F5BFF','#FFFFFF'],media:['#FF633D','#FFFFFF'],screen:['#2B2B33','#FFFFFF'],web:['#2ED3A3','#1B1D26'],edit:['#FFC531','#1B1D26'],work:['#FFF6EE','#1B1D26'],fun:['#FF633D','#FFFFFF']};
+const CATN={basic:'基本操作',work:'仕事・データ',screen:'ウィンドウ・画面',media:'メディア',web:'コミュニケーション・Web',edit:'編集・デザイン',fun:'その他'};
 function dark(hex){const h=hex.replace('#','');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function bgOf(i){return color||i.color}
 function fgOf(i){return color?(dark(color)?'#FFFFFF':'#1B1D26'):i.glyph}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2200)}
-
-function render(){
+function filtered(){
   const q=$('q').value.trim().toLowerCase();
-  const list=icons.filter(i=>!q||[i.ko,i.en,i.kw,i.name].join(' ').toLowerCase().includes(q));
-  const cats=[...new Set(list.map(i=>i.catKo))];
-  $('sections').innerHTML=cats.map(c=>{const items=list.filter(i=>i.catKo===c);
-    return `<section class="sec"><h2>${esc(c)}<span>${items.length}個</span></h2><div class="wall">${items.map(i=>`<button class="ic" data-n="${i.name}" style="--bg:${bgOf(i)};--fg:${fgOf(i)}" title="${esc(i.ko)}をダウンロード"><span class="t"><svg><use href="icons/sprite.svg#i-${i.name}"/></svg></span><b>${esc(i.ko)}</b></button>`).join('')}</div></section>`}).join('');
-  $('status').textContent=list.length?'':`「${q}」に合うアイコンがありません。別の言葉で探してみませんか？`;
-  document.querySelectorAll('.ic').forEach(b=>b.onclick=()=>download(b.dataset.n));
+  return icons.filter(i=>(!style||i.style===style)&&(!cat||i.catKo===cat)&&(!q||i.hay.includes(q)));
+}
+function chips(){
+  const q=$('q').value.trim().toLowerCase();
+  const base=icons.filter(i=>!q||i.hay.includes(q));
+  $('styles').innerHTML=STY.map(([k,l])=>{const n=base.filter(i=>(!k||i.style===k)&&(!cat||i.catKo===cat)).length;return `<button class="chip${style===k?' on':''}" data-s="${k}" type="button">${l}<small>${n.toLocaleString()}</small></button>`}).join('');
+  const cats=Object.values(CATN);
+  $('cats').innerHTML=['',...cats].map(c=>{const n=base.filter(i=>(!style||i.style===style)&&(!c||i.catKo===c)).length;return `<button class="chip${cat===c?' on':''}" data-c="${esc(c)}" type="button">${c?esc(c):'すべての分類'}<small>${n.toLocaleString()}</small></button>`}).join('');
+  document.querySelectorAll('#styles .chip').forEach(b=>b.onclick=()=>{style=b.dataset.s;render()});
+  document.querySelectorAll('#cats .chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;render()});
+}
+function tile(i){
+  const g=i.style==='hitdeck'?`<svg><use href="icons/sprite.svg#i-${i.name}"/></svg>`:`<span class="g" style="--m:url('icons/svg/${i.name}.svg')"></span>`;
+  return `<button class="ic" data-n="${i.name}" style="--bg:${bgOf(i)};--fg:${fgOf(i)}" title="${esc(i.ko)}をダウンロード" type="button"><span class="t">${g}</span><b>${esc(i.ko)}</b></button>`;
+}
+function render(keep){
+  const list=filtered();
+  if(!keep) shown=Math.min(PAGE,list.length);
+  chips();
+  $('wall').innerHTML=list.slice(0,shown).map(tile).join('');
+  $('cnt').textContent=list.length?`${list.length.toLocaleString()}個`:'';
+  const left=list.length-shown;
+  $('more').parentNode.style.display=left>0?'':'none';
+  $('more').textContent=`もっと見る（残り${left.toLocaleString()}個）`;
+  $('status').textContent=list.length?'':`「${$('q').value.trim()}」に合うアイコンがありません。別の言葉で探してみましょうか？`;
+  document.querySelectorAll('#wall .ic').forEach(b=>b.onclick=()=>download(b.dataset.n));
+}
+async function glyphSvg(ic,fg){
+  if(ic.style==='hitdeck') return `<g transform="translate(60 60) scale(5.6667)" fill="none" stroke="${fg}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${symbols[ic.name]}</g>`;
+  const t=await fetch(`icons/svg/${ic.name}.svg`).then(r=>r.text());
+  const inner=t.replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'').replace(/currentColor/g,fg);
+  return `<g transform="translate(60 60) scale(.53125)" fill="${fg}">${inner}</g>`;
 }
 async function download(name){
-  const ic=icons.find(i=>i.name===name); const inner=symbols[name]; if(!ic||!inner) return;
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="48" fill="${bgOf(ic)}"/><g transform="translate(60 60) scale(5.6667)" fill="none" stroke="${fgOf(ic)}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
-  const img=new Image(); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-  await img.decode();
-  const c=document.createElement('canvas'); c.width=c.height=256; c.getContext('2d').drawImage(img,0,0);
-  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`HitDeckアイコン ${ic.ko}.png`;a.click();toast(`「${ic.ko}」をダウンロードしました。ボタン編集 →［画像を選択］`)},'image/png');
+  const ic=icons.find(i=>i.name===name); if(!ic) return;
+  try{
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="48" fill="${bgOf(ic)}"/>${await glyphSvg(ic,fgOf(ic))}</svg>`;
+    const img=new Image(); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    await img.decode();
+    const c=document.createElement('canvas'); c.width=c.height=256; c.getContext('2d').drawImage(img,0,0);
+    c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`HitDeckアイコン ${ic.ko}.png`;a.click();toast(`「${ic.ko}」をダウンロードしました。ボタン編集の［画像を選択］で設定できます`)},'image/png');
+  }catch(e){toast('ダウンロードできませんでした。少し待ってからもう一度押してください')}
 }
-document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{color=s.dataset.c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===s));render()});
-$('cc').addEventListener('input',e=>{color=e.target.value;document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));render()});
-$('q').addEventListener('input',render);
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{color=s.dataset.c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===s));render(true)});
+$('cc').addEventListener('input',e=>{color=e.target.value;document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));render(true)});
+let qt; $('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>render(),120)});
+$('more').onclick=()=>{shown+=PAGE;render(true)};
 (async()=>{
   try{
-    const [j,s]=await Promise.all([fetch('icons/icons.json').then(r=>r.json()),fetch('icons/sprite.svg').then(r=>r.text())]);
-    icons=j.map(i=>({...i,ko:(HD_NAMES[i.ko]||i.en),catKo:(HD_NAMES[i.catKo]||i.catKo)})); const doc=new DOMParser().parseFromString(s,'image/svg+xml');
+    const [a,b,s]=await Promise.all([fetch('icons/icons.json').then(r=>r.json()),fetch('icons/all.json').then(r=>r.json()),fetch('icons/sprite.svg').then(r=>r.text())]);
+    const doc=new DOMParser().parseFromString(s,'image/svg+xml');
     doc.querySelectorAll('symbol').forEach(sym=>{symbols[sym.id.replace(/^i-/,'')]=sym.querySelector('g').innerHTML});
+    const j=[...a.map(i=>({...i,style:'hitdeck'})),...b.map(x=>({name:x.n,ko:x.k,en:x.e,cat:x.c,kw:x.w,style:x.s,color:(CATC[x.c]||CATC.fun)[0],glyph:(CATC[x.c]||CATC.fun)[1]}))];
+    icons=j.map(i=>({...i,ko:(HD_NAMES[i.ko]||i.en),catKo:(HD_NAMES[i.catKo]||i.catKo)}));
+    icons.forEach(i=>i.catKo=CATN[i.cat]||CATN.fun);
+    icons.forEach(i=>i.hay=[i.ko,i.en,i.kw,i.name].join(' ').toLowerCase());
     render();
   }catch(e){$('status').textContent='アイコンを読み込めませんでした。再読み込みしてください。'}
 })();

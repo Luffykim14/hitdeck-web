@@ -1,6 +1,6 @@
 {
-  "version": "0.27.0",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.27.0/HitDeck.exe",
-  "sha256": "f5e42ac7dfac2c579ca0e6ebc5d7911a53a713c899ad5977c2034fdc69a5ba61",
-  "notes": "밖에서도 폰과 PC가 직접 연결돼 더 빨라졌어요(안 되면 중계로). PC 화면 볼 때 PC 소리 듣기, PC 화면 가리기, 끌어서 옮기기·선택, 단축키 줄이 생겼고, 모니터·화질 고르기는 ⚙ 화면 설정으로 옮겼어요."
+  "version": "0.28.0",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.28.0/HitDeck.exe",
+  "sha256": "2b16ddfe4a71ebac3eed5d887ae56592c1d4afc43d57485a14365caf0b3cb1fa",
+  "notes": "폰에서 왼쪽·오른쪽 버튼을 누른 채 움직이면 끌기가 돼요. 모니터 고르기가 화면 위로 돌아왔고, 아래 단축키 줄은 설정에서 켤 수 있어요. 폰 메뉴에서 테마·트랙패드 속도·진동 등을 바꿀 수 있고, 아이콘이 3,996개로 늘었어요."
 }

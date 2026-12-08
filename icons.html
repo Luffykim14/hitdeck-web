@@ -4,8 +4,8 @@
 <head>
 <script>(function(){try{if(localStorage.getItem('hd_lang'))return;if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var l=(navigator.language||'').slice(0,2).toLowerCase();if(!l||l==='ko')return;location.replace((l==='ja'?'ja/':'en/')+location.pathname.split('/').pop().replace('index.html','')+location.hash);}catch(e){}})();</script><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>아이콘 102종 — 히트덱</title>
-<meta content="히트덱 버튼에 바로 붙이는 무료 아이콘 102종. 색을 고르고 클릭하면 PNG로 받아요. 앱에서는 [아이콘 고르기]로 바로." name="description"/>
+<title>아이콘 3,996종 | 히트덱</title>
+<meta content="히트덱 버튼에 바로 붙이는 무료 아이콘 3,996종. 색을 고르고 클릭하면 PNG로 받아요. 앱에서는 [아이콘 고르기]로 바로." name="description"/>
 <link href="favicon.ico?v=2" rel="icon"/>
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
 <style>
@@ -58,6 +58,19 @@ h1{font-size:clamp(42px,6.6vw,84px);line-height:1;font-weight:900;letter-spacing
 .ic svg{width:48%;height:48%}
 .ic b{font-size:12.5px;font-weight:700;color:#55555f}
 .ic:hover b{color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips+.chips{margin-top:10px}
+.chip{font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;border:1.5px solid #e3d6c6;background:#fff;color:#55555f}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.chip small{font-weight:600;opacity:.6;margin-left:4px}
+.cnt{margin-top:22px;font-size:14px;color:var(--sub);font-weight:600}
+.ic .g{width:48%;height:48%;background:var(--fg);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ic b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.more{text-align:center;margin-top:28px}
+.more button{font-size:15px;font-weight:800;padding:14px 30px;border-radius:999px;border:0;background:var(--indigo);color:#fff}
+.more button:hover{background:var(--indigo-d)}
+.lic a{color:#fff;text-decoration:underline}
 .empty{padding:40px 0;color:var(--sub)}
 
 .how{background:var(--ink2);color:#fff;margin-top:70px;padding:64px 0}
@@ -84,10 +97,10 @@ footer{padding:28px 0;font-size:12.5px;color:var(--sub);display:flex;justify-con
 </div></header>
 <div class="wrap hero">
 <div>
-<h1>버튼에 붙일 아이콘 102개, 전부 무료.</h1>
-<p>히트덱 팀이 직접 그린 아이콘이에요. 위에서 색을 고르고 아이콘을 누르면 그 색의 버튼 이미지(PNG)가 바로 받아져요. 히트덱 v0.10.0부터는 앱 안 [아이콘 고르기]에서 더 쉽게 쓸 수 있어요.</p>
+<h1>버튼에 붙일 아이콘 3,996개, 전부 무료.</h1>
+<p>히트덱 팀이 그린 아이콘 102개에 Phosphor 아이콘 3,894개를 더했어요. 위에서 색을 고르고 아이콘을 누르면 그 색의 버튼 이미지(PNG)가 바로 받아져요. 앱 안 [아이콘 고르기]에도 똑같이 들어 있어요.</p>
 </div>
-<a class="zip" download="" href="icons/hitdeck-icons.zip">전체 묶음 받기<small>PNG 204장 · 약 0.9MB</small></a>
+<a class="zip" download="" href="icons/hitdeck-icons.zip">히트덱 아이콘 묶음 받기<small>PNG 204장 · 약 0.9MB</small></a>
 </div>
 <div class="tools"><div class="wrap">
 <label class="search"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input aria-label="아이콘 검색" id="q" placeholder="복사, 캡처, 회의, 음악…"/></label>
@@ -102,7 +115,7 @@ footer{padding:28px 0;font-size:12.5px;color:var(--sub);display:flex;justify-con
 <label class="custom" title="직접 고르기"><input id="cc" type="color" value="#7B4FBF"/></label>
 </div>
 </div></div>
-<div class="wrap" id="sections"></div>
+<div class="wrap"><div aria-label="모양" class="chips" id="styles"></div><div aria-label="분류" class="chips" id="cats"></div><p class="cnt" id="cnt"></p><div class="wall" id="wall"></div><div class="more"><button id="more" type="button">더 보기</button></div></div>
 <div class="wrap empty" id="status">아이콘을 불러오는 중이에요…</div>
 <section class="how"><div class="wrap">
 <h2>히트덱에서 쓰는 두 가지 방법</h2>
@@ -110,44 +123,80 @@ footer{padding:28px 0;font-size:12.5px;color:var(--sub);display:flex;justify-con
 <div class="way"><h3>앱에서 바로 고르기</h3><p>버튼을 편집할 때 <b>[아이콘 고르기]</b>를 눌러요. 버튼 색을 바꾸면 아이콘 색도 자동으로 맞춰져요. 폰 패드에도 똑같이 보여요. (v0.10.0부터)</p></div>
 <div class="way"><h3>PNG로 받아서 넣기</h3><p>여기서 받은 PNG를 버튼 편집의 <b>[이미지 선택]</b>으로 넣어요. 다른 프로그램이나 발표 자료에 써도 돼요.</p></div>
 </div>
-<p class="lic">아이콘은 시나브로 랩스가 만들었고, 개인·상업 용도 모두 무료예요. 아이콘 자체를 되팔거나 묶음으로 재배포하는 것만 하지 말아 주세요.</p>
+<p class="lic">히트덱 아이콘 102개는 시나브로 랩스가 만들었고, 개인·상업 용도 모두 무료예요. 아이콘 자체를 되팔거나 묶음으로 재배포하는 것만 하지 말아 주세요. 나머지 3,894개는 <a href="https://phosphoricons.com" rel="noopener" target="_blank">Phosphor Icons</a>(MIT 라이선스)예요. <a href="icons/LICENSE-phosphor.txt">라이선스 전문</a></p>
 </div></section>
 <div class="wrap"><footer><span>© Sinabro Labs · 히트덱</span><span><a href="./#how">사용 방법</a>   <a href="./#faq">FAQ</a>   <a href="./privacy.html">개인정보처리방침</a>   <a href="https://sinabroad.com/" rel="noopener" target="_blank">시나브로 랩스</a></span></footer></div>
 <div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let icons=[], symbols={}, color='';
+let icons=[], symbols={}, color='', style='', cat='', shown=0;
+const PAGE=240;
+const STY=[['','전체 모양'],['hitdeck','히트덱'],['line','기본 선'],['bold','굵은 선'],['fill','채움'],['duo','두 겹'],['thin','가는 선']];
+const CATC={basic:['#4F5BFF','#FFFFFF'],media:['#FF633D','#FFFFFF'],screen:['#2B2B33','#FFFFFF'],web:['#2ED3A3','#1B1D26'],edit:['#FFC531','#1B1D26'],work:['#FFF6EE','#1B1D26'],fun:['#FF633D','#FFFFFF']};
+const CATN={basic:'기본 동작',work:'업무·데이터',screen:'창·화면',media:'미디어',web:'소통·웹',edit:'편집·디자인',fun:'그 외'};
 function dark(hex){const h=hex.replace('#','');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function bgOf(i){return color||i.color}
 function fgOf(i){return color?(dark(color)?'#FFFFFF':'#1B1D26'):i.glyph}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2200)}
-
-function render(){
+function filtered(){
   const q=$('q').value.trim().toLowerCase();
-  const list=icons.filter(i=>!q||[i.ko,i.en,i.kw,i.name].join(' ').toLowerCase().includes(q));
-  const cats=[...new Set(list.map(i=>i.catKo))];
-  $('sections').innerHTML=cats.map(c=>{const items=list.filter(i=>i.catKo===c);
-    return `<section class="sec"><h2>${esc(c)}<span>${items.length}개</span></h2><div class="wall">${items.map(i=>`<button class="ic" data-n="${i.name}" style="--bg:${bgOf(i)};--fg:${fgOf(i)}" title="${esc(i.ko)} 받기"><span class="t"><svg><use href="icons/sprite.svg#i-${i.name}"/></svg></span><b>${esc(i.ko)}</b></button>`).join('')}</div></section>`}).join('');
-  $('status').textContent=list.length?'':`'${q}'에 맞는 아이콘이 없어요. 다른 말로 찾아볼까요?`;
-  document.querySelectorAll('.ic').forEach(b=>b.onclick=()=>download(b.dataset.n));
+  return icons.filter(i=>(!style||i.style===style)&&(!cat||i.catKo===cat)&&(!q||i.hay.includes(q)));
+}
+function chips(){
+  const q=$('q').value.trim().toLowerCase();
+  const base=icons.filter(i=>!q||i.hay.includes(q));
+  $('styles').innerHTML=STY.map(([k,l])=>{const n=base.filter(i=>(!k||i.style===k)&&(!cat||i.catKo===cat)).length;return `<button class="chip${style===k?' on':''}" data-s="${k}" type="button">${l}<small>${n.toLocaleString()}</small></button>`}).join('');
+  const cats=Object.values(CATN);
+  $('cats').innerHTML=['',...cats].map(c=>{const n=base.filter(i=>(!style||i.style===style)&&(!c||i.catKo===c)).length;return `<button class="chip${cat===c?' on':''}" data-c="${esc(c)}" type="button">${c?esc(c):'전체 분류'}<small>${n.toLocaleString()}</small></button>`}).join('');
+  document.querySelectorAll('#styles .chip').forEach(b=>b.onclick=()=>{style=b.dataset.s;render()});
+  document.querySelectorAll('#cats .chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;render()});
+}
+function tile(i){
+  const g=i.style==='hitdeck'?`<svg><use href="icons/sprite.svg#i-${i.name}"/></svg>`:`<span class="g" style="--m:url('icons/svg/${i.name}.svg')"></span>`;
+  return `<button class="ic" data-n="${i.name}" style="--bg:${bgOf(i)};--fg:${fgOf(i)}" title="${esc(i.ko)} 받기" type="button"><span class="t">${g}</span><b>${esc(i.ko)}</b></button>`;
+}
+function render(keep){
+  const list=filtered();
+  if(!keep) shown=Math.min(PAGE,list.length);
+  chips();
+  $('wall').innerHTML=list.slice(0,shown).map(tile).join('');
+  $('cnt').textContent=list.length?`${list.length.toLocaleString()}개`:'';
+  const left=list.length-shown;
+  $('more').parentNode.style.display=left>0?'':'none';
+  $('more').textContent=`더 보기 (${left.toLocaleString()}개 남음)`;
+  $('status').textContent=list.length?'':`'${$('q').value.trim()}'에 맞는 아이콘이 없어요. 다른 말로 찾아볼까요?`;
+  document.querySelectorAll('#wall .ic').forEach(b=>b.onclick=()=>download(b.dataset.n));
+}
+async function glyphSvg(ic,fg){
+  if(ic.style==='hitdeck') return `<g transform="translate(60 60) scale(5.6667)" fill="none" stroke="${fg}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${symbols[ic.name]}</g>`;
+  const t=await fetch(`icons/svg/${ic.name}.svg`).then(r=>r.text());
+  const inner=t.replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'').replace(/currentColor/g,fg);
+  return `<g transform="translate(60 60) scale(.53125)" fill="${fg}">${inner}</g>`;
 }
 async function download(name){
-  const ic=icons.find(i=>i.name===name); const inner=symbols[name]; if(!ic||!inner) return;
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="48" fill="${bgOf(ic)}"/><g transform="translate(60 60) scale(5.6667)" fill="none" stroke="${fgOf(ic)}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
-  const img=new Image(); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-  await img.decode();
-  const c=document.createElement('canvas'); c.width=c.height=256; c.getContext('2d').drawImage(img,0,0);
-  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`히트덱 아이콘 ${ic.ko}.png`;a.click();toast(`'${ic.ko}' 받았어요. 버튼 편집 → [이미지 선택]`)},'image/png');
+  const ic=icons.find(i=>i.name===name); if(!ic) return;
+  try{
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="48" fill="${bgOf(ic)}"/>${await glyphSvg(ic,fgOf(ic))}</svg>`;
+    const img=new Image(); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    await img.decode();
+    const c=document.createElement('canvas'); c.width=c.height=256; c.getContext('2d').drawImage(img,0,0);
+    c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`히트덱 아이콘 ${ic.ko}.png`;a.click();toast(`'${ic.ko}' 받았어요. 버튼 편집에서 [이미지 선택]으로 넣으면 돼요`)},'image/png');
+  }catch(e){toast('받지 못했어요. 잠시 뒤 다시 눌러 주세요')}
 }
-document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{color=s.dataset.c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===s));render()});
-$('cc').addEventListener('input',e=>{color=e.target.value;document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));render()});
-$('q').addEventListener('input',render);
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{color=s.dataset.c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===s));render(true)});
+$('cc').addEventListener('input',e=>{color=e.target.value;document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));render(true)});
+let qt; $('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>render(),120)});
+$('more').onclick=()=>{shown+=PAGE;render(true)};
 (async()=>{
   try{
-    const [j,s]=await Promise.all([fetch('icons/icons.json').then(r=>r.json()),fetch('icons/sprite.svg').then(r=>r.text())]);
-    icons=j; const doc=new DOMParser().parseFromString(s,'image/svg+xml');
+    const [a,b,s]=await Promise.all([fetch('icons/icons.json').then(r=>r.json()),fetch('icons/all.json').then(r=>r.json()),fetch('icons/sprite.svg').then(r=>r.text())]);
+    const doc=new DOMParser().parseFromString(s,'image/svg+xml');
     doc.querySelectorAll('symbol').forEach(sym=>{symbols[sym.id.replace(/^i-/,'')]=sym.querySelector('g').innerHTML});
+    const j=[...a.map(i=>({...i,style:'hitdeck'})),...b.map(x=>({name:x.n,ko:x.k,en:x.e,cat:x.c,kw:x.w,style:x.s,color:(CATC[x.c]||CATC.fun)[0],glyph:(CATC[x.c]||CATC.fun)[1]}))];
+    icons=j;
+    icons.forEach(i=>i.catKo=CATN[i.cat]||CATN.fun);
+    icons.forEach(i=>i.hay=[i.ko,i.en,i.kw,i.name].join(' ').toLowerCase());
     render();
   }catch(e){$('status').textContent='아이콘을 못 불러왔어요. 새로고침해 주세요.'}
 })();
