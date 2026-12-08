@@ -882,5 +882,13 @@
  "바닥글": [
   "Footer",
   "フッター"
+ ],
+ "프로 요금제 기능이에요. 다른 와이파이나 LTE에서도 버튼·트랙패드·키보드·PC 화면 보기를 모두 쓸 수 있어요. PC의 [폰 연동] 창에서 ‘밖에서도 연결하기’를 켜 두고 같은 계정으로 로그인하면 돼요.": [
+  "A Pro plan feature. Buttons, trackpad, keyboard and PC screen view all work from another Wi-Fi or LTE. Turn on ‘Connect from anywhere’ in the PC’s [Phone link] window and sign in with the same account.",
+  "プロプランの機能です。別のWi-FiやLTEからでも、ボタン・トラックパッド・キーボード・PC画面表示がすべて使えます。PCの［スマホ連携］画面で「外からも接続」をオンにし、同じアカウントでログインしてください。"
+ ],
+ "프로 요금제의 인터넷 중계를 쓰면 다른 와이파이나 LTE에서도 버튼·트랙패드·키보드·PC 화면 보기를 모두 쓸 수 있어요. PC의 [폰 연동] 창에서 ‘밖에서도 연결하기’를 켜 두세요. 같은 와이파이에서는 직접 연결돼 더 빨라요.": [
+  "With the Pro plan’s internet relay, buttons, trackpad, keyboard and PC screen view all work from another Wi-Fi or LTE. Turn on ‘Connect from anywhere’ in the PC’s [Phone link] window. On the same Wi-Fi it connects directly, which is faster.",
+  "プロプランのインターネット中継を使うと、別のWi-FiやLTEからでもボタン・トラックパッド・キーボード・PC画面表示がすべて使えます。PCの［スマホ連携］画面で「外からも接続」をオンにしてください。同じWi-Fiでは直接つながるので、より速くなります。"
  ]
 }
