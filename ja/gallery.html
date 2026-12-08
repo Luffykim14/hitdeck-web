@@ -4,7 +4,7 @@
 <head><base href="../"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>デッキギャラリー — HitDeck</title>
+<title>デッキギャラリー | HitDeck</title>
 <meta content="HitDeckユーザーが共有したボタンのデッキ。動画編集・事務・音楽のデッキをそのまま自分のHitDeckへ。" name="description"/>
 <link href="favicon.ico?v=2" rel="icon"/>
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
@@ -103,6 +103,12 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.03em;line-h
 .tile small{font-weight:600;font-size:1.75cqw;margin-top:1cqw;opacity:.8}
 .tile img{width:100%;height:100%;object-fit:cover;border-radius:2.6cqw}
 .tile.ic svg,.rt.ic svg{width:44%;height:44%}
+.tile.ic .g,.rt.ic .g{width:44%;height:44%;flex:none;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.jobs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:thin;width:100%}
+.jobs b{flex:none;font-size:13px;color:var(--sub);font-weight:700;align-self:center;margin-right:2px}
+.jchip{flex:none;font:inherit;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:#55555f;cursor:pointer;white-space:nowrap}
+.jchip:hover{border-color:var(--ink)}
+.jchip.on{background:var(--ink2,#17171C);border-color:var(--ink2,#17171C);color:#fff}
 .tile.ic em,.rt.ic em{font-style:normal;font-weight:700;font-size:1.9cqw;margin-top:1cqw;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .rt.ic em{font-size:10.5px;margin-top:5px}
 .tile.more{background:transparent;border:2px dashed #3a3a46;color:var(--winsub);font-size:2.4cqw}
@@ -180,9 +186,9 @@ dialog::backdrop{background:rgba(23,23,28,.55);backdrop-filter:blur(6px)}
 .dlg h3{font-size:28px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:6px 0 10px}
 .dlg p.desc{color:#55555f;font-size:15px;margin-bottom:18px}
 .blist{list-style:none;margin:6px 0 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.blist li{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;font-size:14px;padding:8px 10px;border-radius:12px;background:var(--cream)}
+.blist li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;padding:8px 10px;border-radius:12px;background:var(--cream)}
 .blist i{width:14px;height:14px;border-radius:5px;background:var(--c)}
-.blist span{color:var(--sub);font-size:12.5px;font-weight:600;text-align:right;max-width:46%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.blist span{color:var(--sub);font-size:12.5px;font-weight:600;text-align:right;max-width:190px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .dlg .acts{margin-top:auto}
 .dlg .hint{font-size:13px;color:var(--sub);margin-top:12px}
 .dlg .hint b{color:var(--ink)}
@@ -206,7 +212,7 @@ dialog::backdrop{background:rgba(23,23,28,.55);backdrop-filter:blur(6px)}
 <section class="hero">
 <div class="wrap">
 <h1>ボタンのデッキは<br/>作らずに<br/>取り込もう。</h1>
-<p>HitDeckユーザーが共有したデッキです。動画編集、事務作業、音楽 — 気に入ったデッキをクリックひとつで自分のHitDeckへ。カードに見える画面が、そのままあなたのHitDeckになります。</p>
+<p>HitDeckユーザーが共有したデッキです。動画編集、事務、音楽まで、気に入ったデッキをワンクリックで自分のHitDeckに追加できます。カードに見える画面がそのまま自分のHitDeckになります。</p>
 <div class="hero-cta"><a class="btn-big" href="ja/gallery.html#decks">デッキを見る</a><a class="btn-ghost" href="ja/gallery.html#share">自分のデッキを投稿</a></div>
 </div>
 <div aria-hidden="true" class="river" id="river"><div class="river-empty"></div></div>
@@ -214,6 +220,7 @@ dialog::backdrop{background:rgba(23,23,28,.55);backdrop-filter:blur(6px)}
 <div class="tools"><div class="wrap">
 <label class="search"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input aria-label="デッキを検索" id="q" placeholder="Premiere、Photoshop、事務…"/></label>
 <div class="chips" id="chips"></div>
+<div class="jobs" id="jobs"></div>
 </div></div>
 <section class="block" id="featSec"><div class="wrap">
 <div class="h2row"><h2>よく使われるデッキ<span class="tag-feat">おすすめ</span></h2><span>HitDeckチームが選んだデッキです</span></div>
@@ -244,11 +251,11 @@ dialog::backdrop{background:rgba(23,23,28,.55);backdrop-filter:blur(6px)}
 const SB='https://oahaxkyxdwudkqyojzty.supabase.co', KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
 const H={apikey:KEY,Authorization:'Bearer '+KEY};
 const BRAND=['#4F5BFF','#FFC531','#2ED3A3','#FF633D'];
-const TYPES={SendKeys:['ショートカット','#4F5BFF'],RunApp:['アプリ','#FFC531'],OpenUrl:['Webサイト','#2ED3A3'],MediaKey:['メディア','#FF633D'],TypeText:['テキスト','#7B4FBF'],OpenFile:['ファイル/フォルダー','#2E8B8B'],CloseWindow:['ウィンドウを閉じる','#C2426E'],GoProfile:['プリセット切り替え','#8A8A95'],Multi:['マルチアクション','#2B2B33']};
+const TYPES={SendKeys:['ショートカット','#4F5BFF'],RunApp:['アプリ','#FFC531'],OpenUrl:['Webサイト','#2ED3A3'],MediaKey:['メディア','#FF633D'],TypeText:['テキスト','#7B4FBF'],OpenFile:['ファイル/フォルダー','#2E8B8B'],CloseWindow:['ウィンドウを閉じる','#C2426E'],GoProfile:['プリセット切り替え','#8A8A95'],Multi:['マルチアクション','#2B2B33'],Timer:['タイマー','#E0891B'],Info:['リアルタイム情報','#5C6BC0']};
 const MEDIA={playpause:'再生/停止',next:'次の曲',prev:'前の曲',stop:'停止',mute:'ミュート',volup:'音量 +',voldown:'音量 −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let decks=[], filterType='', APPV='v0.27.0';
+let decks=[], filterType='', filterJob='', APPV='v0.27.0';
 
 function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'メディア'; return (TYPES[b.Type]||[''])[0]; }
@@ -258,7 +265,7 @@ function what(b){ // 미리보기 목록용 — 이 ボタン이 하는 일
 }
 function tileCss(b){const bg=b.ColorHex||'#FFF6EE';return `background:${esc(bg)};color:${dark(bg)?'#fff':'#1B1D26'}`}
 function tile(b,cls='tile'){ if(b.ImageBase64) return `<div class="${cls}" style="padding:0;background:#26262E"><img src="data:image/png;base64,${b.ImageBase64}" alt=""></div>`;
-  if(b.Icon) return `<div class="${cls} ic" style="${tileCss(b)}"><svg><use href="icons/sprite.svg#i-${esc(b.Icon)}"/></svg><em>${esc(b.Title)}</em></div>`;
+  if(b.Icon) return `<div class="${cls} ic" style="${tileCss(b)}">${/^ph-/.test(b.Icon)?`<span class="g" style="--m:url('icons/svg/${esc(b.Icon)}.svg')"></span>`:`<svg><use href="icons/sprite.svg#i-${esc(b.Icon)}"/></svg>`}<em>${esc(b.Title)}</em></div>`;
   return `<div class="${cls}" style="${tileCss(b)}">${esc(b.Title)}<small>${esc(sub(b))}</small></div>`}
 
 function win(d,max){
@@ -280,9 +287,9 @@ function lead(d){return `<div class="lead" data-id="${d.id}"><div>${win(d,12)}</
 
 function render(){
   const q=$('q').value.trim().toLowerCase();
-  const f=decks.filter(d=>(!q||[d.title,d.description,d.author].join(' ').toLowerCase().includes(q))&&(!filterType||(d.data?.Buttons||[]).some(b=>b.Type===filterType)));
-  const feat=f.filter(d=>d.featured), rest=(q||filterType)?f:f.filter(d=>!d.featured);
-  $('featSec').style.display=(feat.length&&!q&&!filterType)?'':'none';
+  const f=decks.filter(d=>(!q||[d.title,d.description,d.author].join(' ').toLowerCase().includes(q))&&(!filterType||(d.data?.Buttons||[]).some(b=>b.Type===filterType))&&(!filterJob||d.data?.Job===filterJob));
+  const feat=f.filter(d=>d.featured), rest=(q||filterType||filterJob)?f:f.filter(d=>!d.featured);
+  $('featSec').style.display=(feat.length&&!q&&!filterType&&!filterJob)?'':'none';
   $('lead').innerHTML=feat[0]?lead(feat[0]):''; $('feat').innerHTML=feat.slice(1).map(card).join('');
   $('all').innerHTML=rest.map(card).join('');
   $('cnt').textContent=rest.length?`${rest.length}件`:'';
@@ -302,6 +309,11 @@ function river(){
 function chips(){const present=new Set(decks.flatMap(d=>(d.data?.Buttons||[]).map(b=>b.Type)));
   $('chips').innerHTML=`<button class="chip on" data-t="">すべて</button>`+Object.entries(TYPES).filter(([k])=>present.has(k)).map(([k,[n,c]])=>`<button class="chip" data-t="${k}"><i style="--c:${c}"></i>${n}</button>`).join('');
   document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filterType=c.dataset.t;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));render()});
+}
+function jobs(){const js=[...new Set(decks.map(d=>d.data?.Job).filter(Boolean))];
+  $('jobs').style.display=js.length?'':'none'; if(!js.length) return;
+  $('jobs').innerHTML='<b>職業別</b><button class="jchip on" data-j="">すべて</button>'+js.map(j=>`<button class="jchip" data-j="${esc(j)}">${esc(j)}</button>`).join('');
+  document.querySelectorAll('.jchip').forEach(c=>c.onclick=()=>{filterJob=c.dataset.j;document.querySelectorAll('.jchip').forEach(x=>x.classList.toggle('on',x===c));render();if(filterJob)$('decks').scrollIntoView({behavior:'smooth',block:'start'})});
 }
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2400)}
 async function download(id){
@@ -341,7 +353,7 @@ async function promo(){
   try{
     const r=await fetch(SB+'/rest/v1/shared_decks?select=id,title,description,author,button_count,downloads,featured,created_at,data&lang=eq.'+(document.documentElement.lang||'ko')+'&order=featured.desc,downloads.desc,created_at.desc&limit=300',{headers:H});
     decks=await r.json(); if(!Array.isArray(decks)) throw 0;
-    river(); chips(); render();
+    river(); chips(); jobs(); render();
   }catch(e){$('status').innerHTML='デッキの一覧を読み込めませんでした。インターネット接続を確認して<a href="javascript:location.reload()" style="color:var(--indigo);font-weight:700">再読み込み</a>してください。';}
   promo();
 })();

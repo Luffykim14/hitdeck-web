@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#17171C">
-<title>히트덱 패드 — 인터넷으로 연결</title>
+<title>히트덱 패드 | 인터넷으로 연결</title>
 <link rel="icon" href="favicon.ico">
 <style>
   html, body { height:100%; margin:0; background:#17171C; color:#F2F2F5; font-family:-apple-system, 'Pretendard', 'Malgun Gothic', system-ui, sans-serif; }
@@ -56,19 +56,19 @@ const TR = {
         nopc: ['PC를 찾지 못했어요', 'PC가 켜지면 자동으로 연결돼요. 아래를 확인해 주세요.'],
         tips: ['PC에서 히트덱이 켜져 있어요', 'PC 히트덱이 v0.24.0 이상이에요 (설정 → 업데이트 확인)', '[📱 폰 연동] 창에서 "밖에서도 연결하기"가 켜져 있어요 (프로)', 'PC와 폰이 같은 계정으로 로그인돼 있어요'],
         who: '이 폰의 로그인: ', denied: ['연결할 수 없어요', '로그인이 만료됐어요. 다시 로그인해 주세요.'],
-        lost: 'PC 연결이 끊겼어요 — 다시 연결하는 중…', retry: '다시 시도', goLogin: '로그인하기', wifi: '같은 와이파이로 연결' },
+        lost: 'PC 연결이 끊겼어요. 다시 연결하는 중…', retry: '다시 시도', goLogin: '로그인하기', wifi: '같은 와이파이로 연결' },
   en: { conn: ['Connecting to your PC…', 'Looking for your PC through the internet relay.'],
         login: ['Sign in needed', 'Sign in with the same account as your PC to connect.'],
         nopc: ['Couldn’t find your PC', 'It connects automatically when your PC comes online. Please check:'],
         tips: ['HitDeck is running on your PC', 'HitDeck on your PC is v0.24.0 or later (Settings → Check for updates)', '"Connect from anywhere" is on in the [📱 Phone link] window (Pro)', 'Your PC and phone use the same account'],
         who: 'Signed in on this phone: ', denied: ['Can’t connect', 'Your sign-in expired. Please sign in again.'],
-        lost: 'Lost the PC — reconnecting…', retry: 'Try again', goLogin: 'Sign in', wifi: 'Connect on the same Wi-Fi' },
+        lost: 'Lost the PC. Reconnecting…', retry: 'Try again', goLogin: 'Sign in', wifi: 'Connect on the same Wi-Fi' },
   ja: { conn: ['PCに接続中…', 'インターネット中継でPCを探しています。'],
         login: ['ログインが必要です', 'PCと同じアカウントでログインすると接続できます。'],
         nopc: ['PCが見つかりません', 'PCがオンラインになると自動で接続します。次を確認してください。'],
         tips: ['PCでHitDeckが起動している', 'PCのHitDeckがv0.24.0以上（設定 → アップデート確認）', '［📱 スマホ連携］画面の「外からも接続」がオン（プロ）', 'PCとスマホが同じアカウントでログインしている'],
         who: 'このスマホのログイン: ', denied: ['接続できません', 'ログインの有効期限が切れました。もう一度ログインしてください。'],
-        lost: 'PCとの接続が切れました — 再接続中…', retry: '再試行', goLogin: 'ログイン', wifi: '同じWi-Fiで接続' },
+        lost: 'PCとの接続が切れました。再接続中…', retry: '再試行', goLogin: 'ログイン', wifi: '同じWi-Fiで接続' },
 };
 const S = TR[LANG] || TR.ko;
 document.documentElement.lang = TR[LANG] ? LANG : 'ko';
