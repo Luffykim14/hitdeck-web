@@ -1,6 +1,6 @@
 # 히트덱 공식 홈페이지
 
-https://luffykim14.github.io/hitdeck-web/
+https://hitdeck.sinabroad.com/
 
 - `index.html` — 랜딩 페이지
 - `download/HitDeck.exe` — 최신 배포 버전 (v0.6.4)

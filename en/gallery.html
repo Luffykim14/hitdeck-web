@@ -196,12 +196,12 @@ dialog::backdrop{background:rgba(23,23,28,.55);backdrop-filter:blur(6px)}
 @media(prefers-reduced-motion:reduce){.row{animation:none}.river{transform:none;margin:0}.win,.btn,.btn-big,.btn-ghost{transition:none}}
 </style>
 <style>.lang-sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-left:14px;white-space:nowrap}.lang-sw a{color:var(--sub,#8A8694);text-decoration:none}.lang-sw a.on{color:var(--ink,#2B2B33)}.lang-sw i{font-style:normal;color:var(--line,#ddd)}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:11.5px}}</style><link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="https://luffykim14.github.io/hitdeck-web/gallery.html" hreflang="ko" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/en/gallery.html" hreflang="en" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/ja/gallery.html" hreflang="ja" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/gallery.html" hreflang="x-default" rel="alternate"/></head>
+<link href="https://hitdeck.sinabroad.com/gallery.html" hreflang="ko" rel="alternate"/><link href="https://hitdeck.sinabroad.com/en/gallery.html" hreflang="en" rel="alternate"/><link href="https://hitdeck.sinabroad.com/ja/gallery.html" hreflang="ja" rel="alternate"/><link href="https://hitdeck.sinabroad.com/gallery.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="en/"><span class="logo-mark"><i></i><i></i><i></i><i></i></span><img alt="HitDeck" class="logo-word" src="logo-light.png"/> <small>by Sinabro Labs</small></a>
 <nav class="nav-menu"><a href="en/#actions">Features</a><a href="en/#phonepad">Phone pad</a><a class="on" href="en/gallery.html">Deck gallery</a><a href="en/icons.html">Icons</a><a href="en/#pricing">Pricing</a></nav><span class="lang-sw"><a href="gallery.html" hreflang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어</a><i>·</i><a class="on" href="en/gallery.html" hreflang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English</a><i>·</i><a href="ja/gallery.html" hreflang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語</a></span>
-<a class="btn-nav" download="" href="./download/HitDeck.exe">Free download</a>
+<a class="btn-nav" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">Free download</a>
 </div></header>
 <section class="hero">
 <div class="wrap">
@@ -235,9 +235,9 @@ dialog::backdrop{background:rgba(23,23,28,.55);backdrop-filter:blur(6px)}
 <div class="step"><b>3</b><h4>Add a name and description</h4><p>One line about what the deck is for is enough. It shows up here right after you share it.</p></div>
 </div>
 <p class="note"><b>Check before you share.</b> If your text buttons contain personal info like passwords, account numbers, or addresses, remove it first. Shared decks are visible to everyone.</p>
-<div class="getapp"><p>Don't have HitDeck yet? Get it first. Windows 10/11, free.</p><a download="" href="./download/HitDeck.exe">Download HitDeck</a></div>
+<div class="getapp"><p>Don't have HitDeck yet? Get it first. Windows 10/11, free.</p><a download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">Download HitDeck</a></div>
 </div></section>
-<div class="wrap"><footer><span>© Sinabro Labs · HitDeck</span><span><a href="en/#how">How to use</a> <a href="en/#faq">FAQ</a> <a href="./privacy.html">Privacy policy (Korean)</a> <a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></span></footer></div>
+<div class="wrap"><footer><span>© Sinabro Labs · HitDeck</span><span><a href="en/#how">How to use</a> <a href="en/#faq">FAQ</a> <a href="en/privacy.html">Privacy policy (Korean)</a> <a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></span></footer></div>
 <dialog id="dlg"><button aria-label="Close" class="close" id="dlgClose">×</button><div class="dlg" id="dlgBody"></div></dialog>
 <div class="toast" id="toast"></div>
 <script>
@@ -248,7 +248,7 @@ const TYPES={SendKeys:['Shortcut','#4F5BFF'],RunApp:['App','#FFC531'],OpenUrl:['
 const MEDIA={playpause:'Play/Stop',next:'Next track',prev:'Previous track',stop:'Stop',mute:'Mute',volup:'Volume +',voldown:'Volume −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let decks=[], filterType='', APPV='v0.15.0';
+let decks=[], filterType='', APPV='v0.15.1';
 
 function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'Media'; return (TYPES[b.Type]||[''])[0]; }

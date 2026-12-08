@@ -196,12 +196,12 @@ dialog::backdrop{background:rgba(23,23,28,.55);backdrop-filter:blur(6px)}
 @media(prefers-reduced-motion:reduce){.row{animation:none}.river{transform:none;margin:0}.win,.btn,.btn-big,.btn-ghost{transition:none}}
 </style>
 <style>.lang-sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-left:14px;white-space:nowrap}.lang-sw a{color:var(--sub,#8A8694);text-decoration:none}.lang-sw a.on{color:var(--ink,#2B2B33)}.lang-sw i{font-style:normal;color:var(--line,#ddd)}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:11.5px}}</style><link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="https://luffykim14.github.io/hitdeck-web/gallery.html" hreflang="ko" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/en/gallery.html" hreflang="en" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/ja/gallery.html" hreflang="ja" rel="alternate"/><link href="https://luffykim14.github.io/hitdeck-web/gallery.html" hreflang="x-default" rel="alternate"/></head>
+<link href="https://hitdeck.sinabroad.com/gallery.html" hreflang="ko" rel="alternate"/><link href="https://hitdeck.sinabroad.com/en/gallery.html" hreflang="en" rel="alternate"/><link href="https://hitdeck.sinabroad.com/ja/gallery.html" hreflang="ja" rel="alternate"/><link href="https://hitdeck.sinabroad.com/gallery.html" hreflang="x-default" rel="alternate"/></head>
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="./"><span class="logo-mark"><i></i><i></i><i></i><i></i></span><img alt="히트덱 HITDECK" class="logo-word" src="logo-light.png"/> <small>by Sinabro Labs</small></a>
 <nav class="nav-menu"><a href="./#actions">기능</a><a href="./#phonepad">폰 패드</a><a class="on" href="gallery.html">덱 갤러리</a><a href="icons.html">아이콘</a><a href="./#pricing">요금</a></nav><span class="lang-sw"><a class="on" href="./gallery.html" hreflang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어</a><i>·</i><a href="en/gallery.html" hreflang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English</a><i>·</i><a href="ja/gallery.html" hreflang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語</a></span>
-<a class="btn-nav" download="" href="./download/HitDeck.exe">무료 다운로드</a>
+<a class="btn-nav" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">무료 다운로드</a>
 </div></header>
 <section class="hero">
 <div class="wrap">
@@ -235,7 +235,7 @@ dialog::backdrop{background:rgba(23,23,28,.55);backdrop-filter:blur(6px)}
 <div class="step"><b>3</b><h4>이름과 설명을 써요</h4><p>어떤 작업에 쓰는 덱인지 한 줄이면 충분해요. 올리면 바로 여기에 보여요.</p></div>
 </div>
 <p class="note"><b>공유 전에 확인해요.</b> 텍스트 버튼에 비밀번호·계좌번호·주소 같은 개인정보가 들어 있으면 지우고 올려요. 올린 덱은 누구나 볼 수 있어요.</p>
-<div class="getapp"><p>아직 히트덱이 없다면, 먼저 받아요. 윈도우 10/11, 무료.</p><a download="" href="./download/HitDeck.exe">히트덱 다운로드</a></div>
+<div class="getapp"><p>아직 히트덱이 없다면, 먼저 받아요. 윈도우 10/11, 무료.</p><a download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">히트덱 다운로드</a></div>
 </div></section>
 <div class="wrap"><footer><span>© Sinabro Labs · 히트덱</span><span><a href="./#how">사용 방법</a>   <a href="./#faq">FAQ</a>   <a href="./privacy.html">개인정보처리방침</a>   <a href="https://sinabroad.com/" rel="noopener" target="_blank">시나브로 랩스</a></span></footer></div>
 <dialog id="dlg"><button aria-label="닫기" class="close" id="dlgClose">×</button><div class="dlg" id="dlgBody"></div></dialog>
@@ -248,7 +248,7 @@ const TYPES={SendKeys:['단축키','#4F5BFF'],RunApp:['프로그램','#FFC531'],
 const MEDIA={playpause:'재생/정지',next:'다음 곡',prev:'이전 곡',stop:'정지',mute:'음소거',volup:'볼륨 +',voldown:'볼륨 −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let decks=[], filterType='', APPV='v0.15.0';
+let decks=[], filterType='', APPV='v0.15.1';
 
 function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'미디어'; return (TYPES[b.Type]||[''])[0]; }
