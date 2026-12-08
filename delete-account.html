@@ -105,7 +105,7 @@ const T=D[lang]||D.ko;
 if(lang!=='ko') for(const k of ['nowH','tWho','tShared','delBtn','outBtn','tLogin','kakaoBtn','googleBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];
 if(!window.supabase){$('nowMsg').textContent=T.nosb||D.ko.nosb;return;}
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
-const SELF=location.origin+location.pathname+(location.search.includes('app=1')?'?app=1':'');
+const SELF=new URL('delete-account.html',location.href).href.split(/[?#]/)[0]+(location.search.includes('app=1')?'?app=1':'');
 async function render(){
   const {data:{session}}=await sb.auth.getSession();
   if(session){
