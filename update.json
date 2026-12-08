@@ -1,6 +1,6 @@
 {
-  "version": "0.23.2",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.23.2/HitDeck.exe",
-  "sha256": "fa4a49ac6eb199617c03e5ab5b9031f0bc5458dc6c024177f4cfae5177a3ccab",
-  "notes": "요금제 결제 주기가 월 구독으로 정해졌어요(판매는 아직 준비 중). 폰에 알려 주는 PC 주소를 더 정확히 골라요 — 가상 어댑터 주소 대신 공유기에 연결된 진짜 주소를 써요. PC가 유료 요금제면 폰 앱 광고도 함께 내려가요."
+  "version": "0.23.3",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.23.3/HitDeck.exe",
+  "sha256": "c40a9b460599c4562664fe510337d0c1e28dee856eb3c26f25d132b61146f53b",
+  "notes": "계정마다 프리셋이 따로 보여요 — 로그아웃하거나 다른 계정으로 로그인하면 그 계정의 프리셋으로 바뀌어요(이전 계정 것은 계정에 그대로). 폰에서 PC 화면을 볼 때 커서가 화살표로 바뀌어, 화살표 끝이 클릭되는 자리예요."
 }
