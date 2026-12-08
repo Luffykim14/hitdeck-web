@@ -1,6 +1,6 @@
 {
-  "version": "0.23.0",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.23.0/HitDeck.exe",
-  "sha256": "8feebe6c98f8eef1b4d4da4ca3a002af51d4f972381e1a6845ac381158297f98",
-  "notes": "밖에서도 연결하기(인터넷 중계 · 프로 · 폰 연동 창에서 직접 켜기) / 폰으로 PC 화면 볼 때 커서가 끊기지 않아요 / 요금제 3단계 / 모니터 고르기 / 폰↔PC 연결 암호화"
+  "version": "0.23.1",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.23.1/HitDeck.exe",
+  "sha256": "f702e58bd53ba523cea9fd6a31aec7505581fcc73dd8d8e1c9c20a92398968be",
+  "notes": "폰으로 PC 화면을 볼 때 모니터가 절전으로 꺼져 있으면 깨우고, 보는 동안은 꺼지지 않아요 / 밖에서도 연결하기(인터넷 중계 · 프로) / 화면 커서 끊김 해결 / 요금제 3단계"
 }
