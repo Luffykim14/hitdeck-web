@@ -1,6 +1,6 @@
 {
-  "version": "0.20.1",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.20.1/HitDeck.exe",
-  "sha256": "0c539d5b3bfe9d953156344789e268a058a70275f09aebfe2c1f7f6eba371369",
-  "notes": "폴더·큰 버튼·슬라이더·실시간 칸·GIF / 아이콘 1,450종 / 폰 트랙패드·화면 보기·홈 화면 위젯 / AI로 덱 만들기 / 자동 백업 / 눈 편한 테마 5종 / 새 디자인 + 안정화(폰 버튼 입력 씹힘, 아이콘·테마 색 다듬기)"
+  "version": "0.21.0",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.21.0/HitDeck.exe",
+  "sha256": "9cfc59c17e38b3c0b0890cb8856c5e2288c793fc7fd11b94ee73ea2a5c2dd380",
+  "notes": "폰↔PC 연결 암호화(히트덱 패드 앱 최신 버전) / 폰으로 PC 화면 조작 다듬기: 마우스 스틱·두 번 톡 더블클릭·두 손가락 확대·입력 칸 누르면 폰 키보드 / 버튼 추가 목록을 큰 갈래로 정리"
 }
