@@ -248,7 +248,7 @@ const TYPES={SendKeys:['Shortcut','#4F5BFF'],RunApp:['App','#FFC531'],OpenUrl:['
 const MEDIA={playpause:'Play/Stop',next:'Next track',prev:'Previous track',stop:'Stop',mute:'Mute',volup:'Volume +',voldown:'Volume −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let decks=[], filterType='', APPV='v0.21.0';
+let decks=[], filterType='', APPV='v0.21.1';
 
 function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'Media'; return (TYPES[b.Type]||[''])[0]; }
