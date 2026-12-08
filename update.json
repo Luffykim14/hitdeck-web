@@ -1,6 +1,6 @@
 {
-  "version": "0.16.0",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.16.0/HitDeck.exe",
-  "sha256": "f3b2767ac5788d78550f0d5aaf534a7c5a16798fe55ecd42fbcd365dc29f99c2",
-  "notes": "새 버튼: 토글·타이머·스톱워치·효과음·소리 출력 전환·PC 깨우기·명령어 / 바로 쓰는 덱 7종(회의·오피스·발표·유튜브·한국인 필수·PC 전원·타이머) / 문제 보내기 · 앱 안에서 계정 삭제"
+  "version": "0.20.0",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.20.0/HitDeck.exe",
+  "sha256": "cf06fc6b0cbb15ead6c5ed3db4881f6e9086b51adc47b9ef30c66fe94eac7043",
+  "notes": "큰 업데이트: 폴더·큰 버튼·슬라이더·실시간 칸·GIF / 아이콘 1,450종 / 폰 트랙패드·화면 보기·홈 화면 위젯 / AI로 덱 만들기 / 자동 백업 / 눈 편한 테마 5종 / 덱 갤러리·메뉴·알림창 새 디자인"
 }
