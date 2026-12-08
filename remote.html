@@ -127,10 +127,11 @@ function linkConnect() {
         return;
       }
       if (k === 'C') { const c = link.ctl; if (c && c.onmessage) try { c.onmessage({ data: m.slice(1) }); } catch (x) {} }
+      if (k === 'W') p2pSignal(m.slice(1));
     };
     w.onclose = (ev) => {
       if (link.ws !== w) return;
-      link.ws = null; link.open = false; link.pc = false;
+      link.ws = null; link.open = false; link.pc = false; p2pStop();
       link.pending.forEach(p => { clearTimeout(p.t); p.no(new Error('closed')); }); link.pending.clear();
       if (link.ctl) { const c = link.ctl; link.ctl = null; c.readyState = 3; if (c.onclose) try { c.onclose({}); } catch (x) {} }
       if (!done) { done = true; clearTimeout(fail); reject(new Error(ev.code === 1006 && !link.everOpen ? 'ws' : 'closed')); return; }
@@ -152,6 +153,76 @@ function linkSchedule() {
 setInterval(() => { try { if (link.ws && link.ws.readyState === 1) link.ws.send('ping'); } catch (e) {} }, 30000);
 
 function linkSend(s) { if (link.ws && link.ws.readyState === 1) { link.ws.send(s); return true; } return false; }
+/* v0.26.0: 트랙패드·화면은 직접 연결이 열려 있으면 그쪽으로 (중계 서버를 안 거친다) */
+function fastSend(s) {
+  if (p2p.dc && p2p.dc.readyState === 'open') { try { p2p.dc.send(s); return true; } catch (e) {} }
+  return linkSend(s);
+}
+
+/* ══════════ v0.26.0 직접 연결 (WebRTC 데이터 채널) ══════════
+   중계로 연결 정보만 주고받고, 연결되면 화면·트랙패드는 폰↔PC가 직접 주고받는다 (UDP — 더 빠르고 서버비가 안 든다).
+   직접 연결이 안 되는 망(회사 방화벽 등)이면 지금처럼 중계를 쓴다. PC가 예전 버전이면 답이 없어서 그냥 중계로. */
+const p2p = { pc: null, dc: null, tries: 0, timer: 0, parts: new Map() };
+function p2pStop() {
+  clearTimeout(p2p.timer); p2p.timer = 0;
+  const was = p2p.dc && p2p.dc.readyState === 'open';
+  try { if (p2p.dc) p2p.dc.close(); } catch (e) {}
+  try { if (p2p.pc) p2p.pc.close(); } catch (e) {}
+  p2p.pc = null; p2p.dc = null; p2p.parts.clear();
+  if (was) p2pMoved();
+}
+function p2pStart() {
+  if (!window.RTCPeerConnection || p2p.pc || !link.pc || p2p.tries >= 3) return;
+  p2p.tries++;
+  let pc;
+  try { pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }); } catch (e) { return; }
+  p2p.pc = pc;
+  const dc = pc.createDataChannel('hd', { ordered: true });
+  dc.binaryType = 'arraybuffer';
+  p2p.dc = dc;
+  dc.onopen = () => { if (p2p.dc !== dc) return; clearTimeout(p2p.timer); p2p.tries = 0; p2pMoved(); };
+  dc.onclose = () => { if (p2p.dc !== dc) return; p2pStop(); setTimeout(p2pStart, 3000); };
+  dc.onmessage = (e) => {
+    if (typeof e.data === 'string') { if (e.data.charAt(0) === 'C') { const c = link.ctl; if (c && c.onmessage) try { c.onmessage({ data: e.data.slice(1) }); } catch (x) {} } return; }
+    p2pFrame(e.data);
+  };
+  pc.onicecandidate = (e) => { if (e.candidate) linkSend('W' + JSON.stringify({ t: 'cand', c: e.candidate.toJSON() })); };
+  pc.onconnectionstatechange = () => { if (p2p.pc === pc && (pc.connectionState === 'failed' || pc.connectionState === 'closed')) p2pStop(); };
+  pc.createOffer().then(o => pc.setLocalDescription(o)).then(() => {
+    linkSend('W' + JSON.stringify({ t: 'offer', sdp: pc.localDescription.sdp }));
+  }).catch(() => p2pStop());
+  p2p.timer = setTimeout(() => { if (p2p.pc === pc && !(p2p.dc && p2p.dc.readyState === 'open')) p2pStop(); }, 9000);   // 9초 안에 안 열리면 중계로
+}
+function p2pSignal(j) {
+  let m; try { m = JSON.parse(j); } catch (e) { return; }
+  const pc = p2p.pc; if (!pc) return;
+  if (m.t === 'answer') pc.setRemoteDescription({ type: 'answer', sdp: m.sdp }).catch(() => p2pStop());
+  else if (m.t === 'cand' && m.c && m.c.candidate) pc.addIceCandidate(m.c).catch(() => {});
+}
+/* 직접 연결이 열리거나 닫히면: 보던 화면을 새 길로 다시 부탁하고, 커서 알림도 새 길로 */
+function p2pMoved() {
+  if (link.scrCb && link.scrOpts) { linkSend('S'); linkScreen.start(link.scrOpts, link.scrCb); }
+  if (link.lastCur) fastSend('C' + link.lastCur);
+}
+/* 직접 연결로 온 화면 한 장: [장 번호 4][조각 번호 1][조각 수 1][내용] — 큰 장은 나눠서 온다 */
+function p2pFrame(buf) {
+  if (buf.byteLength < 6) return;
+  const u = new Uint8Array(buf), seq = new DataView(buf).getUint32(0), i = u[4], n = u[5];
+  let whole;
+  if (n <= 1) whole = u.subarray(6);
+  else {
+    let e = p2p.parts.get(seq);
+    if (!e) { e = { got: 0, a: new Array(n) }; p2p.parts.set(seq, e); if (p2p.parts.size > 8) p2p.parts.delete(p2p.parts.keys().next().value); }
+    if (!e.a[i]) { e.a[i] = u.subarray(6); e.got++; }
+    if (e.got < n) return;
+    p2p.parts.delete(seq);
+    let len = 0; e.a.forEach(x => len += x.length);
+    whole = new Uint8Array(len); let o = 0; e.a.forEach(x => { whole.set(x, o); o += x.length; });
+  }
+  try { p2p.dc.send('A' + seq); } catch (x) {}
+  if (!link.scrCb) return;
+  try { link.scrCb(link.scrRaw ? whole : URL.createObjectURL(new Blob([whole], { type: 'image/jpeg' }))); } catch (x) {}
+}
 
 function linkFetch(path) {
   return new Promise((ok, no) => {
@@ -166,7 +237,7 @@ function linkFetch(path) {
 /* 트랙패드·키보드: 패드 화면은 같은 와이파이 때처럼 웹소켓을 쓰는 것처럼 쓴다 */
 function linkCtl() {
   const c = { readyState: 0, onopen: null, onmessage: null, onclose: null,
-    send(m) { if (c.readyState === 1) linkSend('C' + m); },
+    send(m) { if (c.readyState === 1) { if (m.startsWith('cur ')) link.lastCur = m; fastSend('C' + m); } },
     close() { if (c.readyState < 2) { c.readyState = 3; if (link.ctl === c) link.ctl = null; if (c.onclose) try { c.onclose({}); } catch (x) {} } } };
   link.ctl = c;
   setTimeout(() => {
@@ -179,10 +250,19 @@ function linkCtl() {
 
 /* PC 화면 보기: 한 장씩 받아 넘기고, 받았다고 PC에 알려 준다 (그래야 다음 장을 보낸다)
    v0.26.0: raw로 부탁하면 받은 내용('V' 영상 / 'J' 그림)을 그대로 넘긴다 — 패드가 영상(H.264)을 직접 푼다 */
+/* v0.26.0: 받았다는 알림은 60ms마다 마지막 번호만 (중계 서버는 들어오는 메시지 수로 요금이 매겨져서 묶어 보낸다) */
+let ackSeq = 0, ackAt = 0, ackTimer = 0;
+function ackRelay(seq) {
+  ackSeq = Math.max(ackSeq, seq);
+  const now = performance.now();
+  if (now - ackAt >= 60) { ackAt = now; linkSend('A' + ackSeq); return; }
+  if (!ackTimer) ackTimer = setTimeout(() => { ackTimer = 0; ackAt = performance.now(); linkSend('A' + ackSeq); }, 60 - (now - ackAt));
+}
 function onFrame(buf) {
   if (!link.scrCb || buf.byteLength < 5) return;
   const dv = new DataView(buf), seq = dv.getUint32(0);
-  linkSend('A' + seq);
+  if (seq < ackSeq) ackSeq = 0;   // PC가 새로 시작함
+  ackRelay(seq);
   if (link.scrRaw) { try { link.scrCb(new Uint8Array(buf, 4)); } catch (e) {} return; }
   const url = URL.createObjectURL(new Blob([new Uint8Array(buf, 4)], { type: 'image/jpeg' }));
   if (link.scrOld) URL.revokeObjectURL(link.scrOld);
@@ -194,10 +274,10 @@ const linkScreen = {
     link.scrCb = cb; link.scrOpts = o; link.scrRaw = !!o.raw;
     const m = { w: o.w | 0, f: o.f | 0, m: (o.m === undefined ? -1 : o.m | 0), q: (o.q | 0) || 55 };
     if (o.v) { m.v = 1; m.b = o.b | 0; }
-    linkSend('S' + JSON.stringify(m));
+    fastSend('S' + JSON.stringify(m));
   },
-  stop() { link.scrCb = null; link.scrOpts = null; link.scrRaw = false; linkSend('S'); },
-  key() { linkSend('K'); },   // v0.26.0 영상 디코더가 처음부터 다시 — 키프레임 부탁
+  stop() { link.scrCb = null; link.scrOpts = null; link.scrRaw = false; fastSend('S'); },
+  key() { fastSend('K'); },   // v0.26.0 영상 디코더가 처음부터 다시 — 키프레임 부탁
 };
 
 let padShown = false, lostTimer = 0;
@@ -206,8 +286,10 @@ function pcChanged() {
   if (link.pc) {
     bar(''); clearTimeout(lostTimer); lostTimer = 0;
     if (link.scrCb && link.scrOpts) linkScreen.start(link.scrOpts, link.scrCb);   // 다시 붙었으면 보던 화면을 이어서
+    p2pStart();   // v0.26.0 직접 연결 시도 (안 되면 중계 그대로)
     return;
   }
+  p2pStop();
   bar(S.lost);
   if (!lostTimer) lostTimer = setTimeout(() => { lostTimer = 0; if (!link.pc) { padShown = false; showNoPc(); } }, 20000);
 }
@@ -283,6 +365,7 @@ function showPad(html) {
   f.style.display = 'block';
   $('box').style.display = 'none';
   padShown = true;
+  setTimeout(p2pStart, 1500);   // v0.26.0 패드가 뜨고 나서 직접 연결 시도
 }
 
 let starting = false;
