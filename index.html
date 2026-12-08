@@ -308,6 +308,15 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:4px;border
 .plan ul{list-style:none;display:grid;gap:9px;font-size:15.5px;line-height:1.5}
 .plan li{padding-left:24px;position:relative}
 .plan li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;border-radius:3px}
+/* 아이콘이 있는 항목은 네모 점 대신 아이콘 (v0.25.0) */
+.plan li.ic{padding-left:30px}.plan li.ic::before{display:none}
+.plan li .fi{position:absolute;left:0;top:.12em;width:20px;height:20px;opacity:.85}
+.steps .st-ic{display:inline-flex;width:52px;height:52px;border-radius:16px;align-items:center;justify-content:center;margin-bottom:14px}
+.steps .st-ic img{width:28px;height:28px}
+.steps li:nth-child(1) .st-ic{background:var(--indigo)}.steps li:nth-child(2) .st-ic{background:var(--coral)}.steps li:nth-child(3) .st-ic{background:#12A67C}
+.m-card .mi{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:var(--ink)}
+.m-lab .mi{background:var(--indigo);margin-bottom:0}
+.m-card .mi img{width:26px;height:26px}
 .p-free{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
 .p-free .who{color:var(--sub)}.p-free li::before{background:#B9B2A6}
 .p-std{background:#fff;box-shadow:inset 0 0 0 2.5px var(--indigo)}
@@ -639,9 +648,9 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <h2>세 단계면 첫 버튼을 눌러요</h2>
 </div>
 <ol class="steps">
-<li><h3>PC에 히트덱을 받아 실행</h3><p>설치 과정 없이 파일 하나로 실행돼요. 새 버전은 프로그램이 알아서 받아요. Windows 10·11 (64비트).</p></li>
-<li><h3>폰에 히트덱 패드 준비</h3><p>안드로이드는 전용 앱을 설치해요. 아이폰은 Safari로 패드 주소를 연 뒤 공유 버튼에서 ‘홈 화면에 추가’를 누르면 앱처럼 열려요.</p></li>
-<li><h3>QR을 찍거나 로그인</h3><p>PC의 [폰 연동] 창에 뜬 QR을 폰으로 찍으면 끝. 카카오나 구글 계정으로 양쪽에 로그인해 두면 다음부터는 자동으로 찾아 연결해요.</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-download-simple-bold.png"/></span><h3>PC에 히트덱을 받아 실행</h3><p>설치 과정 없이 파일 하나로 실행돼요. 새 버전은 프로그램이 알아서 받아요. Windows 10·11 (64비트).</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></span><h3>폰에 히트덱 패드 준비</h3><p>안드로이드는 전용 앱을 설치해요. 아이폰은 Safari로 패드 주소를 연 뒤 공유 버튼에서 ‘홈 화면에 추가’를 누르면 앱처럼 열려요.</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-qr-code-bold.png"/></span><h3>QR을 찍거나 로그인</h3><p>PC의 [폰 연동] 창에 뜬 QR을 폰으로 찍으면 끝. 카카오나 구글 계정으로 양쪽에 로그인해 두면 다음부터는 자동으로 찾아 연결해요.</p></li>
 </ol>
 <div class="get">
 <a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">PC 프로그램 받기</div><div class="bs">Windows 10·11 · v0.24.1 · 약 82MB</div></a>
@@ -663,12 +672,12 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <div class="amt">0원</div>
 <p class="who">가볍게 써 보는 분께</p>
 <ul>
-<li>프리셋 1개, 버튼 20개</li>
-<li>텍스트·프로그램·단축키·미디어 같은 기본 동작</li>
-<li>토글, 타이머, 여러 동작 묶기</li>
-<li>바로 쓰는 버튼 모음과 덱 갤러리</li>
-<li>폰 버튼패드와 클라우드 백업</li>
-<li>광고가 표시될 수 있어요</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-stack-bold.png"/>프리셋 1개, 버튼 20개</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-lightning-bold.png"/>텍스트·프로그램·단축키·미디어 같은 기본 동작</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-clock-bold.png"/>토글, 타이머, 여러 동작 묶기</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-squares-four-bold.png"/>바로 쓰는 버튼 모음과 덱 갤러리</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-cloud-bold.png"/>폰 버튼패드와 클라우드 백업</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-megaphone-bold.png"/>광고가 표시될 수 있어요</li>
 </ul>
 </div>
 <div class="plan p-std">
@@ -676,13 +685,13 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <div class="amt">월 5,500원</div>
 <p class="who">매일 쓰는 분께</p>
 <ul>
-<li>프리셋과 버튼 무제한</li>
-<li>한 버튼에 동작 셋 (두 번·길게 누르기)</li>
-<li>슬라이더, 실시간 칸, 폴더, 큰 버튼</li>
-<li>움직이는 GIF 버튼</li>
-<li>홈 화면 위젯, 기기별 프리셋</li>
-<li>모든 테마</li>
-<li>광고 없음</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/layers.png"/>프리셋과 버튼 무제한</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-cursor-click-bold.png"/>한 버튼에 동작 셋 (두 번·길게 누르기)</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-folder-bold.png"/>슬라이더, 실시간 칸, 폴더, 큰 버튼</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-image-bold.png"/>움직이는 GIF 버튼</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-device-mobile-bold.png"/>홈 화면 위젯, 기기별 프리셋</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-palette-bold.png"/>모든 테마</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-prohibit-bold.png"/>광고 없음</li>
 </ul>
 </div>
 <div class="plan p-pro">
@@ -690,11 +699,11 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <div class="amt">월 16,500원</div>
 <p class="who">폰으로 PC까지 다루는 분께</p>
 <ul>
-<li>스탠다드의 모든 기능</li>
-<li>트랙패드와 폰 키보드 입력</li>
-<li>폰으로 PC 화면 보고 조작하기</li>
-<li>밖에서도 연결 (인터넷 중계)</li>
-<li>명령어 실행 버튼</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-crown-bold.png"/>스탠다드의 모든 기능</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-keyboard-bold.png"/>트랙패드와 폰 키보드 입력</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-monitor-bold.png"/>폰으로 PC 화면 보고 조작하기</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-globe-bold.png"/>밖에서도 연결 (인터넷 중계)</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-terminal-window-bold.png"/>명령어 실행 버튼</li>
 </ul>
 </div>
 </div>
@@ -705,9 +714,9 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <section class="sec" id="browser">
 <div class="wrap">
 <div class="more">
-<a class="m-card m-gal" href="gallery.html"><div><h3>덱 갤러리</h3><p>다른 사람이 만든 덱을 통째로 가져와요. 내 덱을 올려 나눌 수도 있어요.</p></div><div class="go">덱 구경하기</div></a>
-<a class="m-card m-ico" href="icons.html"><div><h3>아이콘 1,552개</h3><p>버튼에 바로 쓰는 아이콘이에요. 이름으로 찾아 골라요.</p></div><div class="go">아이콘 보기</div></a>
-<div class="m-card m-lab"><div><h3>히트랩 브라우저 세팅</h3><p>시나브로 랩스의 다른 도구예요. 아침마다 여는 창들을 매일 같은 자리에, 클릭 한 번으로 펼쳐요.</p></div><div class="soon">공개 준비 중</div></div>
+<a class="m-card m-gal" href="gallery.html"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-squares-four-bold.png"/></span><h3>덱 갤러리</h3><p>다른 사람이 만든 덱을 통째로 가져와요. 내 덱을 올려 나눌 수도 있어요.</p></div><div class="go">덱 구경하기</div></a>
+<a class="m-card m-ico" href="icons.html"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-sparkle-bold.png"/></span><h3>아이콘 1,552개</h3><p>버튼에 바로 쓰는 아이콘이에요. 이름으로 찾아 골라요.</p></div><div class="go">아이콘 보기</div></a>
+<div class="m-card m-lab"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-browsers-bold.png"/></span><h3>히트랩 브라우저 세팅</h3><p>시나브로 랩스의 다른 도구예요. 아침마다 여는 창들을 매일 같은 자리에, 클릭 한 번으로 펼쳐요.</p></div><div class="soon">공개 준비 중</div></div>
 </div>
 </div>
 </section>

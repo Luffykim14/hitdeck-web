@@ -308,6 +308,15 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:4px;border
 .plan ul{list-style:none;display:grid;gap:9px;font-size:15.5px;line-height:1.5}
 .plan li{padding-left:24px;position:relative}
 .plan li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;border-radius:3px}
+/* 아이콘이 있는 항목은 네모 점 대신 아이콘 (v0.25.0) */
+.plan li.ic{padding-left:30px}.plan li.ic::before{display:none}
+.plan li .fi{position:absolute;left:0;top:.12em;width:20px;height:20px;opacity:.85}
+.steps .st-ic{display:inline-flex;width:52px;height:52px;border-radius:16px;align-items:center;justify-content:center;margin-bottom:14px}
+.steps .st-ic img{width:28px;height:28px}
+.steps li:nth-child(1) .st-ic{background:var(--indigo)}.steps li:nth-child(2) .st-ic{background:var(--coral)}.steps li:nth-child(3) .st-ic{background:#12A67C}
+.m-card .mi{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:var(--ink)}
+.m-lab .mi{background:var(--indigo);margin-bottom:0}
+.m-card .mi img{width:26px;height:26px}
 .p-free{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
 .p-free .who{color:var(--sub)}.p-free li::before{background:#B9B2A6}
 .p-std{background:#fff;box-shadow:inset 0 0 0 2.5px var(--indigo)}
@@ -637,9 +646,9 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <h2>Three steps to your first button</h2>
 </div>
 <ol class="steps">
-<li><h3>Download HitDeck on your PC and run it</h3><p>It runs from a single file, with no installer. New versions download themselves. Windows 10/11 (64-bit).</p></li>
-<li><h3>Get HitDeck Pad ready on your phone</h3><p>On Android, install the app. On iPhone, open the pad address in Safari, tap Share, then “Add to Home Screen” and it opens like an app.</p></li>
-<li><h3>Scan the QR code or sign in</h3><p>Scan the QR code shown in the PC app’s [Phone link] window and you’re done. Sign in on both with Kakao or Google and from then on they find each other automatically.</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-download-simple-bold.png"/></span><h3>Download HitDeck on your PC and run it</h3><p>It runs from a single file, with no installer. New versions download themselves. Windows 10/11 (64-bit).</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></span><h3>Get HitDeck Pad ready on your phone</h3><p>On Android, install the app. On iPhone, open the pad address in Safari, tap Share, then “Add to Home Screen” and it opens like an app.</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-qr-code-bold.png"/></span><h3>Scan the QR code or sign in</h3><p>Scan the QR code shown in the PC app’s [Phone link] window and you’re done. Sign in on both with Kakao or Google and from then on they find each other automatically.</p></li>
 </ol>
 <div class="get">
 <a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Get the PC app</div><div class="bs">Windows 10/11 · v0.24.1 · about 82MB</div></a>
@@ -661,12 +670,12 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <div class="amt">$0</div>
 <p class="who">For trying it out</p>
 <ul>
-<li>1 preset, 20 buttons</li>
-<li>Basic actions such as text, programs, shortcuts and media</li>
-<li>Toggles, timers, chained actions</li>
-<li>Ready-made button library and deck gallery</li>
-<li>Phone button pad and cloud backup</li>
-<li>Ads may be shown</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-stack-bold.png"/>1 preset, 20 buttons</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-lightning-bold.png"/>Basic actions such as text, programs, shortcuts and media</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-clock-bold.png"/>Toggles, timers, chained actions</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-squares-four-bold.png"/>Ready-made button library and deck gallery</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-cloud-bold.png"/>Phone button pad and cloud backup</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-megaphone-bold.png"/>Ads may be shown</li>
 </ul>
 </div>
 <div class="plan p-std">
@@ -674,13 +683,13 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <div class="amt">₩5,500 / month</div>
 <p class="who">For everyday use</p>
 <ul>
-<li>Unlimited presets and buttons</li>
-<li>Three actions per button (double tap, long press)</li>
-<li>Sliders, live tiles, folders, big buttons</li>
-<li>Animated GIF buttons</li>
-<li>Home screen widget, per-device presets</li>
-<li>All themes</li>
-<li>No ads</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/layers.png"/>Unlimited presets and buttons</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-cursor-click-bold.png"/>Three actions per button (double tap, long press)</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-folder-bold.png"/>Sliders, live tiles, folders, big buttons</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-image-bold.png"/>Animated GIF buttons</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-device-mobile-bold.png"/>Home screen widget, per-device presets</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-palette-bold.png"/>All themes</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/ph-prohibit-bold.png"/>No ads</li>
 </ul>
 </div>
 <div class="plan p-pro">
@@ -688,11 +697,11 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <div class="amt">₩16,500 / month</div>
 <p class="who">For controlling your PC from your phone</p>
 <ul>
-<li>Everything in Standard</li>
-<li>Trackpad and phone keyboard input</li>
-<li>View and control your PC screen from your phone</li>
-<li>Connect from anywhere (internet relay)</li>
-<li>Run-command buttons</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-crown-bold.png"/>Everything in Standard</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-keyboard-bold.png"/>Trackpad and phone keyboard input</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-monitor-bold.png"/>View and control your PC screen from your phone</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-globe-bold.png"/>Connect from anywhere (internet relay)</li>
+<li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-terminal-window-bold.png"/>Run-command buttons</li>
 </ul>
 </div>
 </div>
@@ -703,9 +712,9 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <section class="sec" id="browser">
 <div class="wrap">
 <div class="more">
-<a class="m-card m-gal" href="en/gallery.html"><div><h3>Deck gallery</h3><p>Import whole decks other people have made. You can share your own, too.</p></div><div class="go">Browse decks</div></a>
-<a class="m-card m-ico" href="en/icons.html"><div><h3>1,552 icons</h3><p>Icons ready to use on your buttons. Search by name.</p></div><div class="go">See the icons</div></a>
-<div class="m-card m-lab"><div><h3>HitLab Browser Setup</h3><p>Another tool from Sinabro Labs. It lays out the windows you open every morning in the same places, in one click.</p></div><div class="soon">Coming soon</div></div>
+<a class="m-card m-gal" href="en/gallery.html"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-squares-four-bold.png"/></span><h3>Deck gallery</h3><p>Import whole decks other people have made. You can share your own, too.</p></div><div class="go">Browse decks</div></a>
+<a class="m-card m-ico" href="en/icons.html"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-sparkle-bold.png"/></span><h3>1,552 icons</h3><p>Icons ready to use on your buttons. Search by name.</p></div><div class="go">See the icons</div></a>
+<div class="m-card m-lab"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-browsers-bold.png"/></span><h3>HitLab Browser Setup</h3><p>Another tool from Sinabro Labs. It lays out the windows you open every morning in the same places, in one click.</p></div><div class="soon">Coming soon</div></div>
 </div>
 </div>
 </section>
