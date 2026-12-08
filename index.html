@@ -5,521 +5,851 @@
 <script>(function(){try{if(localStorage.getItem('hd_lang'))return;if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var l=(navigator.language||'').slice(0,2).toLowerCase();if(!l||l==='ko')return;location.replace((l==='ja'?'ja/':'en/')+location.pathname.split('/').pop().replace('index.html','')+location.hash);}catch(e){}})();</script><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>히트덱 — 매일 반복하는 입력, 버튼 하나로 끝내세요</title>
-<meta content="히트덱은 내 폰을 PC용 버튼패드로 만들어주는 무료 프로그램입니다. 자주 쓰는 문구·프로그램·단축키·매크로를 버튼 하나로 실행하세요." name="description"/>
+<meta content="히트덱은 쓰던 폰을 PC용 버튼패드로 만들어 주는 프로그램입니다. 자주 쓰는 문구·프로그램·단축키·매크로를 버튼에 담아 폰에서 누르세요. 무료로 시작할 수 있어요." name="description"/>
 <meta content="히트덱 — 매일 반복하는 입력, 버튼 하나로 끝내세요" property="og:title"/>
-<meta content="내 폰이 PC의 버튼패드가 됩니다. 텍스트 입력·프로그램 실행·단축키·매크로를 버튼 하나로. 무료." property="og:description"/>
+<meta content="쓰던 폰이 PC의 버튼패드가 됩니다. 문구 입력·프로그램 실행·단축키·볼륨 슬라이더, 그리고 폰으로 PC 화면 조작까지." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="og-image.png" property="og:image"/>
+<meta content="#FFF6EE" name="theme-color"/>
 <link href="favicon.ico?v=2" rel="icon"/>
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
 <style>
 :root{
-  --cream:#FFF6EE; --cream2:#FBEDE0; --white:#FFFFFF;
-  --indigo:#4F5BFF; --indigo-d:#3D47E8;
-  --coral:#FF633D; --coral-d:#F24E27;
-  --yellow:#FFC531; --mint:#2ED3A3;
-  --ink:#2B2B33; --sub:#8A8A95; --line:#EDE2D4;
+  --paper:#FFF6EE; --paper2:#FBEDE0; --white:#FFFFFF;
+  --ink:#17171C; --ink2:#23222B; --ink3:#2F2E39;
+  --indigo:#4F5BFF; --indigo-d:#3A45E0; --sun:#FFC531; --mint:#2ED3A3; --coral:#FF633D;
+  --line:#EADFD0; --sub:#6B6775; --nsub:#A7A5B3; --nline:#34333F;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Pretendard,-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
-a{text-decoration:none;color:inherit}
-img{max-width:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",sans-serif;font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+:lang(ja) body{word-break:normal;line-break:strict}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+picture{display:contents}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(30px,4.3vw,54px)}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.3}
+.lede{font-size:clamp(17px,1.5vw,20px);color:#45424E;max-width:34em}
+.sec{padding:clamp(72px,10vw,136px) 0}
+.sec-head{max-width:760px;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head p{margin-top:18px;color:var(--sub);font-size:clamp(16px,1.4vw,19px);max-width:36em}
 
-/* ───────── header ───────── */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
-.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;padding:4px}
+/* 머리글 */
+header{position:sticky;top:0;z-index:60;background:rgba(255,246,238,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;height:68px;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:#fff;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2.5px;padding:4.5px;box-shadow:0 0 0 1px var(--line)}
 .logo-mark i{border-radius:3px}
-.logo-mark i:nth-child(1){background:var(--indigo)}
-.logo-mark i:nth-child(2){background:var(--yellow)}
-.logo-mark i:nth-child(3){background:var(--mint)}
-.logo-mark i:nth-child(4){background:var(--coral)}
-.logo-word{height:22px;width:auto;display:block}
-.logo small{font-weight:600;color:var(--sub);font-size:11px;margin-left:2px}
-.nav-menu{display:flex;gap:28px;font-size:14.5px;font-weight:600;color:#55555f}
-.nav-menu a:hover{color:var(--indigo)}
-.btn-nav{background:var(--indigo);color:#fff;font-weight:700;font-size:14px;padding:10px 20px;border-radius:999px;transition:.2s}
-.btn-nav:hover{background:var(--indigo-d)}
-@media(max-width:760px){.nav-menu{display:none}}
+.logo-mark i:nth-child(1){background:var(--indigo)}.logo-mark i:nth-child(2){background:var(--sun)}.logo-mark i:nth-child(3){background:var(--mint)}.logo-mark i:nth-child(4){background:var(--coral)}
+.logo-word{height:21px;width:auto}
+.logo small{font-weight:600;color:var(--sub);font-size:11px}
+.nav-menu{display:flex;gap:26px;font-size:15px;font-weight:600;color:#4A4753}
+.nav-menu a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s;white-space:nowrap}
+:lang(ja) .nav-menu,:lang(en) .nav-menu{gap:20px;font-size:14.5px}
+.nav-menu a:hover{border-color:var(--ink)}
+.btn-dl{background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:999px;white-space:nowrap;transition:background .2s}
+.btn-dl:hover{background:var(--indigo)}
+@media(max-width:1040px){.nav-menu{display:none}.logo small{display:none}}
+@media(max-width:1240px){:lang(ja) .nav-menu,:lang(en) .nav-menu{display:none}}
+@media(max-width:520px){.btn-dl{display:none}}
 
-/* ───────── hero ───────── */
-.hero{background:var(--cream);padding:84px 0 0;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--indigo);margin-bottom:18px}
-.eyebrow::before{content:"";width:22px;height:2px;background:var(--indigo)}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.22;font-weight:800;letter-spacing:-.02em}
-h1 .pt{color:var(--coral)}
-.hero-sub{margin:20px 0 30px;font-size:17px;color:#5c5c66;max-width:460px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.btn-big{display:inline-flex;flex-direction:column;align-items:center;background:var(--indigo);color:#fff;padding:15px 34px;border-radius:16px;font-weight:800;font-size:17px;transition:.2s;box-shadow:0 8px 24px rgba(79,91,255,.28)}
-.btn-big:hover{background:var(--indigo-d);transform:translateY(-2px)}
-.btn-big small{font-weight:500;font-size:11.5px;opacity:.85;margin-top:2px}
-.btn-ghost{padding:15px 26px;border-radius:16px;font-weight:700;font-size:15px;color:var(--ink);border:1.5px solid var(--line);background:#fff}
-.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
-.hero-note{margin-top:14px;font-size:12.5px;color:var(--sub)}
+/* 버튼 */
+.btn{display:inline-flex;flex-direction:column;justify-content:center;padding:16px 30px;border-radius:18px;font-weight:800;font-size:17.5px;line-height:1.3;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .2s}
+.btn .bs{font-weight:500;font-size:12.5px;opacity:.82;margin-top:3px}
+.btn-primary{background:var(--indigo);color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 1.5px 0 rgba(255,255,255,.3),0 14px 30px rgba(79,91,255,.32)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-primary:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.2),0 4px 10px rgba(79,91,255,.3)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.4),inset 0 1.5px 0 rgba(255,255,255,.14),0 14px 30px rgba(23,23,28,.22)}
+.btn-dark:hover{transform:translateY(-2px)}
+.btn-light{background:#fff;color:var(--ink);box-shadow:inset 0 -5px 0 rgba(23,23,28,.12),0 14px 30px rgba(0,0,0,.25)}
+.btn-light:hover{transform:translateY(-2px)}
+.btn-quiet{padding:16px 6px;font-size:16px;font-weight:700;border-radius:8px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--sun)}
+.btn-quiet:hover{text-decoration-color:var(--ink)}
+.cta{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 
-/* phone mockup */
-.hero-visual{display:flex;justify-content:center;padding:10px 0 0}
-.phone{width:250px;background:#17171C;border-radius:38px;padding:14px 12px;box-shadow:0 30px 60px rgba(43,43,51,.25);position:relative;top:28px}
-.phone .notch{width:84px;height:22px;background:#17171C;border-radius:0 0 14px 14px;margin:-14px auto 8px}
-.phone-screen{background:#211F26;border-radius:26px;padding:16px 12px 22px}
-.phone-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:0 4px}
-.phone-head b{color:#f2f2f5;font-size:12px}
-.phone-head span{font-size:9px;color:#9a9aa5}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pbtn{aspect-ratio:1;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff}
-.pbtn.t1{background:var(--indigo)}
-.pbtn.t2{background:var(--yellow);color:#6b5200}
-.pbtn.t3{background:var(--mint);color:#0b5c44}
-.pbtn.t4{background:var(--coral)}
-.pbtn.t5{background:#2F2D36;color:#c9c9d2;font-size:11px;font-weight:700}
+/* 키(버튼) — 페이지 전체가 같은 모양의 키를 쓴다 */
+.key{position:relative;aspect-ratio:1;border:0;border-radius:24%;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;padding:6%;font-weight:700;font-size:11.5px;line-height:1.2;text-align:center;color:#fff;background:var(--k,var(--ink3));box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),inset 0 1.5px 0 rgba(255,255,255,.26),0 6px 14px rgba(0,0,0,.32);transition:transform .12s var(--ease),box-shadow .12s var(--ease);-webkit-tap-highlight-color:transparent;user-select:none}
+.key img{width:40%;height:auto;pointer-events:none}
+.key.down,button.key:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.2),0 2px 6px rgba(0,0,0,.32)}
+.key:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:24%}
+.key.on::after{content:"";position:absolute;top:9%;right:9%;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.k-indigo{--k:var(--indigo)}.k-sun{--k:var(--sun);color:#3A2C00}.k-mint{--k:var(--mint);color:#06392A}.k-coral{--k:var(--coral)}.k-dark{--k:var(--ink3);color:#ECEBF2}
 
-/* ───────── stat bar ───────── */
-.stats{background:#fff;border-bottom:1px solid var(--line)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:26px 24px}
-.stats b{display:block;font-size:22px;font-weight:800}
-.stats b em{font-style:normal;color:var(--indigo)}
-.stats span{font-size:12.5px;color:var(--sub)}
-@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr);gap:18px 0}}
+/* 첫 화면 */
+.hero{padding:clamp(48px,7vw,96px) 0 0;background-image:radial-gradient(rgba(23,23,28,.075) 1.2px,transparent 1.4px);background-size:22px 22px;overflow:hidden}
+.hero h1{font-size:clamp(40px,8vw,108px);line-height:1.02;letter-spacing:-.05em}
+:lang(en) .hero h1{font-size:clamp(36px,6vw,80px);letter-spacing:-.04em}
+:lang(ja) .hero h1{font-size:clamp(36px,7.2vw,96px)}
+:lang(en) .key,:lang(ja) .key{font-size:10.5px}
+.hero-side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:end;margin-top:clamp(24px,3.4vw,44px)}
+.hero-side .lede{font-size:clamp(17px,1.7vw,22px);line-height:1.6}
+.fine{margin-top:14px;font-size:13.5px;color:var(--sub);max-width:30em}
+@media(max-width:900px){.hero-side{grid-template-columns:minmax(0,1fr);align-items:start}}
 
-/* ───────── sections common ───────── */
-section{padding:88px 0}
-.sec-label{display:block;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--indigo);margin-bottom:14px}
-.sec-label::before,.sec-label::after{content:"—";margin:0 10px;color:var(--indigo)}
-h2{text-align:center;font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.3}
-h2 .pt{color:var(--indigo)}
-h2 .pt2{color:var(--coral)}
-.sec-sub{text-align:center;color:var(--sub);font-size:15px;margin-top:12px}
+.stage{position:relative;margin-top:clamp(40px,6vw,76px);padding-bottom:clamp(40px,6vw,84px)}
+.pc{width:76%;max-width:860px}
+.pc-screen{position:relative;aspect-ratio:16/10;border:12px solid #1B1B21;border-radius:24px;overflow:hidden;background:radial-gradient(120% 90% at 12% 8%,#DFE2FF 0,transparent 55%),radial-gradient(90% 80% at 92% 96%,#FFDCCF 0,transparent 55%),radial-gradient(70% 60% at 70% 10%,#FFF0C2 0,transparent 60%),#F6F1FF;box-shadow:0 40px 80px -30px rgba(23,23,28,.45)}
+.pc-stand{width:26%;height:26px;margin:0 auto;background:#1B1B21;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:0 0 8px 8px}
+.win{position:absolute;background:#fff;border-radius:12px;box-shadow:0 18px 40px -12px rgba(23,23,28,.35),0 0 0 1px rgba(23,23,28,.06);overflow:hidden;opacity:0;transform:translateY(14px) scale(.97);transition:opacity .28s var(--ease),transform .28s var(--ease);pointer-events:none;font-size:clamp(9px,1.15vw,13.5px);line-height:1.45}
+.win.on{opacity:1;transform:none}
+.win-bar{display:flex;align-items:center;padding:.7em .9em;background:#F4F1F8;font-weight:700;color:#55525E}
+.win-bar::before{content:"";width:.72em;height:.72em;border-radius:50%;background:var(--coral);box-shadow:1.15em 0 #D9D5E0,2.3em 0 #D9D5E0;margin-right:3.1em;flex:none}
+.w-chat{left:5%;top:9%;width:52%}
+.chat{padding:1em;display:flex;flex-direction:column;gap:.7em;min-height:12.5em}
+.bub{max-width:86%;padding:.6em .9em;border-radius:1.1em;background:#F1EEF6;align-self:flex-start}
+.bub.out{align-self:flex-end;background:var(--indigo);color:#fff}
+.chat-input{margin-top:auto;border:1.5px solid #E4DFEC;border-radius:.9em;padding:.65em .9em;min-height:2.9em;display:flex;align-items:center}
+.caret{display:inline-block;width:2px;height:1.2em;background:var(--indigo);margin-left:1px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.w-memo{left:44%;top:14%;width:34%}.w-cal{left:52%;top:34%;width:36%}.w-meet{left:30%;top:46%;width:40%}
+.w-folder{left:38%;top:20%;width:46%}
+.win-body{padding:1em}
+.memo-lines div{height:.55em;border-radius:4px;background:#ECE8F2;margin-bottom:.6em}
+.memo-lines div:nth-child(2){width:72%}.memo-lines div:nth-child(3){width:86%}.memo-lines div:nth-child(4){width:48%}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.3em}
+.cal-grid i{aspect-ratio:1;border-radius:.35em;background:#F1EEF6}
+.cal-grid i.t{background:var(--coral)}
+.meet-faces{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.meet-faces i{aspect-ratio:16/10;border-radius:.6em;background:linear-gradient(135deg,#DADFFF,#C9F3E6)}
+.meet-faces i:nth-child(2){background:linear-gradient(135deg,#FFE3D8,#FFF0C2)}
+.frow{display:flex;align-items:center;gap:.7em;padding:.5em 0;border-bottom:1px solid #F1EEF6}
+.frow:last-child{border-bottom:0}
+.frow::before{content:"";width:1.6em;height:1.3em;border-radius:.3em;background:var(--sun);flex:none}
+.frow.doc::before{background:#C9CEFF}.frow.img::before{background:#BDEFDF}
+.osd{position:absolute;left:50%;top:6%;z-index:5;transform:translate(-50%,-12px);display:flex;align-items:center;gap:10px;background:rgba(23,23,28,.9);border-radius:14px;padding:10px 14px;width:44%;opacity:0;transition:opacity .2s,transform .2s var(--ease)}
+.osd.on{opacity:1;transform:translate(-50%,0)}
+.osd img{width:20px;height:20px;flex:none}
+.osd-track{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}
+.osd-track i{display:block;height:100%;width:40%;background:#fff;border-radius:4px}
+.rec{position:absolute;right:4%;top:6%;z-index:5;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:7px 13px 7px 11px;font-weight:700;font-size:clamp(9px,1.1vw,13px);box-shadow:0 8px 20px -6px rgba(23,23,28,.3);opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s var(--ease)}
+.rec.on{opacity:1;transform:none}
+.rec::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--coral);animation:blink 1.2s steps(2) infinite}
+.player{position:absolute;left:5%;bottom:6%;z-index:4;display:flex;align-items:center;gap:12px;background:rgba(23,23,28,.92);color:#fff;border-radius:16px;padding:10px 16px 10px 10px;font-size:clamp(9px,1.05vw,12.5px);line-height:1.35;max-width:62%}
+.player .pp{width:34px;height:34px;border-radius:11px;background:var(--mint);display:grid;place-items:center;flex:none}
+.player .pp img{width:18px;height:18px}
+.player .pp .ic-pause{display:none}
+.player.playing .pp .ic-pause{display:block}.player.playing .pp .ic-play{display:none}
+.player .pt{color:var(--nsub)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:18px;margin-left:4px}
+.eq i{width:3px;height:4px;background:var(--mint);border-radius:2px}
+.player.playing .eq i{animation:eq .9s ease-in-out infinite}
+.player.playing .eq i:nth-child(2){animation-delay:.2s}.player.playing .eq i:nth-child(3){animation-delay:.4s}.player.playing .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.flash{position:absolute;inset:0;z-index:6;background:#fff;opacity:0;pointer-events:none}
+.flash.on{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+.toast{position:absolute;right:4%;bottom:6%;z-index:5;background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:clamp(9px,1.05vw,12.5px);box-shadow:0 10px 24px -8px rgba(23,23,28,.35);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s var(--ease)}
+.toast.on{opacity:1;transform:none}
 
-/* ───────── pain cards ───────── */
-.pains{max-width:680px;margin:44px auto 0;display:flex;flex-direction:column;gap:14px}
-.pain{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:0 4px 16px rgba(43,43,51,.04)}
-.pain .row{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
-.pain .row span:last-child{font-size:12px;color:var(--sub);font-weight:500}
-.pain .bar{height:6px;background:#F3EAE0;border-radius:4px;margin-top:12px;overflow:hidden}
-.pain .bar i{display:block;height:100%;border-radius:4px}
+.phone{position:absolute;right:0;bottom:0;width:clamp(214px,27%,300px);background:#0D0D11;border-radius:42px;padding:11px;box-shadow:0 40px 70px -24px rgba(23,23,28,.6),inset 0 0 0 1.5px #2B2A33;transform:rotate(3deg);transform-origin:80% 100%}
+.phone-in{background:var(--ink);border-radius:32px;padding:14px 13px 16px}
+.phone-top{display:flex;justify-content:space-between;align-items:center;color:#ECEBF2;font-size:11.5px;font-weight:700;padding:2px 4px 12px}
+.phone-top img{height:11px;width:auto}
+.phone-top .ok{display:flex;align-items:center;gap:6px;color:var(--nsub);font-weight:600}
+.phone-top .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.slide{grid-column:1/-1;background:var(--ink3);border-radius:20px;padding:12px 14px;display:flex;align-items:center;gap:11px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 1.5px 0 rgba(255,255,255,.12)}
+.slide img{width:22px;height:22px;flex:none}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:5px;background:linear-gradient(90deg,var(--sun) var(--v,40%),rgba(255,255,255,.16) var(--v,40%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:5px;background:rgba(255,255,255,.16)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:5px;background:var(--sun)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:8px}
+.key .val{font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.key.add{background:transparent;box-shadow:inset 0 0 0 2px #3B3A47;color:var(--nsub);font-size:22px;font-weight:500}
+.stage-cap{position:absolute;left:0;bottom:clamp(8px,2vw,26px);max-width:60%;font-size:15px;font-weight:600;color:#45424E;display:flex;gap:10px;align-items:baseline}
+.stage-cap::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--coral);flex:none;transform:translateY(-1px)}
+@media(max-width:720px){
+  .pc{width:100%}.pc-screen{border-width:8px;border-radius:18px}
+  .phone{position:relative;right:auto;bottom:auto;margin:-26px auto 0;transform:none;width:min(78%,300px)}
+  .stage-cap{position:static;max-width:none;margin-top:22px}
+  .stage{padding-bottom:48px}
+}
 
-/* ───────── steps ───────── */
-.step{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px 0}
-.step:not(:last-child){border-bottom:1px solid var(--line)}
-@media(max-width:860px){.step{grid-template-columns:1fr;gap:28px}}
-.step .vis{display:flex;justify-content:center}
-.step-tag{display:inline-block;border:1px solid var(--indigo);color:var(--indigo);font-size:11.5px;font-weight:800;letter-spacing:.12em;padding:5px 12px;border-radius:6px;margin-bottom:16px}
-.step h3{font-size:26px;font-weight:800;margin-bottom:12px;letter-spacing:-.01em}
-.step p{color:#5c5c66;font-size:15px;margin-bottom:16px}
-.step ul{list-style:none}
-.step li{font-size:14px;color:#44444d;padding:5px 0;display:flex;gap:9px;align-items:flex-start}
-.step li::before{content:"✓";color:var(--mint);font-weight:800;flex:none}
+/* 버튼에 담는 것 */
+.s-actions{background:#fff}
+.act-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:900px){.act-grid{grid-template-columns:minmax(0,1fr)}}
+.kinds{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.kinds li{font-size:14.5px;font-weight:600;padding:7px 12px;border-radius:10px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.lib{background:var(--ink);color:#ECEBF2;border-radius:28px;padding:clamp(18px,2.4vw,28px);box-shadow:0 40px 80px -36px rgba(23,23,28,.6)}
+.lib>input{position:absolute;opacity:0;pointer-events:none}
+.lib-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.lib-tabs label{font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;background:var(--ink3);color:var(--nsub);cursor:pointer;transition:background .2s,color .2s}
+.lib-tabs label:hover{color:#fff}
+#lib1:checked~.lib-tabs label[for=lib1],#lib2:checked~.lib-tabs label[for=lib2],#lib3:checked~.lib-tabs label[for=lib3],#lib4:checked~.lib-tabs label[for=lib4],#lib5:checked~.lib-tabs label[for=lib5]{background:#fff;color:var(--ink)}
+#lib1:focus-visible~.lib-tabs label[for=lib1],#lib2:focus-visible~.lib-tabs label[for=lib2],#lib3:focus-visible~.lib-tabs label[for=lib3],#lib4:focus-visible~.lib-tabs label[for=lib4],#lib5:focus-visible~.lib-tabs label[for=lib5]{outline:3px solid var(--sun);outline-offset:2px}
+.lib-pane{display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#lib1:checked~.p1,#lib2:checked~.p2,#lib3:checked~.p3,#lib4:checked~.p4,#lib5:checked~.p5{display:grid}
+.lt{display:flex;align-items:center;gap:10px;background:var(--ink2);border-radius:14px;padding:9px 11px;font-size:14px;font-weight:600;line-height:1.3;min-height:52px}
+.lt img{width:32px;height:32px;padding:7px;border-radius:10px;background:var(--c,var(--indigo));flex:none}
+.lt kbd{margin-left:auto;font-family:inherit;font-size:11px;font-weight:600;color:var(--nsub);white-space:nowrap}
+.lib-note{margin-top:16px;font-size:13.5px;color:var(--nsub)}
+@media(max-width:600px){.lt kbd{display:none}.lib-pane{grid-template-columns:repeat(2,minmax(0,1fr))}.lt{font-size:13px;padding:8px 9px;gap:8px}}
 
-/* step visuals (CSS mockups) */
-.card-mock{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(43,43,51,.1);overflow:hidden;width:100%;max-width:400px}
-.card-mock .bar-top{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--cream)}
-.card-mock .bar-top i{width:10px;height:10px;border-radius:50%;background:#E4D7C7}
-.card-mock .bar-top i:first-child{background:var(--coral)}
-.card-mock .inner{padding:22px}
-.dl-row{display:flex;align-items:center;gap:14px}
-.dl-ic{width:52px;height:52px;border-radius:14px;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;padding:8px;flex:none}
-.dl-ic i{border-radius:4px}
-.dl-ic i:nth-child(1){background:var(--indigo)}.dl-ic i:nth-child(2){background:var(--yellow)}
-.dl-ic i:nth-child(3){background:var(--mint)}.dl-ic i:nth-child(4){background:var(--coral)}
-.dl-row b{font-size:16px}
-.dl-row small{color:var(--sub);font-size:12px}
-.prog{height:8px;background:#F3EAE0;border-radius:5px;margin-top:18px;overflow:hidden}
-.prog i{display:block;height:100%;width:78%;background:var(--indigo);border-radius:5px}
-.form-line{margin-top:14px}
-.form-line label{font-size:11.5px;color:var(--sub);font-weight:700;display:block;margin-bottom:5px}
-.form-line .f{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:13.5px;font-weight:600}
-.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.chip{font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--cream);border:1px solid var(--line);color:#55555f}
-.chip.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
-.qr-wrap{display:flex;align-items:center;gap:20px}
-.qr{width:110px;height:110px;border-radius:14px;background:
- conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0) 0 0/36px 36px,
- #fff;border:1px solid var(--line);flex:none;position:relative}
-.qr::after{content:"";position:absolute;inset:38px;background:var(--coral);border-radius:8px}
-.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:160px}
-.mini-grid i{aspect-ratio:1;border-radius:10px}
-.mini-grid i:nth-child(1){background:var(--indigo)}.mini-grid i:nth-child(2){background:var(--yellow)}
-.mini-grid i:nth-child(3){background:var(--mint)}.mini-grid i:nth-child(4){background:var(--coral)}
-.mini-grid i:nth-child(5){background:var(--indigo)}.mini-grid i:nth-child(6){background:var(--yellow)}
+/* 폰 패드 */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.cell{border-radius:28px;padding:clamp(22px,2.6vw,34px);background:#fff;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;min-height:260px;min-width:0}
+.cell h3{margin-bottom:8px}
+.cell p{font-size:15.5px;color:var(--sub)}
+.cell .vis{margin-top:auto;padding-top:26px}
+.c-slider{grid-column:span 4;background:var(--ink);color:#fff;box-shadow:none}
+.c-slider p,.c-theme p{color:var(--nsub)}
+.c-info{grid-column:span 2;background:var(--sun);box-shadow:none}
+.c-info p{color:#5A4400}
+.c-three,.c-folder,.c-gif{grid-column:span 2}
+.c-widget{grid-column:span 3;background:var(--indigo);color:#fff;box-shadow:none}
+.c-widget p{color:#E3E5FF}
+.c-theme{grid-column:span 3;background:var(--ink);color:#fff;box-shadow:none}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.c-slider,.c-widget,.c-theme{grid-column:span 2}.c-info,.c-three,.c-folder,.c-gif{grid-column:span 1}}
+@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:auto!important}}
+.sl-row{display:flex;align-items:center;gap:14px;background:var(--ink3);border-radius:20px;padding:14px 18px;margin-top:10px}
+.sl-row img{width:24px;height:24px;flex:none}
+.sl-row .n{font-size:14px;font-weight:700;width:5em;flex:none}
+@media(max-width:480px){.sl-row{gap:10px;padding:12px 14px}.wrap{padding:0 20px}}
+.sl-row output{font-size:14px;font-weight:700;width:2.6em;text-align:right;font-variant-numeric:tabular-nums;color:var(--sun)}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.minis .key{cursor:default;font-size:11px}
+.three{display:flex;align-items:center;gap:18px}
+.three .key{width:96px;flex:none;cursor:default}
+.three ol{list-style:none;font-size:14.5px;font-weight:600;display:grid;gap:6px}
+.three ol li{display:flex;gap:9px;align-items:center}
+.three ol li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--indigo);flex:none}
+.three ol li:nth-child(2)::before{background:var(--mint)}.three ol li:nth-child(3)::before{background:var(--coral)}
+.fold{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:250px}
+.fold .key{cursor:default}
+.fold .big{grid-column:span 2;grid-row:span 2;font-size:14px}
+.gifrow{display:flex;gap:10px}
+.gifrow .key{width:78px;cursor:default;overflow:hidden}
+.pulse{width:44%;aspect-ratio:1;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.55);opacity:.6}50%{transform:scale(1);opacity:1}}
+.home{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:rgba(255,255,255,.14);border-radius:24px;padding:14px;max-width:320px}
+.home .key{cursor:default;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),inset 0 1.5px 0 rgba(255,255,255,.26)}
+.home .app{aspect-ratio:1;border-radius:26%;background:rgba(255,255,255,.22)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:74px;font-size:12px;font-weight:600;color:var(--nsub);line-height:1.3}
+.sw::before{content:"";display:block;aspect-ratio:1;border-radius:20px;margin-bottom:7px;background:radial-gradient(circle at 36% 36%,var(--a) 0 15%,transparent 16.5%),var(--b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 
-/* ───────── actions grid ───────── */
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
-@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.acts{grid-template-columns:1fr}}
-.act{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;transition:.2s}
-.act:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(43,43,51,.09)}
-.act .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px;color:#fff}
-.ic.c1{background:var(--indigo)}.ic.c2{background:var(--coral)}.ic.c3{background:var(--mint);color:#0b5c44}.ic.c4{background:var(--yellow);color:#6b5200}
-.act b{font-size:16.5px;display:block;margin-bottom:6px}
-.act span{font-size:13.5px;color:var(--sub);line-height:1.55;display:block}
-.act .new{display:inline-block;font-size:10px;font-weight:800;color:var(--coral);border:1px solid var(--coral);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+/* PC 조작 (밤) */
+.s-remote{background:var(--ink);color:#F2F2F5}
+.s-remote .sec-head p{color:var(--nsub)}
+.rm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+@media(max-width:900px){.rm-grid{grid-template-columns:minmax(0,1fr)}}
+.rm-list{display:grid;gap:30px}
+.rm-list h3{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.rm-list h3 img{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--ink3)}
+.rm-list p{color:var(--nsub);font-size:16px;padding-left:52px}
+.rm-demo{background:var(--ink2);border-radius:32px;padding:clamp(18px,2.6vw,30px);box-shadow:inset 0 0 0 1px var(--nline)}
+.rm-mons{display:flex;gap:8px;margin-bottom:12px}
+.rm-mons button{border:0;cursor:pointer;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;background:var(--ink3);color:var(--nsub)}
+.rm-mons button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.rm-screen{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#2B2F6B,#1C1C3A 60%,#3A2030)}
+.rm-screen.m2{background:linear-gradient(135deg,#143A33,#1A2430 60%,#3A2E14)}
+.rm-screen .w{position:absolute;border-radius:8px;background:rgba(255,255,255,.92);transition:all .3s var(--ease)}
+.rm-screen .w1{left:8%;top:14%;width:44%;height:52%}.rm-screen .w2{left:46%;top:36%;width:42%;height:46%;background:rgba(255,255,255,.78)}
+.rm-screen.m2 .w1{left:30%;top:20%;width:54%;height:58%}.rm-screen.m2 .w2{left:6%;top:10%;width:30%;height:36%}
+.rm-cursor{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-2px 0 0 -2px;pointer-events:none;transition:left .06s linear,top .06s linear}
+.rm-cursor svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.rm-ripple{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid var(--sun);opacity:0;pointer-events:none}
+.rm-ripple.on{animation:ripple .5s ease-out}
+@keyframes ripple{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.25)}}
+.rm-pad{position:relative;margin-top:14px;height:150px;border-radius:22px;background:repeating-linear-gradient(0deg,transparent 0 21px,rgba(255,255,255,.035) 21px 22px),var(--ink3);touch-action:none;cursor:crosshair;display:grid;place-items:center;color:var(--nsub);font-size:14.5px;font-weight:600;text-align:center;padding:0 20px;user-select:none}
+.rm-pad:focus-visible{outline:3px solid var(--sun)}
 
-/* ───────── phonepad section ───────── */
-.pp{background:var(--cream)}
-.pp-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-@media(max-width:860px){.pp-feats{grid-template-columns:repeat(2,1fr)}}
-.ppf{background:#fff;border-radius:16px;padding:20px;text-align:center;border:1px solid var(--line)}
-.ppf em{font-style:normal;font-size:26px;display:block;margin-bottom:8px}
-.ppf b{font-size:14.5px;display:block;margin-bottom:4px}
-.ppf span{font-size:12.5px;color:var(--sub)}
+/* 연결 */
+.s-link{background:#fff}
+.lanes{display:grid;gap:18px}
+.lane{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;border-radius:28px;padding:clamp(22px,3vw,40px);background:var(--paper)}
+.lane.out{background:var(--ink);color:#F2F2F5}
+.lane.out p{color:var(--nsub)}
+.lane p{color:var(--sub);font-size:16px;margin-top:10px}
+@media(max-width:820px){.lane{grid-template-columns:minmax(0,1fr)}.wire{margin-top:34px}}
+.wire{display:flex;align-items:flex-start}
+.node{flex:none;width:86px;text-align:center;font-size:13px;font-weight:700}
+.node i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:20px;background:var(--ink);box-shadow:inset 0 -5px 0 rgba(0,0,0,.3),inset 0 1.5px 0 rgba(255,255,255,.16)}
+.lane.out .node i{background:var(--ink3)}
+.node i img{width:30px;height:30px}
+.lane.out .node.mid i{background:var(--indigo)}
+.line{flex:1;height:4px;margin-top:30px;border-radius:2px;background:#12A67C;position:relative;min-width:24px}
+.line.dash{background:repeating-linear-gradient(90deg,var(--sun) 0 10px,transparent 10px 18px)}
+.line .lb{position:absolute;left:50%;top:-36px;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap;padding:5px 9px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 
-/* ───────── pricing ───────── */
-.price{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:46px auto 0}
-@media(max-width:700px){.price{grid-template-columns:1fr}}
-.pcard{border:1.5px solid var(--line);border-radius:22px;padding:30px;background:#fff}
-.pcard.pro{border-color:var(--indigo);position:relative;box-shadow:0 18px 44px rgba(79,91,255,.12)}
-.pcard.pro .badge{position:absolute;top:-13px;left:26px;background:var(--coral);color:#fff;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:999px}
-.pcard h3{font-size:19px;margin-bottom:4px}
-.pcard .amt{font-size:30px;font-weight:800;margin:8px 0 2px}
-.pcard .amt small{font-size:13px;color:var(--sub);font-weight:500}
-.pcard .desc{font-size:13px;color:var(--sub);margin-bottom:18px}
-.pcard ul{list-style:none;border-top:1px solid var(--line);padding-top:16px}
-.pcard li{font-size:14px;padding:5px 0;display:flex;gap:9px}
-.pcard li::before{content:"✓";color:var(--mint);font-weight:800}
-.pcard li.na{color:#b9b9c2}
-.pcard li.na::before{content:"—";color:#d8d8de}
+/* 시작하기 */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:20px}
+.steps li::before{content:counter(s);display:block;font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:18px}
+.steps li:nth-child(1)::before{color:var(--indigo)}.steps li:nth-child(2)::before{color:var(--coral)}.steps li:nth-child(3)::before{color:#12A67C}
+.steps p{color:var(--sub);font-size:16px;margin-top:8px}
+.get{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(36px,5vw,60px)}
+.get-note{margin-top:16px;font-size:14px;color:var(--sub);max-width:46em}
 
-/* ───────── second product ───────── */
-.prod2{background:#17171C;color:#F2F2F5}
-.prod2 .sec-label{color:var(--yellow)}
-.prod2 .sec-label::before,.prod2 .sec-label::after{color:var(--yellow)}
-.prod2 h2{color:#fff}
-.prod2-card{max-width:820px;margin:44px auto 0;background:#1E1E24;border:1px solid #34343E;border-radius:24px;padding:38px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
-@media(max-width:760px){.prod2-card{grid-template-columns:1fr}}
-.prod2-card h3{font-size:23px;font-weight:800;margin-bottom:10px}
-.prod2-card h3 span{color:var(--mint)}
-.prod2-card p{color:#9a9aa5;font-size:14.5px;margin-bottom:16px}
-.prod2-card .tags{display:flex;gap:8px;flex-wrap:wrap}
-.prod2-card .tag{font-size:12px;font-weight:700;color:#c9c9d2;background:#26262E;padding:6px 12px;border-radius:999px}
-.soon{display:inline-block;background:var(--yellow);color:#6b5200;font-weight:800;font-size:13px;padding:12px 24px;border-radius:14px}
+/* 요금 */
+.s-price{background:#fff}
+.beta{display:flex;gap:14px;align-items:flex-start;border-radius:20px;padding:18px 22px;background:#E6FAF3;color:#0A4A38;font-weight:600;font-size:16px;margin-bottom:22px}
+.beta::before{content:"";width:12px;height:12px;border-radius:4px;background:#12A67C;flex:none;margin-top:8px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border-radius:28px;padding:clamp(24px,2.8vw,36px);display:flex;flex-direction:column}
+.plan h3{font-size:20px}
+.amt{font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:14px 0 6px}
+.amt small{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.plan .who{font-size:15px;margin-bottom:22px}
+.plan ul{list-style:none;display:grid;gap:9px;font-size:15.5px;line-height:1.5}
+.plan li{padding-left:24px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;border-radius:3px}
+.p-free{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.p-free .who{color:var(--sub)}.p-free li::before{background:#B9B2A6}
+.p-std{background:#fff;box-shadow:inset 0 0 0 2.5px var(--indigo)}
+.p-std .who{color:var(--sub)}.p-std li::before{background:var(--indigo)}
+.p-pro{background:var(--ink);color:#F2F2F5}
+.p-pro .who{color:var(--nsub)}.p-pro li::before{background:var(--sun)}
+.price-note{margin-top:22px;font-size:14.5px;color:var(--sub);max-width:52em}
+.price-note a{text-decoration:underline;text-underline-offset:4px}
 
-/* ───────── faq ───────── */
-details{max-width:720px;margin:0 auto 12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
-summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
-summary::after{content:"+";font-size:20px;color:var(--indigo);font-weight:600}
-details[open] summary::after{content:"−"}
-details p{margin-top:12px;font-size:14px;color:#5c5c66}
-.faq-first{margin-top:44px}
+/* 더 보기 */
+.more{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px}
+@media(max-width:860px){.more{grid-template-columns:minmax(0,1fr)}}
+.m-card{border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;min-height:250px;transition:transform .2s var(--ease)}
+a.m-card:hover{transform:translateY(-4px)}
+.m-card p{margin-top:10px;font-size:16px}
+.m-card .go{margin-top:26px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.m-gal{background:var(--sun);color:#2B2100}.m-gal p{color:#5A4400}
+.m-ico{background:var(--mint);color:#06281E}.m-ico p{color:#0A4A38}
+.m-lab{grid-column:1/-1;background:#fff;box-shadow:inset 0 0 0 1px var(--line);min-height:0;flex-direction:row;align-items:center;gap:24px;flex-wrap:wrap}
+.m-lab p{color:var(--sub);max-width:44em}
+.soon{font-size:14px;font-weight:700;padding:10px 16px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
 
-/* ───────── final cta / footer ───────── */
-.final{background:linear-gradient(135deg,var(--indigo),#6a74ff);color:#fff;text-align:center;border-radius:28px;padding:62px 30px;margin:0 24px}
-.final h2{color:#fff}
-.final p{opacity:.9;margin:12px 0 26px;font-size:15px}
-.btn-white{display:inline-flex;flex-direction:column;align-items:center;background:#fff;color:var(--indigo);padding:15px 36px;border-radius:16px;font-weight:800;font-size:17px}
-.btn-white small{font-weight:500;font-size:11.5px;opacity:.75;margin-top:2px}
-.btn-white:hover{transform:translateY(-2px)}
-footer{padding:46px 0 56px;color:var(--sub);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+/* 자주 묻는 질문 */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,5vw,72px);align-items:start}
+.faq-grid h2{position:sticky;top:104px}
+@media(max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}.faq-grid h2{position:static}}
+details{border-bottom:1.5px solid var(--line)}
+details:first-of-type{border-top:1.5px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 2px;font-size:18.5px;font-weight:700;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:14px;height:14px;flex:none;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s var(--ease)}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{padding:0 2px 24px;color:#45424E;font-size:16px;max-width:44em}
+details p a{text-decoration:underline;text-underline-offset:4px}
+
+/* 마무리 */
+.final{background:var(--ink);color:#fff;border-radius:36px;padding:clamp(40px,6vw,84px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;overflow:hidden}
+@media(max-width:860px){.final{grid-template-columns:minmax(0,1fr)}.final-keys{transform:rotate(-4deg);max-width:420px}}
+.final p{color:var(--nsub);margin:16px 0 28px}
+.final-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;transform:rotate(-6deg) translateX(4%)}
+.final-keys .key{cursor:default}
+footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.foot a{text-decoration:underline;text-underline-offset:4px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<style>.lang-sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-left:14px;white-space:nowrap}.lang-sw a{color:var(--sub,#8A8694);text-decoration:none}.lang-sw a.on{color:var(--ink,#2B2B33)}.lang-sw i{font-style:normal;color:var(--line,#ddd)}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:11.5px}}</style><link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="https://hitdeck.sinabroad.com/" hreflang="ko" rel="alternate"/><link href="https://hitdeck.sinabroad.com/en/" hreflang="en" rel="alternate"/><link href="https://hitdeck.sinabroad.com/ja/" hreflang="ja" rel="alternate"/><link href="https://hitdeck.sinabroad.com/" hreflang="x-default" rel="alternate"/></head>
+<style>.lang-sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-left:14px;white-space:nowrap}.lang-sw a{color:var(--sub,#8A8694);text-decoration:none}.lang-sw a.on{color:var(--ink,#2B2B33)}.lang-sw i{font-style:normal;color:var(--line,#ddd)}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:11.5px}}</style><link href="https://hitdeck.sinabroad.com/" hreflang="ko" rel="alternate"/><link href="https://hitdeck.sinabroad.com/en/" hreflang="en" rel="alternate"/><link href="https://hitdeck.sinabroad.com/ja/" hreflang="ja" rel="alternate"/><link href="https://hitdeck.sinabroad.com/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <header>
 <div class="wrap nav">
 <a class="logo" href="#">
-<span class="logo-mark"><i></i><i></i><i></i><i></i></span><img alt="히트덱 HITDECK" class="logo-word" src="logo-light.png"/> <small>by Sinabro Labs</small>
+<span class="logo-mark"><i></i><i></i><i></i><i></i></span><img alt="히트덱 HITDECK" class="logo-word" height="21" src="logo-light.png" width="109"/> <small>by Sinabro Labs</small>
 </a>
 <nav class="nav-menu">
 <a href="#actions">기능</a>
 <a href="#phonepad">폰 패드</a>
+<a href="#remote">PC 조작</a>
+<a href="#pricing">요금</a>
 <a href="gallery.html">덱 갤러리</a>
 <a href="icons.html">아이콘</a>
-<a href="#pricing">요금</a>
 </nav><span class="lang-sw"><a class="on" href="./" hreflang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어</a><i>·</i><a href="en/" hreflang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English</a><i>·</i><a href="ja/" hreflang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語</a></span>
-<a class="btn-nav" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">무료 다운로드</a>
+<a class="btn-dl" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">무료 다운로드</a>
 </div>
 </header>
-<!-- hero -->
-<div class="hero">
-<div class="wrap hero-grid">
-<div>
-<span class="eyebrow">SINABRO LABS · 생산성 도구</span>
-<h1>매일 반복하는 입력,<br/><span class="pt">버튼 하나</span>로 끝내세요</h1>
-<p class="hero-sub">히트덱은 자주 쓰는 문구·프로그램·단축키·매크로를 버튼에 담아두고, PC와 <b>내 폰</b>에서 눌러 쓰는 무료 버튼패드입니다. 별도 장비 없이, 쓰던 폰이 그대로 버튼패드가 됩니다.</p>
-<div class="hero-cta">
-<a class="btn-big" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">무료 다운로드<small>Windows 10/11 · v0.23.2 · 약 72MB</small></a>
-<a class="btn-ghost" href="#how">1분 만에 시작하기</a>
+<main>
+<!-- 첫 화면 -->
+<section class="hero">
+<div class="wrap">
+<div class="hero-top">
+<h1>매일 반복하는 입력,<br/>버튼 하나로 끝내세요</h1>
+<div class="hero-side">
+<p class="lede">히트덱은 쓰던 폰을 PC의 버튼패드로 만들어요. 자주 쓰는 문구, 프로그램, 단축키를 버튼에 담아 두고 폰에서 누르면 PC가 바로 움직여요.</p>
+<div class="hero-act">
+<div class="cta">
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Windows용 무료 다운로드</div><div class="bs">Windows 10·11 · v0.23.2 · 약 82MB</div></a>
+<a class="btn-quiet" href="#how">시작하는 방법 보기</a>
 </div>
-<p class="hero-note">설치 즉시 무료로 사용 · 회원가입 없이 시작 가능</p>
+<p class="fine">회원가입 없이 바로 쓸 수 있어요. 지금은 테스트 기간이라 모든 기능이 열려 있어요.</p>
 </div>
-<div class="hero-visual">
+</div>
+</div>
+<div class="stage" id="stage">
+<div aria-hidden="true" class="pc">
+<div class="pc-screen">
+<div class="win w-chat on" id="wChat">
+<div class="win-bar">고객 문의</div>
+<div class="chat">
+<div class="bub">안녕하세요, 주문한 상품은 언제 출발하나요?</div>
+<div class="bub out" hidden="" id="chatOut"></div>
+<div class="chat-input"><span id="typed"></span><i class="caret"></i></div>
+</div>
+</div>
+<div class="win w-memo" id="wMemo"><div class="win-bar">회의 메모</div><div class="win-body memo-lines"><div></div><div></div><div></div><div></div></div></div>
+<div class="win w-cal" id="wCal"><div class="win-bar">오늘 일정</div><div class="win-body"><div class="cal-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="t"></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="win w-meet" id="wMeet"><div class="win-bar">화상 회의</div><div class="win-body"><div class="meet-faces"><i></i><i></i></div></div></div>
+<div class="win w-folder" id="wFolder"><div class="win-bar">다운로드 폴더</div><div class="win-body"><div class="frow">견적서 모음</div><div class="frow doc">12월 정산.xlsx</div><div class="frow img">상품 사진.png</div></div></div>
+<div class="osd" id="osd"><picture><img alt="" height="20" src="pad-icons/white/volume-up.png" width="20"/></picture><div class="osd-track"><i id="osdFill"></i></div></div>
+<div class="rec" id="rec">화면 녹화 중</div>
+<div class="player" id="player"><div class="pp"><picture><img alt="" class="ic-play" src="pad-icons/ink/play.png"/></picture><picture><img alt="" class="ic-pause" src="pad-icons/ink/pause.png"/></picture></div><div><div class="pt">지금 재생 중</div><div>집중할 때 듣는 플레이리스트</div></div><div class="eq"><i></i><i></i><i></i><i></i></div></div>
+<div class="flash" id="flash"></div>
+<div class="toast" id="toast">스크린샷을 저장했어요</div>
+</div>
+<div class="pc-stand"></div>
+</div>
 <div class="phone">
-<div class="notch"></div>
-<div class="phone-screen">
-<div class="phone-head"><b style="display:flex;align-items:center;gap:5px"><img alt="HITDECK" src="logo-dark.png" style="height:12px;width:auto"/> 패드</b><span>연결됨</span></div>
-<div class="pgrid">
-<div class="pbtn t1">⌨</div><div class="pbtn t2">🚀</div><div class="pbtn t3">🌐</div>
-<div class="pbtn t4">⚡</div><div class="pbtn t1">⌘</div><div class="pbtn t2">🎵</div>
-<div class="pbtn t3">📁</div><div class="pbtn t4">📑</div><div class="pbtn t5">+ 추가</div>
+<div class="phone-in">
+<div class="phone-top"><picture><img alt="HITDECK" src="logo-dark.png"/></picture><div class="ok">PC와 연결됨</div></div>
+<div class="deck">
+<button class="key k-indigo" data-act="hello" type="button"><picture><img alt="" src="pad-icons/white/chat.png"/></picture><span>인사말</span></button>
+<button class="key k-sun" data-act="shot" type="button"><picture><img alt="" src="pad-icons/ink/camera.png"/></picture><span>화면 캡처</span></button>
+<button class="key k-mint" data-act="play" type="button"><picture><img alt="" src="pad-icons/ink/play.png"/></picture><span>재생 / 정지</span></button>
+<button class="key k-coral" data-act="rec" type="button"><picture><img alt="" src="pad-icons/white/record.png"/></picture><span>화면 녹화</span></button>
+<button class="key k-indigo" data-act="meet" type="button"><picture><img alt="" src="pad-icons/white/rocket.png"/></picture><span>회의 준비</span></button>
+<button class="key k-dark" data-act="folder" type="button"><picture><img alt="" src="pad-icons/white/folder.png"/></picture><span>다운로드</span></button>
+<div class="slide"><picture><img alt="" src="pad-icons/white/volume-up.png"/></picture><input aria-label="PC 볼륨" id="vol" max="100" min="0" type="range" value="40"/></div>
+<div class="key k-dark"><div class="val" id="clock">--:--</div><span>시계</span></div>
+<div class="key k-dark"><div class="val" id="cpu">23%</div><span>CPU</span></div>
+<a aria-label="버튼에 담을 수 있는 것 보기" class="key add" href="#actions">+</a>
 </div>
 </div>
 </div>
-</div>
-</div>
-</div>
-<!-- stats -->
-<div class="stats">
-<div class="wrap">
-<div><b><em>9종</em></b><span>버튼 동작</span></div>
-<div><b><em>0원</em></b><span>시작 비용</span></div>
-<div><b>폰 = 패드</b><span>장비 구매 불필요</span></div>
-<div><b>자동</b><span>업데이트 · 클라우드 백업</span></div>
-</div>
-</div>
-<!-- why -->
-<section>
-<div class="wrap">
-<span class="sec-label">WHY HITDECK?</span>
-<h2>하루에도 수십 번,<br/><span class="pt2">같은 일을 반복하고 있다면</span></h2>
-<div class="pains">
-<div class="pain">
-<div class="row"><span>😩 같은 인사말·주소·계좌번호를 매일 다시 타이핑해요</span><span>하루 평균 40회+</span></div>
-<div class="bar"><i style="width:86%;background:var(--coral)"></i></div>
-</div>
-<div class="pain">
-<div class="row"><span>🖱 쓰는 프로그램이 많아서 찾아 켜는 데 시간이 가요</span><span>탐색 시간 낭비</span></div>
-<div class="bar"><i style="width:68%;background:var(--yellow)"></i></div>
-</div>
-<div class="pain">
-<div class="row"><span>💸 버튼패드 장비는 사고 싶은데 20만 원이 넘어요</span><span>히트덱은 0원</span></div>
-<div class="bar"><i style="width:94%;background:var(--indigo)"></i></div>
+<p aria-live="polite" class="stage-cap" id="cap">폰의 버튼을 직접 눌러 보세요. PC 화면이 따라 움직여요.</p>
+<div hidden="">
+<p id="t-hello">안녕하세요! 오늘 오후에 출고되어 내일 받아 보실 수 있어요.</p>
+<p id="c-hello">인사말: 자주 쓰는 답변이 그대로 입력됐어요.</p>
+<p id="c-shot">화면 캡처: 단축키를 PC로 보냈어요.</p>
+<p id="c-play">재생 / 정지: 음악과 영상을 폰에서 조절해요.</p>
+<p id="c-rec">화면 녹화: 한 번 누르면 시작, 다시 누르면 끝.</p>
+<p id="c-meet">회의 준비: 버튼 하나가 창 세 개를 차례로 열었어요.</p>
+<p id="c-folder">다운로드: 자주 여는 폴더를 바로 열어요.</p>
+<p id="c-vol">PC 볼륨: 슬라이더를 밀면 소리가 따라 바뀌어요.</p>
 </div>
 </div>
 </div>
 </section>
-<!-- steps -->
-<section id="how" style="background:var(--cream);padding-bottom:40px">
+<!-- 버튼에 담는 것 -->
+<section class="sec s-actions" id="actions">
+<div class="wrap act-grid">
+<div>
+<h2>버튼 하나에 담을 수 있는 것</h2>
+<p class="lede" style="margin-top:20px">동작은 18가지예요. 하나씩 직접 만들어도 되고, 미리 만들어 둔 버튼을 골라 담기만 해도 돼요.</p>
+<ul class="kinds">
+<li>텍스트 입력</li><li>프로그램 실행</li><li>웹사이트 열기</li><li>단축키 보내기</li><li>미디어 제어</li><li>파일·폴더 열기</li><li>여러 동작 묶기</li><li>토글</li><li>타이머</li><li>효과음</li><li>소리 출력 장치 바꾸기</li><li>프리셋 이동</li><li>창 닫기</li><li>다른 PC 깨우기</li><li>명령어 실행</li><li>폴더</li><li>슬라이더</li><li>실시간 칸</li>
+</ul>
+</div>
+<div class="lib">
+<input checked="" id="lib1" name="lib" type="radio"/><input id="lib2" name="lib" type="radio"/><input id="lib3" name="lib" type="radio"/><input id="lib4" name="lib" type="radio"/><input id="lib5" name="lib" type="radio"/>
+<div class="lib-tabs">
+<label for="lib1">자주 쓰는 것</label><label for="lib2">미디어 · 영상</label><label for="lib3">똑똑한 버튼</label><label for="lib4">업무 · 회의</label><label for="lib5">편집 프로그램</label>
+</div>
+<div class="lib-pane p1">
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/calculator.png"/></picture><span>계산기</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/note.png"/></picture><span>메모장</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/folder.png"/></picture><span>파일 탐색기</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/copy.png"/></picture><span>복사</span><kbd>Ctrl+C</kbd></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/paste.png"/></picture><span>붙여넣기</span><kbd>Ctrl+V</kbd></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/camera.png"/></picture><span>화면 캡처</span><kbd>Win+Shift+S</kbd></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture><span>창 전환</span><kbd>Alt+Tab</kbd></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></picture><span>화면 잠금</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/power.png"/></picture><span>절전 모드</span></div>
+<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/globe.png"/></picture><span>네이버 지도</span></div>
+<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/text.png"/></picture><span>한/영 전환</span></div>
+<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></picture><span>확인했어요</span></div>
+</div>
+<div class="lib-pane p2">
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/play.png"/></picture><span>재생 / 일시정지</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/next.png"/></picture><span>다음 곡</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/prev.png"/></picture><span>이전 곡</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/mute.png"/></picture><span>음소거</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/volume-up.png"/></picture><span>볼륨 올리기</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/fullscreen.png"/></picture><span>전체 화면</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/film.png"/></picture><span>10초 앞으로</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/text.png"/></picture><span>자막 켜기/끄기</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/bolt.png"/></picture><span>재생 속도 빠르게</span></div>
+</div>
+<div class="lib-pane p3">
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/clock.png"/></picture><span>시계</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/music.png"/></picture><span>지금 재생 중</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/laptop.png"/></picture><span>CPU 사용량</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><span>마이크 상태</span></div>
+<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/ph-sliders-bold.png"/></picture><span>PC 볼륨 슬라이더</span></div>
+<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture><span>폰 밝기 슬라이더</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/timer.png"/></picture><span>타이머 5분</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/alarm.png"/></picture><span>집중 25분</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/headphones.png"/></picture><span>출력 장치 바꾸기</span></div>
+</div>
+<div class="lib-pane p4">
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><span>줌 마이크 켜기/끄기</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/video.png"/></picture><span>줌 카메라 켜기/끄기</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/share.png"/></picture><span>팀즈 화면 공유</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/users.png"/></picture><span>구글 미트 손들기</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/table.png"/></picture><span>자동 합계 (엑셀)</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/brush.png"/></picture><span>서식 복사</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/ph-presentation-bold.png"/></picture><span>다음 슬라이드</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/pen.png"/></picture><span>레이저 포인터</span></div>
+</div>
+<div class="lib-pane p5">
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/layers.png"/></picture><span>포토샵</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/film.png"/></picture><span>프리미어 프로</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/sparkles.png"/></picture><span>애프터 이펙트</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/pen.png"/></picture><span>일러스트레이터</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/palette.png"/></picture><span>다빈치 리졸브</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/crop.png"/></picture><span>캡컷 (PC)</span></div>
+</div>
+<p class="lib-note">PC 프로그램의 버튼 모음에서 고르면 버튼이 바로 만들어져요. 여기 보이는 건 일부예요.</p>
+</div>
+</div>
+</section>
+<!-- 폰 패드 -->
+<section class="sec" id="phonepad">
 <div class="wrap">
-<span class="sec-label">HOW IT WORKS</span>
-<h2>설치부터 실행까지 <span class="pt">1분</span></h2>
-<div class="step">
-<div>
-<span class="step-tag">STEP 01</span>
-<h3>다운로드하고 실행</h3>
-<p>설치 과정 없이 내려받아 바로 실행하는 단일 파일입니다. 광고도, 번들 프로그램도 없습니다.</p>
-<ul>
-<li>Windows 10/11 (64비트) 지원</li>
-<li>앱 안에서 자동 업데이트 — 재다운로드 불필요</li>
-</ul>
+<div class="sec-head">
+<h2>화면이라서 되는 것들</h2>
+<p>폰은 화면이 있는 버튼패드예요. 누르는 버튼뿐 아니라 밀어서 조절하는 슬라이더, 값이 계속 바뀌는 칸도 올려 둘 수 있어요.</p>
 </div>
+<div class="bento">
+<div class="cell c-slider">
+<h3>볼륨은 밀어서</h3>
+<p>PC 볼륨, 마이크 볼륨, 폰 소리, 폰 밝기를 슬라이더로 올려 둬요. 회의 중에 화면을 가리지 않고 조절할 수 있어요.</p>
 <div class="vis">
-<div class="card-mock">
-<div class="bar-top"><i></i><i></i><i></i></div>
-<div class="inner">
-<div class="dl-row">
-<div class="dl-ic"><i></i><i></i><i></i><i></i></div>
-<div><b>HitDeck.exe</b><br/><small>68MB · 무료</small></div>
-</div>
-<div class="prog"><i></i></div>
+<div class="sl-row"><picture><img alt="" loading="lazy" src="pad-icons/white/volume-up.png"/></picture><div class="n">PC 볼륨</div><input aria-label="PC 볼륨 예시" class="sl" max="100" min="0" type="range" value="62"/><output>62</output></div>
+<div class="sl-row"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><div class="n">마이크</div><input aria-label="마이크 볼륨 예시" class="sl" max="100" min="0" type="range" value="80"/><output>80</output></div>
 </div>
 </div>
+<div class="cell c-info">
+<h3>실시간 칸</h3>
+<p>시계, 날씨, 지금 재생 중인 곡, CPU와 메모리, 배터리, 마이크 상태를 버튼 자리에 띄워요.</p>
+<div class="vis"><div class="minis">
+<div class="key k-dark"><div class="val" id="clock2">--:--</div><span>시계</span></div>
+<div class="key k-dark"><div class="val">82%</div><span>배터리</span></div>
+<div class="key k-dark on"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><span>마이크 켜짐</span></div>
+</div></div>
 </div>
+<div class="cell c-three">
+<h3>한 버튼에 동작 셋</h3>
+<p>한 번 누를 때, 두 번 누를 때, 길게 누를 때 서로 다른 일을 시켜요.</p>
+<div class="vis"><div class="three">
+<div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/music.png"/></picture><span>음악</span></div>
+<ol><li>한 번: 재생 / 정지</li><li>두 번: 다음 곡</li><li>길게: 음소거</li></ol>
+</div></div>
 </div>
-<div class="step">
-<div class="vis">
-<div class="card-mock">
-<div class="bar-top"><i></i><i></i><i></i></div>
-<div class="inner">
-<div class="form-line"><label>제목</label><div class="f">아침 인사</div></div>
-<div class="form-line"><label>동작</label>
-<div class="chiprow">
-<span class="chip on">⌨ 텍스트</span><span class="chip">🚀 앱 실행</span><span class="chip">⌘ 단축키</span><span class="chip">⚡ 매크로</span>
+<div class="cell c-folder">
+<h3>폴더와 큰 버튼</h3>
+<p>버튼을 폴더로 묶어 한 화면에 더 많이 담고, 자주 쓰는 건 크게 키워요.</p>
+<div class="vis"><div class="fold">
+<div class="key k-coral big"><picture><img alt="" loading="lazy" src="pad-icons/white/record.png"/></picture><span>녹화 시작</span></div>
+<div class="key k-dark"><picture><img alt="" loading="lazy" src="pad-icons/white/folder.png"/></picture><span>회의</span></div>
+<div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/star.png"/></picture><span>즐겨찾기</span></div>
+</div></div>
 </div>
+<div class="cell c-gif">
+<h3>내 이미지와 GIF</h3>
+<p>버튼에 내 사진을 넣거나 움직이는 GIF를 올려요. 아이콘은 1,552개 중에서 골라도 돼요.</p>
+<div class="vis"><div class="gifrow">
+<div class="key k-indigo"><div class="pulse"></div></div>
+<div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/image.png"/></picture></div>
+<div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/heart.png"/></picture></div>
+</div></div>
 </div>
-<div class="form-line"><label>입력될 텍스트</label><div class="f">좋은 아침입니다! 오늘도 잘 부탁드려요 😊</div></div>
+<div class="cell c-widget">
+<h3>홈 화면 위젯</h3>
+<p>안드로이드 홈 화면에 버튼을 꺼내 두면 앱을 열지 않고도 눌러요. 폰과 태블릿에 서로 다른 프리셋을 띄울 수도 있어요.</p>
+<div class="vis"><div class="home">
+<div class="app"></div><div class="app"></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/play.png"/></picture></div><div class="key k-coral"><picture><img alt="" loading="lazy" src="pad-icons/white/mute.png"/></picture></div>
+<div class="app"></div><div class="app"></div><div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/lock.png"/></picture></div><div class="key k-dark"><picture><img alt="" loading="lazy" src="pad-icons/white/camera.png"/></picture></div>
+</div></div>
 </div>
-</div>
-</div>
-<div>
-<span class="step-tag">STEP 02</span>
-<h3>버튼 만들기</h3>
-<p>버튼에 제목을 붙이고 동작을 고르면 끝. 색상과 이미지로 꾸밀 수도 있습니다.</p>
-<ul>
-<li>9가지 동작 중 선택 — 텍스트·앱·웹·단축키·미디어·매크로…</li>
-<li>버튼마다 전역 단축키 지정 가능</li>
-</ul>
-</div>
-</div>
-<div class="step">
-<div>
-<span class="step-tag">STEP 03</span>
-<h3>QR 찍고 폰 연결</h3>
-<p>같은 와이파이에서 QR 코드를 찍으면 내 폰이 바로 버튼패드가 됩니다. 앱 설치도 필요 없습니다.</p>
-<ul>
-<li>홈 화면에 추가하면 전체화면 앱처럼 사용</li>
-<li>일반폰·폴더블·태블릿 자동 맞춤 그리드</li>
-</ul>
-</div>
-<div class="vis">
-<div class="card-mock">
-<div class="bar-top"><i></i><i></i><i></i></div>
-<div class="inner"><div class="qr-wrap">
-<div class="qr"></div>
-<div><b style="font-size:15px">폰 카메라로 스캔</b><br/><small style="color:var(--sub);font-size:12.5px">hitdeck.local:51740<br/>같은 와이파이면 즉시 연결</small></div>
+<div class="cell c-theme">
+<h3>눈이 편한 테마</h3>
+<p>기본 다크·라이트에 더해 세피아, 숲 그린, 따뜻한 밤, 미드나잇, 민트 크림을 고를 수 있어요.</p>
+<div class="vis"><div class="swatches">
+<div class="sw" style="--b:#17171C;--a:#4F5BFF">다크</div>
+<div class="sw" style="--b:#FFF6EE;--a:#4F5BFF">라이트</div>
+<div class="sw" style="--b:#F3EAD6;--a:#A85D1A">세피아</div>
+<div class="sw" style="--b:#14201A;--a:#27855A">숲 그린</div>
+<div class="sw" style="--b:#1A1612;--a:#B86A1C">따뜻한 밤</div>
+<div class="sw" style="--b:#0F1524;--a:#4A6FE0">미드나잇</div>
+<div class="sw" style="--b:#EEF7F2;--a:#147A57">민트 크림</div>
 </div></div>
 </div>
 </div>
 </div>
-<div class="step">
-<div class="vis">
-<div class="card-mock" style="max-width:340px">
-<div class="bar-top"><i></i><i></i><i></i></div>
-<div class="inner" style="display:flex;justify-content:center;padding:28px">
-<div class="mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+<!-- PC 조작 -->
+<section class="sec s-remote" id="remote">
+<div class="wrap">
+<div class="sec-head">
+<h2>자리에서 일어나도,<br/>PC는 손안에</h2>
+<p>프로 요금제에서는 폰이 마우스와 키보드가 되고, PC 화면을 폰으로 보면서 그대로 눌러요.</p>
 </div>
+<div class="rm-grid">
+<div class="rm-list">
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/mouse.png"/></picture><span>트랙패드</span></h3><p>폰 화면을 문지르면 PC의 마우스가 움직여요. 살짝 누르면 클릭, 두 손가락으로 스크롤.</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/monitor.png"/></picture><span>PC 화면 보기</span></h3><p>폰에 뜬 PC 화면에서 누른 자리가 그대로 클릭돼요. 두 손가락으로 확대하고 옮기고, 길게 누르면 오른쪽 클릭. 모니터가 여러 대면 골라서 봐요.</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/keyboard.png"/></picture><span>폰 키보드로 입력</span></h3><p>PC의 입력 칸을 누르면 폰 키보드가 올라오고, 치는 대로 PC에 들어가요.</p></div>
 </div>
-</div>
-<div>
-<span class="step-tag">STEP 04</span>
-<h3>누르면 PC에서 실행</h3>
-<p>폰에서 버튼을 누르는 순간 PC에서 동작합니다. 게임·방송·업무 중 어디서든.</p>
-<ul>
-<li>사용 중 폰 화면 자동 꺼짐 방지</li>
-<li>주간/야간 모드 지원</li>
-</ul>
+<div class="rm-demo">
+<div class="rm-mons"><button aria-pressed="true" data-mon="1" type="button">모니터 1</button><button aria-pressed="false" data-mon="2" type="button">모니터 2</button></div>
+<div aria-hidden="true" class="rm-screen" id="rmScreen"><div class="w w1"></div><div class="w w2"></div><div class="rm-ripple" id="rmRipple"></div><div class="rm-cursor" id="rmCursor"><svg viewbox="0 0 18 18"><path d="M2 1.5v13.2l3.7-3.2 2.4 5 2.2-1-2.4-5H13z" fill="#fff" stroke="#17171C" stroke-linejoin="round" stroke-width="1.3"></path></svg></div></div>
+<div class="rm-pad" id="rmPad" tabindex="0">이 위에서 손가락이나 마우스를 움직여 보세요. 누르면 클릭돼요.</div>
 </div>
 </div>
 </div>
 </section>
-<!-- actions -->
-<section id="actions">
+<!-- 연결 -->
+<section class="sec s-link" id="connect">
 <div class="wrap">
-<span class="sec-label">9 ACTIONS</span>
-<h2>버튼에 담을 수 있는 <span class="pt">9가지 동작</span></h2>
-<p class="sec-sub">전부 PC와 폰 버튼패드에서 똑같이 동작합니다</p>
-<div class="acts">
-<div class="act"><div class="ic c1">⌨</div><b>텍스트 자동 입력</b><span>인사말, 주소, 계좌번호, 자주 쓰는 답변을 한 번에 입력. 한글·이모지 완벽 지원.</span></div>
-<div class="act"><div class="ic c2">🚀</div><b>프로그램 실행</b><span>설치된 프로그램 목록에서 골라서 등록. 경로를 몰라도 이름으로 찾아요.</span></div>
-<div class="act"><div class="ic c3">🌐</div><b>웹사이트 열기</b><span>자주 가는 사이트를 버튼 하나로. 관리자 페이지, 스토어센터, 유튜브…</span></div>
-<div class="act"><div class="ic c4">⌘</div><b>단축키 보내기<span class="new">NEW</span></b><span>OBS 녹화 시작, 복사·붙여넣기 등 어떤 키 조합이든 활성 프로그램에 전송.</span></div>
-<div class="act"><div class="ic c2">🎵</div><b>미디어 제어<span class="new">NEW</span></b><span>재생/일시정지, 다음 곡, 볼륨, 음소거 — 유튜브·스포티파이·멜론 제어.</span></div>
-<div class="act"><div class="ic c1">📁</div><b>파일/폴더 열기<span class="new">NEW</span></b><span>다운로드 폴더, 작업 문서, 정산 엑셀을 바로 열어요.</span></div>
-<div class="act"><div class="ic c3">📑</div><b>프리셋 이동<span class="new">NEW</span></b><span>업무용 → 방송용 → 게임용 프리셋을 버튼으로 전환. 폰 패드도 함께 바뀜.</span></div>
-<div class="act"><div class="ic c4">✕</div><b>활성 창 닫기<span class="new">NEW</span></b><span>지금 보고 있는 창을 바로 닫기. 보스키로도 쓸 수 있어요.</span></div>
-<div class="act"><div class="ic c2">⚡</div><b>다중 동작 (매크로)<span class="new">NEW</span></b><span>"카톡 켜고 → 1초 대기 → 인사말 입력"처럼 여러 동작을 한 버튼에.</span></div>
+<div class="sec-head">
+<h2>집에서는 바로,<br/>밖에서는 이어서</h2>
+<p>폰과 PC가 어디에 있느냐에 따라 연결 방식이 달라져요.</p>
+</div>
+<div class="lanes">
+<div class="lane">
+<div><h3>같은 와이파이에서는 폰과 PC가 직접</h3><p>인터넷 서버를 거치지 않고 둘이 바로 이어져요. 안드로이드 앱은 연결을 암호화하고, QR이나 계정으로 확인한 내 PC에만 붙어요.</p></div>
+<div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>내 폰</span></div><div class="line"><div class="lb">암호화 연결</div></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>내 PC</span></div></div>
+</div>
+<div class="lane out">
+<div><h3>밖에서는 인터넷 중계로</h3><p>프로 요금제 기능이에요. 다른 와이파이나 LTE에서도 버튼과 슬라이더를 쓸 수 있어요. PC의 [폰 연동] 창에서 ‘밖에서도 연결하기’를 켜 두고 같은 계정으로 로그인하면 돼요. 트랙패드와 PC 화면 보기는 같은 와이파이에서 써요.</p></div>
+<div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>내 폰</span></div><div class="line dash"></div><div class="node mid"><i><picture><img alt="" loading="lazy" src="pad-icons/white/globe.png"/></picture></i><span>중계 서버</span></div><div class="line dash"></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>내 PC</span></div></div>
+</div>
 </div>
 </div>
 </section>
-<!-- phonepad -->
-<section class="pp" id="phonepad">
+<!-- 시작하기 -->
+<section class="sec" id="how">
 <div class="wrap">
-<span class="sec-label">PHONE PAD</span>
-<h2>쓰던 폰이 그대로 <span class="pt">버튼패드</span>가 됩니다</h2>
-<p class="sec-sub">20만 원짜리 장비 대신, 서랍 속 공기계도 좋아요</p>
-<div class="pp-feats">
-<div class="ppf"><em>📱</em><b>앱 설치 불필요</b><span>QR 찍으면 브라우저로 바로</span></div>
-<div class="ppf"><em>⛶</em><b>자동 전체화면</b><span>홈 화면 추가 시 앱처럼 실행</span></div>
-<div class="ppf"><em>🔆</em><b>화면 꺼짐 방지</b><span>사용 중엔 패드가 항상 켜짐</span></div>
-<div class="ppf"><em>📐</em><b>기기 맞춤 그리드</b><span>일반폰·폴더블·태블릿 자동 대응</span></div>
+<div class="sec-head">
+<h2>세 단계면 첫 버튼을 눌러요</h2>
 </div>
-<div style="text-align:center;margin-top:34px">
-<a class="btn-big" download="" href="download/HitDeckPad.apk" style="background:#17171C;box-shadow:0 8px 24px rgba(23,23,28,.25)">🤖 안드로이드 전용 앱 받기<small>히트덱 패드 v1.0.0 · 카톡·구글 바로 로그인 · QR 연결</small></a>
-<p style="margin-top:12px;font-size:12.5px;color:var(--sub)">설치 시 "출처를 알 수 없는 앱" 안내가 나오면 [무시하고 설치]를 눌러 주세요. 구글 플레이 심사 중이에요!</p>
-<p style="margin-top:14px;font-size:13px;color:var(--sub)"><b style="color:var(--ink)">🍎 아이폰은?</b> Safari로 패드 주소에 접속한 뒤 공유 버튼 → <b>"홈 화면에 추가"</b>를 누르면 앱처럼 전체화면으로 열려요.</p>
+<ol class="steps">
+<li><h3>PC에 히트덱을 받아 실행</h3><p>설치 과정 없이 파일 하나로 실행돼요. 새 버전은 프로그램이 알아서 받아요. Windows 10·11 (64비트).</p></li>
+<li><h3>폰에 히트덱 패드 준비</h3><p>안드로이드는 전용 앱을 설치해요. 아이폰은 Safari로 패드 주소를 연 뒤 공유 버튼에서 ‘홈 화면에 추가’를 누르면 앱처럼 열려요.</p></li>
+<li><h3>QR을 찍거나 로그인</h3><p>PC의 [폰 연동] 창에 뜬 QR을 폰으로 찍으면 끝. 카카오나 구글 계정으로 양쪽에 로그인해 두면 다음부터는 자동으로 찾아 연결해요.</p></li>
+</ol>
+<div class="get">
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">PC 프로그램 받기</div><div class="bs">Windows 10·11 · v0.23.2 · 약 82MB</div></a>
+<a class="btn btn-dark" download="" href="download/HitDeckPad.apk"><div class="bt">안드로이드 앱 받기</div><div class="bs">히트덱 패드 1.0.0 · 설치 파일(APK)</div></a>
 </div>
+<p class="get-note">구글 플레이에서는 아직 비공개 테스트 중이라, 지금은 설치 파일을 직접 받아요. 이렇게 스토어 밖에서 받은 앱은 설치할 때 안드로이드가 확인 안내를 보여 줘요. 아래 자주 묻는 질문에 자세히 적어 두었어요.</p>
 </div>
 </section>
-<!-- pricing -->
-<section id="pricing">
+<!-- 요금 -->
+<section class="sec s-price" id="pricing">
 <div class="wrap">
-<span class="sec-label">PRICING</span>
-<h2>부담 없이 시작하고,<br/>필요할 때 <span class="pt">업그레이드</span></h2>
-<div class="price">
-<div class="pcard">
+<div class="sec-head">
+<h2>무료로 시작하고,<br/>필요한 만큼만</h2>
+</div>
+<p class="beta">지금은 테스트 기간이에요. 스탠다드와 프로 기능까지 모두 무료로 열려 있고, 유료 판매는 준비 중이에요.</p>
+<div class="plans">
+<div class="plan p-free">
 <h3>무료</h3>
 <div class="amt">0원</div>
-<div class="desc">개인 사용에 충분한 시작</div>
+<p class="who">가볍게 써 보는 분께</p>
 <ul>
-<li>프리셋 1개 · 버튼 20개</li>
-<li>9가지 동작 전부 사용 가능</li>
-<li>폰 버튼패드 무제한</li>
-<li>카카오·구글 로그인 · 클라우드 백업</li>
-<li class="na">프리셋 무제한</li>
-<li class="na">두 번·길게 누르기</li>
+<li>프리셋 1개, 버튼 20개</li>
+<li>텍스트·프로그램·단축키·미디어 같은 기본 동작</li>
+<li>토글, 타이머, 여러 동작 묶기</li>
+<li>바로 쓰는 버튼 모음과 덱 갤러리</li>
+<li>폰 버튼패드와 클라우드 백업</li>
+<li>광고가 표시될 수 있어요</li>
 </ul>
 </div>
-<div class="pcard pro">
-<span class="badge">COMING SOON</span>
-<h3>Pro</h3>
-<div class="amt">4,200원 <small>/ 월 · 곧 출시</small></div>
-<div class="desc">본격적으로 쓰는 분들을 위해</div>
+<div class="plan p-std">
+<h3>스탠다드</h3>
+<div class="amt">월 5,500원</div>
+<p class="who">매일 쓰는 분께</p>
 <ul>
-<li>프리셋 무제한</li>
-<li>버튼 무제한 (폰 화면만큼 칸이 늘어나요)</li>
-<li>한 버튼에 동작 3개 (한 번·두 번·길게)</li>
+<li>프리셋과 버튼 무제한</li>
+<li>한 버튼에 동작 셋 (두 번·길게 누르기)</li>
+<li>슬라이더, 실시간 칸, 폴더, 큰 버튼</li>
+<li>움직이는 GIF 버튼</li>
+<li>홈 화면 위젯, 기기별 프리셋</li>
+<li>모든 테마</li>
 <li>광고 없음</li>
-<li>새 기능 우선 제공</li>
+</ul>
+</div>
+<div class="plan p-pro">
+<h3>프로</h3>
+<div class="amt">월 16,500원</div>
+<p class="who">폰으로 PC까지 다루는 분께</p>
+<ul>
+<li>스탠다드의 모든 기능</li>
+<li>트랙패드와 폰 키보드 입력</li>
+<li>폰으로 PC 화면 보고 조작하기</li>
+<li>밖에서도 연결 (인터넷 중계)</li>
+<li>명령어 실행 버튼</li>
 </ul>
 </div>
 </div>
-<p style="text-align:center;margin-top:18px;font-size:13px;color:var(--sub)">카카오로 로그인하면 프리셋이 계정에 자동 백업되고, PC를 바꿔도 그대로 복원됩니다.</p>
+<p class="price-note">유료 요금제는 구글 플레이에서 매달 결제되는 구독으로 준비하고 있어요. 구독은 언제든 해지할 수 있고, 산 이용권은 같은 계정의 PC와 폰에서 함께 쓰여요. 테마는 따로 살 수도 있어요. 자세한 내용은 <a href="terms.html">이용약관과 환불 정책</a>에서 볼 수 있어요.</p>
 </div>
 </section>
-<!-- second product -->
-<section class="prod2" id="browser">
+<!-- 더 보기 -->
+<section class="sec" id="browser">
 <div class="wrap">
-<span class="sec-label">SINABRO LABS TOOLS</span>
-<h2>히트랩스의 두 번째 도구</h2>
-<div class="prod2-card">
-<div>
-<h3>히트랩 <span>브라우저 세팅</span></h3>
-<p>아침마다 여는 창들을 매일 같은 자리에, 클릭 한 번으로. 울트라와이드 모니터에 브라우저 3분할 + 카카오톡·메모 등 자주 쓰는 프로그램까지 프리셋 하나로 실행합니다.</p>
-<div class="tags">
-<span class="tag">창 자동 배치</span><span class="tag">울트라와이드 최적화</span><span class="tag">프로그램 동시 실행</span><span class="tag">아침 루틴 1초 완성</span>
-</div>
-</div>
-<div><span class="soon">곧 공개 🚀</span></div>
+<div class="more">
+<a class="m-card m-gal" href="gallery.html"><div><h3>덱 갤러리</h3><p>다른 사람이 만든 덱을 통째로 가져와요. 내 덱을 올려 나눌 수도 있어요.</p></div><div class="go">덱 구경하기</div></a>
+<a class="m-card m-ico" href="icons.html"><div><h3>아이콘 1,552개</h3><p>버튼에 바로 쓰는 아이콘이에요. 이름으로 찾아 골라요.</p></div><div class="go">아이콘 보기</div></a>
+<div class="m-card m-lab"><div><h3>히트랩 브라우저 세팅</h3><p>시나브로 랩스의 다른 도구예요. 아침마다 여는 창들을 매일 같은 자리에, 클릭 한 번으로 펼쳐요.</p></div><div class="soon">공개 준비 중</div></div>
 </div>
 </div>
 </section>
-<!-- faq -->
-<section id="faq" style="background:var(--cream)">
+<!-- 자주 묻는 질문 -->
+<section class="sec" id="faq" style="padding-top:0">
 <div class="wrap">
-<span class="sec-label">FAQ</span>
+<div class="faq-grid">
 <h2>자주 묻는 질문</h2>
-<div class="faq-first"></div>
-<details>
-<summary>다운로드할 때 Windows 경고(SmartScreen)가 떠요</summary>
-<p>히트덱은 아직 유료 코드서명 인증서를 적용하기 전이라, 처음 받는 파일에 Windows가 "알 수 없는 게시자" 경고를 보여줄 수 있어요. <b>[추가 정보] → [실행]</b>을 누르면 정상 실행됩니다. 한 번 설치한 뒤에는 앱 내 자동 업데이트로 받기 때문에 경고 없이 업데이트돼요.</p>
-</details>
+<div class="faq">
 <details>
 <summary>정말 무료인가요?</summary>
-<p>네. 프리셋 1개·버튼 20개까지는 기간 제한 없이 무료입니다. 9가지 동작과 폰 버튼패드도 전부 무료 범위에 포함돼요. 더 많은 프리셋·버튼이 필요할 때만 Pro(월 4,200원, 곧 출시)를 고려하시면 됩니다.</p>
+<p>네. 프리셋 1개와 버튼 20개까지는 기간 제한 없이 무료예요. 무료 버전에는 광고가 표시될 수 있어요. 지금은 테스트 기간이라 스탠다드와 프로 기능도 모두 열려 있어요.</p>
 </details>
 <details>
-<summary>폰이 연결되지 않아요</summary>
-<p>PC와 폰이 <b>같은 와이파이</b>에 연결되어 있는지 확인해 주세요. 회사 네트워크 등 기기 간 통신이 막힌 환경에서는 연결되지 않을 수 있어요. 공유기 환경(집·사무실 일반 와이파이)에서는 대부분 바로 연결됩니다.</p>
+<summary>PC 프로그램을 받을 때 Windows 경고가 떠요</summary>
+<p>히트덱은 아직 유료 코드서명 인증서를 적용하기 전이라, 처음 받는 파일에 Windows가 “알 수 없는 게시자” 경고를 보여 줄 수 있어요. <b>[추가 정보] → [실행]</b>을 누르면 실행돼요. 한 번 실행한 뒤에는 프로그램 안에서 업데이트를 받아요.</p>
 </details>
 <details>
-<summary>내 프리셋 데이터는 안전한가요?</summary>
-<p>프리셋은 기본적으로 내 PC에만 저장됩니다. 카카오로 로그인하면 내 계정 전용 공간에 암호화 통신(HTTPS)으로 백업되며, 다른 사용자는 접근할 수 없도록 서버 규칙(행 단위 보안)으로 차단되어 있어요.</p>
+<summary>안드로이드 앱을 설치할 때 경고가 떠요</summary>
+<p>스토어 밖에서 받은 설치 파일(APK)이라서 그래요. 안드로이드는 이런 앱에 ‘출처를 알 수 없는 앱’ 허용이나 Play 프로텍트 검사 안내를 보여 줘요. 갤럭시는 ‘보안 위험 자동 차단’이 켜져 있으면 스토어 밖 앱 설치를 막기도 해요. 구글 플레이에 정식으로 올라가면 이런 안내 없이 설치할 수 있어요.</p>
 </details>
 <details>
-<summary>전용 버튼패드 장비와 뭐가 다른가요?</summary>
-<p>전용 장비 없이 쓰던 폰을 패드로 쓰는 것이 가장 큰 차이예요. 장비 구매 비용(약 20만 원)이 들지 않고, 버튼 수도 기기 제한 없이 추가할 수 있습니다. 물리 버튼의 손맛이 꼭 필요하지 않다면 히트덱으로 충분합니다.</p>
+<summary>폰이 PC에 연결되지 않아요</summary>
+<p>폰과 PC가 <b>같은 와이파이</b>(같은 공유기)에 있는지 먼저 봐 주세요. 처음 켤 때 Windows 방화벽 창이 뜨면 [액세스 허용]을 눌러야 하고, Windows 네트워크가 ‘공용’이면 ‘개인’으로 바꿔야 해요. 손님용 와이파이처럼 기기끼리 통신을 막는 환경에서는 연결되지 않아요.</p>
+</details>
+<details>
+<summary>밖에서도 쓸 수 있나요?</summary>
+<p>프로 요금제의 인터넷 중계를 쓰면 다른 와이파이나 LTE에서도 버튼과 슬라이더를 누를 수 있어요. PC의 [폰 연동] 창에서 ‘밖에서도 연결하기’를 켜 두세요. 트랙패드와 PC 화면 보기는 같은 와이파이에서만 돼요.</p>
+</details>
+<details>
+<summary>연결과 내 데이터는 안전한가요?</summary>
+<p>같은 와이파이에서는 폰과 PC가 직접 이어지고, 안드로이드 앱은 그 연결을 암호화해요. 프리셋은 기본적으로 내 PC에 저장되고, 로그인하면 내 계정 전용 공간에 암호화 통신으로 백업돼요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있어요.</p>
+</details>
+<details>
+<summary>아이폰에서도 되나요?</summary>
+<p>전용 앱은 아직 안드로이드만 있어요. 아이폰은 Safari로 패드 주소를 연 뒤 ‘홈 화면에 추가’를 하면 버튼패드를 전체 화면으로 쓸 수 있어요. 홈 화면 위젯처럼 앱에만 있는 기능은 빠져요.</p>
+</details>
+<details>
+<summary>구독은 어떻게 해지하나요?</summary>
+<p>유료 판매가 시작되면 플레이스토어의 [결제 및 정기 결제]에서 언제든 해지할 수 있어요. 해지해도 이미 결제한 기간이 끝날 때까지는 그대로 쓸 수 있고, 만들어 둔 버튼과 프리셋은 지워지지 않아요.</p>
 </details>
 </div>
-</section>
-<!-- final cta -->
-<section style="padding-top:40px">
-<div class="final">
-<h2>오늘부터 반복 작업은<br/>버튼에게 맡기세요</h2>
-<p>다운로드 후 1분이면 첫 버튼을 누를 수 있습니다</p>
-<a class="btn-white" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">무료 다운로드<small>v0.23.2 · Windows 10/11 · 약 72MB</small></a>
+</div>
 </div>
 </section>
-<footer>
+<!-- 마무리 -->
+<section style="padding-bottom:40px">
 <div class="wrap">
-<span>© Sinabro Labs · 히트덱 v0.23.2 · <a href="https://sinabroad.com/" rel="noopener" style="text-decoration:underline" target="_blank">시나브로 랩스</a></span>
-<span><a href="#how" style="text-decoration:underline">사용 방법</a> · <a href="#faq" style="text-decoration:underline">FAQ</a> · <a href="#browser" style="text-decoration:underline">브라우저 세팅</a> · <a href="privacy.html" style="text-decoration:underline">개인정보처리방침</a></span>
+<div class="final">
+<div>
+<h2>오늘부터 반복 작업은<br/>버튼에게 맡기세요</h2>
+<p>받아서 실행하고, QR을 찍으면 첫 버튼을 누를 수 있어요.</p>
+<a class="btn btn-light" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Windows용 무료 다운로드</div><div class="bs">Windows 10·11 · v0.23.2 · 약 82MB</div></a>
+</div>
+<div aria-hidden="true" class="final-keys">
+<div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></picture></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/camera.png"/></picture></div><div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/play.png"/></picture></div><div class="key k-coral"><picture><img alt="" loading="lazy" src="pad-icons/white/record.png"/></picture></div>
+<div class="key k-dark"><picture><img alt="" loading="lazy" src="pad-icons/white/folder.png"/></picture></div><div class="key k-coral"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture></div><div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/rocket.png"/></picture></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/timer.png"/></picture></div>
+<div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/music.png"/></picture></div><div class="key k-dark"><picture><img alt="" loading="lazy" src="pad-icons/white/keyboard.png"/></picture></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/bolt.png"/></picture></div><div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/monitor.png"/></picture></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap foot">
+<div>© Sinabro Labs · 히트덱 v0.23.2 · 시나브로 랩스(시나브로마케팅) · 사업자등록번호 711-18-02350</div>
+<nav aria-label="바닥글"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="#faq">자주 묻는 질문</a><a href="https://sinabroad.com/" rel="noopener" target="_blank">시나브로 랩스</a></nav>
 </div>
 </footer>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang=document.documentElement.lang||'ko';
+  /* clock tiles */
+  function tick(){var t=new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',hour12:false});['clock','clock2'].forEach(function(i){if($(i))$(i).textContent=t})}
+  tick();setInterval(tick,20000);
+  /* CPU tile: illustrative number */
+  if(!reduce)setInterval(function(){$('cpu').textContent=(14+Math.round(Math.random()*30))+'%'},2600);
+
+  /* hero: phone key -> PC screen */
+  var cap=$('cap'),typing=null,recOn=false,meetOn=false,toastT=null,osdT=null,user=false;
+  function say(k){var s=$('c-'+k);if(s)cap.textContent=s.textContent}
+  function front(el){['wChat','wMemo','wCal','wMeet','wFolder'].forEach(function(i){$(i).style.zIndex=1});el.style.zIndex=3}
+  var acts={
+    hello:function(){
+      var full=$('t-hello').textContent,i=0,out=$('chatOut'),box=$('typed');
+      clearInterval(typing);out.hidden=true;box.textContent='';$('wChat').classList.add('on');front($('wChat'));
+      if(reduce){out.textContent=full;out.hidden=false;return}
+      typing=setInterval(function(){box.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(typing);setTimeout(function(){out.textContent=full;out.hidden=false;box.textContent=''},500)}},26);
+    },
+    shot:function(){var f=$('flash'),t=$('toast');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},1900)},
+    play:function(b){var on=$('player').classList.toggle('playing');if(b)b.classList.toggle('on',on)},
+    rec:function(b){recOn=!recOn;$('rec').classList.toggle('on',recOn);if(b)b.classList.toggle('on',recOn)},
+    meet:function(b){meetOn=!meetOn;if(b)b.classList.toggle('on',meetOn);['wMemo','wCal','wMeet'].forEach(function(id,n){setTimeout(function(){$(id).classList.toggle('on',meetOn);if(meetOn)front($(id))},reduce?0:n*220)})},
+    folder:function(b){var on=$('wFolder').classList.toggle('on');if(on)front($('wFolder'));if(b)b.classList.toggle('on',on)}
+  };
+  function press(b){
+    b.classList.add('down');setTimeout(function(){b.classList.remove('down')},170);
+    var a=b.getAttribute('data-act');if(acts[a]){acts[a](b);say(a)}
+  }
+  var keys=[].slice.call(document.querySelectorAll('.deck .key[data-act]'));
+  keys.forEach(function(b){b.addEventListener('click',function(e){if(e.isTrusted)user=true;press(b)})});
+  var vol=$('vol');
+  function setVol(v){vol.style.setProperty('--v',v+'%');$('osdFill').style.width=v+'%';$('osd').classList.add('on');clearTimeout(osdT);osdT=setTimeout(function(){$('osd').classList.remove('on')},1300)}
+  vol.style.setProperty('--v',vol.value+'%');
+  vol.addEventListener('input',function(){user=true;setVol(vol.value);say('vol')});
+  /* autoplay until the visitor touches it (only while visible, never with reduced motion) */
+  if(!reduce&&'IntersectionObserver' in window){
+    var seen=false,order=['hello','vol','play','meet','rec','shot','meet','folder','rec','folder'],n=0;
+    new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.35}).observe($('stage'));
+    $('stage').addEventListener('pointerdown',function(){user=true});
+    setTimeout(function loop(){
+      if(user)return;
+      if(seen&&!document.hidden){var k=order[n++%order.length];
+        if(k==='vol'){var v=+vol.value<60?78:34;vol.value=v;setVol(v);say('vol')}
+        else{var b=keys.filter(function(x){return x.getAttribute('data-act')===k})[0];if(b)press(b)}}
+      setTimeout(loop,2700);
+    },1400);
+  }
+
+  /* slider samples */
+  [].forEach.call(document.querySelectorAll('.sl'),function(s){
+    function up(){s.style.setProperty('--v',s.value+'%');s.nextElementSibling.textContent=s.value}
+    up();s.addEventListener('input',up);
+  });
+
+  /* remote: pointer on the pad -> cursor on the screen */
+  var pad=$('rmPad'),cur=$('rmCursor'),rip=$('rmRipple'),scr=$('rmScreen'),cx=50,cy=50;
+  function place(){cur.style.left=cx+'%';cur.style.top=cy+'%'}
+  function move(e){var r=pad.getBoundingClientRect();cx=Math.max(2,Math.min(96,(e.clientX-r.left)/r.width*100));cy=Math.max(4,Math.min(92,(e.clientY-r.top)/r.height*100));place()}
+  function click(){rip.style.left=cx+'%';rip.style.top=cy+'%';rip.classList.remove('on');void rip.offsetWidth;rip.classList.add('on')}
+  pad.addEventListener('pointermove',move);
+  pad.addEventListener('pointerdown',function(e){move(e);click()});
+  pad.addEventListener('keydown',function(e){var d={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-6],ArrowDown:[0,6]}[e.key];
+    if(d){cx=Math.max(2,Math.min(96,cx+d[0]));cy=Math.max(4,Math.min(92,cy+d[1]));place();e.preventDefault()}
+    else if(e.key==='Enter'||e.key===' '){click();e.preventDefault()}});
+  [].forEach.call(document.querySelectorAll('.rm-mons button'),function(b){b.addEventListener('click',function(){
+    [].forEach.call(document.querySelectorAll('.rm-mons button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    scr.classList.toggle('m2',b.getAttribute('data-mon')==='2');
+  })});
+})();
+</script>
 </body>
 </html>

@@ -5,511 +5,849 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>HitDeck — 毎日くり返す入力を、ボタンひとつで</title>
-<meta content="HitDeckは、スマホをPC用のボタンパッドにする無料プログラムです。よく使う文章・アプリ・ショートカット・マクロをボタンひとつで実行できます。" name="description"/>
+<meta content="HitDeckは、いま使っているスマホをPC用のボタンパッドにするアプリです。よく使う文章・アプリ・ショートカット・マクロをボタンに入れて、スマホで押すだけ。無料ではじめられます。" name="description"/>
 <meta content="HitDeck — 毎日くり返す入力を、ボタンひとつで" property="og:title"/>
-<meta content="スマホがPCのボタンパッドに。テキスト入力・アプリ起動・ショートカット・マクロをボタンひとつで。無料。" property="og:description"/>
+<meta content="いまのスマホがPCのボタンパッドに。文章入力・アプリ起動・ショートカット・音量スライダー、そしてスマホからのPC画面操作まで。" property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="og-image.png" property="og:image"/>
+<meta content="#FFF6EE" name="theme-color"/>
 <link href="favicon.ico?v=2" rel="icon"/>
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
 <style>
 :root{
-  --cream:#FFF6EE; --cream2:#FBEDE0; --white:#FFFFFF;
-  --indigo:#4F5BFF; --indigo-d:#3D47E8;
-  --coral:#FF633D; --coral-d:#F24E27;
-  --yellow:#FFC531; --mint:#2ED3A3;
-  --ink:#2B2B33; --sub:#8A8A95; --line:#EDE2D4;
+  --paper:#FFF6EE; --paper2:#FBEDE0; --white:#FFFFFF;
+  --ink:#17171C; --ink2:#23222B; --ink3:#2F2E39;
+  --indigo:#4F5BFF; --indigo-d:#3A45E0; --sun:#FFC531; --mint:#2ED3A3; --coral:#FF633D;
+  --line:#EADFD0; --sub:#6B6775; --nsub:#A7A5B3; --nline:#34333F;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Pretendard,-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
-a{text-decoration:none;color:inherit}
-img{max-width:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",sans-serif;font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+:lang(ja) body{word-break:normal;line-break:strict}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+picture{display:contents}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(30px,4.3vw,54px)}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.3}
+.lede{font-size:clamp(17px,1.5vw,20px);color:#45424E;max-width:34em}
+.sec{padding:clamp(72px,10vw,136px) 0}
+.sec-head{max-width:760px;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head p{margin-top:18px;color:var(--sub);font-size:clamp(16px,1.4vw,19px);max-width:36em}
 
-/* ───────── header ───────── */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
-.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;padding:4px}
+/* 머리글 */
+header{position:sticky;top:0;z-index:60;background:rgba(255,246,238,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;height:68px;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:#fff;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2.5px;padding:4.5px;box-shadow:0 0 0 1px var(--line)}
 .logo-mark i{border-radius:3px}
-.logo-mark i:nth-child(1){background:var(--indigo)}
-.logo-mark i:nth-child(2){background:var(--yellow)}
-.logo-mark i:nth-child(3){background:var(--mint)}
-.logo-mark i:nth-child(4){background:var(--coral)}
-.logo-word{height:22px;width:auto;display:block}
-.logo small{font-weight:600;color:var(--sub);font-size:11px;margin-left:2px}
-.nav-menu{display:flex;gap:28px;font-size:14.5px;font-weight:600;color:#55555f}
-.nav-menu a:hover{color:var(--indigo)}
-.btn-nav{background:var(--indigo);color:#fff;font-weight:700;font-size:14px;padding:10px 20px;border-radius:999px;transition:.2s}
-.btn-nav:hover{background:var(--indigo-d)}
-@media(max-width:760px){.nav-menu{display:none}}
+.logo-mark i:nth-child(1){background:var(--indigo)}.logo-mark i:nth-child(2){background:var(--sun)}.logo-mark i:nth-child(3){background:var(--mint)}.logo-mark i:nth-child(4){background:var(--coral)}
+.logo-word{height:21px;width:auto}
+.logo small{font-weight:600;color:var(--sub);font-size:11px}
+.nav-menu{display:flex;gap:26px;font-size:15px;font-weight:600;color:#4A4753}
+.nav-menu a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s;white-space:nowrap}
+:lang(ja) .nav-menu,:lang(en) .nav-menu{gap:20px;font-size:14.5px}
+.nav-menu a:hover{border-color:var(--ink)}
+.btn-dl{background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:999px;white-space:nowrap;transition:background .2s}
+.btn-dl:hover{background:var(--indigo)}
+@media(max-width:1040px){.nav-menu{display:none}.logo small{display:none}}
+@media(max-width:1240px){:lang(ja) .nav-menu,:lang(en) .nav-menu{display:none}}
+@media(max-width:520px){.btn-dl{display:none}}
 
-/* ───────── hero ───────── */
-.hero{background:var(--cream);padding:84px 0 0;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--indigo);margin-bottom:18px}
-.eyebrow::before{content:"";width:22px;height:2px;background:var(--indigo)}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.22;font-weight:800;letter-spacing:-.02em}
-h1 .pt{color:var(--coral)}
-.hero-sub{margin:20px 0 30px;font-size:17px;color:#5c5c66;max-width:460px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.btn-big{display:inline-flex;flex-direction:column;align-items:center;background:var(--indigo);color:#fff;padding:15px 34px;border-radius:16px;font-weight:800;font-size:17px;transition:.2s;box-shadow:0 8px 24px rgba(79,91,255,.28)}
-.btn-big:hover{background:var(--indigo-d);transform:translateY(-2px)}
-.btn-big small{font-weight:500;font-size:11.5px;opacity:.85;margin-top:2px}
-.btn-ghost{padding:15px 26px;border-radius:16px;font-weight:700;font-size:15px;color:var(--ink);border:1.5px solid var(--line);background:#fff}
-.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
-.hero-note{margin-top:14px;font-size:12.5px;color:var(--sub)}
+/* 버튼 */
+.btn{display:inline-flex;flex-direction:column;justify-content:center;padding:16px 30px;border-radius:18px;font-weight:800;font-size:17.5px;line-height:1.3;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .2s}
+.btn .bs{font-weight:500;font-size:12.5px;opacity:.82;margin-top:3px}
+.btn-primary{background:var(--indigo);color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 1.5px 0 rgba(255,255,255,.3),0 14px 30px rgba(79,91,255,.32)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-primary:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.2),0 4px 10px rgba(79,91,255,.3)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.4),inset 0 1.5px 0 rgba(255,255,255,.14),0 14px 30px rgba(23,23,28,.22)}
+.btn-dark:hover{transform:translateY(-2px)}
+.btn-light{background:#fff;color:var(--ink);box-shadow:inset 0 -5px 0 rgba(23,23,28,.12),0 14px 30px rgba(0,0,0,.25)}
+.btn-light:hover{transform:translateY(-2px)}
+.btn-quiet{padding:16px 6px;font-size:16px;font-weight:700;border-radius:8px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--sun)}
+.btn-quiet:hover{text-decoration-color:var(--ink)}
+.cta{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 
-/* phone mockup */
-.hero-visual{display:flex;justify-content:center;padding:10px 0 0}
-.phone{width:250px;background:#17171C;border-radius:38px;padding:14px 12px;box-shadow:0 30px 60px rgba(43,43,51,.25);position:relative;top:28px}
-.phone .notch{width:84px;height:22px;background:#17171C;border-radius:0 0 14px 14px;margin:-14px auto 8px}
-.phone-screen{background:#211F26;border-radius:26px;padding:16px 12px 22px}
-.phone-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:0 4px}
-.phone-head b{color:#f2f2f5;font-size:12px}
-.phone-head span{font-size:9px;color:#9a9aa5}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pbtn{aspect-ratio:1;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff}
-.pbtn.t1{background:var(--indigo)}
-.pbtn.t2{background:var(--yellow);color:#6b5200}
-.pbtn.t3{background:var(--mint);color:#0b5c44}
-.pbtn.t4{background:var(--coral)}
-.pbtn.t5{background:#2F2D36;color:#c9c9d2;font-size:11px;font-weight:700}
+/* 키(버튼) — 페이지 전체가 같은 모양의 키를 쓴다 */
+.key{position:relative;aspect-ratio:1;border:0;border-radius:24%;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;padding:6%;font-weight:700;font-size:11.5px;line-height:1.2;text-align:center;color:#fff;background:var(--k,var(--ink3));box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),inset 0 1.5px 0 rgba(255,255,255,.26),0 6px 14px rgba(0,0,0,.32);transition:transform .12s var(--ease),box-shadow .12s var(--ease);-webkit-tap-highlight-color:transparent;user-select:none}
+.key img{width:40%;height:auto;pointer-events:none}
+.key.down,button.key:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.2),0 2px 6px rgba(0,0,0,.32)}
+.key:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:24%}
+.key.on::after{content:"";position:absolute;top:9%;right:9%;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.k-indigo{--k:var(--indigo)}.k-sun{--k:var(--sun);color:#3A2C00}.k-mint{--k:var(--mint);color:#06392A}.k-coral{--k:var(--coral)}.k-dark{--k:var(--ink3);color:#ECEBF2}
 
-/* ───────── stat bar ───────── */
-.stats{background:#fff;border-bottom:1px solid var(--line)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:26px 24px}
-.stats b{display:block;font-size:22px;font-weight:800}
-.stats b em{font-style:normal;color:var(--indigo)}
-.stats span{font-size:12.5px;color:var(--sub)}
-@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr);gap:18px 0}}
+/* 첫 화면 */
+.hero{padding:clamp(48px,7vw,96px) 0 0;background-image:radial-gradient(rgba(23,23,28,.075) 1.2px,transparent 1.4px);background-size:22px 22px;overflow:hidden}
+.hero h1{font-size:clamp(40px,8vw,108px);line-height:1.02;letter-spacing:-.05em}
+:lang(en) .hero h1{font-size:clamp(36px,6vw,80px);letter-spacing:-.04em}
+:lang(ja) .hero h1{font-size:clamp(36px,7.2vw,96px)}
+:lang(en) .key,:lang(ja) .key{font-size:10.5px}
+.hero-side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:end;margin-top:clamp(24px,3.4vw,44px)}
+.hero-side .lede{font-size:clamp(17px,1.7vw,22px);line-height:1.6}
+.fine{margin-top:14px;font-size:13.5px;color:var(--sub);max-width:30em}
+@media(max-width:900px){.hero-side{grid-template-columns:minmax(0,1fr);align-items:start}}
 
-/* ───────── sections common ───────── */
-section{padding:88px 0}
-.sec-label{display:block;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--indigo);margin-bottom:14px}
-.sec-label::before,.sec-label::after{content:"—";margin:0 10px;color:var(--indigo)}
-h2{text-align:center;font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.3}
-h2 .pt{color:var(--indigo)}
-h2 .pt2{color:var(--coral)}
-.sec-sub{text-align:center;color:var(--sub);font-size:15px;margin-top:12px}
+.stage{position:relative;margin-top:clamp(40px,6vw,76px);padding-bottom:clamp(40px,6vw,84px)}
+.pc{width:76%;max-width:860px}
+.pc-screen{position:relative;aspect-ratio:16/10;border:12px solid #1B1B21;border-radius:24px;overflow:hidden;background:radial-gradient(120% 90% at 12% 8%,#DFE2FF 0,transparent 55%),radial-gradient(90% 80% at 92% 96%,#FFDCCF 0,transparent 55%),radial-gradient(70% 60% at 70% 10%,#FFF0C2 0,transparent 60%),#F6F1FF;box-shadow:0 40px 80px -30px rgba(23,23,28,.45)}
+.pc-stand{width:26%;height:26px;margin:0 auto;background:#1B1B21;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:0 0 8px 8px}
+.win{position:absolute;background:#fff;border-radius:12px;box-shadow:0 18px 40px -12px rgba(23,23,28,.35),0 0 0 1px rgba(23,23,28,.06);overflow:hidden;opacity:0;transform:translateY(14px) scale(.97);transition:opacity .28s var(--ease),transform .28s var(--ease);pointer-events:none;font-size:clamp(9px,1.15vw,13.5px);line-height:1.45}
+.win.on{opacity:1;transform:none}
+.win-bar{display:flex;align-items:center;padding:.7em .9em;background:#F4F1F8;font-weight:700;color:#55525E}
+.win-bar::before{content:"";width:.72em;height:.72em;border-radius:50%;background:var(--coral);box-shadow:1.15em 0 #D9D5E0,2.3em 0 #D9D5E0;margin-right:3.1em;flex:none}
+.w-chat{left:5%;top:9%;width:52%}
+.chat{padding:1em;display:flex;flex-direction:column;gap:.7em;min-height:12.5em}
+.bub{max-width:86%;padding:.6em .9em;border-radius:1.1em;background:#F1EEF6;align-self:flex-start}
+.bub.out{align-self:flex-end;background:var(--indigo);color:#fff}
+.chat-input{margin-top:auto;border:1.5px solid #E4DFEC;border-radius:.9em;padding:.65em .9em;min-height:2.9em;display:flex;align-items:center}
+.caret{display:inline-block;width:2px;height:1.2em;background:var(--indigo);margin-left:1px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.w-memo{left:44%;top:14%;width:34%}.w-cal{left:52%;top:34%;width:36%}.w-meet{left:30%;top:46%;width:40%}
+.w-folder{left:38%;top:20%;width:46%}
+.win-body{padding:1em}
+.memo-lines div{height:.55em;border-radius:4px;background:#ECE8F2;margin-bottom:.6em}
+.memo-lines div:nth-child(2){width:72%}.memo-lines div:nth-child(3){width:86%}.memo-lines div:nth-child(4){width:48%}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.3em}
+.cal-grid i{aspect-ratio:1;border-radius:.35em;background:#F1EEF6}
+.cal-grid i.t{background:var(--coral)}
+.meet-faces{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.meet-faces i{aspect-ratio:16/10;border-radius:.6em;background:linear-gradient(135deg,#DADFFF,#C9F3E6)}
+.meet-faces i:nth-child(2){background:linear-gradient(135deg,#FFE3D8,#FFF0C2)}
+.frow{display:flex;align-items:center;gap:.7em;padding:.5em 0;border-bottom:1px solid #F1EEF6}
+.frow:last-child{border-bottom:0}
+.frow::before{content:"";width:1.6em;height:1.3em;border-radius:.3em;background:var(--sun);flex:none}
+.frow.doc::before{background:#C9CEFF}.frow.img::before{background:#BDEFDF}
+.osd{position:absolute;left:50%;top:6%;z-index:5;transform:translate(-50%,-12px);display:flex;align-items:center;gap:10px;background:rgba(23,23,28,.9);border-radius:14px;padding:10px 14px;width:44%;opacity:0;transition:opacity .2s,transform .2s var(--ease)}
+.osd.on{opacity:1;transform:translate(-50%,0)}
+.osd img{width:20px;height:20px;flex:none}
+.osd-track{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}
+.osd-track i{display:block;height:100%;width:40%;background:#fff;border-radius:4px}
+.rec{position:absolute;right:4%;top:6%;z-index:5;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:7px 13px 7px 11px;font-weight:700;font-size:clamp(9px,1.1vw,13px);box-shadow:0 8px 20px -6px rgba(23,23,28,.3);opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s var(--ease)}
+.rec.on{opacity:1;transform:none}
+.rec::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--coral);animation:blink 1.2s steps(2) infinite}
+.player{position:absolute;left:5%;bottom:6%;z-index:4;display:flex;align-items:center;gap:12px;background:rgba(23,23,28,.92);color:#fff;border-radius:16px;padding:10px 16px 10px 10px;font-size:clamp(9px,1.05vw,12.5px);line-height:1.35;max-width:62%}
+.player .pp{width:34px;height:34px;border-radius:11px;background:var(--mint);display:grid;place-items:center;flex:none}
+.player .pp img{width:18px;height:18px}
+.player .pp .ic-pause{display:none}
+.player.playing .pp .ic-pause{display:block}.player.playing .pp .ic-play{display:none}
+.player .pt{color:var(--nsub)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:18px;margin-left:4px}
+.eq i{width:3px;height:4px;background:var(--mint);border-radius:2px}
+.player.playing .eq i{animation:eq .9s ease-in-out infinite}
+.player.playing .eq i:nth-child(2){animation-delay:.2s}.player.playing .eq i:nth-child(3){animation-delay:.4s}.player.playing .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.flash{position:absolute;inset:0;z-index:6;background:#fff;opacity:0;pointer-events:none}
+.flash.on{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+.toast{position:absolute;right:4%;bottom:6%;z-index:5;background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:clamp(9px,1.05vw,12.5px);box-shadow:0 10px 24px -8px rgba(23,23,28,.35);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s var(--ease)}
+.toast.on{opacity:1;transform:none}
 
-/* ───────── pain cards ───────── */
-.pains{max-width:680px;margin:44px auto 0;display:flex;flex-direction:column;gap:14px}
-.pain{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:0 4px 16px rgba(43,43,51,.04)}
-.pain .row{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
-.pain .row span:last-child{font-size:12px;color:var(--sub);font-weight:500}
-.pain .bar{height:6px;background:#F3EAE0;border-radius:4px;margin-top:12px;overflow:hidden}
-.pain .bar i{display:block;height:100%;border-radius:4px}
+.phone{position:absolute;right:0;bottom:0;width:clamp(214px,27%,300px);background:#0D0D11;border-radius:42px;padding:11px;box-shadow:0 40px 70px -24px rgba(23,23,28,.6),inset 0 0 0 1.5px #2B2A33;transform:rotate(3deg);transform-origin:80% 100%}
+.phone-in{background:var(--ink);border-radius:32px;padding:14px 13px 16px}
+.phone-top{display:flex;justify-content:space-between;align-items:center;color:#ECEBF2;font-size:11.5px;font-weight:700;padding:2px 4px 12px}
+.phone-top img{height:11px;width:auto}
+.phone-top .ok{display:flex;align-items:center;gap:6px;color:var(--nsub);font-weight:600}
+.phone-top .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.slide{grid-column:1/-1;background:var(--ink3);border-radius:20px;padding:12px 14px;display:flex;align-items:center;gap:11px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 1.5px 0 rgba(255,255,255,.12)}
+.slide img{width:22px;height:22px;flex:none}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:5px;background:linear-gradient(90deg,var(--sun) var(--v,40%),rgba(255,255,255,.16) var(--v,40%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:5px;background:rgba(255,255,255,.16)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:5px;background:var(--sun)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:8px}
+.key .val{font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.key.add{background:transparent;box-shadow:inset 0 0 0 2px #3B3A47;color:var(--nsub);font-size:22px;font-weight:500}
+.stage-cap{position:absolute;left:0;bottom:clamp(8px,2vw,26px);max-width:60%;font-size:15px;font-weight:600;color:#45424E;display:flex;gap:10px;align-items:baseline}
+.stage-cap::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--coral);flex:none;transform:translateY(-1px)}
+@media(max-width:720px){
+  .pc{width:100%}.pc-screen{border-width:8px;border-radius:18px}
+  .phone{position:relative;right:auto;bottom:auto;margin:-26px auto 0;transform:none;width:min(78%,300px)}
+  .stage-cap{position:static;max-width:none;margin-top:22px}
+  .stage{padding-bottom:48px}
+}
 
-/* ───────── steps ───────── */
-.step{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px 0}
-.step:not(:last-child){border-bottom:1px solid var(--line)}
-@media(max-width:860px){.step{grid-template-columns:1fr;gap:28px}}
-.step .vis{display:flex;justify-content:center}
-.step-tag{display:inline-block;border:1px solid var(--indigo);color:var(--indigo);font-size:11.5px;font-weight:800;letter-spacing:.12em;padding:5px 12px;border-radius:6px;margin-bottom:16px}
-.step h3{font-size:26px;font-weight:800;margin-bottom:12px;letter-spacing:-.01em}
-.step p{color:#5c5c66;font-size:15px;margin-bottom:16px}
-.step ul{list-style:none}
-.step li{font-size:14px;color:#44444d;padding:5px 0;display:flex;gap:9px;align-items:flex-start}
-.step li::before{content:"✓";color:var(--mint);font-weight:800;flex:none}
+/* 버튼에 담는 것 */
+.s-actions{background:#fff}
+.act-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:900px){.act-grid{grid-template-columns:minmax(0,1fr)}}
+.kinds{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.kinds li{font-size:14.5px;font-weight:600;padding:7px 12px;border-radius:10px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.lib{background:var(--ink);color:#ECEBF2;border-radius:28px;padding:clamp(18px,2.4vw,28px);box-shadow:0 40px 80px -36px rgba(23,23,28,.6)}
+.lib>input{position:absolute;opacity:0;pointer-events:none}
+.lib-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.lib-tabs label{font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;background:var(--ink3);color:var(--nsub);cursor:pointer;transition:background .2s,color .2s}
+.lib-tabs label:hover{color:#fff}
+#lib1:checked~.lib-tabs label[for=lib1],#lib2:checked~.lib-tabs label[for=lib2],#lib3:checked~.lib-tabs label[for=lib3],#lib4:checked~.lib-tabs label[for=lib4],#lib5:checked~.lib-tabs label[for=lib5]{background:#fff;color:var(--ink)}
+#lib1:focus-visible~.lib-tabs label[for=lib1],#lib2:focus-visible~.lib-tabs label[for=lib2],#lib3:focus-visible~.lib-tabs label[for=lib3],#lib4:focus-visible~.lib-tabs label[for=lib4],#lib5:focus-visible~.lib-tabs label[for=lib5]{outline:3px solid var(--sun);outline-offset:2px}
+.lib-pane{display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#lib1:checked~.p1,#lib2:checked~.p2,#lib3:checked~.p3,#lib4:checked~.p4,#lib5:checked~.p5{display:grid}
+.lt{display:flex;align-items:center;gap:10px;background:var(--ink2);border-radius:14px;padding:9px 11px;font-size:14px;font-weight:600;line-height:1.3;min-height:52px}
+.lt img{width:32px;height:32px;padding:7px;border-radius:10px;background:var(--c,var(--indigo));flex:none}
+.lt kbd{margin-left:auto;font-family:inherit;font-size:11px;font-weight:600;color:var(--nsub);white-space:nowrap}
+.lib-note{margin-top:16px;font-size:13.5px;color:var(--nsub)}
+@media(max-width:600px){.lt kbd{display:none}.lib-pane{grid-template-columns:repeat(2,minmax(0,1fr))}.lt{font-size:13px;padding:8px 9px;gap:8px}}
 
-/* step visuals (CSS mockups) */
-.card-mock{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(43,43,51,.1);overflow:hidden;width:100%;max-width:400px}
-.card-mock .bar-top{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--cream)}
-.card-mock .bar-top i{width:10px;height:10px;border-radius:50%;background:#E4D7C7}
-.card-mock .bar-top i:first-child{background:var(--coral)}
-.card-mock .inner{padding:22px}
-.dl-row{display:flex;align-items:center;gap:14px}
-.dl-ic{width:52px;height:52px;border-radius:14px;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;padding:8px;flex:none}
-.dl-ic i{border-radius:4px}
-.dl-ic i:nth-child(1){background:var(--indigo)}.dl-ic i:nth-child(2){background:var(--yellow)}
-.dl-ic i:nth-child(3){background:var(--mint)}.dl-ic i:nth-child(4){background:var(--coral)}
-.dl-row b{font-size:16px}
-.dl-row small{color:var(--sub);font-size:12px}
-.prog{height:8px;background:#F3EAE0;border-radius:5px;margin-top:18px;overflow:hidden}
-.prog i{display:block;height:100%;width:78%;background:var(--indigo);border-radius:5px}
-.form-line{margin-top:14px}
-.form-line label{font-size:11.5px;color:var(--sub);font-weight:700;display:block;margin-bottom:5px}
-.form-line .f{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:13.5px;font-weight:600}
-.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.chip{font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--cream);border:1px solid var(--line);color:#55555f}
-.chip.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
-.qr-wrap{display:flex;align-items:center;gap:20px}
-.qr{width:110px;height:110px;border-radius:14px;background:
- conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0) 0 0/36px 36px,
- #fff;border:1px solid var(--line);flex:none;position:relative}
-.qr::after{content:"";position:absolute;inset:38px;background:var(--coral);border-radius:8px}
-.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:160px}
-.mini-grid i{aspect-ratio:1;border-radius:10px}
-.mini-grid i:nth-child(1){background:var(--indigo)}.mini-grid i:nth-child(2){background:var(--yellow)}
-.mini-grid i:nth-child(3){background:var(--mint)}.mini-grid i:nth-child(4){background:var(--coral)}
-.mini-grid i:nth-child(5){background:var(--indigo)}.mini-grid i:nth-child(6){background:var(--yellow)}
+/* 폰 패드 */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.cell{border-radius:28px;padding:clamp(22px,2.6vw,34px);background:#fff;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;min-height:260px;min-width:0}
+.cell h3{margin-bottom:8px}
+.cell p{font-size:15.5px;color:var(--sub)}
+.cell .vis{margin-top:auto;padding-top:26px}
+.c-slider{grid-column:span 4;background:var(--ink);color:#fff;box-shadow:none}
+.c-slider p,.c-theme p{color:var(--nsub)}
+.c-info{grid-column:span 2;background:var(--sun);box-shadow:none}
+.c-info p{color:#5A4400}
+.c-three,.c-folder,.c-gif{grid-column:span 2}
+.c-widget{grid-column:span 3;background:var(--indigo);color:#fff;box-shadow:none}
+.c-widget p{color:#E3E5FF}
+.c-theme{grid-column:span 3;background:var(--ink);color:#fff;box-shadow:none}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.c-slider,.c-widget,.c-theme{grid-column:span 2}.c-info,.c-three,.c-folder,.c-gif{grid-column:span 1}}
+@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:auto!important}}
+.sl-row{display:flex;align-items:center;gap:14px;background:var(--ink3);border-radius:20px;padding:14px 18px;margin-top:10px}
+.sl-row img{width:24px;height:24px;flex:none}
+.sl-row .n{font-size:14px;font-weight:700;width:5em;flex:none}
+@media(max-width:480px){.sl-row{gap:10px;padding:12px 14px}.wrap{padding:0 20px}}
+.sl-row output{font-size:14px;font-weight:700;width:2.6em;text-align:right;font-variant-numeric:tabular-nums;color:var(--sun)}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.minis .key{cursor:default;font-size:11px}
+.three{display:flex;align-items:center;gap:18px}
+.three .key{width:96px;flex:none;cursor:default}
+.three ol{list-style:none;font-size:14.5px;font-weight:600;display:grid;gap:6px}
+.three ol li{display:flex;gap:9px;align-items:center}
+.three ol li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--indigo);flex:none}
+.three ol li:nth-child(2)::before{background:var(--mint)}.three ol li:nth-child(3)::before{background:var(--coral)}
+.fold{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:250px}
+.fold .key{cursor:default}
+.fold .big{grid-column:span 2;grid-row:span 2;font-size:14px}
+.gifrow{display:flex;gap:10px}
+.gifrow .key{width:78px;cursor:default;overflow:hidden}
+.pulse{width:44%;aspect-ratio:1;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.55);opacity:.6}50%{transform:scale(1);opacity:1}}
+.home{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:rgba(255,255,255,.14);border-radius:24px;padding:14px;max-width:320px}
+.home .key{cursor:default;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),inset 0 1.5px 0 rgba(255,255,255,.26)}
+.home .app{aspect-ratio:1;border-radius:26%;background:rgba(255,255,255,.22)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:74px;font-size:12px;font-weight:600;color:var(--nsub);line-height:1.3}
+.sw::before{content:"";display:block;aspect-ratio:1;border-radius:20px;margin-bottom:7px;background:radial-gradient(circle at 36% 36%,var(--a) 0 15%,transparent 16.5%),var(--b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 
-/* ───────── actions grid ───────── */
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
-@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.acts{grid-template-columns:1fr}}
-.act{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;transition:.2s}
-.act:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(43,43,51,.09)}
-.act .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px;color:#fff}
-.ic.c1{background:var(--indigo)}.ic.c2{background:var(--coral)}.ic.c3{background:var(--mint);color:#0b5c44}.ic.c4{background:var(--yellow);color:#6b5200}
-.act b{font-size:16.5px;display:block;margin-bottom:6px}
-.act span{font-size:13.5px;color:var(--sub);line-height:1.55;display:block}
-.act .new{display:inline-block;font-size:10px;font-weight:800;color:var(--coral);border:1px solid var(--coral);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+/* PC 조작 (밤) */
+.s-remote{background:var(--ink);color:#F2F2F5}
+.s-remote .sec-head p{color:var(--nsub)}
+.rm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+@media(max-width:900px){.rm-grid{grid-template-columns:minmax(0,1fr)}}
+.rm-list{display:grid;gap:30px}
+.rm-list h3{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.rm-list h3 img{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--ink3)}
+.rm-list p{color:var(--nsub);font-size:16px;padding-left:52px}
+.rm-demo{background:var(--ink2);border-radius:32px;padding:clamp(18px,2.6vw,30px);box-shadow:inset 0 0 0 1px var(--nline)}
+.rm-mons{display:flex;gap:8px;margin-bottom:12px}
+.rm-mons button{border:0;cursor:pointer;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;background:var(--ink3);color:var(--nsub)}
+.rm-mons button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.rm-screen{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#2B2F6B,#1C1C3A 60%,#3A2030)}
+.rm-screen.m2{background:linear-gradient(135deg,#143A33,#1A2430 60%,#3A2E14)}
+.rm-screen .w{position:absolute;border-radius:8px;background:rgba(255,255,255,.92);transition:all .3s var(--ease)}
+.rm-screen .w1{left:8%;top:14%;width:44%;height:52%}.rm-screen .w2{left:46%;top:36%;width:42%;height:46%;background:rgba(255,255,255,.78)}
+.rm-screen.m2 .w1{left:30%;top:20%;width:54%;height:58%}.rm-screen.m2 .w2{left:6%;top:10%;width:30%;height:36%}
+.rm-cursor{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-2px 0 0 -2px;pointer-events:none;transition:left .06s linear,top .06s linear}
+.rm-cursor svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.rm-ripple{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid var(--sun);opacity:0;pointer-events:none}
+.rm-ripple.on{animation:ripple .5s ease-out}
+@keyframes ripple{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.25)}}
+.rm-pad{position:relative;margin-top:14px;height:150px;border-radius:22px;background:repeating-linear-gradient(0deg,transparent 0 21px,rgba(255,255,255,.035) 21px 22px),var(--ink3);touch-action:none;cursor:crosshair;display:grid;place-items:center;color:var(--nsub);font-size:14.5px;font-weight:600;text-align:center;padding:0 20px;user-select:none}
+.rm-pad:focus-visible{outline:3px solid var(--sun)}
 
-/* ───────── phonepad section ───────── */
-.pp{background:var(--cream)}
-.pp-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-@media(max-width:860px){.pp-feats{grid-template-columns:repeat(2,1fr)}}
-.ppf{background:#fff;border-radius:16px;padding:20px;text-align:center;border:1px solid var(--line)}
-.ppf em{font-style:normal;font-size:26px;display:block;margin-bottom:8px}
-.ppf b{font-size:14.5px;display:block;margin-bottom:4px}
-.ppf span{font-size:12.5px;color:var(--sub)}
+/* 연결 */
+.s-link{background:#fff}
+.lanes{display:grid;gap:18px}
+.lane{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;border-radius:28px;padding:clamp(22px,3vw,40px);background:var(--paper)}
+.lane.out{background:var(--ink);color:#F2F2F5}
+.lane.out p{color:var(--nsub)}
+.lane p{color:var(--sub);font-size:16px;margin-top:10px}
+@media(max-width:820px){.lane{grid-template-columns:minmax(0,1fr)}.wire{margin-top:34px}}
+.wire{display:flex;align-items:flex-start}
+.node{flex:none;width:86px;text-align:center;font-size:13px;font-weight:700}
+.node i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:20px;background:var(--ink);box-shadow:inset 0 -5px 0 rgba(0,0,0,.3),inset 0 1.5px 0 rgba(255,255,255,.16)}
+.lane.out .node i{background:var(--ink3)}
+.node i img{width:30px;height:30px}
+.lane.out .node.mid i{background:var(--indigo)}
+.line{flex:1;height:4px;margin-top:30px;border-radius:2px;background:#12A67C;position:relative;min-width:24px}
+.line.dash{background:repeating-linear-gradient(90deg,var(--sun) 0 10px,transparent 10px 18px)}
+.line .lb{position:absolute;left:50%;top:-36px;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap;padding:5px 9px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 
-/* ───────── pricing ───────── */
-.price{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:46px auto 0}
-@media(max-width:700px){.price{grid-template-columns:1fr}}
-.pcard{border:1.5px solid var(--line);border-radius:22px;padding:30px;background:#fff}
-.pcard.pro{border-color:var(--indigo);position:relative;box-shadow:0 18px 44px rgba(79,91,255,.12)}
-.pcard.pro .badge{position:absolute;top:-13px;left:26px;background:var(--coral);color:#fff;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:999px}
-.pcard h3{font-size:19px;margin-bottom:4px}
-.pcard .amt{font-size:30px;font-weight:800;margin:8px 0 2px}
-.pcard .amt small{font-size:13px;color:var(--sub);font-weight:500}
-.pcard .desc{font-size:13px;color:var(--sub);margin-bottom:18px}
-.pcard ul{list-style:none;border-top:1px solid var(--line);padding-top:16px}
-.pcard li{font-size:14px;padding:5px 0;display:flex;gap:9px}
-.pcard li::before{content:"✓";color:var(--mint);font-weight:800}
-.pcard li.na{color:#b9b9c2}
-.pcard li.na::before{content:"—";color:#d8d8de}
+/* 시작하기 */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:20px}
+.steps li::before{content:counter(s);display:block;font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:18px}
+.steps li:nth-child(1)::before{color:var(--indigo)}.steps li:nth-child(2)::before{color:var(--coral)}.steps li:nth-child(3)::before{color:#12A67C}
+.steps p{color:var(--sub);font-size:16px;margin-top:8px}
+.get{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(36px,5vw,60px)}
+.get-note{margin-top:16px;font-size:14px;color:var(--sub);max-width:46em}
 
-/* ───────── second product ───────── */
-.prod2{background:#17171C;color:#F2F2F5}
-.prod2 .sec-label{color:var(--yellow)}
-.prod2 .sec-label::before,.prod2 .sec-label::after{color:var(--yellow)}
-.prod2 h2{color:#fff}
-.prod2-card{max-width:820px;margin:44px auto 0;background:#1E1E24;border:1px solid #34343E;border-radius:24px;padding:38px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
-@media(max-width:760px){.prod2-card{grid-template-columns:1fr}}
-.prod2-card h3{font-size:23px;font-weight:800;margin-bottom:10px}
-.prod2-card h3 span{color:var(--mint)}
-.prod2-card p{color:#9a9aa5;font-size:14.5px;margin-bottom:16px}
-.prod2-card .tags{display:flex;gap:8px;flex-wrap:wrap}
-.prod2-card .tag{font-size:12px;font-weight:700;color:#c9c9d2;background:#26262E;padding:6px 12px;border-radius:999px}
-.soon{display:inline-block;background:var(--yellow);color:#6b5200;font-weight:800;font-size:13px;padding:12px 24px;border-radius:14px}
+/* 요금 */
+.s-price{background:#fff}
+.beta{display:flex;gap:14px;align-items:flex-start;border-radius:20px;padding:18px 22px;background:#E6FAF3;color:#0A4A38;font-weight:600;font-size:16px;margin-bottom:22px}
+.beta::before{content:"";width:12px;height:12px;border-radius:4px;background:#12A67C;flex:none;margin-top:8px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border-radius:28px;padding:clamp(24px,2.8vw,36px);display:flex;flex-direction:column}
+.plan h3{font-size:20px}
+.amt{font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:14px 0 6px}
+.amt small{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.plan .who{font-size:15px;margin-bottom:22px}
+.plan ul{list-style:none;display:grid;gap:9px;font-size:15.5px;line-height:1.5}
+.plan li{padding-left:24px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;border-radius:3px}
+.p-free{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.p-free .who{color:var(--sub)}.p-free li::before{background:#B9B2A6}
+.p-std{background:#fff;box-shadow:inset 0 0 0 2.5px var(--indigo)}
+.p-std .who{color:var(--sub)}.p-std li::before{background:var(--indigo)}
+.p-pro{background:var(--ink);color:#F2F2F5}
+.p-pro .who{color:var(--nsub)}.p-pro li::before{background:var(--sun)}
+.price-note{margin-top:22px;font-size:14.5px;color:var(--sub);max-width:52em}
+.price-note a{text-decoration:underline;text-underline-offset:4px}
 
-/* ───────── faq ───────── */
-details{max-width:720px;margin:0 auto 12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
-summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
-summary::after{content:"+";font-size:20px;color:var(--indigo);font-weight:600}
-details[open] summary::after{content:"−"}
-details p{margin-top:12px;font-size:14px;color:#5c5c66}
-.faq-first{margin-top:44px}
+/* 더 보기 */
+.more{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px}
+@media(max-width:860px){.more{grid-template-columns:minmax(0,1fr)}}
+.m-card{border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;min-height:250px;transition:transform .2s var(--ease)}
+a.m-card:hover{transform:translateY(-4px)}
+.m-card p{margin-top:10px;font-size:16px}
+.m-card .go{margin-top:26px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.m-gal{background:var(--sun);color:#2B2100}.m-gal p{color:#5A4400}
+.m-ico{background:var(--mint);color:#06281E}.m-ico p{color:#0A4A38}
+.m-lab{grid-column:1/-1;background:#fff;box-shadow:inset 0 0 0 1px var(--line);min-height:0;flex-direction:row;align-items:center;gap:24px;flex-wrap:wrap}
+.m-lab p{color:var(--sub);max-width:44em}
+.soon{font-size:14px;font-weight:700;padding:10px 16px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
 
-/* ───────── final cta / footer ───────── */
-.final{background:linear-gradient(135deg,var(--indigo),#6a74ff);color:#fff;text-align:center;border-radius:28px;padding:62px 30px;margin:0 24px}
-.final h2{color:#fff}
-.final p{opacity:.9;margin:12px 0 26px;font-size:15px}
-.btn-white{display:inline-flex;flex-direction:column;align-items:center;background:#fff;color:var(--indigo);padding:15px 36px;border-radius:16px;font-weight:800;font-size:17px}
-.btn-white small{font-weight:500;font-size:11.5px;opacity:.75;margin-top:2px}
-.btn-white:hover{transform:translateY(-2px)}
-footer{padding:46px 0 56px;color:var(--sub);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+/* 자주 묻는 질문 */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,5vw,72px);align-items:start}
+.faq-grid h2{position:sticky;top:104px}
+@media(max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}.faq-grid h2{position:static}}
+details{border-bottom:1.5px solid var(--line)}
+details:first-of-type{border-top:1.5px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 2px;font-size:18.5px;font-weight:700;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:14px;height:14px;flex:none;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s var(--ease)}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{padding:0 2px 24px;color:#45424E;font-size:16px;max-width:44em}
+details p a{text-decoration:underline;text-underline-offset:4px}
+
+/* 마무리 */
+.final{background:var(--ink);color:#fff;border-radius:36px;padding:clamp(40px,6vw,84px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;overflow:hidden}
+@media(max-width:860px){.final{grid-template-columns:minmax(0,1fr)}.final-keys{transform:rotate(-4deg);max-width:420px}}
+.final p{color:var(--nsub);margin:16px 0 28px}
+.final-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;transform:rotate(-6deg) translateX(4%)}
+.final-keys .key{cursor:default}
+footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.foot a{text-decoration:underline;text-underline-offset:4px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<style>.lang-sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-left:14px;white-space:nowrap}.lang-sw a{color:var(--sub,#8A8694);text-decoration:none}.lang-sw a.on{color:var(--ink,#2B2B33)}.lang-sw i{font-style:normal;color:var(--line,#ddd)}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:11.5px}}</style><link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="https://hitdeck.sinabroad.com/" hreflang="ko" rel="alternate"/><link href="https://hitdeck.sinabroad.com/en/" hreflang="en" rel="alternate"/><link href="https://hitdeck.sinabroad.com/ja/" hreflang="ja" rel="alternate"/><link href="https://hitdeck.sinabroad.com/" hreflang="x-default" rel="alternate"/></head>
+<style>.lang-sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-left:14px;white-space:nowrap}.lang-sw a{color:var(--sub,#8A8694);text-decoration:none}.lang-sw a.on{color:var(--ink,#2B2B33)}.lang-sw i{font-style:normal;color:var(--line,#ddd)}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:11.5px}}</style><link href="https://hitdeck.sinabroad.com/" hreflang="ko" rel="alternate"/><link href="https://hitdeck.sinabroad.com/en/" hreflang="en" rel="alternate"/><link href="https://hitdeck.sinabroad.com/ja/" hreflang="ja" rel="alternate"/><link href="https://hitdeck.sinabroad.com/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <header>
 <div class="wrap nav">
 <a class="logo" href="ja/#">
-<span class="logo-mark"><i></i><i></i><i></i><i></i></span><img alt="HitDeck" class="logo-word" src="logo-light.png"/> <small>by Sinabro Labs</small>
+<span class="logo-mark"><i></i><i></i><i></i><i></i></span><img alt="HitDeck" class="logo-word" height="21" src="logo-light.png" width="109"/> <small>by Sinabro Labs</small>
 </a>
 <nav class="nav-menu"><a href="ja/#actions">機能</a>
 <a href="ja/#phonepad">スマホパッド</a>
+<a href="ja/#remote">PC操作</a>
+<a href="ja/#pricing">料金</a>
 <a href="ja/gallery.html">デッキギャラリー</a>
-<a href="ja/icons.html">アイコン</a>
-<a href="ja/#pricing">料金</a></nav><span class="lang-sw"><a href="./" hreflang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어</a><i>·</i><a href="en/" hreflang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English</a><i>·</i><a class="on" href="ja/" hreflang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語</a></span>
-<a class="btn-nav" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">無料ダウンロード</a>
+<a href="ja/icons.html">アイコン</a></nav><span class="lang-sw"><a href="./" hreflang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어</a><i>·</i><a href="en/" hreflang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English</a><i>·</i><a class="on" href="ja/" hreflang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語</a></span>
+<a class="btn-dl" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">無料ダウンロード</a>
 </div>
 </header>
-<!-- hero -->
-<div class="hero">
-<div class="wrap hero-grid">
-<div>
-<span class="eyebrow">SINABRO LABS · 効率化ツール</span>
-<h1>毎日くり返す入力を、<br/><span class="pt">ボタンひとつ</span>で終わらせよう</h1>
-<p class="hero-sub">HitDeckは、よく使う文章・アプリ・ショートカット・マクロをボタンに登録して、PCや<b>手元のスマホ</b>から押して使える無料のボタンパッドです。専用機器は不要。今のスマホがそのままボタンパッドになります。</p>
-<div class="hero-cta"><a class="btn-big" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">無料ダウンロード<small>Windows 10/11 · v0.23.2 · 約82MB</small></a>
-<a class="btn-ghost" href="ja/#how">1分ではじめる</a></div>
-<p class="hero-note">インストールしてすぐ無料で使える · 会員登録なしで開始OK</p>
+<main>
+<!-- 첫 화면 -->
+<section class="hero">
+<div class="wrap">
+<div class="hero-top">
+<h1>毎日くり返す入力を、<br/>ボタンひとつで</h1>
+<div class="hero-side">
+<p class="lede">HitDeckは、いま使っているスマホをPCのボタンパッドにします。よく使う文章・アプリ・ショートカットをボタンに入れておけば、スマホで押すだけでPCがすぐ動きます。</p>
+<div class="hero-act">
+<div class="cta">
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Windows版を無料ダウンロード</div><div class="bs">Windows 10・11 · v0.23.2 · 約82MB</div></a>
+<a class="btn-quiet" href="ja/#how">はじめかたを見る</a>
 </div>
-<div class="hero-visual">
+<p class="fine">会員登録なしですぐ使えます。いまはテスト期間のため、すべての機能を開放しています。</p>
+</div>
+</div>
+</div>
+<div class="stage" id="stage">
+<div aria-hidden="true" class="pc">
+<div class="pc-screen">
+<div class="win w-chat on" id="wChat">
+<div class="win-bar">お問い合わせ</div>
+<div class="chat">
+<div class="bub">こんにちは、注文した商品はいつ発送されますか？</div>
+<div class="bub out" hidden="" id="chatOut"></div>
+<div class="chat-input"><span id="typed"></span><i class="caret"></i></div>
+</div>
+</div>
+<div class="win w-memo" id="wMemo"><div class="win-bar">会議メモ</div><div class="win-body memo-lines"><div></div><div></div><div></div><div></div></div></div>
+<div class="win w-cal" id="wCal"><div class="win-bar">今日の予定</div><div class="win-body"><div class="cal-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="t"></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="win w-meet" id="wMeet"><div class="win-bar">ビデオ会議</div><div class="win-body"><div class="meet-faces"><i></i><i></i></div></div></div>
+<div class="win w-folder" id="wFolder"><div class="win-bar">ダウンロードフォルダ</div><div class="win-body"><div class="frow">見積書まとめ</div><div class="frow doc">12月精算.xlsx</div><div class="frow img">商品写真.png</div></div></div>
+<div class="osd" id="osd"><picture><img alt="" height="20" src="pad-icons/white/volume-up.png" width="20"/></picture><div class="osd-track"><i id="osdFill"></i></div></div>
+<div class="rec" id="rec">画面を録画中</div>
+<div class="player" id="player"><div class="pp"><picture><img alt="" class="ic-play" src="pad-icons/ink/play.png"/></picture><picture><img alt="" class="ic-pause" src="pad-icons/ink/pause.png"/></picture></div><div><div class="pt">再生中</div><div>集中用プレイリスト</div></div><div class="eq"><i></i><i></i><i></i><i></i></div></div>
+<div class="flash" id="flash"></div>
+<div class="toast" id="toast">スクリーンショットを保存しました</div>
+</div>
+<div class="pc-stand"></div>
+</div>
 <div class="phone">
-<div class="notch"></div>
-<div class="phone-screen">
-<div class="phone-head"><b style="display:flex;align-items:center;gap:5px"><img alt="HITDECK" src="logo-dark.png" style="height:12px;width:auto"/> パッド</b><span>接続中</span></div>
-<div class="pgrid">
-<div class="pbtn t1">⌨</div><div class="pbtn t2">🚀</div><div class="pbtn t3">🌐</div>
-<div class="pbtn t4">⚡</div><div class="pbtn t1">⌘</div><div class="pbtn t2">🎵</div>
-<div class="pbtn t3">📁</div><div class="pbtn t4">📑</div><div class="pbtn t5">+ 追加</div>
+<div class="phone-in">
+<div class="phone-top"><picture><img alt="HITDECK" src="logo-dark.png"/></picture><div class="ok">PCと接続中</div></div>
+<div class="deck">
+<button class="key k-indigo" data-act="hello" type="button"><picture><img alt="" src="pad-icons/white/chat.png"/></picture><span>あいさつ</span></button>
+<button class="key k-sun" data-act="shot" type="button"><picture><img alt="" src="pad-icons/ink/camera.png"/></picture><span>画面キャプチャ</span></button>
+<button class="key k-mint" data-act="play" type="button"><picture><img alt="" src="pad-icons/ink/play.png"/></picture><span>再生 / 停止</span></button>
+<button class="key k-coral" data-act="rec" type="button"><picture><img alt="" src="pad-icons/white/record.png"/></picture><span>画面録画</span></button>
+<button class="key k-indigo" data-act="meet" type="button"><picture><img alt="" src="pad-icons/white/rocket.png"/></picture><span>会議の準備</span></button>
+<button class="key k-dark" data-act="folder" type="button"><picture><img alt="" src="pad-icons/white/folder.png"/></picture><span>ダウンロード</span></button>
+<div class="slide"><picture><img alt="" src="pad-icons/white/volume-up.png"/></picture><input aria-label="PC音量" id="vol" max="100" min="0" type="range" value="40"/></div>
+<div class="key k-dark"><div class="val" id="clock">--:--</div><span>時計</span></div>
+<div class="key k-dark"><div class="val" id="cpu">23%</div><span>CPU</span></div>
+<a aria-label="ボタンに入れられることを見る" class="key add" href="ja/#actions">+</a>
 </div>
 </div>
 </div>
-</div>
-</div>
-</div>
-<!-- stats -->
-<div class="stats">
-<div class="wrap">
-<div><b><em>9種</em></b><span>ボタンの動作</span></div>
-<div><b><em>0円</em></b><span>はじめる費用</span></div>
-<div><b>スマホ＝パッド</b><span>機器の購入不要</span></div>
-<div><b>自動</b><span>アップデート · クラウドバックアップ</span></div>
-</div>
-</div>
-<!-- why -->
-<section>
-<div class="wrap">
-<span class="sec-label">WHY HITDECK?</span>
-<h2>1日に何十回も、<br/><span class="pt2">同じ作業をくり返していませんか？</span></h2>
-<div class="pains">
-<div class="pain">
-<div class="row"><span>😩 同じあいさつ・住所・口座番号を毎日打ち直している</span><span>1日平均40回以上</span></div>
-<div class="bar"><i style="width:86%;background:var(--coral)"></i></div>
-</div>
-<div class="pain">
-<div class="row"><span>🖱 使うアプリが多くて、探して起動するのに時間がかかる</span><span>探す時間のムダ</span></div>
-<div class="bar"><i style="width:68%;background:var(--yellow)"></i></div>
-</div>
-<div class="pain">
-<div class="row"><span>💸 ボタンパッドが欲しいけど、専用機器は2万円以上</span><span>HitDeckは0円</span></div>
-<div class="bar"><i style="width:94%;background:var(--indigo)"></i></div>
+<p aria-live="polite" class="stage-cap" id="cap">スマホのボタンを押してみてください。PC画面が連動します。</p>
+<div hidden="">
+<p id="t-hello">こんにちは！本日午後に発送し、明日お届け予定です。</p>
+<p id="c-hello">あいさつ: よく使う返信がそのまま入力されました。</p>
+<p id="c-shot">画面キャプチャ: ショートカットをPCに送りました。</p>
+<p id="c-play">再生 / 停止: 音楽や動画をスマホから操作します。</p>
+<p id="c-rec">画面録画: 1回押すと開始、もう一度押すと終了。</p>
+<p id="c-meet">会議の準備: ボタンひとつで3つのウィンドウを順に開きました。</p>
+<p id="c-folder">ダウンロード: よく開くフォルダをすぐ開きます。</p>
+<p id="c-vol">PC音量: スライダーを動かすと音量が変わります。</p>
 </div>
 </div>
 </div>
 </section>
-<!-- steps -->
-<section id="how" style="background:var(--cream);padding-bottom:40px">
+<!-- 버튼에 담는 것 -->
+<section class="sec s-actions" id="actions">
+<div class="wrap act-grid">
+<div>
+<h2>ボタンひとつに入れられること</h2>
+<p class="lede" style="margin-top:20px">アクションは18種類。ひとつずつ作っても、用意されたボタンから選ぶだけでも大丈夫です。</p>
+<ul class="kinds">
+<li>テキスト入力</li><li>アプリを起動</li><li>Webサイトを開く</li><li>ショートカット送信</li><li>メディア操作</li><li>ファイル・フォルダを開く</li><li>複数アクションをまとめる</li><li>トグル</li><li>タイマー</li><li>効果音</li><li>音声出力デバイスの切り替え</li><li>プリセット切り替え</li><li>ウィンドウを閉じる</li><li>別のPCを起動</li><li>コマンド実行</li><li>フォルダ</li><li>スライダー</li><li>リアルタイム表示</li>
+</ul>
+</div>
+<div class="lib">
+<input checked="" id="lib1" name="lib" type="radio"/><input id="lib2" name="lib" type="radio"/><input id="lib3" name="lib" type="radio"/><input id="lib4" name="lib" type="radio"/><input id="lib5" name="lib" type="radio"/>
+<div class="lib-tabs">
+<label for="lib1">よく使うもの</label><label for="lib2">メディア・動画</label><label for="lib3">かしこいボタン</label><label for="lib4">仕事・会議</label><label for="lib5">編集ソフト</label>
+</div>
+<div class="lib-pane p1">
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/calculator.png"/></picture><span>電卓</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/note.png"/></picture><span>メモ帳</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/folder.png"/></picture><span>エクスプローラー</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/copy.png"/></picture><span>コピー</span><kbd>Ctrl+C</kbd></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/paste.png"/></picture><span>貼り付け</span><kbd>Ctrl+V</kbd></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/camera.png"/></picture><span>画面キャプチャ</span><kbd>Win+Shift+S</kbd></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture><span>ウィンドウ切り替え</span><kbd>Alt+Tab</kbd></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></picture><span>画面ロック</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/power.png"/></picture><span>スリープ</span></div>
+<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/globe.png"/></picture><span>NAVERマップ</span></div>
+<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/text.png"/></picture><span>韓/英切り替え</span></div>
+<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></picture><span>確認しました</span></div>
+</div>
+<div class="lib-pane p2">
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/play.png"/></picture><span>再生 / 一時停止</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/next.png"/></picture><span>次の曲</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/prev.png"/></picture><span>前の曲</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/mute.png"/></picture><span>ミュート</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/volume-up.png"/></picture><span>音量を上げる</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/fullscreen.png"/></picture><span>全画面</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/film.png"/></picture><span>10秒進む</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/text.png"/></picture><span>字幕オン/オフ</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/bolt.png"/></picture><span>再生速度を上げる</span></div>
+</div>
+<div class="lib-pane p3">
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/clock.png"/></picture><span>時計</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/music.png"/></picture><span>再生中</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/laptop.png"/></picture><span>CPU使用率</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><span>マイクの状態</span></div>
+<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/ph-sliders-bold.png"/></picture><span>PC音量スライダー</span></div>
+<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture><span>スマホ明るさスライダー</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/timer.png"/></picture><span>タイマー5分</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/alarm.png"/></picture><span>集中25分</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/headphones.png"/></picture><span>出力デバイスを切り替え</span></div>
+</div>
+<div class="lib-pane p4">
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><span>Zoom マイクオン/オフ</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/video.png"/></picture><span>Zoom カメラオン/オフ</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/share.png"/></picture><span>Teams 画面共有</span></div>
+<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/users.png"/></picture><span>Google Meet 挙手</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/table.png"/></picture><span>オートSUM（Excel）</span></div>
+<div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/brush.png"/></picture><span>書式のコピー</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/ph-presentation-bold.png"/></picture><span>次のスライド</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/pen.png"/></picture><span>レーザーポインター</span></div>
+</div>
+<div class="lib-pane p5">
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/layers.png"/></picture><span>Photoshop</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/film.png"/></picture><span>Premiere Pro</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/sparkles.png"/></picture><span>After Effects</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/pen.png"/></picture><span>Illustrator</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/palette.png"/></picture><span>DaVinci Resolve</span></div>
+<div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/crop.png"/></picture><span>CapCut（PC）</span></div>
+</div>
+<p class="lib-note">PCアプリのボタン集から選ぶと、ボタンがすぐに作られます。ここに表示しているのは一部です。</p>
+</div>
+</div>
+</section>
+<!-- 폰 패드 -->
+<section class="sec" id="phonepad">
 <div class="wrap">
-<span class="sec-label">HOW IT WORKS</span>
-<h2>インストールから実行まで<span class="pt">1分</span></h2>
-<div class="step">
-<div>
-<span class="step-tag">STEP 01</span>
-<h3>ダウンロードして実行</h3>
-<p>インストール作業なしで、ダウンロードしてすぐ実行できる単一ファイルです。広告も同梱ソフトもありません。</p>
-<ul>
-<li>Windows 10/11（64ビット）対応</li>
-<li>アプリ内で自動アップデート — 再ダウンロード不要</li>
-</ul>
+<div class="sec-head">
+<h2>画面だからできること</h2>
+<p>スマホは画面のあるボタンパッドです。押すボタンだけでなく、動かして調整するスライダーや、値が変わり続けるタイルも置けます。</p>
 </div>
+<div class="bento">
+<div class="cell c-slider">
+<h3>音量はスライドで</h3>
+<p>PC音量、マイク音量、スマホの音、スマホの明るさをスライダーで置けます。会議中も画面を隠さずに調整できます。</p>
 <div class="vis">
-<div class="card-mock">
-<div class="bar-top"><i></i><i></i><i></i></div>
-<div class="inner">
-<div class="dl-row">
-<div class="dl-ic"><i></i><i></i><i></i><i></i></div>
-<div><b>HitDeck.exe</b><br/><small>68MB · 無料</small></div>
-</div>
-<div class="prog"><i></i></div>
+<div class="sl-row"><picture><img alt="" loading="lazy" src="pad-icons/white/volume-up.png"/></picture><div class="n">PC音量</div><input aria-label="PC音量の例" class="sl" max="100" min="0" type="range" value="62"/><output>62</output></div>
+<div class="sl-row"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><div class="n">マイク</div><input aria-label="マイク音量の例" class="sl" max="100" min="0" type="range" value="80"/><output>80</output></div>
 </div>
 </div>
+<div class="cell c-info">
+<h3>リアルタイム表示</h3>
+<p>時計、天気、再生中の曲、CPUとメモリ、バッテリー、マイクの状態をボタンの位置に表示します。</p>
+<div class="vis"><div class="minis">
+<div class="key k-dark"><div class="val" id="clock2">--:--</div><span>時計</span></div>
+<div class="key k-dark"><div class="val">82%</div><span>バッテリー</span></div>
+<div class="key k-dark on"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><span>マイクオン</span></div>
+</div></div>
 </div>
+<div class="cell c-three">
+<h3>ひとつのボタンに3つの動作</h3>
+<p>1回押し、2回押し、長押しに、それぞれ別の動作を割り当てます。</p>
+<div class="vis"><div class="three">
+<div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/music.png"/></picture><span>音楽</span></div>
+<ol><li>1回: 再生 / 停止</li><li>2回: 次の曲</li><li>長押し: ミュート</li></ol>
+</div></div>
 </div>
-<div class="step">
-<div class="vis">
-<div class="card-mock">
-<div class="bar-top"><i></i><i></i><i></i></div>
-<div class="inner">
-<div class="form-line"><label>タイトル</label><div class="f">朝のあいさつ</div></div>
-<div class="form-line"><label>動作</label>
-<div class="chiprow"><span class="chip on">⌨ テキスト</span><span class="chip">🚀 アプリ起動</span><span class="chip">⌘ ショートカット</span><span class="chip">⚡ マクロ</span></div>
+<div class="cell c-folder">
+<h3>フォルダと大きなボタン</h3>
+<p>ボタンをフォルダにまとめて1画面にたくさん置き、よく使うものは大きくできます。</p>
+<div class="vis"><div class="fold">
+<div class="key k-coral big"><picture><img alt="" loading="lazy" src="pad-icons/white/record.png"/></picture><span>録画開始</span></div>
+<div class="key k-dark"><picture><img alt="" loading="lazy" src="pad-icons/white/folder.png"/></picture><span>会議</span></div>
+<div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/star.png"/></picture><span>お気に入り</span></div>
+</div></div>
 </div>
-<div class="form-line"><label>入力するテキスト</label><div class="f">おはようございます！今日もよろしくお願いします 😊</div></div>
+<div class="cell c-gif">
+<h3>自分の画像とGIF</h3>
+<p>ボタンに自分の写真や動くGIFを載せられます。1,552個のアイコンから選ぶこともできます。</p>
+<div class="vis"><div class="gifrow">
+<div class="key k-indigo"><div class="pulse"></div></div>
+<div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/image.png"/></picture></div>
+<div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/heart.png"/></picture></div>
+</div></div>
 </div>
+<div class="cell c-widget">
+<h3>ホーム画面ウィジェット</h3>
+<p>Androidのホーム画面にボタンを置けば、アプリを開かずに押せます。スマホとタブレットで別々のプリセットを表示することもできます。</p>
+<div class="vis"><div class="home">
+<div class="app"></div><div class="app"></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/play.png"/></picture></div><div class="key k-coral"><picture><img alt="" loading="lazy" src="pad-icons/white/mute.png"/></picture></div>
+<div class="app"></div><div class="app"></div><div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/lock.png"/></picture></div><div class="key k-dark"><picture><img alt="" loading="lazy" src="pad-icons/white/camera.png"/></picture></div>
+</div></div>
 </div>
-</div>
-<div>
-<span class="step-tag">STEP 02</span>
-<h3>ボタンを作る</h3>
-<p>ボタンにタイトルを付けて動作を選ぶだけ。色や画像で飾ることもできます。</p>
-<ul>
-<li>9種類の動作から選択 — テキスト・アプリ・Web・ショートカット・メディア・マクロ…</li>
-<li>ボタンごとにグローバルショートカットを設定可能</li>
-</ul>
-</div>
-</div>
-<div class="step">
-<div>
-<span class="step-tag">STEP 03</span>
-<h3>QRを読み取ってスマホを連携</h3>
-<p>同じWi-FiでQRコードを読み取れば、スマホがすぐにボタンパッドに。アプリのインストールも不要です。</p>
-<ul>
-<li>ホーム画面に追加すれば全画面アプリのように使える</li>
-<li>スマホ・折りたたみ・タブレットに自動で合わせたグリッド</li>
-</ul>
-</div>
-<div class="vis">
-<div class="card-mock">
-<div class="bar-top"><i></i><i></i><i></i></div>
-<div class="inner"><div class="qr-wrap">
-<div class="qr"></div>
-<div><b style="font-size:15px">スマホのカメラで読み取り</b><br/><small style="color:var(--sub);font-size:12.5px">hitdeck.local:51740<br/>同じWi-Fiならすぐに接続</small></div>
+<div class="cell c-theme">
+<h3>目にやさしいテーマ</h3>
+<p>標準のダーク・ライトに加えて、セピア、フォレストグリーン、あたたかい夜、ミッドナイト、ミントクリームを選べます。</p>
+<div class="vis"><div class="swatches">
+<div class="sw" style="--b:#17171C;--a:#4F5BFF">ダーク</div>
+<div class="sw" style="--b:#FFF6EE;--a:#4F5BFF">ライト</div>
+<div class="sw" style="--b:#F3EAD6;--a:#A85D1A">セピア</div>
+<div class="sw" style="--b:#14201A;--a:#27855A">フォレストグリーン</div>
+<div class="sw" style="--b:#1A1612;--a:#B86A1C">あたたかい夜</div>
+<div class="sw" style="--b:#0F1524;--a:#4A6FE0">ミッドナイト</div>
+<div class="sw" style="--b:#EEF7F2;--a:#147A57">ミントクリーム</div>
 </div></div>
 </div>
 </div>
 </div>
-<div class="step">
-<div class="vis">
-<div class="card-mock" style="max-width:340px">
-<div class="bar-top"><i></i><i></i><i></i></div>
-<div class="inner" style="display:flex;justify-content:center;padding:28px">
-<div class="mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+<!-- PC 조작 -->
+<section class="sec s-remote" id="remote">
+<div class="wrap">
+<div class="sec-head">
+<h2>席を離れても、<br/>PCは手のなかに</h2>
+<p>プロプランでは、スマホがマウスとキーボードになり、PC画面をスマホで見ながらそのままタップできます。</p>
 </div>
+<div class="rm-grid">
+<div class="rm-list">
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/mouse.png"/></picture><span>トラックパッド</span></h3><p>スマホの画面をなぞるとPCのマウスが動きます。軽くタップでクリック、2本指でスクロール。</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/monitor.png"/></picture><span>PC画面を見る</span></h3><p>スマホに映ったPC画面をタップすると、その場所がクリックされます。2本指で拡大・移動、長押しで右クリック。モニターが複数あれば選んで表示できます。</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/keyboard.png"/></picture><span>スマホのキーボードで入力</span></h3><p>PCの入力欄をタップするとスマホのキーボードが開き、打った文字がそのままPCに入力されます。</p></div>
 </div>
-</div>
-<div>
-<span class="step-tag">STEP 04</span>
-<h3>押すとPCで実行</h3>
-<p>スマホでボタンを押した瞬間、PCで動作します。ゲーム・配信・仕事、どんな場面でも。</p>
-<ul>
-<li>使用中はスマホの画面が自動で消えない</li>
-<li>昼/夜モード対応</li>
-</ul>
+<div class="rm-demo">
+<div class="rm-mons"><button aria-pressed="true" data-mon="1" type="button">モニター1</button><button aria-pressed="false" data-mon="2" type="button">モニター2</button></div>
+<div aria-hidden="true" class="rm-screen" id="rmScreen"><div class="w w1"></div><div class="w w2"></div><div class="rm-ripple" id="rmRipple"></div><div class="rm-cursor" id="rmCursor"><svg viewbox="0 0 18 18"><path d="M2 1.5v13.2l3.7-3.2 2.4 5 2.2-1-2.4-5H13z" fill="#fff" stroke="#17171C" stroke-linejoin="round" stroke-width="1.3"></path></svg></div></div>
+<div class="rm-pad" id="rmPad" tabindex="0">この上で指やマウスを動かしてみてください。押すとクリックされます。</div>
 </div>
 </div>
 </div>
 </section>
-<!-- actions -->
-<section id="actions">
+<!-- 연결 -->
+<section class="sec s-link" id="connect">
 <div class="wrap">
-<span class="sec-label">9 ACTIONS</span>
-<h2>ボタンに設定できる<span class="pt">9つの動作</span></h2>
-<p class="sec-sub">すべてPCでもスマホのボタンパッドでも同じように動作します</p>
-<div class="acts">
-<div class="act"><div class="ic c1">⌨</div><b>テキスト自動入力</b><span>あいさつ、住所、口座番号、よく使う返信を一度に入力。日本語も絵文字も完全対応。</span></div>
-<div class="act"><div class="ic c2">🚀</div><b>アプリを起動</b><span>インストール済みアプリの一覧から選んで登録。パスを知らなくても名前で探せます。</span></div>
-<div class="act"><div class="ic c3">🌐</div><b>Webサイトを開く</b><span>よく行くサイトをボタンひとつで。管理画面、ショップ管理、YouTube…</span></div>
-<div class="act"><div class="ic c4">⌘</div><b>ショートカット送信<span class="new">NEW</span></b><span>OBSの録画開始やコピー＆ペーストなど、どんなキーの組み合わせもアクティブなアプリに送信。</span></div>
-<div class="act"><div class="ic c2">🎵</div><b>メディア操作<span class="new">NEW</span></b><span>再生/一時停止、次の曲、音量、ミュート — YouTubeやSpotifyなどを操作。</span></div>
-<div class="act"><div class="ic c1">📁</div><b>ファイル/フォルダーを開く<span class="new">NEW</span></b><span>ダウンロードフォルダー、作業中の文書、集計用のExcelをすぐに開けます。</span></div>
-<div class="act"><div class="ic c3">📑</div><b>プリセット切り替え<span class="new">NEW</span></b><span>仕事用 → 配信用 → ゲーム用のプリセットをボタンで切り替え。スマホパッドも一緒に切り替わります。</span></div>
-<div class="act"><div class="ic c4">✕</div><b>アクティブウィンドウを閉じる<span class="new">NEW</span></b><span>今見ているウィンドウをすぐに閉じる。ボスキーとしても使えます。</span></div>
-<div class="act"><div class="ic c2">⚡</div><b>マルチアクション（マクロ）<span class="new">NEW</span></b><span>「メッセンジャーを起動 → 1秒待つ → あいさつを入力」のように、複数の動作をひとつのボタンに。</span></div>
+<div class="sec-head">
+<h2>家ではそのまま、<br/>外では中継で</h2>
+<p>スマホとPCがどこにあるかで、つながり方が変わります。</p>
+</div>
+<div class="lanes">
+<div class="lane">
+<div><h3>同じWi-Fiでは、スマホとPCが直接つながる</h3><p>インターネットのサーバーを通さず、2台が直接つながります。Androidアプリは接続を暗号化し、QRコードやアカウントで確認した自分のPCにだけ接続します。</p></div>
+<div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>自分のスマホ</span></div><div class="line"><div class="lb">暗号化接続</div></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>自分のPC</span></div></div>
+</div>
+<div class="lane out">
+<div><h3>外では、インターネット中継で</h3><p>プロプランの機能です。別のWi-Fiやモバイル回線からもボタンとスライダーを使えます。PCの［スマホ連携］ウィンドウで「外からも接続」をオンにして、同じアカウントでログインしてください。トラックパッドとPC画面の表示は同じWi-Fiで使います。</p></div>
+<div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>自分のスマホ</span></div><div class="line dash"></div><div class="node mid"><i><picture><img alt="" loading="lazy" src="pad-icons/white/globe.png"/></picture></i><span>中継サーバー</span></div><div class="line dash"></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>自分のPC</span></div></div>
+</div>
 </div>
 </div>
 </section>
-<!-- phonepad -->
-<section class="pp" id="phonepad">
+<!-- 시작하기 -->
+<section class="sec" id="how">
 <div class="wrap">
-<span class="sec-label">PHONE PAD</span>
-<h2>今のスマホがそのまま<span class="pt">ボタンパッド</span>になります</h2>
-<p class="sec-sub">2万円の専用機器の代わりに、引き出しの古いスマホでもOK</p>
-<div class="pp-feats">
-<div class="ppf"><em>📱</em><b>アプリのインストール不要</b><span>QRを読み取ればブラウザですぐ</span></div>
-<div class="ppf"><em>⛶</em><b>自動で全画面</b><span>ホーム画面に追加するとアプリのように起動</span></div>
-<div class="ppf"><em>🔆</em><b>画面が消えない</b><span>使用中はパッドが常にオン</span></div>
-<div class="ppf"><em>📐</em><b>端末に合わせたグリッド</b><span>スマホ・折りたたみ・タブレットに自動対応</span></div>
+<div class="sec-head">
+<h2>3ステップで最初のボタンを押せます</h2>
 </div>
-<div style="text-align:center;margin-top:34px">
-<a class="btn-big" download="" href="download/HitDeckPad.apk" style="background:#17171C;box-shadow:0 8px 24px rgba(23,23,28,.25)">🤖 Android専用アプリを入手<small>HitDeck Pad v1.0.0 · Kakao・Googleでかんたんログイン · QR接続</small></a>
-<p style="margin-top:12px;font-size:12.5px;color:var(--sub)">インストール時に「提供元不明のアプリ」の案内が出たら［無視してインストール］を押してください。Google Playで審査中です！</p>
-<p style="margin-top:14px;font-size:13px;color:var(--sub)"><b style="color:var(--ink)">🍎 iPhoneは？</b> Safariでパッドのアドレスを開き、共有ボタン → <b>「ホーム画面に追加」</b>を押すと、アプリのように全画面で開きます。</p>
+<ol class="steps">
+<li><h3>PCにHitDeckをダウンロードして実行</h3><p>インストール不要、ファイルひとつで動きます。新しいバージョンはアプリが自動で取得します。Windows 10・11（64ビット）。</p></li>
+<li><h3>スマホにHitDeckパッドを用意</h3><p>Androidは専用アプリをインストールします。iPhoneはSafariでパッドのアドレスを開き、共有ボタンから「ホーム画面に追加」を選ぶと、アプリのように開けます。</p></li>
+<li><h3>QRコードを読み取るか、ログイン</h3><p>PCの［スマホ連携］ウィンドウに表示されたQRコードをスマホで読み取れば完了。KakaoかGoogleアカウントで両方にログインしておけば、次からは自動で見つけて接続します。</p></li>
+</ol>
+<div class="get">
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">PCアプリを入手</div><div class="bs">Windows 10・11 · v0.23.2 · 約82MB</div></a>
+<a class="btn btn-dark" download="" href="download/HitDeckPad.apk"><div class="bt">Androidアプリを入手</div><div class="bs">HitDeckパッド 1.0.0 · インストールファイル（APK）</div></a>
 </div>
+<p class="get-note">Google Playではまだクローズドテスト中のため、いまはインストールファイルを直接ダウンロードします。ストア以外から入手したアプリは、インストール時にAndroidが確認の案内を表示します。詳しくは下のよくある質問をご覧ください。</p>
 </div>
 </section>
-<!-- pricing -->
-<section id="pricing">
+<!-- 요금 -->
+<section class="sec s-price" id="pricing">
 <div class="wrap">
-<span class="sec-label">PRICING</span>
-<h2>気軽にはじめて、<br/>必要なときに<span class="pt">アップグレード</span></h2>
-<div class="price">
-<div class="pcard">
+<div class="sec-head">
+<h2>無料ではじめて、<br/>必要な分だけ</h2>
+</div>
+<p class="beta">いまはテスト期間です。スタンダードとプロの機能まですべて無料で開放していて、有料販売は準備中です。</p>
+<div class="plans">
+<div class="plan p-free">
 <h3>無料</h3>
 <div class="amt">0円</div>
-<div class="desc">個人で使うには十分なスタート</div>
+<p class="who">気軽に試したい方に</p>
 <ul>
-<li>プリセット1個 · ボタン20個</li>
-<li>9種類の動作をすべて使用可能</li>
-<li>スマホのボタンパッド無制限</li>
-<li>Kakao・Googleログイン · クラウドバックアップ</li>
-<li class="na">プリセット無制限</li>
-<li class="na">2回押し・長押し</li>
+<li>プリセット1個、ボタン20個</li>
+<li>テキスト・アプリ・ショートカット・メディアなどの基本アクション</li>
+<li>トグル、タイマー、複数アクションのまとめ</li>
+<li>すぐ使えるボタン集とデッキギャラリー</li>
+<li>スマホのボタンパッドとクラウドバックアップ</li>
+<li>広告が表示されることがあります</li>
 </ul>
 </div>
-<div class="pcard pro">
-<span class="badge">COMING SOON</span>
-<h3>Pro</h3>
-<div class="amt">4,200ウォン <small>/ 月 · まもなく公開</small></div>
-<div class="desc">本格的に使う方のために</div>
+<div class="plan p-std">
+<h3>スタンダード</h3>
+<div class="amt">月額 ₩5,500</div>
+<p class="who">毎日使う方に</p>
 <ul>
-<li>プリセット無制限</li>
-<li>ボタン無制限（スマホの画面に合わせてマスが増えます）</li>
-<li>ひとつのボタンに3つの動作（1回・2回・長押し）</li>
+<li>プリセットとボタンが無制限</li>
+<li>ひとつのボタンに3つの動作（2回押し・長押し）</li>
+<li>スライダー、リアルタイム表示、フォルダ、大きなボタン</li>
+<li>動くGIFボタン</li>
+<li>ホーム画面ウィジェット、端末ごとのプリセット</li>
+<li>すべてのテーマ</li>
 <li>広告なし</li>
-<li>新機能をいち早く提供</li>
+</ul>
+</div>
+<div class="plan p-pro">
+<h3>プロ</h3>
+<div class="amt">月額 ₩16,500</div>
+<p class="who">スマホでPCまで操作したい方に</p>
+<ul>
+<li>スタンダードのすべての機能</li>
+<li>トラックパッドとスマホキーボード入力</li>
+<li>スマホでPC画面を見て操作</li>
+<li>外からも接続（インターネット中継）</li>
+<li>コマンド実行ボタン</li>
 </ul>
 </div>
 </div>
-<p style="text-align:center;margin-top:18px;font-size:13px;color:var(--sub)">ログインするとプリセットがアカウントに自動でバックアップされ、PCを替えてもそのまま復元されます。</p>
+<p class="price-note">有料プランは、Google Playで毎月お支払いいただく定期購入として準備しています。いつでも解約でき、購入した内容は同じアカウントのPCとスマホで一緒に使えます。テーマは個別に購入することもできます。詳しくは<a href="terms.html">利用規約と返金ポリシー</a>をご覧ください。</p>
 </div>
 </section>
-<!-- second product -->
-<section class="prod2" id="browser">
+<!-- 더 보기 -->
+<section class="sec" id="browser">
 <div class="wrap">
-<span class="sec-label">SINABRO LABS TOOLS</span>
-<h2>HitLabsの2つめのツール</h2>
-<div class="prod2-card">
-<div>
-<h3>HitLab <span>ブラウザセットアップ</span></h3>
-<p>毎朝開くウィンドウを、毎日同じ位置にクリックひとつで。ウルトラワイドモニターでブラウザを3分割し、メッセンジャーやメモなどよく使うアプリまでプリセットひとつで起動します。</p>
-<div class="tags"><span class="tag">ウィンドウ自動配置</span><span class="tag">ウルトラワイド最適化</span><span class="tag">アプリを同時起動</span><span class="tag">朝のルーティンを1秒で</span></div>
-</div>
-<div><span class="soon">まもなく公開 🚀</span></div>
+<div class="more">
+<a class="m-card m-gal" href="ja/gallery.html"><div><h3>デッキギャラリー</h3><p>ほかの人が作ったデッキをまるごと取り込めます。自分のデッキを公開することもできます。</p></div><div class="go">デッキを見る</div></a>
+<a class="m-card m-ico" href="ja/icons.html"><div><h3>アイコン1,552個</h3><p>ボタンにすぐ使えるアイコンです。名前で探せます。</p></div><div class="go">アイコンを見る</div></a>
+<div class="m-card m-lab"><div><h3>HitLab ブラウザセットアップ</h3><p>Sinabro Labsのもうひとつのツールです。毎朝開くウィンドウを、いつも同じ位置にワンクリックで並べます。</p></div><div class="soon">公開準備中</div></div>
 </div>
 </div>
 </section>
-<!-- faq -->
-<section id="faq" style="background:var(--cream)">
+<!-- 자주 묻는 질문 -->
+<section class="sec" id="faq" style="padding-top:0">
 <div class="wrap">
-<span class="sec-label">FAQ</span>
+<div class="faq-grid">
 <h2>よくある質問</h2>
-<div class="faq-first"></div>
-<details>
-<summary>ダウンロード時にWindowsの警告（SmartScreen）が出ます</summary>
-<p>HitDeckはまだ有料のコード署名証明書を適用していないため、初めてダウンロードしたファイルにWindowsが「不明な発行元」の警告を表示することがあります。<b>［詳細情報］→［実行］</b>を押せば正常に起動します。一度インストールした後はアプリ内の自動アップデートで受け取るため、警告なしでアップデートされます。</p>
-</details>
+<div class="faq">
 <details>
 <summary>本当に無料ですか？</summary>
-<p>はい。プリセット1個・ボタン20個までは期間の制限なく無料です。9種類の動作とスマホのボタンパッドもすべて無料の範囲に含まれます。もっと多くのプリセットやボタンが必要になったときだけ、Pro（月額4,200ウォン、まもなく公開）をご検討ください。</p>
+<p>はい。プリセット1個・ボタン20個までは期間の制限なく無料です。無料版では広告が表示されることがあります。いまはテスト期間のため、スタンダードとプロの機能もすべて開放しています。</p>
 </details>
 <details>
-<summary>スマホがつながりません</summary>
-<p>PCとスマホが<b>同じWi-Fi</b>につながっているか確認してください。会社のネットワークなど、端末どうしの通信がブロックされている環境では接続できない場合があります。一般的な家庭やオフィスのWi-Fiなら、ほとんどすぐにつながります。</p>
+<summary>PCアプリのダウンロード時にWindowsの警告が出ます</summary>
+<p>HitDeckはまだ有料のコード署名証明書を適用していないため、初めてのファイルにWindowsが「不明な発行元」の警告を表示することがあります。<b>［詳細情報］→［実行］</b>を押すと起動します。一度起動したあとは、アプリ内でアップデートを受け取ります。</p>
 </details>
 <details>
-<summary>プリセットのデータは安全ですか？</summary>
-<p>プリセットは基本的にあなたのPCにだけ保存されます。ログインすると、あなたのアカウント専用の領域に暗号化通信（HTTPS）でバックアップされ、ほかのユーザーはアクセスできないようサーバーのルール（行単位のセキュリティ）で遮断されています。</p>
+<summary>Androidアプリのインストール時に警告が出ます</summary>
+<p>ストア以外から入手したインストールファイル（APK）だからです。Androidはこうしたアプリに「提供元不明のアプリ」の許可やPlayプロテクトのスキャン案内を表示します。Galaxyでは「オートブロッカー」がオンだと、ストア以外のアプリのインストールがブロックされることもあります。Google Playで正式に公開されれば、こうした案内なしでインストールできます。</p>
 </details>
 <details>
-<summary>専用のボタンパッド機器と何が違いますか？</summary>
-<p>いちばんの違いは、専用機器なしで今のスマホをパッドとして使えることです。機器の購入費用（約2万円）がかからず、ボタンの数も機器の制限なく追加できます。物理ボタンの押し心地が必須でなければ、HitDeckで十分です。</p>
+<summary>スマホがPCに接続できません</summary>
+<p>まず、スマホとPCが<b>同じWi-Fi</b>（同じルーター）にあるか確認してください。初回にWindowsファイアウォールの画面が出たら［アクセスを許可］を押し、Windowsのネットワークが「パブリック」なら「プライベート」に変更してください。ゲスト用Wi-Fiのように端末同士の通信を遮断する環境では接続できません。</p>
+</details>
+<details>
+<summary>外出先でも使えますか？</summary>
+<p>プロプランのインターネット中継を使えば、別のWi-Fiやモバイル回線からもボタンとスライダーを操作できます。PCの［スマホ連携］ウィンドウで「外からも接続」をオンにしてください。トラックパッドとPC画面の表示は、同じWi-Fiでのみ使えます。</p>
+</details>
+<details>
+<summary>接続とデータは安全ですか？</summary>
+<p>同じWi-FiではスマホとPCが直接つながり、Androidアプリはその接続を暗号化します。プリセットは基本的に自分のPCに保存され、ログインすると自分のアカウント専用の領域に暗号化通信でバックアップされます。詳しくは<a href="ja/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+</details>
+<details>
+<summary>iPhoneでも使えますか？</summary>
+<p>専用アプリはまだAndroidのみです。iPhoneはSafariでパッドのアドレスを開き、「ホーム画面に追加」するとボタンパッドを全画面で使えます。ホーム画面ウィジェットなど、アプリ限定の機能は使えません。</p>
+</details>
+<details>
+<summary>定期購入はどうやって解約しますか？</summary>
+<p>有料販売が始まったら、Playストアの［お支払いと定期購入］からいつでも解約できます。解約しても支払い済みの期間が終わるまではそのまま使え、作成したボタンやプリセットは消えません。</p>
 </details>
 </div>
+</div>
+</div>
 </section>
-<!-- final cta -->
-<section style="padding-top:40px">
+<!-- 마무리 -->
+<section style="padding-bottom:40px">
+<div class="wrap">
 <div class="final">
+<div>
 <h2>今日から、くり返しの作業は<br/>ボタンにおまかせ</h2>
-<p>ダウンロードから1分で、最初のボタンを押せます</p>
-<a class="btn-white" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">無料ダウンロード<small>v0.23.2 · Windows 10/11 · 約82MB</small></a>
+<p>ダウンロードして実行し、QRコードを読み取れば、最初のボタンを押せます。</p>
+<a class="btn btn-light" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Windows版を無料ダウンロード</div><div class="bs">Windows 10・11 · v0.23.2 · 約82MB</div></a>
+</div>
+<div aria-hidden="true" class="final-keys">
+<div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></picture></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/camera.png"/></picture></div><div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/play.png"/></picture></div><div class="key k-coral"><picture><img alt="" loading="lazy" src="pad-icons/white/record.png"/></picture></div>
+<div class="key k-dark"><picture><img alt="" loading="lazy" src="pad-icons/white/folder.png"/></picture></div><div class="key k-coral"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture></div><div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/rocket.png"/></picture></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/timer.png"/></picture></div>
+<div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/music.png"/></picture></div><div class="key k-dark"><picture><img alt="" loading="lazy" src="pad-icons/white/keyboard.png"/></picture></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/bolt.png"/></picture></div><div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/monitor.png"/></picture></div>
+</div>
+</div>
 </div>
 </section>
+</main>
 <footer>
-<div class="wrap"><span>© Sinabro Labs · HitDeck v0.23.2 · <a href="https://sinabroad.com/" rel="noopener" style="text-decoration:underline" target="_blank">Sinabro Labs</a></span>
-<span><a href="ja/#how" style="text-decoration:underline">使い方</a> · <a href="ja/#faq" style="text-decoration:underline">FAQ</a> · <a href="ja/#browser" style="text-decoration:underline">ブラウザセットアップ</a> · <a href="ja/privacy.html" style="text-decoration:underline">プライバシーポリシー（韓国語）</a></span></div>
+<div class="wrap foot">
+<div>© Sinabro Labs · HitDeck v0.23.2 · Sinabro Labs（シナブロマーケティング）· 事業者登録番号 711-18-02350</div>
+<nav aria-label="フッター"><a href="terms.html">利用規約</a><a href="ja/privacy.html">プライバシーポリシー</a><a href="ja/#faq">よくある質問</a><a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></nav>
+</div>
 </footer>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang=document.documentElement.lang||'ko';
+  /* clock tiles */
+  function tick(){var t=new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',hour12:false});['clock','clock2'].forEach(function(i){if($(i))$(i).textContent=t})}
+  tick();setInterval(tick,20000);
+  /* CPU tile: illustrative number */
+  if(!reduce)setInterval(function(){$('cpu').textContent=(14+Math.round(Math.random()*30))+'%'},2600);
+
+  /* hero: phone key -> PC screen */
+  var cap=$('cap'),typing=null,recOn=false,meetOn=false,toastT=null,osdT=null,user=false;
+  function say(k){var s=$('c-'+k);if(s)cap.textContent=s.textContent}
+  function front(el){['wChat','wMemo','wCal','wMeet','wFolder'].forEach(function(i){$(i).style.zIndex=1});el.style.zIndex=3}
+  var acts={
+    hello:function(){
+      var full=$('t-hello').textContent,i=0,out=$('chatOut'),box=$('typed');
+      clearInterval(typing);out.hidden=true;box.textContent='';$('wChat').classList.add('on');front($('wChat'));
+      if(reduce){out.textContent=full;out.hidden=false;return}
+      typing=setInterval(function(){box.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(typing);setTimeout(function(){out.textContent=full;out.hidden=false;box.textContent=''},500)}},26);
+    },
+    shot:function(){var f=$('flash'),t=$('toast');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},1900)},
+    play:function(b){var on=$('player').classList.toggle('playing');if(b)b.classList.toggle('on',on)},
+    rec:function(b){recOn=!recOn;$('rec').classList.toggle('on',recOn);if(b)b.classList.toggle('on',recOn)},
+    meet:function(b){meetOn=!meetOn;if(b)b.classList.toggle('on',meetOn);['wMemo','wCal','wMeet'].forEach(function(id,n){setTimeout(function(){$(id).classList.toggle('on',meetOn);if(meetOn)front($(id))},reduce?0:n*220)})},
+    folder:function(b){var on=$('wFolder').classList.toggle('on');if(on)front($('wFolder'));if(b)b.classList.toggle('on',on)}
+  };
+  function press(b){
+    b.classList.add('down');setTimeout(function(){b.classList.remove('down')},170);
+    var a=b.getAttribute('data-act');if(acts[a]){acts[a](b);say(a)}
+  }
+  var keys=[].slice.call(document.querySelectorAll('.deck .key[data-act]'));
+  keys.forEach(function(b){b.addEventListener('click',function(e){if(e.isTrusted)user=true;press(b)})});
+  var vol=$('vol');
+  function setVol(v){vol.style.setProperty('--v',v+'%');$('osdFill').style.width=v+'%';$('osd').classList.add('on');clearTimeout(osdT);osdT=setTimeout(function(){$('osd').classList.remove('on')},1300)}
+  vol.style.setProperty('--v',vol.value+'%');
+  vol.addEventListener('input',function(){user=true;setVol(vol.value);say('vol')});
+  /* autoplay until the visitor touches it (only while visible, never with reduced motion) */
+  if(!reduce&&'IntersectionObserver' in window){
+    var seen=false,order=['hello','vol','play','meet','rec','shot','meet','folder','rec','folder'],n=0;
+    new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.35}).observe($('stage'));
+    $('stage').addEventListener('pointerdown',function(){user=true});
+    setTimeout(function loop(){
+      if(user)return;
+      if(seen&&!document.hidden){var k=order[n++%order.length];
+        if(k==='vol'){var v=+vol.value<60?78:34;vol.value=v;setVol(v);say('vol')}
+        else{var b=keys.filter(function(x){return x.getAttribute('data-act')===k})[0];if(b)press(b)}}
+      setTimeout(loop,2700);
+    },1400);
+  }
+
+  /* slider samples */
+  [].forEach.call(document.querySelectorAll('.sl'),function(s){
+    function up(){s.style.setProperty('--v',s.value+'%');s.nextElementSibling.textContent=s.value}
+    up();s.addEventListener('input',up);
+  });
+
+  /* remote: pointer on the pad -> cursor on the screen */
+  var pad=$('rmPad'),cur=$('rmCursor'),rip=$('rmRipple'),scr=$('rmScreen'),cx=50,cy=50;
+  function place(){cur.style.left=cx+'%';cur.style.top=cy+'%'}
+  function move(e){var r=pad.getBoundingClientRect();cx=Math.max(2,Math.min(96,(e.clientX-r.left)/r.width*100));cy=Math.max(4,Math.min(92,(e.clientY-r.top)/r.height*100));place()}
+  function click(){rip.style.left=cx+'%';rip.style.top=cy+'%';rip.classList.remove('on');void rip.offsetWidth;rip.classList.add('on')}
+  pad.addEventListener('pointermove',move);
+  pad.addEventListener('pointerdown',function(e){move(e);click()});
+  pad.addEventListener('keydown',function(e){var d={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-6],ArrowDown:[0,6]}[e.key];
+    if(d){cx=Math.max(2,Math.min(96,cx+d[0]));cy=Math.max(4,Math.min(92,cy+d[1]));place();e.preventDefault()}
+    else if(e.key==='Enter'||e.key===' '){click();e.preventDefault()}});
+  [].forEach.call(document.querySelectorAll('.rm-mons button'),function(b){b.addEventListener('click',function(){
+    [].forEach.call(document.querySelectorAll('.rm-mons button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    scr.classList.toggle('m2',b.getAttribute('data-mon')==='2');
+  })});
+})();
+</script>
 </body>
 </html>
