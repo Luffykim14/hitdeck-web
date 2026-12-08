@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>페이지를 찾을 수 없어요 — 히트덱</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--cream:#FFF6EE;--ink:#1B1D26;--sub:#8A8694;--indigo:#4F5BFF;--yellow:#FFC531;--mint:#2ED3A3;--coral:#FF633D;--card:#FFFFFF;--line:#F0E5D8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px 28px;text-align:center;box-shadow:0 10px 40px rgba(27,29,38,.07)}
+.mark{width:64px;height:64px;border-radius:18px;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;padding:9px;margin:0 auto 18px}
+.mark i{border-radius:7px}.mark i:nth-child(1){background:var(--indigo)}.mark i:nth-child(2){background:var(--yellow)}.mark i:nth-child(3){background:var(--mint)}.mark i:nth-child(4){background:var(--coral)}
+h1{font-size:21px;font-weight:800;margin-bottom:8px}
+p{font-size:14px;color:var(--sub);line-height:1.6}
+.btn{display:block;width:100%;margin-top:22px;padding:15px 0;border-radius:14px;font-size:15.5px;font-weight:700;text-decoration:none;background:var(--indigo);color:#fff;box-shadow:0 8px 20px rgba(79,91,255,.3)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<h1 id="h">페이지를 찾을 수 없어요</h1>
+<p id="p">주소가 바뀌었거나 없는 페이지예요.</p>
+<a class="btn" id="a" href="/">히트덱 홈으로 가기</a>
+</main>
+<script>
+(function(){try{
+var l=(localStorage.getItem('hd_lang')||navigator.language||'ko').slice(0,2).toLowerCase();
+var T={en:['Page not found','This address has changed or does not exist.','Go to HitDeck home','/en/'],
+       ja:['ページが見つかりません','アドレスが変わったか、存在しないページです。','HitDeckのホームへ','/ja/']}[l];
+if(!T)return;
+document.documentElement.lang=l;document.title=T[0]+' — HitDeck';
+document.getElementById('h').textContent=T[0];document.getElementById('p').textContent=T[1];
+var a=document.getElementById('a');a.textContent=T[2];a.href=T[3];
+}catch(e){}})();
+</script>
+</body>
+</html>
