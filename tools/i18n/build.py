@@ -7,13 +7,15 @@ KO=re.compile(r'[가-힣]')
 INLINE={'b','i','em','strong','br','span','small','a','code','u','mark','sup','sub','kbd','img','svg','use','s'}
 KEYSRC=json.load(open(HERE+'/keys.json',encoding='utf-8')); keys=list(KEYSRC)
 ns={}; exec(open(HERE+'/tr_site.py',encoding='utf-8').read(),ns); T=ns['T']
-VER=json.load(open(WEB+'/version.json',encoding='utf-8'))['version']
-SIZE=str(round(os.path.getsize(WEB+'/download/HitDeck.exe')/1048576))
+VER=json.load(open(WEB+('/update.json' if os.path.exists(WEB+'/update.json') else '/version.json'),encoding='utf-8'))['version']  # v0.15.1~: PC 최신 버전은 update.json
+SIZE=os.environ.get('HD_SIZE_MB') or str(round(os.path.getsize(WEB+'/download/HitDeck.exe')/1048576))
+REL='https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe'  # v0.15.1~ 설치 파일은 깃허브 릴리스
 def norm(s):
+    s=s.replace(REL,'download/HitDeck.exe')
     s=re.sub(r'v\d+\.\d+\.\d+(?!\.\d)','v0.0.0',s)
     s=re.sub(r'약 \d+MB','약 00MB',s); s=re.sub(r'about \d+MB','about 00MB',s)
     return s
-def denorm(s): return s.replace('v0.0.0','v'+VER).replace('00MB',SIZE+'MB')
+def denorm(s): return s.replace('v0.0.0','v'+VER).replace('00MB',SIZE+'MB').replace('"download/HitDeck.exe"','"'+REL+'"')
 DICT={'en':{},'ja':{}}
 for k,(en,ja) in zip(keys,T):
     if KEYSRC[k].endswith('@js'):   # 스크립트 안 문자열: 영어 아포스트로피가 따옴표를 깨지 않게
@@ -51,7 +53,7 @@ def add_switcher(soup,lang,page):
         soup.head.append(BeautifulSoup(SW_CSS,'html.parser'))
 def hreflang(soup,page):
     for l in soup.find_all('link',rel='alternate'): l.decompose()
-    base='https://luffykim14.github.io/hitdeck-web/'
+    base='https://hitdeck.sinabroad.com/'
     pg='' if page=='index.html' else page
     for l,u in (('ko',base+pg),('en',base+'en/'+pg),('ja',base+'ja/'+pg),('x-default',base+pg)):
         soup.head.append(BeautifulSoup(f'<link rel="alternate" hreflang="{l}" href="{u}">','html.parser'))
@@ -100,6 +102,7 @@ def fix_links(soup,lang,page):
         elif h.startswith('./#'): a['href']=f'{lang}/'+h[2:]
         elif h in ('gallery.html','./gallery.html'): a['href']=f'{lang}/gallery.html'
         elif h in ('icons.html','./icons.html'): a['href']=f'{lang}/icons.html'
+        elif h in ('privacy.html','./privacy.html'): a['href']=f'{lang}/privacy.html'
 def icons_patch(soup,lang):
     if lang=='ko': return
     names={}

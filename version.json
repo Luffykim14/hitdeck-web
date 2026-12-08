@@ -1,13 +1,13 @@
 {
-  "version": "0.15.0",
+  "version": "0.15.1",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
-  "sha256": "8b093613e3334826de4dad212bff3db05caa6ee76d23445345f9976faf5f1c66",
-  "notes": "버튼 편집 창을 새로 만들었어요 — 실시간 미리보기, 동작·모양·제스처 탭, 키캡 단축키 표시",
+  "sha256": "c3334b01ec1bb7301da74cf6051846983e1ac53486617a7ce8d0f37254794174",
+  "notes": "홈페이지 주소가 hitdeck.sinabroad.com 으로 바뀌었어요. 업데이트 파일은 더 빠르고 안정적인 곳에서 받아요.",
   "android": {
-    "versionCode": 13,
-    "apk": "https://luffykim14.github.io/hitdeck-web/download/HitDeckPad.apk",
-    "notes": "⋮ 메뉴에서 이 폰만 로그아웃할 수 있어요. PC는 그대로예요.",
-    "notes_en": "You can now sign out on this phone from the ⋮ menu. Your PC stays signed in.",
-    "notes_ja": "⋮メニューからこのスマホだけログアウトできます。PCはそのままです。"
+    "versionCode": 14,
+    "apk": "https://hitdeck.sinabroad.com/download/HitDeckPad.apk",
+    "notes": "홈페이지 주소가 바뀌었어요(hitdeck.sinabroad.com). 무료 버전은 화면 아래에 광고가 보일 수 있어요. 한 번만 다시 로그인해 주세요.",
+    "notes_en": "Our website moved to hitdeck.sinabroad.com. The free version may show an ad at the bottom. Please sign in once more.",
+    "notes_ja": "公式サイトが hitdeck.sinabroad.com に移転しました。無料版では画面下に広告が表示される場合があります。もう一度だけログインしてください。"
   }
 }
