@@ -4,7 +4,7 @@
   "sha256": "c3334b01ec1bb7301da74cf6051846983e1ac53486617a7ce8d0f37254794174",
   "notes": "홈페이지 주소가 hitdeck.sinabroad.com 으로 바뀌었어요. 업데이트 파일은 더 빠르고 안정적인 곳에서 받아요.",
   "android": {
-    "versionCode": 16,
+    "versionCode": 17,
     "apk": "https://hitdeck.sinabroad.com/download/HitDeckPad.apk",
     "notes": "홈 화면 위젯, 슬라이더로 폰 소리·밝기 조절, 앱 안에서 계정 삭제가 생겼어요.",
     "notes_en": "New: home screen widget, sliders for phone volume and brightness, and account deletion inside the app.",
