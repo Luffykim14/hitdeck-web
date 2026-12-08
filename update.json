@@ -1,6 +1,6 @@
 {
-  "version": "0.24.1",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.24.1/HitDeck.exe",
-  "sha256": "425ac9f85794fbbbbd93dfcb9bbde9d643e6aa913a9db1827f794a81a8e57a39",
-  "notes": "밖에서도 모든 기능 — 폰이 다른 와이파이·LTE에 있어도 버튼·트랙패드·키보드·PC 화면 보기를 모두 쓸 수 있어요([📱 폰 연동] → \"밖에서도 연결하기\", 프로). 와이파이로 쓰다가 데이터로 바뀌면 자동으로 인터넷 연결로 넘어가요."
+  "version": "0.25.0",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.25.0/HitDeck.exe",
+  "sha256": "7bdb9cfcc7c86457f0cfe94f5054b23257329280ea8caa7abebe99cb983306f8",
+  "notes": "폰에서 PC 화면 볼 때 화질 모드를 고를 수 있어요(자동·선명·기본·부드럽게·절약). 폰 패드에 보기 모드(기본·크게 보기·촘촘하게)가 생겼어요. 두 번·길게 누르기가 스탠다드에서도 동작해요. 유료 기능은 계정당 PC 2대까지 등록해 한 번에 1대에서 쓸 수 있어요."
 }

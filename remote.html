@@ -188,7 +188,7 @@ function onFrame(buf) {
   try { link.scrCb(url); } catch (e) {}
 }
 const linkScreen = {
-  start(o, cb) { link.scrCb = cb; link.scrOpts = o; linkSend('S' + JSON.stringify({ w: o.w | 0, f: o.f | 0, m: (o.m === undefined ? -1 : o.m | 0) })); },
+  start(o, cb) { link.scrCb = cb; link.scrOpts = o; linkSend('S' + JSON.stringify({ w: o.w | 0, f: o.f | 0, m: (o.m === undefined ? -1 : o.m | 0), q: (o.q | 0) || 55 })); },
   stop() { link.scrCb = null; link.scrOpts = null; linkSend('S'); },
 };
 
@@ -269,7 +269,7 @@ window.hdPurchased = (ok, msg) => { try { const w = $('pad').contentWindow; if (
 
 function showPad(html) {
   /* 패드 화면이 이 창의 중계 통로를 쓰게 한다 (화면의 첫 스크립트보다 먼저) */
-  html = html.replace('<script>', '<script>window.HD_RELAY=parent.HD_RELAY;<\/script><script>');
+  html = html.replace('<script>', '<script>window.HD_RELAY=parent.HD_RELAY;if(!window.HitDeckApp&&parent.HitDeckApp)window.HitDeckApp=parent.HitDeckApp;<\/script><script>');   // 앱 기능(로그아웃·키보드·결제 등)도 그대로
   const f = $('pad');
   f.srcdoc = html;
   f.style.display = 'block';

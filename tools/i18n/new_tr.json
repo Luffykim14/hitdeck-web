@@ -890,5 +890,85 @@
  "프로 요금제의 인터넷 중계를 쓰면 다른 와이파이나 LTE에서도 버튼·트랙패드·키보드·PC 화면 보기를 모두 쓸 수 있어요. PC의 [폰 연동] 창에서 ‘밖에서도 연결하기’를 켜 두세요. 같은 와이파이에서는 직접 연결돼 더 빨라요.": [
   "With the Pro plan’s internet relay, buttons, trackpad, keyboard and PC screen view all work from another Wi-Fi or LTE. Turn on ‘Connect from anywhere’ in the PC’s [Phone link] window. On the same Wi-Fi it connects directly, which is faster.",
   "プロプランのインターネット中継を使うと、別のWi-FiやLTEからでもボタン・トラックパッド・キーボード・PC画面表示がすべて使えます。PCの［スマホ連携］画面で「外からも接続」をオンにしてください。同じWi-Fiでは直接つながるので、より速くなります。"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-stack-bold.png\"/>프리셋 1개, 버튼 20개": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-stack-bold.png\"/>1 preset, 20 buttons",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-stack-bold.png\"/>プリセット1個、ボタン20個"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-lightning-bold.png\"/>텍스트·프로그램·단축키·미디어 같은 기본 동작": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-lightning-bold.png\"/>Basic actions such as text, programs, shortcuts and media",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-lightning-bold.png\"/>テキスト・アプリ・ショートカット・メディアなどの基本アクション"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-clock-bold.png\"/>토글, 타이머, 여러 동작 묶기": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-clock-bold.png\"/>Toggles, timers, chained actions",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-clock-bold.png\"/>トグル、タイマー、複数アクションのまとめ"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-squares-four-bold.png\"/>바로 쓰는 버튼 모음과 덱 갤러리": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-squares-four-bold.png\"/>Ready-made button library and deck gallery",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-squares-four-bold.png\"/>すぐ使えるボタン集とデッキギャラリー"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-cloud-bold.png\"/>폰 버튼패드와 클라우드 백업": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-cloud-bold.png\"/>Phone button pad and cloud backup",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-cloud-bold.png\"/>スマホのボタンパッドとクラウドバックアップ"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-megaphone-bold.png\"/>광고가 표시될 수 있어요": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-megaphone-bold.png\"/>Ads may be shown",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-megaphone-bold.png\"/>広告が表示されることがあります"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-infinity-bold.png\"/>프리셋과 버튼 무제한": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-infinity-bold.png\"/>Unlimited presets and buttons",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-infinity-bold.png\"/>プリセットとボタンが無制限"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-cursor-click-bold.png\"/>한 버튼에 동작 셋 (두 번·길게 누르기)": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-cursor-click-bold.png\"/>Three actions per button (double tap, long press)",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-cursor-click-bold.png\"/>ひとつのボタンに3つの動作（2回押し・長押し）"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-folder-bold.png\"/>슬라이더, 실시간 칸, 폴더, 큰 버튼": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-folder-bold.png\"/>Sliders, live tiles, folders, big buttons",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-folder-bold.png\"/>スライダー、リアルタイム表示、フォルダ、大きなボタン"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-gif-bold.png\"/>움직이는 GIF 버튼": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-gif-bold.png\"/>Animated GIF buttons",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-gif-bold.png\"/>動くGIFボタン"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-device-mobile-bold.png\"/>홈 화면 위젯, 기기별 프리셋": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-device-mobile-bold.png\"/>Home screen widget, per-device presets",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-device-mobile-bold.png\"/>ホーム画面ウィジェット、端末ごとのプリセット"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-palette-bold.png\"/>모든 테마": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-palette-bold.png\"/>All themes",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-palette-bold.png\"/>すべてのテーマ"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-prohibit-bold.png\"/>광고 없음": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-prohibit-bold.png\"/>No ads",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-prohibit-bold.png\"/>広告なし"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-crown-bold.png\"/>스탠다드의 모든 기능": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-crown-bold.png\"/>Everything in Standard",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-crown-bold.png\"/>スタンダードのすべての機能"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-keyboard-bold.png\"/>트랙패드와 폰 키보드 입력": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-keyboard-bold.png\"/>Trackpad and phone keyboard input",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-keyboard-bold.png\"/>トラックパッドとスマホキーボード入力"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-monitor-bold.png\"/>폰으로 PC 화면 보고 조작하기": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-monitor-bold.png\"/>View and control your PC screen from your phone",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-monitor-bold.png\"/>スマホでPC画面を見て操作"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-globe-bold.png\"/>밖에서도 연결 (인터넷 중계)": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-globe-bold.png\"/>Connect from anywhere (internet relay)",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-globe-bold.png\"/>外からも接続（インターネット中継）"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-terminal-window-bold.png\"/>명령어 실행 버튼": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-terminal-window-bold.png\"/>Run-command buttons",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/ph-terminal-window-bold.png\"/>コマンド実行ボタン"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/layers.png\"/>프리셋과 버튼 무제한": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/layers.png\"/>Unlimited presets and buttons",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/layers.png\"/>プリセットとボタンが無制限"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-image-bold.png\"/>움직이는 GIF 버튼": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-image-bold.png\"/>Animated GIF buttons",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-image-bold.png\"/>動くGIFボタン"
  ]
 }

@@ -24,7 +24,7 @@ a{color:#4F5BFF}
 <div class="wrap">
 <p class="langs"><a href="../privacy.html">한국어</a> <a href="../en/privacy.html">English</a> <b>日本語</b></p>
 <h1>プライバシーポリシー</h1>
-<p class="date">施行日：2026年12月7日（12月8日改定）・HitDeck / HitDeck Pad・Sinabro Labs</p>
+<p class="date">施行日：2026年12月7日（12月9日改定）・HitDeck / HitDeck Pad・Sinabro Labs</p>
 
 <p>Sinabro Labs（運営：Sinabro Marketing、大韓民国）は、PC用プログラム「HitDeck」（公式サイトおよびMicrosoft Storeで配布）、Androidアプリ「HitDeck Pad」、本ウェブサイト（以下「本サービス」）を提供しており、利用者の個人情報を大切に保護します。</p>
 
@@ -35,6 +35,7 @@ a{color:#4F5BFF}
 <p><b>利用者がカカオまたはGoogleでのログインを選んだ場合のみ</b>、次の情報を収集します。（PC版HitDeck・HitDeck Pad共通）</p>
 <ul>
 <li>カカオ／Googleアカウントの識別子、ニックネームまたは氏名、プロフィール画像（任意）、メールアドレス（同意した場合）</li>
+<li>有料プランを使うPCの端末識別値（Windowsの固有値を元に戻せない形に変換した値。固有値そのものは送信しません）、PC名、最終使用日時 — アカウント共有の防止（PC2台まで登録・同時に1台）のため</li>
 <li>利用者が保存したボタンのプリセット（クラウドバックアップと端末間の同期のため）</li>
 <li>スマホを自動接続するためのPCの内部ネットワークアドレス（例：192.168.x.x:ポート）と接続キー、暗号化接続用の証明書フィンガープリント — 同じアカウントでログインした自分のスマホだけが参照できます</li>
 </ul>
@@ -46,6 +47,7 @@ a{color:#4F5BFF}
 
 <h2>2. 利用目的</h2>
 <ul>
+<li>有料プランのアカウント共有の防止（登録PC数・同時使用の確認）</li>
 <li>アカウントの識別、ログイン状態の維持、重複登録の防止</li>
 <li>プリセットのクラウドバックアップと端末間の同期</li>
 <li>同じアカウントのスマホとPCの自動接続</li>
@@ -62,12 +64,13 @@ a{color:#4F5BFF}
 <li>Supabase（データ保管、暗号化通信）</li>
 <li>カカオ（ソーシャルログイン認証）</li>
 <li>Google（Googleログイン認証、AdMob・AdSense広告の配信）</li>
+<li>Cloudflare（ホームページの運営、インターネット中継 — 中継内容は保存せず、同じアカウントの端末間で伝送するだけです）</li>
 </ul>
 
 <h2>5. 安全管理措置</h2>
 <ul>
 <li>すべての通信は暗号化（HTTPS）されます。同じWi-Fi内のPCとスマホの直接接続は接続キーで保護され、最新のHitDeckパッドアプリではPC専用の証明書で暗号化されます。Webブラウザで直接開いた場合は暗号化されません。</li>
-<li>PCで「外からも接続（インターネット中継）」をオンにした場合に限り、ボタン操作とパッド画面の内容（ボタン名・状態）が、暗号化通信で中継サーバー（Supabase）を経由して、同じアカウントのご自身の端末間で伝送されます。</li>
+<li>PCで「外からも接続（インターネット中継）」をオンにした場合に限り、ボタン操作・パッド画面の内容・トラックパッドとキーボード入力・PC画面の画像が、暗号化通信で中継サーバー（Cloudflare）を経由して、同じアカウントのご自身の端末間で伝送されます。中継サーバーはログインを確認して同じアカウントの端末だけをつなぎ、内容を保存しません。</li>
 <li>プリセットと接続アドレスはアカウント単位のアクセス制御（行レベルセキュリティ）で保護され、他の利用者は閲覧できません。</li>
 </ul>
 
@@ -77,10 +80,10 @@ a{color:#4F5BFF}
 <p>有料プランの支払い・解約・返金は<a href="../terms.html#ja">利用規約・返金ポリシー</a>に従います。</p>
 
 <h2>7. お問い合わせ</h2>
-<p>運営：Sinabro Labs（Sinabro Marketing）・ウェブサイト：<a href="https://hitdeck.sinabroad.com/ja/">HitDeck公式サイト</a>・メール：<a href="mailto:luffykim14@naver.com">luffykim14@naver.com</a></p>
+<p>運営：Sinabro Labs（Sinabro Marketing）・ウェブサイト：<a href="https://hitdeck.sinabroad.com/ja/">HitDeck公式サイト</a>・メール：<a href="mailto:ad.sinabro@gmail.com">ad.sinabro@gmail.com</a></p>
 <p>本日本語訳は便宜のためのものです。内容に相違がある場合は韓国語版が優先します。</p>
 
-<p class="date" style="margin-top:40px">本ポリシーは2026年12月8日から適用されます。</p>
+<p class="date" style="margin-top:40px">本ポリシーは2026年12月9日から適用されます。</p>
 </div>
 </body>
 </html>
