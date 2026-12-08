@@ -20,45 +20,118 @@ a{color:#4F5BFF}
 <style>.langs{font-size:13px;margin-bottom:18px}.langs a{margin-right:10px}</style>
 
 <style>.langs{font-size:13px;margin-bottom:18px}.langs a{margin-right:10px}</style>
+<style>
+#now{background:#fff;border:2px solid #4F5BFF;border-radius:16px;padding:20px 22px;margin:6px 0 30px}
+#now h2{margin:0 0 6px;font-size:18px;color:#2B2B33}
+#now .who{font-weight:700;color:#2B2B33}
+#now button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;margin:10px 8px 0 0;cursor:pointer}
+#now .danger{background:#E0567E;color:#fff}
+#now .danger.arm{background:#B3123F}
+#now .ghost{background:#F1ECE5;color:#2B2B33}
+#now label{display:block;font-size:14px;margin-top:10px;color:#44444d}
+#now .msg{font-size:14px;margin-top:12px;color:#44444d}
+</style>
 </head>
 <body>
 <div class="wrap">
 <p class="langs"><a href="#ko">한국어</a> <a href="#en">English</a> <a href="#ja">日本語</a></p>
 
+<!-- 2026-12 v0.16.0: 로그인돼 있으면 이 화면에서 바로 삭제 (구글 플레이 앱 안 삭제 경로) -->
+<div id="now">
+  <h2 id="nowH">지금 바로 삭제하기</h2>
+  <div id="nowIn" style="display:none">
+    <div class="msg"><span id="tWho">로그인된 계정</span>: <span class="who" id="who"></span></div>
+    <label><input type="checkbox" id="delShared"> <span id="tShared">갤러리에 공유한 덱도 함께 삭제 (선택 안 하면 작성자 이름 없이 남아요)</span></label>
+    <button class="danger" id="delBtn">계정 삭제</button>
+    <button class="ghost" id="outBtn">다른 계정으로</button>
+  </div>
+  <div id="nowOut" style="display:none">
+    <div class="msg" id="tLogin">삭제할 계정으로 로그인하면 바로 지울 수 있어요.</div>
+    <button class="ghost" id="kakaoBtn">카카오로 로그인</button>
+    <button class="ghost" id="googleBtn">구글로 로그인</button>
+  </div>
+  <div class="msg" id="nowMsg"></div>
+</div>
+
 <h1 id="ko">히트덱 계정 삭제 요청</h1>
 <p class="date">히트덱 / 히트덱 패드 · 시나브로 랩스(Sinabro Labs)</p>
 <div class="card">
-<p><b>방법</b>: 로그인에 쓴 계정(카카오 또는 구글)의 이메일이나 닉네임을 적어 <a href="mailto:luffykim14@naver.com?subject=%ED%9E%88%ED%8A%B8%EB%8D%B1%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">luffykim14@naver.com</a> 으로 「히트덱 계정 삭제 요청」 메일을 보내 주세요. 본인 확인 후 <b>7일 이내</b>에 삭제하고 결과를 회신해 드립니다.</p>
+<p><b>앱에서</b>: PC 프로그램 메뉴 → 「계정 삭제」, 또는 폰 앱 첫 화면 아래 「계정 삭제」에서 바로 지울 수 있어요.</p>
+<p><b>메일로</b>: 로그인에 쓴 계정(카카오 또는 구글)의 이메일이나 닉네임을 적어 <a href="mailto:luffykim14@naver.com?subject=%ED%9E%88%ED%8A%B8%EB%8D%B1%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">luffykim14@naver.com</a> 으로 「히트덱 계정 삭제 요청」 메일을 보내 주세요. 본인 확인 후 <b>7일 이내</b>에 삭제하고 결과를 회신해 드립니다.</p>
 </div>
 <ul>
 <li><b>삭제되는 정보</b>: 계정 식별자·닉네임·이메일·프로필 사진, 백업된 버튼 프리셋, PC 연결 주소와 연결 키, 요금제 정보</li>
-<li><b>공유한 덱</b>: 함께 삭제를 원하시면 메일에 적어 주세요. 원하지 않으면 작성자 표시 없이 남길 수 있습니다.</li>
+<li><b>공유한 덱</b>: 함께 삭제를 고르거나 메일에 적어 주세요. 원하지 않으면 작성자 표시 없이 남길 수 있습니다.</li>
 <li><b>보관되는 정보</b>: 법령에 따라 보관이 필요한 결제 기록(유료 결제가 있는 경우)만 해당 기간 동안 보관 후 파기합니다.</li>
 <li>폰에서만 로그아웃하려면 앱의 ⋮ 메뉴 → 「이 폰에서 로그아웃」을 누르세요. 계정은 그대로 남습니다.</li>
 </ul>
 
 <h1 id="en" style="margin-top:56px">Delete your HitDeck account</h1>
 <div class="card">
-<p><b>How</b>: Send an email titled “Delete my HitDeck account” to <a href="mailto:luffykim14@naver.com?subject=Delete%20my%20HitDeck%20account">luffykim14@naver.com</a> with the email address or nickname of the account (Kakao or Google) you signed in with. After confirming it is you, we delete the account <b>within 7 days</b> and reply to you.</p>
+<p><b>In the app</b>: PC app menu → “Delete account”, or “Delete account” at the bottom of the phone app’s first screen.</p>
+<p><b>By email</b>: Send an email titled “Delete my HitDeck account” to <a href="mailto:luffykim14@naver.com?subject=Delete%20my%20HitDeck%20account">luffykim14@naver.com</a> with the email address or nickname of the account (Kakao or Google) you signed in with. After confirming it is you, we delete the account <b>within 7 days</b> and reply to you.</p>
 </div>
 <ul>
 <li><b>Deleted</b>: account identifier, nickname, email, profile picture, backed-up button presets, PC connection address and key, plan information</li>
-<li><b>Shared decks</b>: tell us in the email if you also want them removed. Otherwise they can stay without your name.</li>
+<li><b>Shared decks</b>: choose to delete them too, or tell us in the email. Otherwise they can stay without your name.</li>
 <li><b>Kept</b>: only payment records we must keep by law (if you made a payment), deleted after the legal period.</li>
 <li>To sign out on your phone only, tap ⋮ → “Sign out on this phone” in the app. Your account stays.</li>
 </ul>
 
 <h1 id="ja" style="margin-top:56px">HitDeckアカウントの削除</h1>
 <div class="card">
-<p><b>方法</b>：ログインに使ったアカウント（カカオまたはGoogle）のメールアドレスかニックネームを書いて、件名「HitDeckアカウント削除依頼」で <a href="mailto:luffykim14@naver.com?subject=HitDeck%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E5%89%8A%E9%99%A4%E4%BE%9D%E9%A0%BC">luffykim14@naver.com</a> までメールをお送りください。ご本人確認のうえ、<b>7日以内</b>に削除し、結果をご返信します。</p>
+<p><b>アプリから</b>：PCアプリのメニュー →「アカウント削除」、またはスマホアプリ最初の画面下の「アカウント削除」からすぐに削除できます。</p>
+<p><b>メールで</b>：ログインに使ったアカウント（カカオまたはGoogle）のメールアドレスかニックネームを書いて、件名「HitDeckアカウント削除依頼」で <a href="mailto:luffykim14@naver.com?subject=HitDeck%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E5%89%8A%E9%99%A4%E4%BE%9D%E9%A0%BC">luffykim14@naver.com</a> までメールをお送りください。ご本人確認のうえ、<b>7日以内</b>に削除し、結果をご返信します。</p>
 </div>
 <ul>
 <li><b>削除される情報</b>：アカウント識別子・ニックネーム・メールアドレス・プロフィール画像、バックアップしたボタンのプリセット、PCの接続アドレスと接続キー、プラン情報</li>
-<li><b>共有したデッキ</b>：あわせて削除をご希望の場合はメールにご記入ください。ご希望でなければ作成者名なしで残すことができます。</li>
+<li><b>共有したデッキ</b>：あわせて削除を選ぶか、メールにご記入ください。ご希望でなければ作成者名なしで残すことができます。</li>
 <li><b>保存される情報</b>：法令で保存が必要な決済記録（有料決済がある場合）のみ、所定の期間保存した後に削除します。</li>
 <li>スマホだけログアウトするには、アプリの⋮メニュー →「このスマホからログアウト」を押してください。アカウントは残ります。</li>
 </ul>
 <p class="date" style="margin-top:40px"><a href="privacy.html">개인정보처리방침</a> · <a href="en/privacy.html">Privacy Policy</a> · <a href="ja/privacy.html">プライバシーポリシー</a></p>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+const SB_URL='https://oahaxkyxdwudkqyojzty.supabase.co', SB_KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
+const $=id=>document.getElementById(id);
+const lang=(function(){try{var s=localStorage.getItem('hd_lang');if(s)return s;}catch(e){}var l=(navigator.language||'ko').slice(0,2).toLowerCase();return l==='ko'?'ko':(l==='ja'?'ja':'en');})();
+const D={
+ en:{nowH:'Delete right now',tWho:'Signed in as',tShared:'Also delete decks I shared to the gallery (otherwise they stay without your name)',delBtn:'Delete account',outBtn:'Use another account',tLogin:'Sign in with the account you want to delete to remove it right away.',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',arm:'Tap again to delete for good',busy:'Deleting…',done:'Your account has been deleted. Thank you for using HitDeck.',fail:'Could not delete. Please try again or email us.',nosb:'Could not load the sign-in tool. Please use email below.'},
+ ja:{nowH:'今すぐ削除する',tWho:'ログイン中のアカウント',tShared:'ギャラリーに共有したデッキも削除（選ばない場合は作成者名なしで残ります）',delBtn:'アカウント削除',outBtn:'別のアカウントで',tLogin:'削除したいアカウントでログインすると、すぐに削除できます。',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',arm:'もう一度押すと完全に削除されます',busy:'削除中…',done:'アカウントを削除しました。ご利用ありがとうございました。',fail:'削除できませんでした。もう一度試すか、メールでご連絡ください。',nosb:'ログイン機能を読み込めませんでした。下のメールでご依頼ください。'},
+ ko:{arm:'한 번 더 누르면 완전히 삭제돼요',busy:'삭제하는 중…',done:'계정을 삭제했어요. 그동안 써 줘서 고마워요.',fail:'삭제하지 못했어요. 다시 시도하거나 메일로 알려 주세요.',nosb:'로그인 도구를 불러오지 못했어요. 아래 메일로 요청해 주세요.'}};
+const T=D[lang]||D.ko;
+if(lang!=='ko') for(const k of ['nowH','tWho','tShared','delBtn','outBtn','tLogin','kakaoBtn','googleBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];
+if(!window.supabase){$('nowMsg').textContent=T.nosb||D.ko.nosb;return;}
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
+const SELF=location.origin+location.pathname+(location.search.includes('app=1')?'?app=1':'');
+async function render(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(session){
+    const m=session.user.user_metadata||{};
+    $('who').textContent=session.user.email||m.name||m.full_name||session.user.id.slice(0,8);
+    $('nowIn').style.display='block';$('nowOut').style.display='none';
+  }else{$('nowIn').style.display='none';$('nowOut').style.display='block';}
+}
+let arm=0;
+$('delBtn').addEventListener('click',async()=>{
+  const b=$('delBtn');
+  if(Date.now()-arm>4000){arm=Date.now();b.classList.add('arm');b.textContent=T.arm||D.ko.arm;
+    setTimeout(()=>{if(Date.now()-arm>=3900){b.classList.remove('arm');b.textContent=T.delBtn||'계정 삭제';}},4000);return;}
+  b.disabled=true;$('nowMsg').textContent=T.busy||D.ko.busy;
+  const {error}=await sb.rpc('delete_my_account',{keep_shared:!$('delShared').checked});
+  if(error){b.disabled=false;$('nowMsg').textContent=(T.fail||D.ko.fail)+' ('+(error.message||'')+')';return;}
+  try{Object.keys(localStorage).filter(k=>k.startsWith('sb-')).forEach(k=>localStorage.removeItem(k));localStorage.removeItem('padUrl');}catch(e){}
+  $('nowIn').style.display='none';$('nowMsg').textContent=T.done||D.ko.done;
+  if(window.HitDeckApp&&HitDeckApp.logout) setTimeout(()=>{try{HitDeckApp.logout();}catch(e){}},2500);
+});
+$('outBtn').addEventListener('click',async()=>{try{await sb.auth.signOut({scope:'local'});}catch(e){} render();});
+$('kakaoBtn').addEventListener('click',()=>sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:SELF}}));
+$('googleBtn').addEventListener('click',()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:SELF,queryParams:{prompt:'select_account'}}}));
+sb.auth.onAuthStateChange(()=>render());
+render();
+})();
+</script>
 </body>
 </html>
