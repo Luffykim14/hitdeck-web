@@ -4,10 +4,10 @@
   "sha256": "c3334b01ec1bb7301da74cf6051846983e1ac53486617a7ce8d0f37254794174",
   "notes": "홈페이지 주소가 hitdeck.sinabroad.com 으로 바뀌었어요. 업데이트 파일은 더 빠르고 안정적인 곳에서 받아요.",
   "android": {
-    "versionCode": 21,
+    "versionCode": 22,
     "apk": "https://hitdeck.sinabroad.com/download/HitDeckPad.apk",
-    "notes": "PC가 켜져 있는데 암호화 연결만 안 될 때, 막히지 않고 어떻게 연결할지 고를 수 있어요. 연결에 실패하면 어느 주소에서 왜 실패했는지 보여 줘요. PC가 유료 요금제면 광고가 나오지 않아요.",
-    "notes_en": "If your PC is on but only the encrypted connection fails, you can now choose how to connect instead of getting stuck. A failed connection shows which address failed and why. No ads when your PC is on a paid plan.",
-    "notes_ja": "PCは起動しているのに暗号化接続だけ失敗するとき、行き止まりにならず接続方法を選べます。接続に失敗したアドレスと理由を表示します。PCが有料プランなら広告は表示されません。"
+    "notes": "이 폰에서 로그아웃하면 로그인 화면이 바로 다시 떠요. 밖에서 인터넷으로 쓰다가 같은 와이파이로 돌아오면 PC에 직접 연결로 자동으로 바뀌어요(더 빨라요).",
+    "notes_en": "Signing out on this phone now takes you straight back to the sign-in screen. When you come back to the same Wi-Fi while using the internet relay, it switches to a direct connection to your PC automatically (faster).",
+    "notes_ja": "このスマホでログアウトすると、すぐにログイン画面に戻ります。外でインターネット経由で使っていて同じWi-Fiに戻ると、PCへの直接接続に自動で切り替わります（より速い）。"
   }
 }
