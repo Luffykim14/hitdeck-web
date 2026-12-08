@@ -1,6 +1,6 @@
 {
-  "version": "0.23.1",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.23.1/HitDeck.exe",
-  "sha256": "f702e58bd53ba523cea9fd6a31aec7505581fcc73dd8d8e1c9c20a92398968be",
-  "notes": "폰으로 PC 화면을 볼 때 모니터가 절전으로 꺼져 있으면 깨우고, 보는 동안은 꺼지지 않아요 / 밖에서도 연결하기(인터넷 중계 · 프로) / 화면 커서 끊김 해결 / 요금제 3단계"
+  "version": "0.23.2",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.23.2/HitDeck.exe",
+  "sha256": "fa4a49ac6eb199617c03e5ab5b9031f0bc5458dc6c024177f4cfae5177a3ccab",
+  "notes": "요금제 결제 주기가 월 구독으로 정해졌어요(판매는 아직 준비 중). 폰에 알려 주는 PC 주소를 더 정확히 골라요 — 가상 어댑터 주소 대신 공유기에 연결된 진짜 주소를 써요. PC가 유료 요금제면 폰 앱 광고도 함께 내려가요."
 }
