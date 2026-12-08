@@ -1,6 +1,6 @@
 {
-  "version": "0.26.0",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.26.0/HitDeck.exe",
-  "sha256": "f23e670c3d80e58310cad826cbfc285ba147a6aa9a2c788f83878bacbcafe361",
-  "notes": "폰으로 PC 화면을 볼 때 이제 영상으로 와요. 그래픽카드로 압축해 1초 최대 60장, 훨씬 선명하고 부드러워요. 연결이 느려지면 화질을 알아서 맞추고, 영상이 안 되는 PC·폰은 예전 방식으로 보여 줘요."
+  "version": "0.27.0",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.27.0/HitDeck.exe",
+  "sha256": "f5e42ac7dfac2c579ca0e6ebc5d7911a53a713c899ad5977c2034fdc69a5ba61",
+  "notes": "밖에서도 폰과 PC가 직접 연결돼 더 빨라졌어요(안 되면 중계로). PC 화면 볼 때 PC 소리 듣기, PC 화면 가리기, 끌어서 옮기기·선택, 단축키 줄이 생겼고, 모니터·화질 고르기는 ⚙ 화면 설정으로 옮겼어요."
 }

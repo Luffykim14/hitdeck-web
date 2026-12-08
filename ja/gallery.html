@@ -248,11 +248,11 @@ const TYPES={SendKeys:['ショートカット','#4F5BFF'],RunApp:['アプリ','#
 const MEDIA={playpause:'再生/停止',next:'次の曲',prev:'前の曲',stop:'停止',mute:'ミュート',volup:'音量 +',voldown:'音量 −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let decks=[], filterType='', APPV='v0.26.0';
+let decks=[], filterType='', APPV='v0.27.0';
 
 function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'メディア'; return (TYPES[b.Type]||[''])[0]; }
-function what(b){ // 미리보기 목록용 — 이 버튼이 하는 일
+function what(b){ // 미리보기 목록용 — 이 ボタン이 하는 일
   switch(b.Type){case 'SendKeys':return sub(b);case 'RunApp':return (b.Payload||'').split(/[\\/]/).pop();case 'OpenUrl':try{return new URL(b.Payload).hostname.replace(/^www\./,'')}catch(e){return b.Payload}
   case 'MediaKey':return MEDIA[b.Payload]||'メディア';case 'TypeText':return 'テキスト入力';case 'OpenFile':return (b.Payload||'').split(/[\\/]/).pop();default:return (TYPES[b.Type]||['動作'])[0]}
 }
@@ -328,7 +328,7 @@ async function promo(){
   try{const r=await fetch('ads.json?v='+Date.now(),{cache:'no-store'});const a=await r.json();
     const items=(a.web?.enabled&&a.web.slots?.gallery)||[]; const it=items[Math.floor(Math.random()*items.length)];
     if(it) $('promo').innerHTML=`<a href="${esc(it.href)}" ${/^https?:/.test(it.href)?'target="_blank" rel="noopener"':''}><div class="sq" style="--c:${esc(it.color||'#2ED3A3')}"></div><div><b>${esc(it.title)}<em>${esc(it.label||'おすすめ')}</em></b><span>${esc(it.text)}</span></div><span class="go">${esc(it.cta||'見てみる')}</span></a>`;
-    if(a.web?.adsense?.client){ // 애드센스 승인 후 ads.json에 client/slot만 넣으면 표시됨
+    if(a.web?.adsense?.client){ // 애드센스 승인 후 ads.json에 client/slot만 넣으면 表示됨
       const s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(a.web.adsense.client);s.crossOrigin='anonymous';document.head.appendChild(s);
       $('adsense').innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(a.web.adsense.client)}" data-ad-slot="${esc(a.web.adsense.slots?.gallery||'')}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
       (window.adsbygoogle=window.adsbygoogle||[]).push({});

@@ -324,6 +324,24 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:4px;border
 .p-pro{background:var(--ink);color:#F2F2F5}
 .p-pro .who{color:var(--nsub)}.p-pro li::before{background:var(--sun)}
 .price-note{margin-top:22px;font-size:14.5px;color:var(--sub);max-width:52em}
+/* 요금제 자세히 비교 (v0.27.0) */
+.cmp{margin-top:30px}
+.cmp-h{font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.cmp-wrap{overflow-x:auto;border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);background:#fff;-webkit-overflow-scrolling:touch}
+.cmp table{width:100%;min-width:620px;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:11px 14px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp tbody th{text-align:left;font-weight:600;color:var(--ink)}
+.cmp thead th{font-size:16px;font-weight:800;padding-top:18px;padding-bottom:14px;position:sticky;top:0;background:#fff}
+.cmp thead th small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:2px}
+.cmp thead th.pro{color:#fff;background:var(--ink);border-radius:14px 14px 0 0}
+.cmp thead th.pro small{color:var(--nsub)}
+.cmp td:last-child{background:#FFF8E6}
+.cmp tr.g th{background:var(--paper);font-size:12.5px;font-weight:800;color:var(--sub);text-align:left;padding:9px 14px;letter-spacing:.02em}
+.cmp td.y{color:#0F8A5F;font-weight:800;font-size:17px}
+.cmp td.n{color:#C9C3BA}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:640px){.cmp table{min-width:0;table-layout:fixed;font-size:13px}.cmp th,.cmp td{padding:9px 5px}.cmp tbody th{padding-left:12px}.cmp thead th:first-child,.cmp tbody th{width:42%}.cmp thead th{font-size:13.5px;padding-top:14px}.cmp thead th small{font-size:10.5px}.cmp td.y{font-size:15px}.cmp tr.g th{padding-left:12px}}
 .price-note a{text-decoration:underline;text-underline-offset:4px}
 
 /* 더 보기 */
@@ -390,7 +408,7 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <p class="lede">HitDeck turns the phone you already own into a button pad for your PC. Put the phrases, programs and shortcuts you use most on buttons, tap one on your phone, and your PC does it right away.</p>
 <div class="hero-act">
 <div class="cta">
-<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.26.0 · about 82MB</div></a>
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.27.0 · about 89MB</div></a>
 <a class="btn-quiet" href="en/#how">See how to get started</a>
 </div>
 <p class="fine">No sign-up needed. During the test period every feature is unlocked.</p>
@@ -458,7 +476,7 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <h2>What one button can hold</h2>
 <p class="lede" style="margin-top:20px">There are 18 kinds of actions. Build buttons one by one, or just pick from the ready-made ones.</p>
 <ul class="kinds">
-<li>Type text</li><li>Launch apps</li><li>Open websites</li><li>Send shortcut</li><li>Media control</li><li>Open file or folder</li><li>Chain several actions</li><li>Toggle</li><li>Timer</li><li>Sound effect</li><li>Switch audio output</li><li>Switch preset</li><li>Close window</li><li>Wake another PC</li><li>Run command</li><li>Folder</li><li>Slider</li><li>Live tile</li>
+<li>Type text</li><li>Launch apps</li><li>Open websites</li><li>Send shortcut</li><li>Media control</li><li>Open file or folder</li><li>Chain several actions</li><li>Toggle</li><li>Timer</li><li>Sound effect</li><li>Switch audio output</li><li>Switch preset</li><li>Close window</li><li>Wake another PC</li><li>Run command</li><li>Folders</li><li>Slider</li><li>Live tile</li>
 </ul>
 </div>
 <div class="lib">
@@ -651,7 +669,7 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-qr-code-bold.png"/></span><h3>Scan the QR code or sign in</h3><p>Scan the QR code shown in the PC app’s [Phone link] window and you’re done. Sign in on both with Kakao or Google and from then on they find each other automatically.</p></li>
 </ol>
 <div class="get">
-<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Get the PC app</div><div class="bs">Windows 10/11 · v0.26.0 · about 82MB</div></a>
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Get the PC app</div><div class="bs">Windows 10/11 · v0.27.0 · about 89MB</div></a>
 <a class="btn btn-dark" download="" href="download/HitDeckPad.apk"><div class="bt">Get the Android app</div><div class="bs">HitDeck Pad 1.0.0 · install file (APK)</div></a>
 </div>
 <p class="get-note">The app is still in closed testing on Google Play, so for now you download the install file directly. Android shows confirmation prompts when you install an app from outside the store. The FAQ below explains more.</p>
@@ -703,6 +721,46 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-globe-bold.png"/>Connect from anywhere (internet relay)</li>
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-terminal-window-bold.png"/>Run-command buttons</li>
 </ul>
+</div>
+</div>
+<div class="cmp">
+<h3 class="cmp-h">Compare plans in detail</h3>
+<div class="cmp-wrap">
+<table>
+<thead><tr><th scope="col"><span class="vh">Feature</span></th><th scope="col">Free<small>$0</small></th><th scope="col">Standard<small>₩5,500 / month</small></th><th class="pro" scope="col">Pro<small>₩16,500 / month</small></th></tr></thead>
+<tbody>
+<tr class="g"><th colspan="4" scope="rowgroup">Deck basics</th></tr>
+<tr><th scope="row">Presets</th><td>1</td><td>Unlimited</td><td>Unlimited</td></tr>
+<tr><th scope="row">Buttons</th><td>20</td><td>Unlimited</td><td>Unlimited</td></tr>
+<tr><th scope="row">Basic actions (text, apps, shortcuts, media, web)</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Toggles, timers, multi-action buttons</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Button library, deck gallery, 1,552 icons, fonts</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr class="g"><th colspan="4" scope="rowgroup">Advanced buttons</th></tr>
+<tr><th scope="row">Double press and long press (three actions on one button)</th><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Sliders (volume, mic)</th><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Live tiles (clock, weather, PC status)</th><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Folders</th><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Large buttons (2 cells or more)</th><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Animated GIF buttons</th><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Command buttons</th><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+<tr class="g"><th colspan="4" scope="rowgroup">Phone pad</th></tr>
+<tr><th scope="row">Phone button pad (same Wi-Fi)</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Pad view modes (standard, large, compact)</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Phone home screen widget</th><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Per-device presets (this phone shows this preset)</th><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr class="g"><th colspan="4" scope="rowgroup">Control your PC from your phone</th></tr>
+<tr><th scope="row">Trackpad and phone keyboard input</th><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+<tr><th scope="row">View and control your PC screen (video, up to 60 fps)</th><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+<tr><th scope="row">Quality modes, PC sound, hide PC screen</th><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+<tr><th scope="row">Connect from anywhere (LTE, other Wi-Fi)</th><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+<tr class="g"><th colspan="4" scope="rowgroup">Look and account</th></tr>
+<tr><th scope="row">Themes</th><td>Default theme</td><td>All themes</td><td>All themes</td></tr>
+<tr><th scope="row">Buy themes separately</th><td class="y">✓</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><th scope="row">Cloud backup, presets per account</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th scope="row">Ads</th><td>Shown</td><td>None</td><td>None</td></tr>
+<tr><th scope="row">PCs using paid features</th><td>—</td><td>2 registered · 1 at a time</td><td>2 registered · 1 at a time</td></tr>
+</tbody>
+</table>
 </div>
 </div>
 <p class="price-note">Paid plans are being prepared as monthly subscriptions billed through Google Play. You can cancel anytime, and what you buy works on the PC and phone signed in to the same account. Themes can also be bought separately. See the <a href="terms.html">Terms and refund policy</a> for details.</p>
@@ -767,7 +825,7 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 <div>
 <h2>Starting today, let buttons<br/>handle the repetitive work</h2>
 <p>Download it, run it, scan the QR code, and press your first button.</p>
-<a class="btn btn-light" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.26.0 · about 82MB</div></a>
+<a class="btn btn-light" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.27.0 · about 89MB</div></a>
 </div>
 <div aria-hidden="true" class="final-keys">
 <div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></picture></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/camera.png"/></picture></div><div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/play.png"/></picture></div><div class="key k-coral"><picture><img alt="" loading="lazy" src="pad-icons/white/record.png"/></picture></div>
@@ -780,7 +838,7 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 </main>
 <footer>
 <div class="wrap foot">
-<div>© Sinabro Labs · HitDeck v0.26.0 · Sinabro Labs (Sinabro Marketing) · Business registration no. 711-18-02350</div>
+<div>© Sinabro Labs · HitDeck v0.27.0 · Sinabro Labs (Sinabro Marketing) · Business registration no. 711-18-02350</div>
 <nav aria-label="Footer"><a href="terms.html">Terms</a><a href="en/privacy.html">Privacy Policy</a><a href="en/#faq">FAQ</a><a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></nav>
 </div>
 </footer>

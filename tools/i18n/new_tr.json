@@ -196,7 +196,7 @@
   "コマンド実行"
  ],
  "폴더": [
-  "Folder",
+  "Folders",
   "フォルダ"
  ],
  "슬라이더": [
@@ -744,7 +744,7 @@
   "外からも接続（インターネット中継）"
  ],
  "명령어 실행 버튼": [
-  "Run-command buttons",
+  "Command buttons",
   "コマンド実行ボタン"
  ],
  "유료 요금제는 구글 플레이에서 매달 결제되는 구독으로 준비하고 있어요. 구독은 언제든 해지할 수 있고, 산 이용권은 같은 계정의 PC와 폰에서 함께 쓰여요. 테마는 따로 살 수도 있어요. 자세한 내용은 <a href=\"terms.html\">이용약관과 환불 정책</a>에서 볼 수 있어요.": [
@@ -974,5 +974,161 @@
  "그래픽카드로 압축한 영상으로 보내서 1초 최대 60장, 동영상처럼 부드러워요. 폰에 뜬 PC 화면에서 누른 자리가 그대로 클릭돼요. 두 손가락으로 확대하고 옮기고, 길게 누르면 오른쪽 클릭. 모니터가 여러 대면 골라서 봐요.": [
   "Your PC screen arrives as video compressed by your graphics card, up to 60 frames per second and smooth like a movie. Tap a spot on the PC screen on your phone and it clicks right there. Pinch to zoom and pan, long-press to right-click. If you have several monitors, pick the one to view.",
   "グラフィックカードで圧縮した映像で送るので、最大毎秒60コマ、動画のようになめらかです。スマホに映ったPC画面で押した場所がそのままクリックされます。2本指で拡大・移動、長押しで右クリック。モニターが複数あれば選んで見られます。"
+ ],
+ "요금제 자세히 비교": [
+  "Compare plans in detail",
+  "プランを詳しく比較"
+ ],
+ "<span class=\"vh\">기능</span>": [
+  "<span class=\"vh\">Feature</span>",
+  "<span class=\"vh\">機能</span>"
+ ],
+ "무료<small>0원</small>": [
+  "Free<small>$0</small>",
+  "無料<small>0円</small>"
+ ],
+ "스탠다드<small>월 5,500원</small>": [
+  "Standard<small>₩5,500 / month</small>",
+  "スタンダード<small>月額 ₩5,500</small>"
+ ],
+ "프로<small>월 16,500원</small>": [
+  "Pro<small>₩16,500 / month</small>",
+  "プロ<small>月額 ₩16,500</small>"
+ ],
+ "덱 기본": [
+  "Deck basics",
+  "デッキの基本"
+ ],
+ "프리셋": [
+  "Presets",
+  "プリセット"
+ ],
+ "1개": [
+  "1",
+  "1個"
+ ],
+ "무제한": [
+  "Unlimited",
+  "無制限"
+ ],
+ "버튼": [
+  "Buttons",
+  "ボタン"
+ ],
+ "20개": [
+  "20",
+  "20個"
+ ],
+ "기본 동작 (텍스트·프로그램·단축키·미디어·웹)": [
+  "Basic actions (text, apps, shortcuts, media, web)",
+  "基本アクション(テキスト・アプリ・ショートカット・メディア・Web)"
+ ],
+ "토글·타이머·여러 동작 묶기": [
+  "Toggles, timers, multi-action buttons",
+  "トグル・タイマー・複数アクションのまとめ"
+ ],
+ "버튼 모음·덱 갤러리·아이콘 1,552개·글꼴": [
+  "Button library, deck gallery, 1,552 icons, fonts",
+  "ボタン集・デッキギャラリー・アイコン1,552個・フォント"
+ ],
+ "버튼 고급": [
+  "Advanced buttons",
+  "高度なボタン"
+ ],
+ "두 번·길게 누르기 (한 버튼에 동작 셋)": [
+  "Double press and long press (three actions on one button)",
+  "ダブル押し・長押し(1つのボタンに3つのアクション)"
+ ],
+ "슬라이더 (볼륨·마이크)": [
+  "Sliders (volume, mic)",
+  "スライダー(音量・マイク)"
+ ],
+ "실시간 칸 (시계·날씨·PC 상태)": [
+  "Live tiles (clock, weather, PC status)",
+  "リアルタイム枠(時計・天気・PCの状態)"
+ ],
+ "큰 버튼 (2칸 이상)": [
+  "Large buttons (2 cells or more)",
+  "大きいボタン(2マス以上)"
+ ],
+ "폰 패드": [
+  "Phone pad",
+  "スマホパッド"
+ ],
+ "폰 버튼패드 (같은 와이파이)": [
+  "Phone button pad (same Wi-Fi)",
+  "スマホのボタンパッド(同じWi-Fi)"
+ ],
+ "패드 보기 모드 (기본·크게 보기·촘촘하게)": [
+  "Pad view modes (standard, large, compact)",
+  "パッドの表示モード(標準・大きく・ぎっしり)"
+ ],
+ "폰 홈 화면 위젯": [
+  "Phone home screen widget",
+  "スマホのホーム画面ウィジェット"
+ ],
+ "기기별 프리셋 (이 폰엔 이 프리셋만)": [
+  "Per-device presets (this phone shows this preset)",
+  "端末ごとのプリセット(このスマホにはこのプリセット)"
+ ],
+ "폰으로 PC 다루기": [
+  "Control your PC from your phone",
+  "スマホでPCを操作"
+ ],
+ "트랙패드·폰 키보드 입력": [
+  "Trackpad and phone keyboard input",
+  "トラックパッド・スマホキーボード入力"
+ ],
+ "폰으로 PC 화면 보기·조작 (영상, 1초 최대 60장)": [
+  "View and control your PC screen (video, up to 60 fps)",
+  "スマホでPC画面を見て操作(映像、最大毎秒60コマ)"
+ ],
+ "화질 모드·PC 소리 듣기·PC 화면 가리기": [
+  "Quality modes, PC sound, hide PC screen",
+  "画質モード・PCの音を聞く・PC画面を隠す"
+ ],
+ "밖에서도 연결 (LTE·다른 와이파이)": [
+  "Connect from anywhere (LTE, other Wi-Fi)",
+  "外出先からも接続(LTE・別のWi-Fi)"
+ ],
+ "꾸미기·계정": [
+  "Look and account",
+  "見た目・アカウント"
+ ],
+ "테마": [
+  "Themes",
+  "テーマ"
+ ],
+ "기본 테마": [
+  "Default theme",
+  "基本テーマ"
+ ],
+ "테마 따로 구매": [
+  "Buy themes separately",
+  "テーマを個別購入"
+ ],
+ "클라우드 백업·계정별 프리셋": [
+  "Cloud backup, presets per account",
+  "クラウドバックアップ・アカウントごとのプリセット"
+ ],
+ "광고": [
+  "Ads",
+  "広告"
+ ],
+ "표시": [
+  "Shown",
+  "表示"
+ ],
+ "없음": [
+  "None",
+  "なし"
+ ],
+ "유료 기능을 쓰는 PC": [
+  "PCs using paid features",
+  "有料機能を使うPC"
+ ],
+ "등록 2대 · 동시 1대": [
+  "2 registered · 1 at a time",
+  "登録2台・同時に1台"
  ]
 }
