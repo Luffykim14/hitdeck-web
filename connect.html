@@ -106,7 +106,7 @@ async function check(quiet){
   try{const r=await sb.from('pad_endpoints').select('url,updated_at').maybeSingle();row=r.data;if(r.error)err=(r.error.code||'')+' '+(r.error.message||'');}catch(e){err=String(e);}
   if(!row||!row.url){$('noneName').textContent=nm;$('pollMsg').textContent=err?(T('서버 응답 오류: ')+err.slice(0,80)+T(' — 5초 후 다시 확인')):T('5초마다 자동으로 다시 확인해요…');show('s-none');pollTimer=setTimeout(()=>check(true),5000);return;}
   const ageMin=(Date.now()-new Date(row.updated_at).getTime())/60000;
-  if(ageMin>10){
+  if(ageMin>45){ /* PC v0.22.0부터 주소 등록을 30분마다 하므로 기준도 45분으로 */
     pollTimer=setTimeout(()=>check(true),5000);
     $('staleName').textContent=nm;$('staleAddr').textContent=row.url;show('s-stale');
     $('goBtn2').onclick=()=>goPad(row.url);
