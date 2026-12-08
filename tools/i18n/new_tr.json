@@ -970,5 +970,9 @@
  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-image-bold.png\"/>움직이는 GIF 버튼": [
   "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-image-bold.png\"/>Animated GIF buttons",
   "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/ph-image-bold.png\"/>動くGIFボタン"
+ ],
+ "그래픽카드로 압축한 영상으로 보내서 1초 최대 60장, 동영상처럼 부드러워요. 폰에 뜬 PC 화면에서 누른 자리가 그대로 클릭돼요. 두 손가락으로 확대하고 옮기고, 길게 누르면 오른쪽 클릭. 모니터가 여러 대면 골라서 봐요.": [
+  "Your PC screen arrives as video compressed by your graphics card, up to 60 frames per second and smooth like a movie. Tap a spot on the PC screen on your phone and it clicks right there. Pinch to zoom and pan, long-press to right-click. If you have several monitors, pick the one to view.",
+  "グラフィックカードで圧縮した映像で送るので、最大毎秒60コマ、動画のようになめらかです。スマホに映ったPC画面で押した場所がそのままクリックされます。2本指で拡大・移動、長押しで右クリック。モニターが複数あれば選んで見られます。"
  ]
 }

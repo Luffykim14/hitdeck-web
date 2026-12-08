@@ -177,19 +177,27 @@ function linkCtl() {
   return c;
 }
 
-/* PC 화면 보기: 그림을 하나씩 받아 바꿔 끼우고, 받았다고 PC에 알려 준다 (그래야 다음 그림을 보낸다) */
+/* PC 화면 보기: 한 장씩 받아 넘기고, 받았다고 PC에 알려 준다 (그래야 다음 장을 보낸다)
+   v0.26.0: raw로 부탁하면 받은 내용('V' 영상 / 'J' 그림)을 그대로 넘긴다 — 패드가 영상(H.264)을 직접 푼다 */
 function onFrame(buf) {
   if (!link.scrCb || buf.byteLength < 5) return;
   const dv = new DataView(buf), seq = dv.getUint32(0);
   linkSend('A' + seq);
+  if (link.scrRaw) { try { link.scrCb(new Uint8Array(buf, 4)); } catch (e) {} return; }
   const url = URL.createObjectURL(new Blob([new Uint8Array(buf, 4)], { type: 'image/jpeg' }));
   if (link.scrOld) URL.revokeObjectURL(link.scrOld);
   link.scrOld = link.scrUrl; link.scrUrl = url;
   try { link.scrCb(url); } catch (e) {}
 }
 const linkScreen = {
-  start(o, cb) { link.scrCb = cb; link.scrOpts = o; linkSend('S' + JSON.stringify({ w: o.w | 0, f: o.f | 0, m: (o.m === undefined ? -1 : o.m | 0), q: (o.q | 0) || 55 })); },
-  stop() { link.scrCb = null; link.scrOpts = null; linkSend('S'); },
+  start(o, cb) {
+    link.scrCb = cb; link.scrOpts = o; link.scrRaw = !!o.raw;
+    const m = { w: o.w | 0, f: o.f | 0, m: (o.m === undefined ? -1 : o.m | 0), q: (o.q | 0) || 55 };
+    if (o.v) { m.v = 1; m.b = o.b | 0; }
+    linkSend('S' + JSON.stringify(m));
+  },
+  stop() { link.scrCb = null; link.scrOpts = null; link.scrRaw = false; linkSend('S'); },
+  key() { linkSend('K'); },   // v0.26.0 영상 디코더가 처음부터 다시 — 키프레임 부탁
 };
 
 let padShown = false, lostTimer = 0;
@@ -297,7 +305,7 @@ async function start() {
       pc = await new Promise(r => { const t = setTimeout(() => { link.onPc = null; r(false); }, 2500); link.onPc = () => { clearTimeout(t); link.onPc = null; r(true); }; });
     }
     if (pc) {
-      window.HD_RELAY = { fetch: linkFetch, base: BASE, ws: linkCtl, screen: linkScreen };
+      window.HD_RELAY = { fetch: linkFetch, base: BASE, ws: linkCtl, screen: linkScreen, screenV: 1 };
       const r = await linkFetch('/pad');
       if (!r.ok) throw new Error('http ' + r.status);
       showPad(await r.text());
