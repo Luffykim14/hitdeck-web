@@ -1,6 +1,6 @@
 {
-  "version": "0.29.0",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.29.0/HitDeck.exe",
-  "sha256": "2899da73cb775a67d49e936b9793c7a20bb788578ad3e245849749c90b264543",
-  "notes": "아이콘에 3D 입체와 레트로 픽셀, 두 가지 느낌이 새로 들어왔어요(총 6,626개). 폰에서 PC 화면을 볼 때 화면 칸이 PC 화면 비율에 딱 맞고, 남는 공간은 전부 아래 패드가 돼서 위아래로도 길게 움직일 수 있어요."
+  "version": "0.29.1",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.29.1/HitDeck.exe",
+  "sha256": "ae634136e4ed8f93020cb256838185168e65e16df36eb68b59736786a810d381",
+  "notes": "아이콘에 3D 입체와 레트로 픽셀이 새로 들어왔어요(총 6,626개). 폰에서 PC 화면을 볼 때 남는 공간이 전부 아래 패드가 돼서 위아래로도 길게 움직일 수 있어요. 무료 버전의 버튼 20개에는 이제 폴더 안 버튼도 들어가요."
 }
