@@ -1,6 +1,6 @@
 {
-  "version": "0.29.2",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.29.2/HitDeck.exe",
-  "sha256": "dccf1b9b30a9abdf428aef62f7e4b33b935f5e328b5a52e085d0bcd64da65dc2",
-  "notes": "요금제가 바뀌었어요. 스탠다드는 프리셋 3개·버튼 160개, 프로는 프리셋과 버튼이 무제한이에요(버튼 수는 폴더 안 버튼 포함). 아이콘에 3D 입체와 픽셀이 새로 들어왔어요."
+  "version": "0.29.3",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.29.3/HitDeck.exe",
+  "sha256": "8c7edba8afbb185b99c8ce375d2595e8904c318d592366395a3e7ca5773ad845",
+  "notes": "제목줄 계정 이름 옆에 내 요금제(무료 버전·체험 중·STANDARD·PRO)가 보여요. 마우스를 올리면 쓸 수 있는 한도도 알려 줘요."
 }
