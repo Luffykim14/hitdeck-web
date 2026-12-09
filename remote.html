@@ -13,6 +13,8 @@
   h1 { font-size:20px; margin:0 0 10px; }
   p { font-size:14px; line-height:1.6; color:#A9A9B6; margin:6px 0; max-width:340px; }
   ul { font-size:13.5px; line-height:1.65; color:#A9A9B6; text-align:left; max-width:330px; margin:8px 0 0; padding-left:20px; }
+  .why { display:none; max-width:360px; margin:4px 0 6px; padding:12px 14px; border-radius:12px; background:rgba(255,99,61,.12); border:1px solid rgba(255,99,61,.35); color:#F3E9E4; font-size:13.5px; line-height:1.55; text-align:left; }
+  .why b { color:#FF8A6A; }
   .who { font-size:12px; color:#7C7C8A; margin-top:14px; }
   .btn { display:inline-block; margin-top:18px; padding:14px 22px; border-radius:14px; background:#4F5BFF; color:#fff; font-weight:700; font-size:15px; border:0; text-decoration:none; }
   .btn.ghost { background:#26262E; color:#F2F2F5; margin-left:6px; }
@@ -29,6 +31,7 @@
   <div class="dot" id="dot"></div>
   <h1 id="title"></h1>
   <p id="text"></p>
+  <div class="why" id="why"></div>
   <ul id="list"></ul>
   <div id="acts"></div>
   <div class="who" id="who"></div>
@@ -56,18 +59,27 @@ const TR = {
         nopc: ['PC를 찾지 못했어요', 'PC가 켜지면 자동으로 연결돼요. 아래를 확인해 주세요.'],
         tips: ['PC에서 히트덱이 켜져 있어요', 'PC 히트덱이 v0.24.0 이상이에요 (설정 → 업데이트 확인)', '[📱 폰 연동] 창에서 "밖에서도 연결하기"가 켜져 있어요 (프로)', 'PC와 폰이 같은 계정으로 로그인돼 있어요'],
         who: '이 폰의 로그인: ', denied: ['연결할 수 없어요', '로그인이 만료됐어요. 다시 로그인해 주세요.'],
+        lastAt: (t, ago) => '<b>PC가 ' + ago + ' 전부터 꺼져 있어요</b> (마지막 연결 ' + t + ')<br>PC 히트덱이 종료됐거나, PC가 절전·꺼짐 상태이거나, PC 인터넷이 끊겼어요. PC를 켜고 히트덱을 실행하면 바로 이어져요.',
+        lastNone: (who) => '<b>이 계정' + (who ? '(' + who + ')' : '') + '으로 연결된 PC가 아직 없어요</b><br>PC 히트덱 위쪽에 보이는 로그인 계정이 이 폰과 같은지 먼저 확인해 주세요.',
+        ago: (m) => m < 1 ? '방금' : m < 60 ? m + '분' : m < 1440 ? Math.floor(m / 60) + '시간 ' + (m % 60) + '분' : Math.floor(m / 1440) + '일',
         lost: 'PC 연결이 끊겼어요. 다시 연결하는 중…', retry: '다시 시도', goLogin: '로그인하기', wifi: '같은 와이파이로 연결' },
   en: { conn: ['Connecting to your PC…', 'Looking for your PC through the internet relay.'],
         login: ['Sign in needed', 'Sign in with the same account as your PC to connect.'],
         nopc: ['Couldn’t find your PC', 'It connects automatically when your PC comes online. Please check:'],
         tips: ['HitDeck is running on your PC', 'HitDeck on your PC is v0.24.0 or later (Settings → Check for updates)', '"Connect from anywhere" is on in the [📱 Phone link] window (Pro)', 'Your PC and phone use the same account'],
         who: 'Signed in on this phone: ', denied: ['Can’t connect', 'Your sign-in expired. Please sign in again.'],
+        lastAt: (t, ago) => '<b>Your PC has been offline for ' + ago + '</b> (last seen ' + t + ')<br>HitDeck was closed, the PC is asleep or off, or its internet is down. Start HitDeck on the PC and it reconnects right away.',
+        lastNone: (who) => '<b>No PC has connected with this account' + (who ? ' (' + who + ')' : '') + ' yet</b><br>Check that HitDeck on your PC is signed in with the same account as this phone.',
+        ago: (m) => m < 1 ? 'a moment' : m < 60 ? m + ' min' : m < 1440 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : Math.floor(m / 1440) + ' days',
         lost: 'Lost the PC. Reconnecting…', retry: 'Try again', goLogin: 'Sign in', wifi: 'Connect on the same Wi-Fi' },
   ja: { conn: ['PCに接続中…', 'インターネット中継でPCを探しています。'],
         login: ['ログインが必要です', 'PCと同じアカウントでログインすると接続できます。'],
         nopc: ['PCが見つかりません', 'PCがオンラインになると自動で接続します。次を確認してください。'],
         tips: ['PCでHitDeckが起動している', 'PCのHitDeckがv0.24.0以上（設定 → アップデート確認）', '［📱 スマホ連携］画面の「外からも接続」がオン（プロ）', 'PCとスマホが同じアカウントでログインしている'],
         who: 'このスマホのログイン: ', denied: ['接続できません', 'ログインの有効期限が切れました。もう一度ログインしてください。'],
+        lastAt: (t, ago) => '<b>PCは' + ago + '前からオフラインです</b>（最後の接続 ' + t + '）<br>HitDeckが終了したか、PCがスリープ・電源オフ、またはPCのネット接続が切れています。PCでHitDeckを起動するとすぐつながります。',
+        lastNone: (who) => '<b>このアカウント' + (who ? '（' + who + '）' : '') + 'で接続したPCがまだありません</b><br>PCのHitDeckが、このスマホと同じアカウントでログインしているか確認してください。',
+        ago: (m) => m < 1 ? '少し' : m < 60 ? m + '分' : m < 1440 ? Math.floor(m / 60) + '時間' + (m % 60) + '分' : Math.floor(m / 1440) + '日',
         lost: 'PCとの接続が切れました。再接続中…', retry: '再試行', goLogin: 'ログイン', wifi: '同じWi-Fiで接続' },
 };
 const S = TR[LANG] || TR.ko;
@@ -80,6 +92,15 @@ function show(kind) {
   $('title').textContent = S[kind][0]; $('text').textContent = S[kind][1];
   $('list').innerHTML = kind === 'nopc' ? S.tips.map(t => '<li>' + t + '</li>').join('') : '';
   $('who').textContent = kind === 'nopc' && whoText ? S.who + whoText : '';
+  const why = $('why'); why.style.display = 'none';
+  if (kind === 'nopc' && link.last !== undefined) {
+    if (typeof link.last === 'number' && link.last > 0) {
+      const d = new Date(link.last), now = Date.now(), m = Math.max(0, Math.floor((now - link.last) / 60000));
+      const same = new Date(now).toDateString() === d.toDateString();
+      const t = (same ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ') + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      why.innerHTML = S.lastAt(t, S.ago(m)); why.style.display = 'block';
+    } else if (link.last === 0) { why.innerHTML = S.lastNone(whoText); why.style.display = 'block'; }
+  }
   const a = $('acts'); a.innerHTML = '';
   const add = (label, fn, ghost) => { const b = document.createElement('button'); b.className = 'btn' + (ghost ? ' ghost' : ''); b.textContent = label; b.onclick = fn; a.appendChild(b); };
   if (kind === 'login' || kind === 'denied') add(S.goLogin, () => { location.href = 'connect.html'; });
@@ -116,6 +137,7 @@ function linkConnect() {
       const m = e.data, k = m.charAt(0);
       if (k === 'H') {
         let h = {}; try { h = JSON.parse(m.slice(1)); } catch (x) {}
+        if ('last' in h) link.last = h.last;
         if (h.t === 'hello') { link.open = true; link.pc = !!h.pc; if (!done) { done = true; clearTimeout(fail); resolve(link.pc); } }
         else if (h.t === 'pc') { link.pc = !!h.on; pcChanged(); }
         return;
