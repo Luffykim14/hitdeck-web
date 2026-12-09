@@ -1,3 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /app-auth
+Disallow: /remote
+Disallow: /connect
+
+Sitemap: https://hitdeck.sinabroad.com/sitemap.xml
