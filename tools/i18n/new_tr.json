@@ -467,9 +467,9 @@
   "Your images and GIFs",
   "自分の画像とGIF"
  ],
- "버튼에 내 사진을 넣거나 움직이는 GIF를 올려요. 아이콘은 3,996개 중에서 골라도 돼요.": [
-  "Put your own photo or an animated GIF on a button. Or choose from 3,996 icons.",
-  "ボタンに自分の写真や動くGIFを載せられます。3,996個のアイコンから選ぶこともできます。"
+ "버튼에 내 사진을 넣거나 움직이는 GIF를 올려요. 아이콘은 6,626개 중에서 골라도 돼요.": [
+  "Put your own photo or an animated GIF on a button. Or choose from 6,626 icons.",
+  "ボタンに自分の写真や動くGIFを載せられます。6,626個のアイコンから選ぶこともできます。"
  ],
  "홈 화면 위젯": [
   "Home screen widget",
@@ -763,9 +763,9 @@
   "Browse decks",
   "デッキを見る"
  ],
- "아이콘 3,996개": [
-  "3,996 icons",
-  "アイコン3,996個"
+ "아이콘 6,626개": [
+  "6,626 icons",
+  "アイコン6,626個"
  ],
  "버튼에 바로 쓰는 아이콘이에요. 이름으로 찾아 골라요.": [
   "Icons ready to use on your buttons. Search by name.",
@@ -1027,9 +1027,9 @@
   "Toggles, timers, multi-action buttons",
   "トグル・タイマー・複数アクションのまとめ"
  ],
- "버튼 모음·덱 갤러리·아이콘 3,996개·글꼴": [
-  "Button library, deck gallery, 3,996 icons, fonts",
-  "ボタン集・デッキギャラリー・アイコン3,996個・フォント"
+ "버튼 모음·덱 갤러리·아이콘 6,626개·글꼴": [
+  "Button library, deck gallery, 6,626 icons, fonts",
+  "ボタン集・デッキギャラリー・アイコン6,626個・フォント"
  ],
  "버튼 고급": [
   "Advanced buttons",
@@ -1151,29 +1151,21 @@
   "✕",
   "✕"
  ],
- "아이콘 3,996종 | 히트덱": [
-  "3,996 icons | HitDeck",
-  "アイコン3,996種 | HitDeck"
+ "아이콘 6,626종 | 히트덱": [
+  "6,626 icons | HitDeck",
+  "アイコン6,626種 | HitDeck"
  ],
- "히트덱 버튼에 바로 붙이는 무료 아이콘 3,996종. 색을 고르고 클릭하면 PNG로 받아요. 앱에서는 [아이콘 고르기]로 바로.": [
-  "3,996 free icons to put straight on your HitDeck buttons. Pick a color and click to download a PNG. In the app, use [Pick an icon].",
-  "HitDeckのボタンにそのまま使える無料アイコン3,996種。色を選んでクリックするとPNGでダウンロード。アプリでは［アイコンを選ぶ］からすぐに。"
+ "히트덱 버튼에 바로 붙이는 무료 아이콘 6,626종. 색을 고르고 클릭하면 PNG로 받아요. 앱에서는 [아이콘 고르기]로 바로.": [
+  "6,626 free icons to put straight on your HitDeck buttons. Pick a color and click to download a PNG. In the app, use [Pick an icon].",
+  "HitDeckのボタンにそのまま使える無料アイコン6,626種。色を選んでクリックするとPNGでダウンロード。アプリでは［アイコンを選ぶ］からすぐに。"
  ],
- "버튼에 붙일 아이콘 3,996개, 전부 무료.": [
-  "3,996 icons for your buttons, all free.",
-  "ボタンに使えるアイコン3,996個、すべて無料。"
- ],
- "히트덱 팀이 그린 아이콘 102개에 Phosphor 아이콘 3,894개를 더했어요. 위에서 색을 고르고 아이콘을 누르면 그 색의 버튼 이미지(PNG)가 바로 받아져요. 앱 안 [아이콘 고르기]에도 똑같이 들어 있어요.": [
-  "102 icons drawn by the HitDeck team plus 3,894 Phosphor icons. Pick a color above, then click an icon to download a button image (PNG) in that color. The same icons are in [Pick an icon] in the app.",
-  "HitDeckチームが描いた102個に、Phosphorアイコン3,894個を加えました。上で色を選んでアイコンを押すと、その色のボタン画像（PNG）がすぐにダウンロードされます。アプリの［アイコンを選ぶ］にも同じものが入っています。"
+ "버튼에 붙일 아이콘 6,626개, 전부 무료.": [
+  "6,626 icons for your buttons, all free.",
+  "ボタンに使えるアイコン6,626個、すべて無料。"
  ],
  "히트덱 아이콘 묶음 받기<small>PNG 204장 · 약 0.9MB</small>": [
   "Download HitDeck icons<small>204 PNGs · about 0.9MB</small>",
   "HitDeckアイコンをまとめてダウンロード<small>PNG 204枚 · 約0.9MB</small>"
- ],
- "히트덱 아이콘 102개는 시나브로 랩스가 만들었고, 개인·상업 용도 모두 무료예요. 아이콘 자체를 되팔거나 묶음으로 재배포하는 것만 하지 말아 주세요. 나머지 3,894개는 <a href=\"https://phosphoricons.com\" rel=\"noopener\" target=\"_blank\">Phosphor Icons</a>(MIT 라이선스)예요. <a href=\"icons/LICENSE-phosphor.txt\">라이선스 전문</a>": [
-  "The 102 HitDeck icons were made by Sinabro Labs and are free for personal and commercial use. Just please don't resell them or redistribute them as a pack. The other 3,894 are <a href=\"https://phosphoricons.com\" rel=\"noopener\" target=\"_blank\">Phosphor Icons</a> (MIT license). <a href=\"icons/LICENSE-phosphor.txt\">Full license</a>",
-  "HitDeckアイコン102個はSinabro Labsが制作したもので、個人・商用を問わず無料です。アイコンそのものの転売や、セットでの再配布だけはご遠慮ください。残りの3,894個は<a href=\"https://phosphoricons.com\" rel=\"noopener\" target=\"_blank\">Phosphor Icons</a>（MITライセンス）です。<a href=\"icons/LICENSE-phosphor.txt\">ライセンス全文</a>"
  ],
  "더 보기": [
   "Show more",
@@ -1270,5 +1262,21 @@
  "<b>직업별</b><button class=\"jchip on\" data-j=\"\">모두</button>": [
   "<b>By job</b><button class=\"jchip on\" data-j=\"\">All</button>",
   "<b>職業別</b><button class=\"jchip on\" data-j=\"\">すべて</button>"
+ ],
+ "3D 입체": [
+  "3D",
+  "3D立体"
+ ],
+ "픽셀": [
+  "Pixel",
+  "ピクセル"
+ ],
+ "느낌이 다른 네 가지를 모았어요. 히트덱 팀이 그린 아이콘 102개, 깔끔한 선 아이콘 3,894개, 말랑한 3D 입체 1,595개, 레트로 픽셀 1,035개예요. 위에서 색을 고르고 아이콘을 누르면 그 색의 버튼 이미지(PNG)가 바로 받아져요. 앱 안 [아이콘 고르기]에도 똑같이 들어 있어요.": [
+  "Four different looks in one place: 102 icons drawn by the HitDeck team, 3,894 clean line icons, 1,595 soft 3D icons and 1,035 retro pixel icons. Pick a color above, then click an icon to download a button image (PNG) in that color. The same icons are in [Pick an icon] in the app.",
+  "雰囲気の違う4種類を集めました。HitDeckチームが描いた102個、すっきりした線アイコン3,894個、やわらかい3D立体1,595個、レトロなピクセル1,035個です。上で色を選んでアイコンを押すと、その色のボタン画像（PNG）がすぐにダウンロードされます。アプリの［アイコンを選ぶ］にも同じものが入っています。"
+ ],
+ "히트덱 아이콘 102개는 시나브로 랩스가 만들었고, 개인·상업 용도 모두 무료예요. 아이콘 자체를 되팔거나 묶음으로 재배포하는 것만 하지 말아 주세요. 선 아이콘은 <a href=\"https://phosphoricons.com\" rel=\"noopener\" target=\"_blank\">Phosphor Icons</a>, 3D 입체는 <a href=\"https://github.com/microsoft/fluentui-emoji\" rel=\"noopener\" target=\"_blank\">Microsoft Fluent Emoji</a>, 픽셀은 <a href=\"https://pixelarticons.com\" rel=\"noopener\" target=\"_blank\">Pixelarticons</a>로 모두 MIT 라이선스예요. 라이선스 전문: <a href=\"icons/LICENSE-phosphor.txt\">Phosphor</a> · <a href=\"icons/LICENSE-fluent-emoji.txt\">Fluent Emoji</a> · <a href=\"icons/LICENSE-pixelarticons.txt\">Pixelarticons</a>": [
+  "The 102 HitDeck icons were made by Sinabro Labs and are free for personal and commercial use. Just please don't resell them or redistribute them as a pack. Line icons are <a href=\"https://phosphoricons.com\" rel=\"noopener\" target=\"_blank\">Phosphor Icons</a>, 3D icons are <a href=\"https://github.com/microsoft/fluentui-emoji\" rel=\"noopener\" target=\"_blank\">Microsoft Fluent Emoji</a> and pixel icons are <a href=\"https://pixelarticons.com\" rel=\"noopener\" target=\"_blank\">Pixelarticons</a>, all under the MIT license. Full licenses: <a href=\"icons/LICENSE-phosphor.txt\">Phosphor</a> · <a href=\"icons/LICENSE-fluent-emoji.txt\">Fluent Emoji</a> · <a href=\"icons/LICENSE-pixelarticons.txt\">Pixelarticons</a>",
+  "HitDeckアイコン102個はSinabro Labsが制作したもので、個人・商用を問わず無料です。アイコンそのものの転売や、セットでの再配布だけはご遠慮ください。線アイコンは<a href=\"https://phosphoricons.com\" rel=\"noopener\" target=\"_blank\">Phosphor Icons</a>、3D立体は<a href=\"https://github.com/microsoft/fluentui-emoji\" rel=\"noopener\" target=\"_blank\">Microsoft Fluent Emoji</a>、ピクセルは<a href=\"https://pixelarticons.com\" rel=\"noopener\" target=\"_blank\">Pixelarticons</a>で、すべてMITライセンスです。ライセンス全文：<a href=\"icons/LICENSE-phosphor.txt\">Phosphor</a> · <a href=\"icons/LICENSE-fluent-emoji.txt\">Fluent Emoji</a> · <a href=\"icons/LICENSE-pixelarticons.txt\">Pixelarticons</a>"
  ]
 }
