@@ -693,7 +693,7 @@
  ],
  "프리셋과 버튼 무제한": [
   "Unlimited presets and buttons",
-  "プリセットとボタンが無制限"
+  "プリセットとボタン無制限"
  ],
  "한 버튼에 동작 셋 (두 번·길게 누르기)": [
   "Three actions per button (double tap, long press)",
@@ -1282,5 +1282,29 @@
  "20개 (폴더 안 포함)": [
   "20 (including folders)",
   "20個（フォルダ内を含む）"
+ ],
+ "프리셋 3개, 버튼 160개": [
+  "3 presets, 160 buttons",
+  "プリセット3個、ボタン160個"
+ ],
+ "3개": [
+  "3",
+  "3個"
+ ],
+ "160개": [
+  "160",
+  "160個"
+ ],
+ "버튼 (폴더 안 포함)": [
+  "Buttons (incl. folders)",
+  "ボタン（フォルダ内を含む）"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/layers.png\"/>프리셋 3개, 버튼 160개": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/layers.png\"/>3 presets, 160 buttons",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/ink/layers.png\"/>プリセット3個、ボタン160個"
+ ],
+ "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/layers.png\"/>프리셋과 버튼 무제한": [
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/layers.png\"/>Unlimited presets and buttons",
+  "<img alt=\"\" class=\"fi\" loading=\"lazy\" src=\"pad-icons/white/layers.png\"/>プリセットとボタン無制限"
  ]
 }
