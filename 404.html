@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>페이지를 찾을 수 없어요 — 히트덱</title>
+<title>페이지를 찾을 수 없어요 | 히트덱</title>
 <meta name="robots" content="noindex">
 <style>
 :root{--cream:#FFF6EE;--ink:#1B1D26;--sub:#8A8694;--indigo:#4F5BFF;--yellow:#FFC531;--mint:#2ED3A3;--coral:#FF633D;--card:#FFFFFF;--line:#F0E5D8}
@@ -31,7 +31,7 @@ var l=(localStorage.getItem('hd_lang')||navigator.language||'ko').slice(0,2).toL
 var T={en:['Page not found','This address has changed or does not exist.','Go to HitDeck home','/en/'],
        ja:['ページが見つかりません','アドレスが変わったか、存在しないページです。','HitDeckのホームへ','/ja/']}[l];
 if(!T)return;
-document.documentElement.lang=l;document.title=T[0]+' — HitDeck';
+document.documentElement.lang=l;document.title=T[0]+' | HitDeck';
 document.getElementById('h').textContent=T[0];document.getElementById('p').textContent=T[1];
 var a=document.getElementById('a');a.textContent=T[2];a.href=T[3];
 }catch(e){}})();
