@@ -5,7 +5,7 @@ name: 서버 감시
 # 비밀값은 쓰지 않는다(누구나 볼 수 있는 주소만 확인).
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "3,13,23,33,43,53 * * * *"   # 정각 몰림을 피해 10분마다
   workflow_dispatch:
 
 permissions:
