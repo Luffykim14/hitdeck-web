@@ -1,6 +1,6 @@
 {
-  "version": "0.30.3",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.3/HitDeck.exe",
-  "sha256": "465fa966a8433d9c4f8bb850729ca311b79be51c0be39c4f1f7f526498d58036",
-  "notes": "밖에서도 연결을 켜 두면 PC가 절전에 들어가지 않고, 윈도우를 켤 때 히트덱도 같이 켜져요. 폰에서 PC를 못 찾으면 PC가 언제부터 꺼져 있었는지 알려 줘요. 폰 패드 앱 안에서 언어를 바꿀 수 있고, 화면 크기 손잡이·프리셋 탭·요금제 화면을 새로 다듬었어요. 화면에서 길게 누르면 오른쪽 클릭까지 원이 차올라요."
+  "version": "0.30.4",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.4/HitDeck.exe",
+  "sha256": "a8a6fcb3fe8408cf85fddeef36d77a9c2294bce0917844fcfe550c65c682e8cf",
+  "notes": "밖에서도 연결을 켜 두면 PC가 절전에 들어가지 않고, 윈도우를 켤 때 히트덱도 같이 켜져요. 폰에서 PC를 못 찾으면 PC가 언제부터 꺼져 있었는지 알려 줘요. 폰 패드 앱 안에서 언어를 바꿀 수 있고, 화면 크기 손잡이·프리셋 탭·요금제 화면을 새로 다듬었어요. 화면에서 길게 누르면 오른쪽 클릭까지 원이 차올라요. PC가 잠겨 있어 화면을 볼 수 없으면 폰에 이유를 알려 줘요."
 }
