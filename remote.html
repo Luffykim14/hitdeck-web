@@ -377,6 +377,15 @@ function showPad(html) {
   setTimeout(p2pStart, 1500);   // v0.26.0 패드가 뜨고 나서 직접 연결 시도
 }
 
+/* v0.30.2 언어: 폰 앱에서 고른 언어(없으면 폰 언어)로 패드 화면을 받는다. 패드에서 언어를 바꾸면 이 창을 다시 연다 */
+function padLang() {
+  let v = '';
+  try { v = (window.HitDeckApp && HitDeckApp.getLang) ? (HitDeckApp.getLang() || '') : (localStorage.getItem('hd_lang') || ''); } catch (e) { }
+  if (v !== 'ko' && v !== 'en' && v !== 'ja') { const n = String(navigator.language || '').slice(0, 2).toLowerCase(); v = n === 'ko' ? 'ko' : n === 'ja' ? 'ja' : 'en'; }
+  return v;
+}
+window.hdPadReload = () => location.reload();
+
 let starting = false;
 async function start() {
   if (starting) return;
@@ -398,14 +407,14 @@ async function start() {
     }
     if (pc) {
       window.HD_RELAY = { fetch: linkFetch, base: BASE, ws: linkCtl, screen: linkScreen, screenV: 1 };
-      const r = await linkFetch('/pad');
+      const r = await linkFetch('/pad?lang=' + padLang());
       if (!r.ok) throw new Error('http ' + r.status);
       showPad(await r.text());
       return;
     }
     /* 새 중계에 PC가 없으면 예전 방식(PC v0.23.x)으로 한 번 찾아본다 */
     try {
-      const r = await legacyFetch('/pad', 6000);
+      const r = await legacyFetch('/pad?lang=' + padLang(), 6000);
       if (r.ok) {
         window.HD_RELAY = { fetch: legacyFetch, base: BASE };
         showPad(await r.text());
