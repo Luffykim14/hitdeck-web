@@ -34,14 +34,37 @@ ICON_NAMES={}
 lj=json.load(open(HERE+'/lang.json',encoding='utf-8'))
 def switcher(lang,page):
     pg='' if page=='index.html' else page
-    href={'ko':('./' if lang=='ko' else '')+pg or './','en':'en/'+pg,'ja':'ja/'+pg}
-    if lang=='ko': href={'ko':'./'+pg,'en':'en/'+pg,'ja':'ja/'+pg}
-    parts=[]
+    href={'ko':'./'+pg,'en':'en/'+pg,'ja':'ja/'+pg}
+    items=[]
     for l in ('ko','en','ja'):
-        cls=' class="on"' if l==lang else ''
-        parts.append(f'<a{cls} href="{href[l]}" hreflang="{l}" onclick="try{{localStorage.setItem(\'hd_lang\',\'{l}\')}}catch(e){{}}">{LABEL[l]}</a>')
-    return '<span class="lang-sw">'+'<i>·</i>'.join(parts)+'</span>'
-SW_CSS='<style>.lang-sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-left:14px;white-space:nowrap}.lang-sw a{color:var(--sub,#8A8694);text-decoration:none}.lang-sw a.on{color:var(--ink,#2B2B33)}.lang-sw i{font-style:normal;color:var(--line,#ddd)}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:11.5px}}</style>'
+        on=l==lang
+        items.append(f'<a{" class=\"on\" aria-current=\"true\"" if on else ""} href="{href[l]}" hreflang="{l}" lang="{l}" onclick="try{{localStorage.setItem(\'hd_lang\',\'{l}\')}}catch(e){{}}">{LABEL[l]}<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>')
+    aria={'ko':'언어 선택','en':'Choose language','ja':'言語を選択'}[lang]
+    return ('<details class="lang-sw"><summary aria-label="'+aria+'">'
+            '<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+            f'<span>{LABEL[lang]}</span>'
+            '<svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            '</summary><div class="lang-menu">'+''.join(items)+'</div></details>')
+SW_CSS=('<style id="lang-sw-css">'
+ '.lang-sw{position:relative;margin-left:14px;font-size:13px;font-weight:700;flex:none}'
+ '.lang-sw summary{list-style:none;display:inline-flex;align-items:center;gap:6px;padding:7px 10px 7px 11px;border-radius:999px;border:1.5px solid var(--line,#E3D6C6);background:#fff;color:var(--ink,#2B2B33);cursor:pointer;white-space:nowrap;user-select:none}'
+ '.lang-sw summary::-webkit-details-marker{display:none}'
+ '.lang-sw.lang-sw{border:0;margin-top:0;margin-bottom:0}.lang-sw.lang-sw summary{font-size:13px;font-weight:700;letter-spacing:0;justify-content:flex-start;line-height:1.2}.lang-sw.lang-sw summary::after{content:none;display:none}'
+ '.lang-sw summary:hover{border-color:var(--ink,#2B2B33)}'
+ '.lang-sw summary:focus-visible{outline:2px solid #4F5BFF;outline-offset:2px}'
+ '.lang-sw .gl{width:16px;height:16px;color:var(--sub,#8A8694)}'
+ '.lang-sw .cv{width:14px;height:14px;color:var(--sub,#8A8694);transition:transform .15s}'
+ '.lang-sw[open] .cv{transform:rotate(180deg)}'
+ '.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:150px;padding:6px;background:#fff;border:1px solid var(--line,#E3D6C6);border-radius:14px;box-shadow:0 12px 32px rgba(27,29,38,.14);z-index:1000}'
+ '.lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;color:var(--ink,#2B2B33);text-decoration:none;font-weight:700}'
+ '.lang-menu a:hover,.lang-menu a:focus-visible{background:#F5EFE7;outline:none}'
+ '.lang-menu .ck{width:16px;height:16px;color:#4F5BFF;visibility:hidden}'
+ '.lang-menu a.on .ck{visibility:visible}'
+ '@media(max-width:720px){.lang-sw{margin-left:8px;font-size:12.5px}.lang-sw summary{padding:6px 8px}.lang-sw summary span{display:none}}'
+ '@media(prefers-reduced-motion:reduce){.lang-sw .cv{transition:none}}'
+ '</style>')
+SW_JS=('<script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});'
+ 'document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script>')
 def add_switcher(soup,lang,page):
     nav=soup.find(class_='nav-menu') or soup.find('nav')
     if nav is None: return
@@ -49,8 +72,11 @@ def add_switcher(soup,lang,page):
     if old: old.decompose()
     frag=BeautifulSoup(switcher(lang,page),'html.parser')
     nav.insert_after(frag)
-    if not soup.find('style',string=re.compile(r'\.lang-sw')):
-        soup.head.append(BeautifulSoup(SW_CSS,'html.parser'))
+    for st in soup.find_all('style'):
+        if st.string and '.lang-sw' in st.string: st.decompose()
+    for sc in soup.find_all('script',id='lang-sw-js'): sc.decompose()
+    soup.head.append(BeautifulSoup(SW_CSS,'html.parser'))
+    (soup.body or soup).append(BeautifulSoup(SW_JS,'html.parser'))
 def hreflang(soup,page):
     for l in soup.find_all('link',rel='alternate'): l.decompose()
     base='https://hitdeck.sinabroad.com/'
