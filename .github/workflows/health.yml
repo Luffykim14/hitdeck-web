@@ -52,7 +52,7 @@ jobs:
           }
           relay_auth() {
             local code
-            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 \
+            code=$(curl --http1.1 -sS -o /dev/null -w '%{http_code}' --max-time 15 \
               -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' \
               -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' -H 'Sec-WebSocket-Protocol: hd1, not-a-real-token' \
               "$RELAY/v1/link?role=pc") || { echo "응답 없음"; return 1; }
