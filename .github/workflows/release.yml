@@ -19,7 +19,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF_NAME#rel/}"
+          # v0.30.0: 100MB가 넘는 설치 파일은 조각(HitDeck.exe.001, .002 …)으로 오므로 이어 붙인다
+          if [ ! -f HitDeck.exe ] && ls HitDeck.exe.0* >/dev/null 2>&1; then cat $(ls HitDeck.exe.0* | sort) > HitDeck.exe; fi
           SHA=$(sha256sum HitDeck.exe | cut -d' ' -f1)
+          if [ -f SHA256.txt ] && [ "$(tr -d '[:space:]' < SHA256.txt)" != "$SHA" ]; then echo "조각을 이은 파일의 SHA-256이 다름"; exit 1; fi
           echo "tag=$TAG sha256=$SHA"
           NOTES="HitDeck $TAG — SHA-256: $SHA"
           if gh release view "$TAG" >/dev/null 2>&1; then
