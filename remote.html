@@ -126,7 +126,11 @@ function linkConnect() {
         if (p) { link.pending.delete(String(r.r)); clearTimeout(p.t); p.ok(r); }
         return;
       }
-      if (k === 'C') { const c = link.ctl; if (c && c.onmessage) try { c.onmessage({ data: m.slice(1) }); } catch (x) {} }
+      if (k === 'C') {
+        /* 직접 연결이 열려 있으면 커서 자리("p x y")는 직접 연결 것만 쓴다 — 중계로 늦게 온 옛 자리와 섞이면 커서가 앞뒤로 떨린다 */
+        if (m.charCodeAt(1) === 112 && m.charCodeAt(2) === 32 && p2p.dc && p2p.dc.readyState === 'open') return;
+        const c = link.ctl; if (c && c.onmessage) try { c.onmessage({ data: m.slice(1) }); } catch (x) {}
+      }
       if (k === 'W') p2pSignal(m.slice(1));
     };
     w.onclose = (ev) => {
@@ -202,7 +206,12 @@ function p2pSignal(j) {
 /* 직접 연결이 열리거나 닫히면: 보던 화면을 새 길로 다시 부탁하고, 커서 알림도 새 길로 */
 function p2pMoved() {
   if (link.scrCb && link.scrOpts) { linkSend('S'); linkScreen.start(link.scrOpts, link.scrCb); }
-  if (link.lastCur) fastSend('C' + link.lastCur);
+  if (link.lastCur) {
+    const dcOpen = p2p.dc && p2p.dc.readyState === 'open';
+    /* 커서 알림은 한 길로만: 직접 연결이 열리면 중계 쪽 알림을 끄고, 닫히면 중계로 다시 켠다 */
+    if (dcOpen) { linkSend('Ccur off'); fastSend('C' + link.lastCur); }
+    else linkSend('C' + link.lastCur);
+  }
 }
 /* 직접 연결로 온 화면 한 장: [장 번호 4][조각 번호 1][조각 수 1][내용] — 큰 장은 나눠서 온다 */
 function p2pFrame(buf) {
