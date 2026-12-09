@@ -1,0 +1,124 @@
+name: 서버 감시
+
+# 10분마다 히트덱 서버를 확인한다. 이상하면 이슈를 열어 알리고(깃허브가 메일로 보냄), 고쳐지면 이슈를 닫는다.
+# 확인 항목: 중계 서버 / 중계 로그인 거절 / Supabase 로그인 공개키 / 결제 알림 함수 / 홈페이지 / 업데이트 정보와 설치 파일
+# 비밀값은 쓰지 않는다(누구나 볼 수 있는 주소만 확인).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: 확인
+        id: run
+        shell: bash
+        run: |
+          RELAY="https://hitdeck-relay.luffykim14.workers.dev"
+          SB="https://oahaxkyxdwudkqyojzty.supabase.co"
+          HOME_URL="https://hitdeck.sinabroad.com"
+          FAIL=""
+          OKS=""
+
+          # 한 번 실패로 알리지 않게 3번까지(20초 간격) 다시 해 본다
+          try() {
+            local name="$1"; shift
+            local i out
+            for i in 1 2 3; do
+              if out=$("$@" 2>&1); then OKS="${OKS}- ✅ ${name} ${out}"$'\n'; return 0; fi
+              [ $i -lt 3 ] && sleep 20
+            done
+            FAIL="${FAIL}- ❌ ${name}: ${out}"$'\n'
+          }
+
+          relay_health() {
+            local t0 t1 body
+            t0=$(date +%s%3N)
+            body=$(curl -fsS --max-time 15 "$RELAY/health") || { echo "응답 없음"; return 1; }
+            t1=$(date +%s%3N)
+            [ "$body" = "hitdeck relay ok" ] || { echo "내용 이상: ${body:0:80}"; return 1; }
+            echo "($((t1-t0))ms)"
+          }
+          relay_auth() {
+            local code
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 \
+              -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' \
+              -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' -H 'Sec-WebSocket-Protocol: hd1, not-a-real-token' \
+              "$RELAY/v1/link?role=pc") || { echo "응답 없음"; return 1; }
+            [ "$code" = "401" ] || { echo "가짜 토큰에 $code (401이어야 함)"; return 1; }
+            echo "(가짜 토큰 401)"
+          }
+          sb_jwks() {
+            local body
+            body=$(curl -fsS --max-time 15 "$SB/auth/v1/.well-known/jwks.json") || { echo "응답 없음"; return 1; }
+            echo "$body" | python3 -c 'import json,sys; k=json.load(sys.stdin)["keys"]; assert k; print("(키 %d개)" % len(k))' || { echo "키 없음"; return 1; }
+          }
+          rtdn() {
+            local body
+            body=$(curl -fsS --max-time 20 "$SB/functions/v1/play-rtdn") || { echo "응답 없음"; return 1; }
+            [ "$body" = "hitdeck play-rtdn" ] || { echo "내용 이상: ${body:0:80}"; return 1; }
+            echo ""
+          }
+          homepage() {
+            local code
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$HOME_URL/") || { echo "응답 없음"; return 1; }
+            [ "$code" = "200" ] || { echo "HTTP $code"; return 1; }
+            echo ""
+          }
+          update_info() {
+            local j ver url code
+            j=$(curl -fsS --max-time 20 "$HOME_URL/update.json") || { echo "update.json 응답 없음"; return 1; }
+            ver=$(echo "$j" | python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])') || { echo "update.json 형식 이상"; return 1; }
+            url=$(echo "$j" | python3 -c 'import json,sys; print(json.load(sys.stdin)["url"])')
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -I -L --max-time 30 "$url") || { echo "설치 파일 응답 없음"; return 1; }
+            [ "$code" = "200" ] || { echo "설치 파일 HTTP $code ($url)"; return 1; }
+            echo "(v$ver, 설치 파일 OK)"
+          }
+
+          try "중계 서버" relay_health
+          try "중계 로그인 거절" relay_auth
+          try "Supabase 로그인 공개키" sb_jwks
+          try "결제 알림 함수" rtdn
+          try "홈페이지" homepage
+          try "업데이트 정보" update_info
+
+          {
+            echo "fail<<EOF"; printf '%s' "$FAIL"; echo "EOF"
+            echo "oks<<EOF"; printf '%s' "$OKS"; echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          printf '%s\n%s\n' "$OKS" "$FAIL"
+
+      - name: 알림 (이슈 열기/닫기)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAIL: ${{ steps.run.outputs.fail }}
+          OKS: ${{ steps.run.outputs.oks }}
+        shell: bash
+        run: |
+          LABEL="서버-감시"
+          gh label create "$LABEL" --color D93F0B --description "서버 감시 자동 알림" -R "$GITHUB_REPOSITORY" 2>/dev/null || true
+          OPEN=$(gh issue list -R "$GITHUB_REPOSITORY" --label "$LABEL" --state open --json number -q '.[0].number')
+          NOW=$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')
+          RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$FAIL" ]; then
+            if [ -z "$OPEN" ]; then
+              printf '%s 한국시간 확인에서 문제가 있어.\n\n%s\n정상:\n%s\n기록: %s\n\n고쳐지면 이 이슈는 자동으로 닫혀.\n' "$NOW" "$FAIL" "$OKS" "$RUN" > body.md
+              gh issue create -R "$GITHUB_REPOSITORY" --title "[서버 감시] 히트덱 서버 이상 ($NOW)" --label "$LABEL" --body-file body.md
+            fi
+            exit 1
+          elif [ -n "$OPEN" ]; then
+            printf '%s 한국시간 다시 정상이야.\n\n%s\n기록: %s\n' "$NOW" "$OKS" "$RUN" > body.md
+            gh issue comment "$OPEN" -R "$GITHUB_REPOSITORY" --body-file body.md
+            gh issue close "$OPEN" -R "$GITHUB_REPOSITORY"
+          fi
