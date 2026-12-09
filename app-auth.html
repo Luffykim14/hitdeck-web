@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>히트덱 패드로 돌아가기</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FFF6EE;color:#2B2B33;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  .box{max-width:360px;padding:32px 24px;text-align:center}
+  img{width:72px;height:72px}
+  h1{font-size:20px;margin:16px 0 8px}
+  p{color:#6B6B75;font-size:14px;line-height:1.6;margin:0 0 20px}
+  a.btn{display:block;padding:15px;border-radius:14px;background:#4F5BFF;color:#fff;font-weight:700;text-decoration:none}
+  .err{color:#C0392B}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="icon-192.png" alt="">
+  <h1 id="t">히트덱 패드로 돌아가는 중</h1>
+  <p id="m">로그인이 끝났어요. 앱이 자동으로 열리지 않으면 아래 버튼을 눌러 주세요.</p>
+  <a class="btn" id="go" href="#" hidden>히트덱 패드 열기</a>
+</div>
+<script>
+// 히트덱 패드(안드로이드) 구글 로그인 대체 경로:
+// 앱 → 브라우저에서 Supabase 구글 로그인 → 이 페이지(#access_token…) → hitdeckpad://auth 로 앱에 세션 전달
+(function () {
+  var h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var q = new URLSearchParams(location.search);
+  var at = h.get('access_token'), rt = h.get('refresh_token');
+  var err = h.get('error_description') || q.get('error_description') || h.get('error') || q.get('error');
+  history.replaceState(null, '', location.pathname);   // 주소창에 토큰을 남기지 않는다
+  if (!at || !rt) {
+    document.getElementById('t').textContent = '로그인을 마치지 못했어요';
+    var m = document.getElementById('m');
+    m.className = 'err';
+    m.textContent = (err ? err + ' ' : '') + '히트덱 패드 앱으로 돌아가 다시 시도해 주세요.';
+    return;
+  }
+  var qs = 'at=' + encodeURIComponent(at) + '&rt=' + encodeURIComponent(rt);
+  var url = /Android/i.test(navigator.userAgent)
+    ? 'intent://auth?' + qs + '#Intent;scheme=hitdeckpad;package=com.hitlabs.hitdeckpad;end'
+    : 'hitdeckpad://auth?' + qs;
+  var go = document.getElementById('go');
+  go.href = url;
+  go.hidden = false;
+  location.href = url;
+})();
+</script>
+</body>
+</html>
