@@ -1,6 +1,6 @@
 {
-  "version": "0.29.3",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.29.3/HitDeck.exe",
-  "sha256": "8c7edba8afbb185b99c8ce375d2595e8904c318d592366395a3e7ca5773ad845",
-  "notes": "제목줄 계정 이름 옆에 내 요금제(무료 버전·체험 중·STANDARD·PRO)가 보여요. 마우스를 올리면 쓸 수 있는 한도도 알려 줘요."
+  "version": "0.30.1",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.1/HitDeck.exe",
+  "sha256": "12c59f0e94c0f1de0c1078e0c1021d984ecfb5bde3daa5cf91fdb586255ba42f",
+  "notes": "밖에서 연결할 때 마우스가 떨리던 문제를 고쳤어요. 폰에서 PC 화면과 트랙패드 사이 막대를 끌어 크기를 맞출 수 있어요. 글 쓰는 칸을 누르면 폰 키보드가 뜨는 기능을 켜고 끌 수 있어요. 유료 요금제는 PC 2대를 함께 쓸 수 있어요."
 }
