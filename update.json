@@ -1,6 +1,6 @@
 {
-  "version": "0.30.6",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.6/HitDeck.exe",
-  "sha256": "969776a4385298f6e70e4449bb2423a644ba2483d3464f0da8e53a6fef5cf2ed",
-  "notes": "밖에서도 연결을 켜 두면 PC가 켜져 있는 한 히트덱이 항상 켜져 있어요(꺼지면 5분 안에 다시 켜짐, 윈도우를 켤 때도 자동 실행). PC가 절전에 들어가지 않고, 폰에서 PC를 못 찾으면 언제부터 꺼져 있었는지 알려 줘요. 모니터 전원이 꺼져 있거나 PC가 잠겨 화면을 볼 수 없으면 이유를 보여 줘요. 폰 패드 앱 안에서 언어를 바꿀 수 있고, 화면 크기 손잡이·프리셋 탭·요금제 화면을 새로 다듬었어요."
+  "version": "0.30.7",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.7/HitDeck.exe",
+  "sha256": "cd0283476d16ce552bfe6504c30bdf2c4770d32150a64948629bd23fae75ae90",
+  "notes": "폰을 가로로 눕혔을 때 PC 화면이 왼쪽에 크게 보여요. 위쪽 탭과 모니터 칸은 오른쪽 트랙패드 위로 작게 모였고, 가운데 손잡이를 좌우로 끌어 트랙패드 너비를 정할 수 있어요(두 번 톡: 원래대로). 아래 버튼은 낮아지고, 세로 화면의 위쪽 탭은 누르기 쉽게 조금 커졌어요."
 }
