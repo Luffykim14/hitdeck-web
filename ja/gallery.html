@@ -247,7 +247,7 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <h2>自分のデッキも投稿できます</h2>
 <p class="lede">よくできたデッキは、ひとりで使うのはもったいない。HitDeckアプリで3回押すだけで、このページとアプリの［デッキギャラリー］にすぐ公開されます。</p>
 <div class="steps">
-<div class="step"><b>1</b><h4>HitDeckにログイン</h4><p>右上の［ログイン］からKakaoまたはGoogleで。投稿者名として表示されます。</p></div>
+<div class="step"><b>1</b><h4>HitDeckにログイン</h4><p>右上の［ログイン］からKakao・Google・Microsoftで。投稿者名として表示されます。</p></div>
 <div class="step"><b>2</b><h4>［デッキを共有］を押す</h4><p>左のプリセット一覧の下にあります。今見ているプリセットがまるごと投稿されます。</p></div>
 <div class="step"><b>3</b><h4>名前と説明を書く</h4><p>どんな作業に使うデッキか、1行で十分です。投稿するとすぐにここに表示されます。</p></div>
 </div>
@@ -265,7 +265,7 @@ const TYPES={SendKeys:['ショートカット','#4F5BFF'],RunApp:['アプリ','#
 const MEDIA={playpause:'再生/停止',next:'次の曲',prev:'前の曲',stop:'停止',mute:'ミュート',volup:'音量 +',voldown:'音量 −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let decks=[], filterType='', filterJob='', APPV='v0.30.9';
+let decks=[], filterType='', filterJob='', APPV='v0.30.10';
 
 function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'メディア'; return (TYPES[b.Type]||[''])[0]; }

@@ -259,6 +259,10 @@ const V = { q: '', f1: '', f2: '', sort: '', dir: -1, pg: 0, per: 50 };
 $('kakao').onclick = () => sb.auth.signInWithOAuth({ provider: 'kakao', options: { redirectTo: SELF } });
 $('google').onclick = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: SELF, queryParams: { prompt: 'select_account' } } });
 $('logout').onclick = async () => { await sb.auth.signOut({ scope: 'local' }); location.reload(); };
+/* 뮤즈검수 M-074: 30분 동안 아무 조작이 없으면 자동으로 로그아웃 (회원 정보가 열린 채로 남지 않게) */
+let lastAct = Date.now();
+['click', 'keydown', 'mousemove', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true }));
+setInterval(async () => { if (Date.now() - lastAct > 30 * 60 * 1000) { lastAct = Date.now(); try { await sb.auth.signOut({ scope: 'local' }); } catch (e) { } location.reload(); } }, 60 * 1000);
 $('reload').onclick = () => { for (const k in L) delete L[k]; load(); };
 ['pStd', 'pPro', 'pFee', 'pSrv'].forEach(id => $(id).addEventListener('input', money));
 function gate(msg) { $('app').classList.add('hide'); $('gate').classList.remove('hide'); if (msg) $('gateMsg').textContent = msg; }

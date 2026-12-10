@@ -247,7 +247,7 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <h2>You can share your deck too</h2>
 <p class="lede">A great deck is too good to keep to yourself. Three clicks in the HitDeck app and it's up on this page and in the app's [Deck gallery].</p>
 <div class="steps">
-<div class="step"><b>1</b><h4>Sign in to HitDeck</h4><p>Use [Sign in] at the top right with Kakao or Google. Your name is shown as the author.</p></div>
+<div class="step"><b>1</b><h4>Sign in to HitDeck</h4><p>Use [Sign in] at the top right with Kakao, Google or Microsoft. Your name is shown as the author.</p></div>
 <div class="step"><b>2</b><h4>Click [Share deck]</h4><p>It's below the preset list on the left. The preset you're viewing is uploaded as a whole.</p></div>
 <div class="step"><b>3</b><h4>Add a name and description</h4><p>One line about what the deck is for is enough. It shows up here right after you share it.</p></div>
 </div>
@@ -265,7 +265,7 @@ const TYPES={SendKeys:['Shortcut','#4F5BFF'],RunApp:['App','#FFC531'],OpenUrl:['
 const MEDIA={playpause:'Play/Stop',next:'Next track',prev:'Previous track',stop:'Stop',mute:'Mute',volup:'Volume +',voldown:'Volume −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let decks=[], filterType='', filterJob='', APPV='v0.30.9';
+let decks=[], filterType='', filterJob='', APPV='v0.30.10';
 
 function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'Media'; return (TYPES[b.Type]||[''])[0]; }

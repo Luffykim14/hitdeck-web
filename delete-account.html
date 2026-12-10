@@ -41,7 +41,8 @@ a{color:#4F5BFF}
   <h2 id="nowH">지금 바로 삭제하기</h2>
   <div id="nowIn" style="display:none">
     <div class="msg"><span id="tWho">로그인된 계정</span>: <span class="who" id="who"></span></div>
-    <label><input type="checkbox" id="delShared"> <span id="tShared">갤러리에 공유한 덱도 함께 삭제 (선택 안 하면 작성자 이름 없이 남아요)</span></label>
+    <label><input type="checkbox" id="delShared" checked> <span id="tShared">갤러리에 공유한 덱도 함께 삭제 (끄면 작성자 이름 없이 남아요)</span></label>
+    <div class="msg" id="subsNote" style="border-left:3px solid #E0A100;padding-left:10px"><span id="tSubs">플레이스토어에서 결제 중인 구독은 계정을 지워도 자동으로 해지되지 않아요. 먼저 플레이스토어 › 결제 및 정기 결제에서 해지해 주세요.</span> <a id="subsLink" href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener">구독 관리 열기</a></div>
     <button class="danger" id="delBtn">계정 삭제</button>
     <button class="ghost" id="outBtn">다른 계정으로</button>
   </div>
@@ -58,7 +59,7 @@ a{color:#4F5BFF}
 <p class="date">히트덱 / 히트덱 패드 · 시나브로 랩스(Sinabro Labs)</p>
 <div class="card">
 <p><b>앱에서</b>: PC 프로그램 메뉴 → 「계정 삭제」, 또는 폰 앱 첫 화면 아래 「계정 삭제」에서 바로 지울 수 있어요.</p>
-<p><b>메일로</b>: 로그인에 쓴 계정(카카오 또는 구글)의 이메일이나 닉네임을 적어 <a href="mailto:ad.sinabro@gmail.com?subject=%ED%9E%88%ED%8A%B8%EB%8D%B1%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">ad.sinabro@gmail.com</a> 으로 「히트덱 계정 삭제 요청」 메일을 보내 주세요. 본인 확인 후 <b>7일 이내</b>에 삭제하고 결과를 회신해 드립니다.</p>
+<p><b>메일로</b>: 로그인에 쓴 계정(카카오·구글·Microsoft)의 이메일이나 닉네임을 적어 <a href="mailto:ad.sinabro@gmail.com?subject=%ED%9E%88%ED%8A%B8%EB%8D%B1%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">ad.sinabro@gmail.com</a> 으로 「히트덱 계정 삭제 요청」 메일을 보내 주세요. 본인 확인 후 <b>7일 이내</b>에 삭제하고 결과를 회신해 드립니다. <b>로그인에 쓴 이메일 주소에서 보낸 요청만 받아요.</b> 다른 주소에서 보내면 그 계정 이메일로 확인 메일을 보낸 뒤, 거기서 답장이 와야 처리해요.</p>
 </div>
 <ul>
 <li><b>삭제되는 정보</b>: 계정 식별자·닉네임·이메일·프로필 사진, 백업된 버튼 프리셋, PC 연결 주소와 연결 키, 요금제 정보</li>
@@ -70,7 +71,7 @@ a{color:#4F5BFF}
 <h1 id="en" style="margin-top:56px">Delete your HitDeck account</h1>
 <div class="card">
 <p><b>In the app</b>: PC app menu → “Delete account”, or “Delete account” at the bottom of the phone app’s first screen.</p>
-<p><b>By email</b>: Send an email titled “Delete my HitDeck account” to <a href="mailto:ad.sinabro@gmail.com?subject=Delete%20my%20HitDeck%20account">ad.sinabro@gmail.com</a> with the email address or nickname of the account (Kakao or Google) you signed in with. After confirming it is you, we delete the account <b>within 7 days</b> and reply to you.</p>
+<p><b>By email</b>: Send an email titled “Delete my HitDeck account” to <a href="mailto:ad.sinabro@gmail.com?subject=Delete%20my%20HitDeck%20account">ad.sinabro@gmail.com</a> with the email address or nickname of the account (Kakao, Google or Microsoft) you signed in with. After confirming it is you, we delete the account <b>within 7 days</b> and reply to you. <b>We only accept requests sent from the email address you sign in with.</b> If you write from another address, we first send a confirmation to the account's email and act only after you reply from there.</p>
 </div>
 <ul>
 <li><b>Deleted</b>: account identifier, nickname, email, profile picture, backed-up button presets, PC connection address and key, plan information</li>
@@ -82,7 +83,7 @@ a{color:#4F5BFF}
 <h1 id="ja" style="margin-top:56px">HitDeckアカウントの削除</h1>
 <div class="card">
 <p><b>アプリから</b>：PCアプリのメニュー →「アカウント削除」、またはスマホアプリ最初の画面下の「アカウント削除」からすぐに削除できます。</p>
-<p><b>メールで</b>：ログインに使ったアカウント（カカオまたはGoogle）のメールアドレスかニックネームを書いて、件名「HitDeckアカウント削除依頼」で <a href="mailto:ad.sinabro@gmail.com?subject=HitDeck%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E5%89%8A%E9%99%A4%E4%BE%9D%E9%A0%BC">ad.sinabro@gmail.com</a> までメールをお送りください。ご本人確認のうえ、<b>7日以内</b>に削除し、結果をご返信します。</p>
+<p><b>メールで</b>：ログインに使ったアカウント（カカオ・Google・Microsoft）のメールアドレスかニックネームを書いて、件名「HitDeckアカウント削除依頼」で <a href="mailto:ad.sinabro@gmail.com?subject=HitDeck%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E5%89%8A%E9%99%A4%E4%BE%9D%E9%A0%BC">ad.sinabro@gmail.com</a> までメールをお送りください。ご本人確認のうえ、<b>7日以内</b>に削除し、結果をご返信します。<b>ログインに使ったメールアドレスから送られた依頼のみ受け付けます。</b>別のアドレスからの場合は、そのアカウントのメールに確認メールを送り、そちらから返信があってから対応します。</p>
 </div>
 <ul>
 <li><b>削除される情報</b>：アカウント識別子・ニックネーム・メールアドレス・プロフィール画像、バックアップしたボタンのプリセット、PCの接続アドレスと接続キー、プラン情報</li>
@@ -99,11 +100,11 @@ const SB_URL='https://oahaxkyxdwudkqyojzty.supabase.co', SB_KEY='sb_publishable_
 const $=id=>document.getElementById(id);
 const lang=(function(){try{var s=localStorage.getItem('hd_lang');if(s)return s;}catch(e){}var l=(navigator.language||'ko').slice(0,2).toLowerCase();return l==='ko'?'ko':(l==='ja'?'ja':'en');})();
 const D={
- en:{nowH:'Delete right now',tWho:'Signed in as',tShared:'Also delete decks I shared to the gallery (otherwise they stay without your name)',delBtn:'Delete account',outBtn:'Use another account',tLogin:'Sign in with the account you want to delete to remove it right away.',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',msBtn:'Sign in with Microsoft',arm:'Tap again to delete for good',busy:'Deleting…',done:'Your account has been deleted. Thank you for using HitDeck.',fail:'Could not delete. Please try again or email us.',nosb:'Could not load the sign-in tool. Please use email below.'},
- ja:{nowH:'今すぐ削除する',tWho:'ログイン中のアカウント',tShared:'ギャラリーに共有したデッキも削除（選ばない場合は作成者名なしで残ります）',delBtn:'アカウント削除',outBtn:'別のアカウントで',tLogin:'削除したいアカウントでログインすると、すぐに削除できます。',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',msBtn:'Microsoftでログイン',arm:'もう一度押すと完全に削除されます',busy:'削除中…',done:'アカウントを削除しました。ご利用ありがとうございました。',fail:'削除できませんでした。もう一度試すか、メールでご連絡ください。',nosb:'ログイン機能を読み込めませんでした。下のメールでご依頼ください。'},
- ko:{arm:'한 번 더 누르면 완전히 삭제돼요',busy:'삭제하는 중…',done:'계정을 삭제했어요. 그동안 써 줘서 고마워요.',fail:'삭제하지 못했어요. 다시 시도하거나 메일로 알려 주세요.',nosb:'로그인 도구를 불러오지 못했어요. 아래 메일로 요청해 주세요.'}};
+ en:{tSubs:'Subscriptions you pay for in Google Play are not canceled when you delete your account. Cancel them first in Play Store › Payments & subscriptions.',subsLink:'Manage subscriptions',confirm:'Delete this account for good? This cannot be undone.',nowH:'Delete right now',tWho:'Signed in as',tShared:'Also delete decks I shared to the gallery (turn off to keep them without your name)',delBtn:'Delete account',outBtn:'Use another account',tLogin:'Sign in with the account you want to delete to remove it right away.',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',msBtn:'Sign in with Microsoft',arm:'Tap again to delete for good',busy:'Deleting…',done:'Your account has been deleted. Thank you for using HitDeck.',fail:'Could not delete. Please try again or email us.',nosb:'Could not load the sign-in tool. Please use email below.'},
+ ja:{tSubs:'Google Playで支払い中の定期購入は、アカウントを削除しても自動では解約されません。先にPlayストア › お支払いと定期購入で解約してください。',subsLink:'定期購入を管理',confirm:'このアカウントを完全に削除しますか？元に戻せません。',nowH:'今すぐ削除する',tWho:'ログイン中のアカウント',tShared:'ギャラリーに共有したデッキも削除（オフにすると作成者名なしで残ります）',delBtn:'アカウント削除',outBtn:'別のアカウントで',tLogin:'削除したいアカウントでログインすると、すぐに削除できます。',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',msBtn:'Microsoftでログイン',arm:'もう一度押すと完全に削除されます',busy:'削除中…',done:'アカウントを削除しました。ご利用ありがとうございました。',fail:'削除できませんでした。もう一度試すか、メールでご連絡ください。',nosb:'ログイン機能を読み込めませんでした。下のメールでご依頼ください。'},
+ ko:{confirm:'이 계정을 완전히 삭제할까요? 되돌릴 수 없어요.',arm:'한 번 더 누르면 완전히 삭제돼요',busy:'삭제하는 중…',done:'계정을 삭제했어요. 그동안 써 줘서 고마워요.',fail:'삭제하지 못했어요. 다시 시도하거나 메일로 알려 주세요.',nosb:'로그인 도구를 불러오지 못했어요. 아래 메일로 요청해 주세요.'}};
 const T=D[lang]||D.ko;
-if(lang!=='ko') for(const k of ['nowH','tWho','tShared','delBtn','outBtn','tLogin','kakaoBtn','googleBtn','msBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];
+if(lang!=='ko') for(const k of ['nowH','tWho','tShared','tSubs','subsLink','delBtn','outBtn','tLogin','kakaoBtn','googleBtn','msBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];
 if(!window.supabase){$('nowMsg').textContent=T.nosb||D.ko.nosb;return;}
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
 const SELF=new URL('delete-account.html',location.href).href.split(/[?#]/)[0]+(location.search.includes('app=1')?'?app=1':'');
@@ -120,7 +121,10 @@ $('delBtn').addEventListener('click',async()=>{
   const b=$('delBtn');
   if(Date.now()-arm>4000){arm=Date.now();b.classList.add('arm');b.textContent=T.arm||D.ko.arm;
     setTimeout(()=>{if(Date.now()-arm>=3900){b.classList.remove('arm');b.textContent=T.delBtn||'계정 삭제';}},4000);return;}
+  /* 뮤즈검수 M-071: 마지막으로 어떤 계정인지 보여 주고 한 번 더 확인 */
+  if(!confirm((T.confirm||D.ko.confirm)+'\n\n'+$('who').textContent)){b.classList.remove('arm');b.textContent=T.delBtn||'계정 삭제';arm=0;return;}
   b.disabled=true;$('nowMsg').textContent=T.busy||D.ko.busy;
+  try{const {data:{session}}=await sb.auth.getSession();if(session)await fetch('https://hitdeck-relay.luffykim14.workers.dev/v1/kick',{method:'POST',headers:{Authorization:'Bearer '+session.access_token}});}catch(e){}   /* M-019 */
   const {error}=await sb.rpc('delete_my_account',{keep_shared:!$('delShared').checked});
   if(error){b.disabled=false;$('nowMsg').textContent=(T.fail||D.ko.fail)+' ('+(error.message||'')+')';return;}
   try{Object.keys(localStorage).filter(k=>k.startsWith('sb-')).forEach(k=>localStorage.removeItem(k));localStorage.removeItem('padUrl');}catch(e){}
