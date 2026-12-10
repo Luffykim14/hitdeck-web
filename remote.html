@@ -42,6 +42,7 @@
 <div id="bar"></div>
 <iframe id="pad" title="HitDeck"></iframe>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="hdauth.js?v=1"></script>
 <script>
 /* 히트덱 인터넷 중계.
    폰이 PC와 같은 와이파이에 없을 때: 같은 계정으로 히트덱 중계 서버에 들어가 PC와 이어진다.
@@ -114,6 +115,14 @@ function bar(t) { $('bar').textContent = t || ''; $('bar').style.display = t ? '
 let sb = null;
 async function auth() {
   if (LOCAL && qs.get('tok')) return { token: qs.get('tok'), uid: qs.get('uid') || '' };
+  /* C-001: 앱(c36 이상) 안에서는 토큰을 앱에서 받는다 (중계가 옛 토큰을 거절했으면 앱이 새로 받아 준다) */
+  if (HDAuth.app) {
+    const s = HDAuth.session(link.fresh); link.fresh = false;
+    if (!s) return null;
+    const u = s.user, m = u.user_metadata || {};
+    whoText = u.email || m.name || m.full_name || ((u.app_metadata || {}).provider === 'kakao' ? '카카오 계정' : '');
+    return { token: s.access_token, uid: u.id };
+  }
   if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } });
   let { data: { session } } = await sb.auth.getSession();
   /* 뮤즈검수 M-019: 다른 기기 로그아웃으로 중계가 옛 토큰을 거절했으면 토큰을 새로 받는다 */
@@ -204,8 +213,10 @@ function p2pStop() {
   if (was) p2pMoved();
 }
 function p2pStart() {
-  if (!window.RTCPeerConnection || p2p.pc || !link.pc || p2p.tries >= 3) return;
-  p2p.tries++;
+  if (!window.RTCPeerConnection || p2p.pc || !link.pc) return;
+  /* 뮤즈검수 S-010: 3번 연달아 안 되면 쉬었다가, 마지막 시도 5분 뒤(또는 PC가 다시 붙거나 네트워크가 바뀌면) 다시 해 본다 */
+  if (p2p.tries >= 3) { if (Date.now() - (p2p.lastTry || 0) < 300000) return; p2p.tries = 0; }
+  p2p.tries++; p2p.lastTry = Date.now();
   let pc;
   try { pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }); } catch (e) { return; }
   p2p.pc = pc;
@@ -323,6 +334,7 @@ function pcChanged() {
   if (link.pc) {
     bar(''); clearTimeout(lostTimer); lostTimer = 0;
     if (link.scrCb && link.scrOpts) linkScreen.start(link.scrOpts, link.scrCb);   // 다시 붙었으면 보던 화면을 이어서
+    p2p.tries = 0;   // S-010: PC가 다시 붙었으면 직접 연결도 처음부터 다시
     p2pStart();   // v0.26.0 직접 연결 시도 (안 되면 중계 그대로)
     return;
   }
@@ -330,6 +342,11 @@ function pcChanged() {
   bar(S.lost);
   if (!lostTimer) lostTimer = setTimeout(() => { lostTimer = 0; if (!link.pc) { padShown = false; showNoPc(); } }, 20000);
 }
+/* S-010: 네트워크가 바뀌면(와이파이 ↔ LTE) 직접 연결을 다시 해 보고, 1분마다 쉬는 중인지 살펴본다 */
+function p2pRetryNow() { if (padShown && link.pc && !p2p.pc) { p2p.tries = 0; p2pStart(); } }
+window.addEventListener('online', () => setTimeout(p2pRetryNow, 1500));
+try { if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener('change', () => setTimeout(p2pRetryNow, 1500)); } catch (e) { }
+setInterval(() => { if (padShown && link.pc && !p2p.pc) p2pStart(); }, 60000);
 function showNoPc() {
   show('nopc');
   link.onPc = () => { link.onPc = null; start(); };
