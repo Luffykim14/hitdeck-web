@@ -42,6 +42,7 @@ a{color:#4F5BFF}
   <div id="nowIn" style="display:none">
     <div class="msg"><span id="tWho">로그인된 계정</span>: <span class="who" id="who"></span></div>
     <label><input type="checkbox" id="delShared"> <span id="tShared">갤러리에 공유한 덱도 함께 삭제 (선택 안 하면 작성자 이름 없이 남아요)</span></label>
+    <div class="msg" id="subsNote" style="border-left:3px solid #E0A100;padding-left:10px"><span id="tSubs">플레이스토어에서 결제 중인 구독은 계정을 지워도 자동으로 해지되지 않아요. 먼저 플레이스토어 › 결제 및 정기 결제에서 해지해 주세요.</span> <a id="subsLink" href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener">구독 관리 열기</a></div>
     <button class="danger" id="delBtn">계정 삭제</button>
     <button class="ghost" id="outBtn">다른 계정으로</button>
   </div>
@@ -99,11 +100,11 @@ const SB_URL='https://oahaxkyxdwudkqyojzty.supabase.co', SB_KEY='sb_publishable_
 const $=id=>document.getElementById(id);
 const lang=(function(){try{var s=localStorage.getItem('hd_lang');if(s)return s;}catch(e){}var l=(navigator.language||'ko').slice(0,2).toLowerCase();return l==='ko'?'ko':(l==='ja'?'ja':'en');})();
 const D={
- en:{nowH:'Delete right now',tWho:'Signed in as',tShared:'Also delete decks I shared to the gallery (otherwise they stay without your name)',delBtn:'Delete account',outBtn:'Use another account',tLogin:'Sign in with the account you want to delete to remove it right away.',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',msBtn:'Sign in with Microsoft',arm:'Tap again to delete for good',busy:'Deleting…',done:'Your account has been deleted. Thank you for using HitDeck.',fail:'Could not delete. Please try again or email us.',nosb:'Could not load the sign-in tool. Please use email below.'},
- ja:{nowH:'今すぐ削除する',tWho:'ログイン中のアカウント',tShared:'ギャラリーに共有したデッキも削除（選ばない場合は作成者名なしで残ります）',delBtn:'アカウント削除',outBtn:'別のアカウントで',tLogin:'削除したいアカウントでログインすると、すぐに削除できます。',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',msBtn:'Microsoftでログイン',arm:'もう一度押すと完全に削除されます',busy:'削除中…',done:'アカウントを削除しました。ご利用ありがとうございました。',fail:'削除できませんでした。もう一度試すか、メールでご連絡ください。',nosb:'ログイン機能を読み込めませんでした。下のメールでご依頼ください。'},
- ko:{arm:'한 번 더 누르면 완전히 삭제돼요',busy:'삭제하는 중…',done:'계정을 삭제했어요. 그동안 써 줘서 고마워요.',fail:'삭제하지 못했어요. 다시 시도하거나 메일로 알려 주세요.',nosb:'로그인 도구를 불러오지 못했어요. 아래 메일로 요청해 주세요.'}};
+ en:{tSubs:'Subscriptions you pay for in Google Play are not canceled when you delete your account. Cancel them first in Play Store › Payments & subscriptions.',subsLink:'Manage subscriptions',confirm:'Delete this account for good? This cannot be undone.',nowH:'Delete right now',tWho:'Signed in as',tShared:'Also delete decks I shared to the gallery (otherwise they stay without your name)',delBtn:'Delete account',outBtn:'Use another account',tLogin:'Sign in with the account you want to delete to remove it right away.',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',msBtn:'Sign in with Microsoft',arm:'Tap again to delete for good',busy:'Deleting…',done:'Your account has been deleted. Thank you for using HitDeck.',fail:'Could not delete. Please try again or email us.',nosb:'Could not load the sign-in tool. Please use email below.'},
+ ja:{tSubs:'Google Playで支払い中の定期購入は、アカウントを削除しても自動では解約されません。先にPlayストア › お支払いと定期購入で解約してください。',subsLink:'定期購入を管理',confirm:'このアカウントを完全に削除しますか？元に戻せません。',nowH:'今すぐ削除する',tWho:'ログイン中のアカウント',tShared:'ギャラリーに共有したデッキも削除（選ばない場合は作成者名なしで残ります）',delBtn:'アカウント削除',outBtn:'別のアカウントで',tLogin:'削除したいアカウントでログインすると、すぐに削除できます。',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',msBtn:'Microsoftでログイン',arm:'もう一度押すと完全に削除されます',busy:'削除中…',done:'アカウントを削除しました。ご利用ありがとうございました。',fail:'削除できませんでした。もう一度試すか、メールでご連絡ください。',nosb:'ログイン機能を読み込めませんでした。下のメールでご依頼ください。'},
+ ko:{confirm:'이 계정을 완전히 삭제할까요? 되돌릴 수 없어요.',arm:'한 번 더 누르면 완전히 삭제돼요',busy:'삭제하는 중…',done:'계정을 삭제했어요. 그동안 써 줘서 고마워요.',fail:'삭제하지 못했어요. 다시 시도하거나 메일로 알려 주세요.',nosb:'로그인 도구를 불러오지 못했어요. 아래 메일로 요청해 주세요.'}};
 const T=D[lang]||D.ko;
-if(lang!=='ko') for(const k of ['nowH','tWho','tShared','delBtn','outBtn','tLogin','kakaoBtn','googleBtn','msBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];
+if(lang!=='ko') for(const k of ['nowH','tWho','tShared','tSubs','subsLink','delBtn','outBtn','tLogin','kakaoBtn','googleBtn','msBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];
 if(!window.supabase){$('nowMsg').textContent=T.nosb||D.ko.nosb;return;}
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
 const SELF=new URL('delete-account.html',location.href).href.split(/[?#]/)[0]+(location.search.includes('app=1')?'?app=1':'');
@@ -120,6 +121,8 @@ $('delBtn').addEventListener('click',async()=>{
   const b=$('delBtn');
   if(Date.now()-arm>4000){arm=Date.now();b.classList.add('arm');b.textContent=T.arm||D.ko.arm;
     setTimeout(()=>{if(Date.now()-arm>=3900){b.classList.remove('arm');b.textContent=T.delBtn||'계정 삭제';}},4000);return;}
+  /* 뮤즈검수 M-071: 마지막으로 어떤 계정인지 보여 주고 한 번 더 확인 */
+  if(!confirm((T.confirm||D.ko.confirm)+'\n\n'+$('who').textContent)){b.classList.remove('arm');b.textContent=T.delBtn||'계정 삭제';arm=0;return;}
   b.disabled=true;$('nowMsg').textContent=T.busy||D.ko.busy;
   const {error}=await sb.rpc('delete_my_account',{keep_shared:!$('delShared').checked});
   if(error){b.disabled=false;$('nowMsg').textContent=(T.fail||D.ko.fail)+' ('+(error.message||'')+')';return;}
