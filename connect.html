@@ -85,10 +85,13 @@ document.addEventListener('DOMContentLoaded',function(){if(HD_LANG==='ko')return
   <p class="foot">문제가 있으면 앱의 뒤로가기로 주소 직접 입력 화면을 쓸 수 있어요 · <a href="https://hitdeck.sinabroad.com/">히트덱 홈</a></p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="hdauth.js?v=1"></script>
 <script>
 const SB_URL='https://oahaxkyxdwudkqyojzty.supabase.co';
 const SB_KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
-const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
+const sb=HDAuth.client(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
+/* C-001: 앱(c36 이상) 안에서는 세션을 앱에서 받는다. 그 밖에서는 supabase-js 세션 */
+async function getSess(){if(HDAuth.app)return HDAuth.session(false);const {data:{session}}=await sb.auth.getSession();return session;}
 const IN_APP=/HitDeckPad/.test(navigator.userAgent);
 const Q=new URLSearchParams(location.search);
 const SELF=new URL('connect.html',location.href).href.split(/[?#]/)[0]; /* 주소 끝의 .html이 빠져 보이는 호스팅에서도 로그인 복귀 주소는 항상 connect.html */
@@ -100,12 +103,14 @@ function goPad(url){try{localStorage.setItem('padUrl',url);}catch(e){} location.
 async function check(quiet){
   clearTimeout(pollTimer);
   if(!quiet)show('s-loading');
-  const {data:{session}}=await sb.auth.getSession();
+  const session=await getSess();
   if(!session){show('s-login');return;}
   // 크롬에서 구글 로그인 후 → 앱으로 세션 넘기기
   if(Q.get('handoff')==='1'&&!IN_APP){
     const link='intent://auth?at='+encodeURIComponent(session.access_token)+'&rt='+encodeURIComponent(session.refresh_token)+'#Intent;scheme=hitdeckpad;package=com.hitlabs.hitdeckpad;end';
     $('backApp').href=link;show('s-handoff');
+    /* C-001: 세션은 앱으로 넘겼으니 이 브라우저는 더 갱신하지 않게 저장분만 지운다 (서버 로그아웃은 안 함 → 앱 세션 유지) */
+    try{sb.auth.stopAutoRefresh();Object.keys(localStorage).forEach(k=>{if(/^sb-.+-auth-token/.test(k))localStorage.removeItem(k);});}catch(e){}
     setTimeout(()=>{location.href=link;},400);
     return;
   }
@@ -146,8 +151,10 @@ $('refreshBtn').onclick=check;
 $('refreshBtn2').onclick=()=>{clearTimeout(autoTimer);check();};
 $('refreshBtn3').onclick=check;
 /* 뮤즈검수 M-019: 로그아웃할 때 이 계정의 인터넷 중계 연결도 모두 닫는다 (실패해도 로그아웃은 한다) */
-async function kickRelay(){try{const {data:{session}}=await sb.auth.getSession();if(session)await fetch('https://hitdeck-relay.luffykim14.workers.dev/v1/kick',{method:'POST',headers:{Authorization:'Bearer '+session.access_token}});}catch(e){}}
-$('logoutLink').onclick=async(e)=>{e.preventDefault();await kickRelay();await sb.auth.signOut({scope:'local'});check();};
+async function kickRelay(){try{const session=await getSess();if(session)await fetch('https://hitdeck-relay.luffykim14.workers.dev/v1/kick',{method:'POST',headers:{Authorization:'Bearer '+session.access_token}});}catch(e){}}
+$('logoutLink').onclick=async(e)=>{e.preventDefault();
+  if(HDAuth.app){try{HitDeckApp.logout();}catch(err){}return;}   /* 앱이 중계 끊기·서버 로그아웃·토큰 지우기를 한다 */
+  await kickRelay();await sb.auth.signOut({scope:'local'});check();};
 /* v0.30.10 N-2: PC 프로그램 받는 링크 */
 const DL_URL='https://hitdeck.sinabroad.com/'+(HD_LANG==='en'?'en/':HD_LANG==='ja'?'ja/':'');
 $('dlAddr').textContent=DL_URL.replace('https://','').replace(/\/$/,'');
@@ -158,7 +165,7 @@ $('dlShare').onclick=async()=>{
   try{await navigator.clipboard.writeText(DL_URL);$('dlShare').textContent=T('링크를 복사했어요');}catch(e){}
 };
 $('dlMail').onclick=async()=>{
-  const {data:{session}}=await sb.auth.getSession();const to=(session&&session.user&&session.user.email)||'';
+  const session=await getSess();const to=(session&&session.user&&session.user.email)||'';
   location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(T('히트덱 PC 프로그램'))+'&body='+encodeURIComponent(dlText());
 };
 (async()=>{
@@ -166,7 +173,8 @@ $('dlMail').onclick=async()=>{
   // 뮤즈검수 M-052: 앱은 세션을 주소 뒤 # 부분으로 넘긴다(서버·기록에 안 남게). 예전 앱(?at=)도 받는다
   const H=new URLSearchParams((location.hash||'').replace(/^#/,''));
   const AT=H.get('at')||Q.get('at'), RT=H.get('rt')||Q.get('rt');
-  if(AT&&RT){
+  if(HDAuth.app){if(AT||RT)history.replaceState(null,'',SELF);}
+  else if(AT&&RT){
     history.replaceState(null,'',SELF);
     /* 뮤즈검수 M-063: 앱 밖(일반 브라우저)에서 토큰이 붙은 링크로 열렸으면, 어떤 계정인지 보여 주고 확인을 받는다 */
     let ok=IN_APP;
@@ -178,9 +186,9 @@ $('dlMail').onclick=async()=>{
     if(ok){try{await sb.auth.setSession({access_token:AT,refresh_token:RT});}catch(e){}}
   }
   /* 뮤즈검수 M-069: 로그인 복귀 때 주소 # 뒤에 붙어 온 토큰을 주소창·기록에서 지운다 */
-  try{await sb.auth.getSession();if(/access_token=|refresh_token=/.test(location.hash))history.replaceState(null,'',SELF);}catch(e){}
+  if(!HDAuth.app){try{await sb.auth.getSession();if(/access_token=|refresh_token=/.test(location.hash))history.replaceState(null,'',SELF);}catch(e){}}
   // 폰 패드 ⋮ → 로그아웃 (브라우저로 연 경우)
-  if(Q.get('logout')==='1'){
+  if(Q.get('logout')==='1'&&!HDAuth.app){
     await kickRelay();
     try{await sb.auth.signOut({scope:'local'});}catch(e){}
     try{localStorage.removeItem('padUrl');}catch(e){}

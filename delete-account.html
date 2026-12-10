@@ -94,6 +94,7 @@ a{color:#4F5BFF}
 <p class="date" style="margin-top:40px"><a href="privacy.html">개인정보처리방침</a> · <a href="en/privacy.html">Privacy Policy</a> · <a href="ja/privacy.html">プライバシーポリシー</a></p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="hdauth.js?v=1"></script>
 <script>
 (function(){
 const SB_URL='https://oahaxkyxdwudkqyojzty.supabase.co', SB_KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
@@ -105,11 +106,14 @@ const D={
  ko:{confirm:'이 계정을 완전히 삭제할까요? 되돌릴 수 없어요.',arm:'한 번 더 누르면 완전히 삭제돼요',busy:'삭제하는 중…',done:'계정을 삭제했어요. 그동안 써 줘서 고마워요.',fail:'삭제하지 못했어요. 다시 시도하거나 메일로 알려 주세요.',nosb:'로그인 도구를 불러오지 못했어요. 아래 메일로 요청해 주세요.'}};
 const T=D[lang]||D.ko;
 if(lang!=='ko') for(const k of ['nowH','tWho','tShared','tSubs','subsLink','delBtn','outBtn','tLogin','kakaoBtn','googleBtn','msBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];
-if(!window.supabase){$('nowMsg').textContent=T.nosb||D.ko.nosb;return;}
-const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
+if(!window.supabase||!window.HDAuth){$('nowMsg').textContent=T.nosb||D.ko.nosb;return;}
+/* C-001: 앱(c36 이상) 안에서는 로그인 세션을 앱에서 받는다 */
+const APP=HDAuth.app;
+const sb=HDAuth.client(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
+async function getSess(){if(APP)return HDAuth.session(false);const {data:{session}}=await sb.auth.getSession();return session;}
 const SELF=new URL('delete-account.html',location.href).href.split(/[?#]/)[0]+(location.search.includes('app=1')?'?app=1':'');
 async function render(){
-  const {data:{session}}=await sb.auth.getSession();
+  const session=await getSess();
   if(session){
     const m=session.user.user_metadata||{};
     $('who').textContent=session.user.email||m.name||m.full_name||session.user.id.slice(0,8);
@@ -124,18 +128,21 @@ $('delBtn').addEventListener('click',async()=>{
   /* 뮤즈검수 M-071: 마지막으로 어떤 계정인지 보여 주고 한 번 더 확인 */
   if(!confirm((T.confirm||D.ko.confirm)+'\n\n'+$('who').textContent)){b.classList.remove('arm');b.textContent=T.delBtn||'계정 삭제';arm=0;return;}
   b.disabled=true;$('nowMsg').textContent=T.busy||D.ko.busy;
-  try{const {data:{session}}=await sb.auth.getSession();if(session)await fetch('https://hitdeck-relay.luffykim14.workers.dev/v1/kick',{method:'POST',headers:{Authorization:'Bearer '+session.access_token}});}catch(e){}   /* M-019 */
+  try{const session=await getSess();if(session)await fetch('https://hitdeck-relay.luffykim14.workers.dev/v1/kick',{method:'POST',headers:{Authorization:'Bearer '+session.access_token}});}catch(e){}   /* M-019 */
   const {error}=await sb.rpc('delete_my_account',{keep_shared:!$('delShared').checked});
   if(error){b.disabled=false;$('nowMsg').textContent=(T.fail||D.ko.fail)+' ('+(error.message||'')+')';return;}
   try{Object.keys(localStorage).filter(k=>k.startsWith('sb-')).forEach(k=>localStorage.removeItem(k));localStorage.removeItem('padUrl');}catch(e){}
   $('nowIn').style.display='none';$('nowMsg').textContent=T.done||D.ko.done;
   if(window.HitDeckApp&&HitDeckApp.logout) setTimeout(()=>{try{HitDeckApp.logout();}catch(e){}},2500);
 });
-$('outBtn').addEventListener('click',async()=>{try{await sb.auth.signOut({scope:'local'});}catch(e){} render();});
-$('kakaoBtn').addEventListener('click',()=>sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:SELF}}));
-$('googleBtn').addEventListener('click',()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:SELF,queryParams:{prompt:'select_account'}}}));
-$('msBtn').addEventListener('click',()=>sb.auth.signInWithOAuth({provider:'azure',options:{scopes:'email',redirectTo:SELF}}));
-sb.auth.onAuthStateChange(()=>render());
+$('outBtn').addEventListener('click',async()=>{
+  if(APP){try{HitDeckApp.logout();}catch(e){}return;}   /* 앱이 로그아웃(중계 끊기·서버·토큰)을 한다 */
+  try{await sb.auth.signOut({scope:'local'});}catch(e){} render();});
+/* 앱 안에서는 앱의 로그인(카카오톡·구글·마이크로소프트)을 쓴다 */
+$('kakaoBtn').addEventListener('click',()=>APP?HitDeckApp.login('kakao'):sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:SELF}}));
+$('googleBtn').addEventListener('click',()=>APP?HitDeckApp.login('google'):sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:SELF,queryParams:{prompt:'select_account'}}}));
+$('msBtn').addEventListener('click',()=>APP?HitDeckApp.login('azure'):sb.auth.signInWithOAuth({provider:'azure',options:{scopes:'email',redirectTo:SELF}}));
+if(!APP)sb.auth.onAuthStateChange(()=>render());
 render();
 })();
 </script>
