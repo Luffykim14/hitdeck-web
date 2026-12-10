@@ -243,7 +243,7 @@ const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&
 const num = (n) => (n || 0).toLocaleString('ko-KR');
 const won = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
 const PLAN = { pro: '프로', standard: '스탠다드', free: '무료' };
-const PROV = { kakao: '카카오', google: '구글', email: '이메일' };
+const PROV = { kakao: '카카오', google: '구글', azure: 'MS', email: '이메일' };
 function day(t) { if (!t) return ''; const d = new Date(t); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); }
 function dt(t) { if (!t) return ''; const d = new Date(t); return day(t) + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function ago(t) {

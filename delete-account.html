@@ -49,6 +49,7 @@ a{color:#4F5BFF}
     <div class="msg" id="tLogin">삭제할 계정으로 로그인하면 바로 지울 수 있어요.</div>
     <button class="ghost" id="kakaoBtn">카카오로 로그인</button>
     <button class="ghost" id="googleBtn">구글로 로그인</button>
+    <button class="ghost" id="msBtn">Microsoft로 로그인</button>
   </div>
   <div class="msg" id="nowMsg"></div>
 </div>
@@ -98,11 +99,11 @@ const SB_URL='https://oahaxkyxdwudkqyojzty.supabase.co', SB_KEY='sb_publishable_
 const $=id=>document.getElementById(id);
 const lang=(function(){try{var s=localStorage.getItem('hd_lang');if(s)return s;}catch(e){}var l=(navigator.language||'ko').slice(0,2).toLowerCase();return l==='ko'?'ko':(l==='ja'?'ja':'en');})();
 const D={
- en:{nowH:'Delete right now',tWho:'Signed in as',tShared:'Also delete decks I shared to the gallery (otherwise they stay without your name)',delBtn:'Delete account',outBtn:'Use another account',tLogin:'Sign in with the account you want to delete to remove it right away.',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',arm:'Tap again to delete for good',busy:'Deleting…',done:'Your account has been deleted. Thank you for using HitDeck.',fail:'Could not delete. Please try again or email us.',nosb:'Could not load the sign-in tool. Please use email below.'},
- ja:{nowH:'今すぐ削除する',tWho:'ログイン中のアカウント',tShared:'ギャラリーに共有したデッキも削除（選ばない場合は作成者名なしで残ります）',delBtn:'アカウント削除',outBtn:'別のアカウントで',tLogin:'削除したいアカウントでログインすると、すぐに削除できます。',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',arm:'もう一度押すと完全に削除されます',busy:'削除中…',done:'アカウントを削除しました。ご利用ありがとうございました。',fail:'削除できませんでした。もう一度試すか、メールでご連絡ください。',nosb:'ログイン機能を読み込めませんでした。下のメールでご依頼ください。'},
+ en:{nowH:'Delete right now',tWho:'Signed in as',tShared:'Also delete decks I shared to the gallery (otherwise they stay without your name)',delBtn:'Delete account',outBtn:'Use another account',tLogin:'Sign in with the account you want to delete to remove it right away.',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',msBtn:'Sign in with Microsoft',arm:'Tap again to delete for good',busy:'Deleting…',done:'Your account has been deleted. Thank you for using HitDeck.',fail:'Could not delete. Please try again or email us.',nosb:'Could not load the sign-in tool. Please use email below.'},
+ ja:{nowH:'今すぐ削除する',tWho:'ログイン中のアカウント',tShared:'ギャラリーに共有したデッキも削除（選ばない場合は作成者名なしで残ります）',delBtn:'アカウント削除',outBtn:'別のアカウントで',tLogin:'削除したいアカウントでログインすると、すぐに削除できます。',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',msBtn:'Microsoftでログイン',arm:'もう一度押すと完全に削除されます',busy:'削除中…',done:'アカウントを削除しました。ご利用ありがとうございました。',fail:'削除できませんでした。もう一度試すか、メールでご連絡ください。',nosb:'ログイン機能を読み込めませんでした。下のメールでご依頼ください。'},
  ko:{arm:'한 번 더 누르면 완전히 삭제돼요',busy:'삭제하는 중…',done:'계정을 삭제했어요. 그동안 써 줘서 고마워요.',fail:'삭제하지 못했어요. 다시 시도하거나 메일로 알려 주세요.',nosb:'로그인 도구를 불러오지 못했어요. 아래 메일로 요청해 주세요.'}};
 const T=D[lang]||D.ko;
-if(lang!=='ko') for(const k of ['nowH','tWho','tShared','delBtn','outBtn','tLogin','kakaoBtn','googleBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];
+if(lang!=='ko') for(const k of ['nowH','tWho','tShared','delBtn','outBtn','tLogin','kakaoBtn','googleBtn','msBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];
 if(!window.supabase){$('nowMsg').textContent=T.nosb||D.ko.nosb;return;}
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
 const SELF=new URL('delete-account.html',location.href).href.split(/[?#]/)[0]+(location.search.includes('app=1')?'?app=1':'');
@@ -129,6 +130,7 @@ $('delBtn').addEventListener('click',async()=>{
 $('outBtn').addEventListener('click',async()=>{try{await sb.auth.signOut({scope:'local'});}catch(e){} render();});
 $('kakaoBtn').addEventListener('click',()=>sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:SELF}}));
 $('googleBtn').addEventListener('click',()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:SELF,queryParams:{prompt:'select_account'}}}));
+$('msBtn').addEventListener('click',()=>sb.auth.signInWithOAuth({provider:'azure',options:{scopes:'email',redirectTo:SELF}}));
 sb.auth.onAuthStateChange(()=>render());
 render();
 })();

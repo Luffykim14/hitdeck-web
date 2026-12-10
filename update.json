@@ -1,6 +1,6 @@
 {
-  "version": "0.30.7",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.7/HitDeck.exe",
-  "sha256": "cd0283476d16ce552bfe6504c30bdf2c4770d32150a64948629bd23fae75ae90",
-  "notes": "폰을 가로로 눕혔을 때 PC 화면이 왼쪽에 크게 보여요. 위쪽 탭과 모니터 칸은 오른쪽 트랙패드 위로 작게 모였고, 가운데 손잡이를 좌우로 끌어 트랙패드 너비를 정할 수 있어요(두 번 톡: 원래대로). 아래 버튼은 낮아지고, 세로 화면의 위쪽 탭은 누르기 쉽게 조금 커졌어요."
+  "version": "0.30.9",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.9/HitDeck.exe",
+  "sha256": "1a0ca512a4f705aa672006c78225fef06a44b2aa1c252ce46d05ba3b917dd1a9",
+  "notes": "밖에서 폰으로 PC 화면이 안 보일 때 이유(잠김·관리자 확인 창·모니터 절전)를 알려 주고, 꺼진 모니터를 깨워요. '모니터도 꺼지지 않게' 옵션이 생겼어요. PC 화면 탭에 [끌기] 버튼(왼쪽 버튼을 누른 채로 끌기)이 생겼고, 가로 화면 손잡이를 작게 정리했어요. 새 버전을 1시간마다 확인하고, 업데이트되면 알려 줘요. Microsoft 계정으로도 로그인할 수 있어요."
 }
