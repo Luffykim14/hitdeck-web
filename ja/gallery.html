@@ -257,6 +257,7 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <div class="wrap"><footer><span>© Sinabro Labs · HitDeck</span><span><a href="ja/#how">使い方</a> <a href="ja/#faq">FAQ</a> <a href="ja/privacy.html">プライバシーポリシー（韓国語）</a> <a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></span></footer></div>
 <dialog id="dlg"><button aria-label="閉じる" class="close" id="dlgClose">×</button><div class="dlg" id="dlgBody"></div></dialog>
 <div class="toast" id="toast"></div>
+<script src="../hdauth.js?v=1"></script>
 <script>
 const SB='https://oahaxkyxdwudkqyojzty.supabase.co', KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
 const H={apikey:KEY,Authorization:'Bearer '+KEY};
@@ -313,7 +314,7 @@ function render(){
 function river(){
   const all=decks.flatMap(d=>d.data?.Buttons||[]); if(!all.length)return;
   const rows=[[],[],[]]; all.forEach((b,i)=>rows[i%3].push(b));
-  $('river').innerHTML=rows.map((r,i)=>{ let seq=r; while(seq.length<14) seq=seq.concat(r); const html=seq.map(b=>tile(b,'rt')).join('');
+  $('river').innerHTML=rows.map((r,i)=>{ if(!r.length) return ''; /* 버튼이 1~2개뿐이면 빈 줄이 생겨 무한 반복으로 페이지가 멈췄다 */ let seq=r; while(seq.length<14) seq=seq.concat(r); const html=seq.map(b=>tile(b,'rt')).join('');
     return `<div class="row ${i===1?'rev':''}" style="--dur:${[64,84,72][i]}s">${html}${html}</div>`}).join('');
 }
 function chips(){const present=new Set(decks.flatMap(d=>(d.data?.Buttons||[]).map(b=>b.Type)));
@@ -326,12 +327,22 @@ function jobs(){const js=[...new Set(decks.map(d=>d.data?.Job).filter(Boolean))]
   document.querySelectorAll('.jchip').forEach(c=>c.onclick=()=>{filterJob=c.dataset.j;document.querySelectorAll('.jchip').forEach(x=>x.classList.toggle('on',x===c));render();if(filterJob)$('decks').scrollIntoView({behavior:'smooth',block:'start'})});
 }
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2400)}
+/* 로그인 토큰: 패드 앱 안이면 앱에 묻고(C-001), 브라우저면 저장된 세션을 읽기만 한다(갱신하지 않음). 만료됐으면 null */
+function hdToken(){
+  try{if(window.HDAuth&&HDAuth.app)return HDAuth.token(false)}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem('sb-oahaxkyxdwudkqyojzty-auth-token')||'null');
+    if(s&&s.access_token&&(!s.expires_at||s.expires_at*1000>Date.now()+30000))return s.access_token}catch(e){}
+  return null;
+}
 async function download(id){
   const d=decks.find(x=>x.id===id); if(!d) return;
   const blob=new Blob([JSON.stringify(d.data)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(d.title||'deck').replace(/[\\/:*?"<>|]/g,'_')+'.hitdeck'; a.click();
   toast('ダウンロードしました。HitDeckの左にある［読み込み］で開いてください');
-  try{await fetch(SB+'/rest/v1/rpc/bump_deck_downloads',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({deck_id:id})});d.downloads++;render()}catch(e){}
+  /* 뮤즈검수 S-029: 받은 수는 로그인한 사람만, 덱당 한 번 센다(서버가 판단). 로그인 안 했으면 받기만 하고 세지 않는다 */
+  const at=hdToken(); if(!at) return;
+  try{const r=await fetch(SB+'/rest/v1/rpc/bump_deck_downloads',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({deck_id:id})});
+    if(r.ok&&(await r.json())===true){d.downloads++;render()}}catch(e){}
 }
 function open(id){
   const d=decks.find(x=>x.id===id); if(!d) return;
