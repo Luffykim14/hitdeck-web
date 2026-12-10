@@ -1,0 +1,32 @@
+name: update.json 서명 확인
+
+# v0.30.10 (뮤즈검수 M-032·M-040): PC 앱 v0.30.10 이상은 update.json의 "sig"가 맞아야 업데이트를 받는다.
+# update.json이 바뀔 때마다 서명·버전·주소를 확인하고, 릴리스 파일의 SHA-256까지 맞춰 본다. 틀리면 빨간 X로 바로 보인다.
+on:
+  push:
+    branches: [ "main" ]
+    paths: [ "update.json", "tools/check_update_sig.py", ".github/workflows/update-json-check.yml" ]
+  pull_request:
+    paths: [ "update.json", "tools/check_update_sig.py" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 서명 확인
+        run: |
+          pip install -q cryptography
+          python3 tools/check_update_sig.py update.json
+      - name: 릴리스 파일 SHA-256 확인
+        run: |
+          URL=$(python3 -c "import json;print(json.load(open('update.json'))['url'])")
+          WANT=$(python3 -c "import json;print(json.load(open('update.json'))['sha256'])")
+          curl -fsSL "$URL" -o HitDeck.exe
+          GOT=$(sha256sum HitDeck.exe | cut -d' ' -f1)
+          echo "want=$WANT got=$GOT"
+          [ "$GOT" = "$WANT" ] || { echo "::error::릴리스 파일의 SHA-256이 update.json과 달라요"; exit 1; }

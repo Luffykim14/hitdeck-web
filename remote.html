@@ -115,7 +115,9 @@ let sb = null;
 async function auth() {
   if (LOCAL && qs.get('tok')) return { token: qs.get('tok'), uid: qs.get('uid') || '' };
   if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } });
-  const { data: { session } } = await sb.auth.getSession();
+  let { data: { session } } = await sb.auth.getSession();
+  /* 뮤즈검수 M-019: 다른 기기 로그아웃으로 중계가 옛 토큰을 거절했으면 토큰을 새로 받는다 */
+  if (session && link.fresh) { link.fresh = false; try { const r = await sb.auth.refreshSession(); if (r && r.data && r.data.session) session = r.data.session; } catch (e) { } }
   if (!session) return null;
   const u = session.user || {}, m = u.user_metadata || {};
   whoText = u.email || m.name || m.full_name || ((u.app_metadata || {}).provider === 'kakao' ? '카카오 계정' : '');
@@ -160,6 +162,7 @@ function linkConnect() {
     };
     w.onclose = (ev) => {
       if (link.ws !== w) return;
+      if (ev.code === 4003 || (!w._opened && ev.code === 1006)) link.fresh = true;   // 로그아웃으로 닫혔거나 접속 거절(401 등) → 다음엔 토큰을 새로
       link.ws = null; link.open = false; link.pc = false; p2pStop();
       link.pending.forEach(p => { clearTimeout(p.t); p.no(new Error('closed')); }); link.pending.clear();
       if (link.ctl) { const c = link.ctl; link.ctl = null; c.readyState = 3; if (c.onclose) try { c.onclose({}); } catch (x) {} }
@@ -167,7 +170,7 @@ function linkConnect() {
       pcChanged();
       linkSchedule();
     };
-    w.onopen = () => { link.everOpen = true; };
+    w.onopen = () => { link.everOpen = true; w._opened = true; };
   });
 }
 /* 끊기면 점점 천천히 다시 연결 (토큰도 새로 받는다) */

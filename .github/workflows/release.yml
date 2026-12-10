@@ -24,6 +24,12 @@ jobs:
           SHA=$(sha256sum HitDeck.exe | cut -d' ' -f1)
           if [ -f SHA256.txt ] && [ "$(tr -d '[:space:]' < SHA256.txt)" != "$SHA" ]; then echo "조각을 이은 파일의 SHA-256이 다름"; exit 1; fi
           echo "tag=$TAG sha256=$SHA"
+          # v0.30.10 (뮤즈검수 M-032): 서명(SIG.txt)이 없거나 공개키로 확인되지 않으면 릴리스를 만들지 않는다
+          if [ ! -f SIG.txt ]; then echo "::error::SIG.txt가 없어요 (hitdeck release-bin의 SIG.txt를 같이 올려 주세요)"; exit 1; fi
+          SIG=$(tr -d '[:space:]' < SIG.txt)
+          pip install -q cryptography
+          python3 tools/check_update_sig.py --raw "${TAG#v}" "$SHA" "$SIG"
+          echo "update.json에 넣을 sig: $SIG"
           NOTES="HitDeck $TAG — SHA-256: $SHA"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" HitDeck.exe --clobber
