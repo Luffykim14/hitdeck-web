@@ -141,8 +141,11 @@ $('refreshBtn3').onclick=check;
 $('logoutLink').onclick=async(e)=>{e.preventDefault();await sb.auth.signOut({scope:'local'});check();};
 (async()=>{
   // 앱이 딥링크로 받은 세션 (구글 로그인 복귀)
-  if(Q.get('at')&&Q.get('rt')){
-    try{await sb.auth.setSession({access_token:Q.get('at'),refresh_token:Q.get('rt')});}catch(e){}
+  // 뮤즈검수 M-052: 앱은 세션을 주소 뒤 # 부분으로 넘긴다(서버·기록에 안 남게). 예전 앱(?at=)도 받는다
+  const H=new URLSearchParams((location.hash||'').replace(/^#/,''));
+  const AT=H.get('at')||Q.get('at'), RT=H.get('rt')||Q.get('rt');
+  if(AT&&RT){
+    try{await sb.auth.setSession({access_token:AT,refresh_token:RT});}catch(e){}
     history.replaceState(null,'',SELF);
   }
   // 폰 패드 ⋮ → 로그아웃 (브라우저로 연 경우)
