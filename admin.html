@@ -433,7 +433,24 @@ function chips(id, opts) {
   $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); draw();
 }));
 let qt = 0;
-$('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { V.q = $('q').value.trim().toLowerCase(); V.pg = 0; draw(); }, 120); });
+$('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { V.q = $('q').value.trim().toLowerCase(); V.pg = 0; draw(); findUsers(); }, 120); });
+/* 뮤즈검수 S-033: 회원 목록은 최신 500명만 내려오므로, 검색어가 있으면 서버(hd_admin_find)에서도 찾아 합친다.
+   서버 함수가 아직 없으면(적용 전) 조용히 내려받은 목록 안에서만 찾는다 */
+let fq = 0;
+function findUsers() {
+  clearTimeout(fq);
+  const q = V.q;
+  if (page !== 'users' || q.length < 2) return;
+  fq = setTimeout(async () => {
+    try {
+      const { data, error } = await sb.rpc('hd_admin_find', { q });
+      if (error || !Array.isArray(data) || page !== 'users' || V.q !== q) return;
+      const have = new Set((L.users || []).map(x => x.id));
+      const add = data.filter(x => !have.has(x.id));
+      if (add.length) { L.users = (L.users || []).concat(add); draw(); }
+    } catch (e) { }
+  }, 400);
+}
 $('prev').onclick = () => { V.pg--; draw(); };
 $('next').onclick = () => { V.pg++; draw(); };
 
