@@ -7,7 +7,7 @@
 <link rel="icon" href="../favicon.ico?v=2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-body{font-family:Pretendard,-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;color:#2B2B33;background:#FFF6EE;line-height:1.75;margin:0}
+body{font-family:Pretendard,-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;color:#2B2B33;background:#F5F6F8;line-height:1.75;margin:0}
 .wrap{max-width:760px;margin:0 auto;padding:60px 24px 80px}
 h1{font-size:28px;letter-spacing:-.02em}
 h2{font-size:18px;margin-top:36px;color:#4F5BFF}
@@ -41,6 +41,8 @@ a{color:#4F5BFF}
 </ul>
 <p><b>問題を報告した場合</b>（利用者が自分で送信したか、エラー画面で［はい］を押したときのみ）：書いた内容、返信用メールアドレス（任意）、アプリのバージョン・Windowsのバージョン・言語、選んだ場合はプログラムのエラー記録が送信されます。問題解決のためだけに使い、アカウントを削除すると一緒に削除されます。</p>
 <p><b>Proやテーマを購入した場合</b>：決済はGoogle Playが処理し、HitDeckはカード番号などの決済手段の情報を受け取りません。購入確認のため、Google Playの購入トークン、購入した商品の種類、利用期間（有効期限）をアカウントとともに保管し、法令で定められた期間、取引記録を保管します。</p>
+<p><b>無料体験</b>: 体験を1人（同じログインアカウント）に1回だけ提供するため、退会後もログイン識別子を元に戻せない形に変換した値（ハッシュ）のみを保管します。この値から個人を特定することはできず、体験の重複確認にのみ使います。</p>
+<p><b>サブスクリプションを解約すると</b>: Google Playが解約時にたずねる解約理由（選んだ項目と「その他」に書いた内容）と解約時刻をアカウントとともに保管し、サービス改善にのみ使います。アカウントを削除すると一緒に削除されます。</p>
 <p><b>天気マスを使う場合</b>：選んだ都市の座標でノルウェー気象局（MET Norway）に天気を問い合わせます。アカウント情報は送信しません。</p>
 <p><b>デッキギャラリーでデッキを共有した場合</b>、デッキ名・説明・作成者の表示名・ボタンの内容がウェブサイトとアプリで公開されます。共有は利用者が［デッキを共有］を押したときにのみ行われます。共有前に、テキストボタンに個人情報が含まれていないかご確認ください。</p>
 <p><b>広告</b>：HitDeck Pad（Android）と本ウェブサイトには、Google AdMob／Google AdSenseの広告が表示されることがあります。広告配信のため、Googleが広告ID、端末・ブラウザ情報、おおよその位置情報（IPアドレスに基づく）などを収集・利用することがあります。詳しくは<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener">Googleの広告に関するポリシー</a>をご覧ください。HitDeck Proの利用者には広告は表示されません。欧州経済領域（EEA）・英国・スイスの利用者には、最初に広告に関する同意画面が表示され、アプリのメニューの「プライバシーと広告の設定」からいつでも変更できます。</p>
@@ -64,7 +66,7 @@ a{color:#4F5BFF}
 <li>Supabase（データ保管、暗号化通信）</li>
 <li>カカオ（ソーシャルログイン認証）</li>
 <li>Google（Googleログイン認証、AdMob・AdSense広告の配信）</li>
-<li>Cloudflare（ホームページの運営、インターネット中継。中継内容は保存せず、同じアカウントの端末間で伝送するだけです）</li>
+<li>Cloudflare（ホームページの運営、インターネット中継・直接接続の補助（TURN）。中継内容は保存せず、同じアカウントの端末間で伝送するだけです）</li>
 </ul>
 
 <h2>5. 安全管理措置</h2>
