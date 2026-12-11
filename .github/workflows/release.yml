@@ -46,6 +46,8 @@ jobs:
           SHA=$(sha256sum HitDeck.exe | cut -d' ' -f1)
           SIG=$(tr -d '[:space:]' < SIG.txt)
           cp NOTES.txt "$RUNNER_TEMP/notes.txt"
+          # 단계 배포: rel 브랜치에 ROLLOUT.txt(1~100)가 있으면 자동 업데이트를 그 비율의 PC에만 먼저 (없으면 전원)
+          if [ -s ROLLOUT.txt ]; then tr -dc '0-9' < ROLLOUT.txt > "$RUNNER_TEMP/rollout.txt"; else : > "$RUNNER_TEMP/rollout.txt"; fi
           cp tools/check_update_sig.py "$RUNNER_TEMP/check.py"
           git fetch -q origin main
           git worktree add -q "$RUNNER_TEMP/main" origin/main
@@ -56,6 +58,9 @@ jobs:
           d = json.load(open("update.json", encoding="utf-8"))
           d.update(version=os.environ["VER"], sha256=os.environ["SHA"], sig=os.environ["SIG"], notes=notes,
                    url="https://github.com/Luffykim14/hitdeck-web/releases/download/%s/HitDeck.exe" % os.environ["TAG"])
+          r = open(os.environ["RUNNER_TEMP"] + "/rollout.txt").read().strip()
+          if r and 1 <= int(r) < 100: d["rollout"] = int(r)
+          else: d.pop("rollout", None)   # 새 버전은 기본 전원 (예전 버전의 비율이 남지 않게)
           open("update.json", "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
           PY
           python3 "$RUNNER_TEMP/check.py" update.json
