@@ -1,7 +1,7 @@
 {
-  "version": "0.30.13",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.13/HitDeck.exe",
-  "sha256": "5f4e77b4ebe8768b15ededb610cd07a76e4e646c5f4d01b93baf72a5815a0941",
-  "notes": "인터넷 연결이 끊겨도 스스로 빨리 다시 붙어요. 폰에서 PC를 찾으면 기다리지 않고 바로 연결해요.",
-  "sig": "/yla+/UJszwFERE4kVx0pxs2XthGfZUAsVMvq5mSd5HjWizHSl0oRQWp3j0DfNwyp70bqJimUIznREVwIP2nxQ=="
+  "version": "0.30.14",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.14/HitDeck.exe",
+  "sha256": "6a86fd2b66e8cd276567702bb64fd0abe1fe7e21fcc19fc27fc740fcd1a0e1d7",
+  "notes": "폰에서 트랙패드를 쓸 때 밖에서 쓰던 연결이 끊기던 문제를 고쳤어요. 와이파이와 LTE를 오가도 PC 화면이 바로 다시 보여요.",
+  "sig": "vCSyf2WRwWd4VU2StTyf20HaZr3sDkBwn3MZsjRTCjUUJZTPrakNWcPNTgg3WsAXshXuHJhFI1MMW4xlXGDZWA=="
 }
