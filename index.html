@@ -10,7 +10,7 @@
 <meta content="쓰던 폰이 PC의 버튼패드가 됩니다. 문구 입력·프로그램 실행·단축키·볼륨 슬라이더, 그리고 폰으로 PC 화면 조작까지." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://hitdeck.sinabroad.com/og-image.png" property="og:image"/><meta content="https://hitdeck.sinabroad.com/" property="og:url"/>
-<meta content="#FFF6EE" name="theme-color"/>
+<meta content="#FFFFFF" name="theme-color"/>
 <link href="favicon.ico?v=2" rel="icon"/>
 <link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="apple-touch-icon.png" rel="apple-touch-icon"/>
@@ -391,12 +391,124 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 @media(max-width:360px){.logo-word{height:18px}.btn-nav{padding:7px 11px;font-size:12px}.lang-sw{margin-left:6px}}
 .colors{flex-wrap:wrap}
 html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap:break-word}
-</style></head>
+</style>
+<style id="v2-brand">
+/* v2 새 브랜드 (2026-12-12): 강조색 하나(인디고) + 무채색. 버튼 색은 인디고·짙은 인디고·슬레이트·밝은 회색 넷만 */
+:root{
+  --paper:#F5F6F8; --paper2:#ECEEF2; --line:#E3E5EB; --sub:#5B6070; --nsub:#9DA3B3; --nline:#2E323C;
+  --ink:#111318; --ink2:#1A1D24; --ink3:#272B35;
+  --sun:#ECEEF3; --mint:#22B07D; --coral:#2F38C9; --alert:#F0563A;
+}
+body{background:#fff}
+.lede{color:#4A4F5C}
+.logo-word{height:26px}
+header{background:rgba(255,255,255,.88)}
+.cmp td:last-child{background:#F5F6FF}
+.vs td.me{background:#F3F4FF}
+.phone-top img{height:15px}
+.trial{display:block}
+.pc-screen{background:radial-gradient(120% 90% at 12% 8%,#DFE2FF 0,transparent 55%),radial-gradient(90% 80% at 92% 96%,#E4E7F2 0,transparent 55%),#F1F2FA}
+.hero-left .lede{margin:0}
+.hero{background-image:radial-gradient(rgba(17,19,24,.06) 1.1px,transparent 1.3px)}
+.k-sun,.k-mint{--k:#ECEEF3;color:#111318;box-shadow:inset 0 -5px 0 rgba(17,19,24,.10),inset 0 1.5px 0 rgba(255,255,255,.9),0 6px 14px rgba(0,0,0,.28)}
+.k-coral{--k:var(--coral)}
+.win-bar::before{background:var(--alert)}
+.cal-grid i.t,.rec::before{background:var(--alert)}
+.frow::before{background:#C9CDDA}
+.stage-cap::before{background:var(--indigo)}
+.c-info{background:var(--paper)}.c-info p{color:var(--sub)}
+.three ol li:nth-child(2)::before,.three ol li:nth-child(3)::before{background:var(--indigo)}
+.steps li:nth-child(n)::before{color:var(--indigo)}
+.steps li:nth-child(n) .st-ic{background:var(--ink)}
+.m-gal{background:#EEF0FF;color:var(--ink)}.m-gal p{color:var(--sub)}
+.m-ico{background:var(--paper);color:var(--ink)}.m-ico p{color:var(--sub)}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#8C95FF var(--v,40%),rgba(255,255,255,.16) var(--v,40%))}
+input[type=range]::-moz-range-progress{background:#8C95FF}
+.sl-row output{color:#C9CDFF}
+.rm-ripple{border-color:#8C95FF}
+.line.dash{background:repeating-linear-gradient(90deg,#8C95FF 0 10px,transparent 10px 18px)}
+.p-pro li::before{background:#8C95FF}
+
+/* 첫 화면: 폰 두 모드 (버튼 패드 / 원격 조작) */
+.pmode{display:flex;gap:4px;padding:3px;margin:0 2px 12px;border-radius:999px;background:var(--ink3)}
+.pmode button{flex:1;border:0;cursor:pointer;font-size:11.5px;font-weight:700;padding:7px 4px;border-radius:999px;background:transparent;color:var(--nsub);transition:background .2s var(--ease),color .2s var(--ease)}
+.pmode button[aria-selected=true]{background:#fff;color:var(--ink)}
+.rmt[hidden],.phone .deck[hidden]{display:none}
+.rmt-scr{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 12% 8%,#DFE2FF 0,transparent 55%),radial-gradient(90% 80% at 92% 96%,#E4E7F2 0,transparent 55%),#F1F2FA}
+.rmt-scr .rw{position:absolute;border-radius:4px;background:#fff;box-shadow:0 2px 6px rgba(17,19,24,.18)}
+.rmt-scr .rw1{left:12%;top:14%;width:46%;height:44%}.rmt-scr .rw2{left:52%;top:46%;width:38%;height:38%}
+.rmt-dot{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--indigo);box-shadow:0 0 0 3px rgba(79,91,255,.25)}
+.rmt-pad{margin-top:9px;height:118px;border-radius:16px;background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(255,255,255,.035) 17px 18px),var(--ink3);touch-action:none;cursor:crosshair;display:grid;place-items:center;color:var(--nsub);font-size:11.5px;font-weight:600;text-align:center;padding:0 12px;user-select:none}
+.rmt-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.rmt-row span{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:12px;background:var(--ink3);color:#ECEBF2;font-size:11px;font-weight:700}
+.rmt-row img{width:15px;height:15px}
+.rmt-note{margin-top:9px;font-size:10.5px;line-height:1.45;color:var(--nsub);text-align:center}
+.hero-cur{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-2px 0 0 -2px;pointer-events:none;z-index:9;opacity:0;transition:opacity .2s}
+.hero-cur svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.stage.rmt-on .hero-cur{opacity:1}
+.hero-rip{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid var(--indigo);opacity:0;pointer-events:none;z-index:9}
+.hero-rip.on{animation:ripple .5s ease-out}
+.stage.rmt-on .pc-screen::after{content:attr(data-live);position:absolute;right:12px;top:12px;font-size:12px;font-weight:700;color:#fff;background:rgba(17,19,24,.78);padding:5px 10px;border-radius:999px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;padding:0;list-style:none;font-size:14px;font-weight:600;color:#4A4F5C}
+.hero-facts li{display:flex;align-items:center;gap:8px}
+.hero-facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--indigo)}
+
+/* 한 앱, 두 가지 일 */
+.s-one{background:#fff;border-top:1px solid var(--line)}
+.one-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.one-card{border-radius:26px;padding:clamp(22px,3vw,36px);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.one-card.dark{background:var(--ink);color:#fff;box-shadow:none}
+.one-card .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--indigo);margin-bottom:10px}
+.one-card.dark .tag{color:#A9B0FF}
+.one-card h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:10px}
+.one-card p{color:var(--sub);font-size:16px}
+.one-card.dark p{color:var(--nsub)}
+.one-card ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:15px;font-weight:600}
+.one-card li{display:flex;gap:10px;align-items:baseline}
+.one-card li::before{content:"";flex:none;width:14px;height:8px;border-left:2.5px solid var(--indigo);border-bottom:2.5px solid var(--indigo);transform:rotate(-45deg) translateY(-3px)}
+.one-card.dark li::before{border-color:#A9B0FF}
+@media(max-width:820px){.one-grid{grid-template-columns:minmax(0,1fr)}}
+.vs{margin-top:26px}
+.vs .cmp-wrap{background:#fff}
+.vs td.me{background:#F3F4FF;font-weight:800;color:var(--indigo)}
+.vs thead th.me{background:var(--ink);color:#fff;border-radius:14px 14px 0 0}
+.vs-note{margin-top:10px;font-size:13px;color:var(--sub)}
+
+/* 쓰임새 */
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.use{border-radius:22px;padding:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px}
+.use .ui{display:flex;gap:6px}
+.use .ui i{width:34px;height:34px;border-radius:10px;background:var(--ink3);display:grid;place-items:center}
+.use .ui i.a{background:var(--indigo)}
+.use .ui img{width:17px;height:17px}
+.use h3{font-size:19px}
+.use p{color:var(--sub);font-size:15px}
+@media(max-width:980px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.uses{grid-template-columns:minmax(0,1fr)}}
+
+/* 안심 */
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.trust div{border-radius:22px;padding:24px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.trust h3{font-size:18px;margin-bottom:8px}
+.trust p{font-size:15px;color:var(--sub)}
+@media(max-width:820px){.trust{grid-template-columns:minmax(0,1fr)}}
+
+/* 요금: 월/연 전환 + 7일 체험 */
+.bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper2);margin-bottom:18px}
+.bill button{border:0;cursor:pointer;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;background:transparent;color:var(--sub)}
+.bill button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bill b{font-size:12px;color:var(--indigo);margin-left:4px}
+.bill button[aria-pressed=true] b{color:#A9B0FF}
+.trial{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 18px;padding:14px 18px;border-radius:16px;background:#EEF0FF;color:var(--ink);font-weight:600;font-size:15px}
+.trial strong{color:var(--indigo)}
+.yr{display:none}.yearly .yr{display:inline}.yearly .mo{display:none}
+</style>
+</head>
 <body>
 <header>
 <div class="wrap nav">
 <a class="logo" href="#">
-<span class="logo-mark"><i></i><i></i><i></i><i></i></span><img alt="히트덱 HITDECK" class="logo-word" height="21" src="logo-light.png" width="109"/> <small>by Sinabro Labs</small>
+<img alt="히트덱 HITDECK" class="logo-word" height="26" src="logo.svg" width="109"/> <small>by Sinabro Labs</small>
 </a>
 <nav class="nav-menu">
 <a href="#actions">기능</a>
@@ -414,9 +526,10 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <section class="hero">
 <div class="wrap">
 <div class="hero-top">
-<h1>매일 반복하는 입력,<br/>버튼 하나로 끝내세요</h1>
+<h1>폰 하나로 PC를<br/>누르고, 보고, 조종하세요</h1>
 <div class="hero-side">
-<p class="lede">히트덱은 쓰던 폰을 PC의 버튼패드로 만들어요. 자주 쓰는 문구, 프로그램, 단축키를 버튼에 담아 두고 폰에서 누르면 PC가 바로 움직여요.</p>
+<div class="hero-left"><p class="lede">히트덱은 쓰던 폰을 PC의 버튼패드이자 리모컨으로 만들어요. 자주 쓰는 문구·프로그램·단축키는 버튼 하나로 끝내고, 자리를 비웠을 땐 폰으로 PC 화면을 보면서 그대로 조작해요.</p>
+<ul class="hero-facts"><li>설치 없이 파일 하나</li><li>같은 와이파이에서 최대 60장</li><li>밖에서도 직접 연결</li><li>한국어 업무 버튼 모음</li></ul></div>
 <div class="hero-act">
 <div class="cta">
 <a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Windows용 무료 다운로드</div><div class="bs">Windows 10·11 · v0.30.15 · 약 96MB</div></a>
@@ -433,7 +546,7 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 </div>
 <div class="stage" id="stage">
 <div aria-hidden="true" class="pc">
-<div class="pc-screen">
+<div class="pc-screen" data-live="폰에서 보는 중">
 <div class="win w-chat on" id="wChat">
 <div class="win-bar">고객 문의</div>
 <div class="chat">
@@ -449,7 +562,7 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <div class="osd" id="osd"><picture><img alt="" height="20" src="pad-icons/white/volume-up.png" width="20"/></picture><div class="osd-track"><i id="osdFill"></i></div></div>
 <div class="rec" id="rec">화면 녹화 중</div>
 <div class="player" id="player"><div class="pp"><picture><img alt="" class="ic-play" src="pad-icons/ink/play.png"/></picture><picture><img alt="" class="ic-pause" src="pad-icons/ink/pause.png"/></picture></div><div><div class="pt">지금 재생 중</div><div>집중할 때 듣는 플레이리스트</div></div><div class="eq"><i></i><i></i><i></i><i></i></div></div>
-<div class="flash" id="flash"></div>
+<div class="flash" id="flash"></div><div class="hero-rip" id="heroRip"></div><div class="hero-cur" id="heroCur"><svg viewbox="0 0 18 18"><path d="M2 1.5v13.2l3.7-3.2 2.4 5 2.2-1-2.4-5H13z" fill="#fff" stroke="#111318" stroke-linejoin="round" stroke-width="1.3"></path></svg></div>
 <div class="toast" id="toast">스크린샷을 저장했어요</div>
 </div>
 <div class="pc-stand"></div>
@@ -457,18 +570,20 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <div class="phone">
 <div class="phone-in">
 <div class="phone-top"><picture><img alt="HITDECK" src="logo-dark.png"/></picture><div class="ok">PC와 연결됨</div></div>
+<div aria-label="폰 화면 모드" class="pmode" role="tablist"><button aria-selected="true" data-mode="pad" role="tab" type="button">버튼 패드</button><button aria-selected="false" data-mode="rmt" role="tab" type="button">원격 조작</button></div>
 <div class="deck">
 <button class="key k-indigo" data-act="hello" type="button"><picture><img alt="" src="pad-icons/white/chat.png"/></picture><span>인사말</span></button>
-<button class="key k-sun" data-act="shot" type="button"><picture><img alt="" src="pad-icons/ink/camera.png"/></picture><span>화면 캡처</span></button>
-<button class="key k-mint" data-act="play" type="button"><picture><img alt="" src="pad-icons/ink/play.png"/></picture><span>재생 / 정지</span></button>
-<button class="key k-coral" data-act="rec" type="button"><picture><img alt="" src="pad-icons/white/record.png"/></picture><span>화면 녹화</span></button>
-<button class="key k-indigo" data-act="meet" type="button"><picture><img alt="" src="pad-icons/white/rocket.png"/></picture><span>회의 준비</span></button>
+<button class="key k-dark" data-act="shot" type="button"><picture><img alt="" src="pad-icons/white/camera.png"/></picture><span>화면 캡처</span></button>
+<button class="key k-sun" data-act="play" type="button"><picture><img alt="" src="pad-icons/ink/play.png"/></picture><span>재생 / 정지</span></button>
+<button class="key k-dark" data-act="rec" type="button"><picture><img alt="" src="pad-icons/white/record.png"/></picture><span>화면 녹화</span></button>
+<button class="key k-coral" data-act="meet" type="button"><picture><img alt="" src="pad-icons/white/rocket.png"/></picture><span>회의 준비</span></button>
 <button class="key k-dark" data-act="folder" type="button"><picture><img alt="" src="pad-icons/white/folder.png"/></picture><span>다운로드</span></button>
 <div class="slide"><picture><img alt="" src="pad-icons/white/volume-up.png"/></picture><input aria-label="PC 볼륨" id="vol" max="100" min="0" type="range" value="40"/></div>
 <div class="key k-dark"><div class="val" id="clock">--:--</div><span>시계</span></div>
 <div class="key k-dark"><div class="val" id="cpu">23%</div><span>CPU</span></div>
 <a aria-label="버튼에 담을 수 있는 것 보기" class="key add" href="#actions">+</a>
 </div>
+<div class="rmt" hidden="" id="heroRmt"><div aria-hidden="true" class="rmt-scr"><i class="rw rw1"></i><i class="rw rw2"></i><i class="rmt-dot" id="heroDot"></i></div><div class="rmt-pad" id="heroPad" tabindex="0">여기를 문질러 보세요. 누르면 클릭돼요.</div><div class="rmt-row"><span><img alt="" src="pad-icons/white/keyboard.png"/>키보드</span><span><img alt="" src="pad-icons/white/mouse.png"/>오른쪽 클릭</span></div><p class="rmt-note">원격 조작은 프로 기능이에요. 같은 와이파이에선 바로, 밖에선 직접 연결을 먼저 시도해요.</p></div>
 </div>
 </div>
 <p aria-live="polite" class="stage-cap" id="cap">폰의 버튼을 직접 눌러 보세요. PC 화면이 따라 움직여요.</p>
@@ -480,11 +595,67 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <p id="c-rec">화면 녹화: 한 번 누르면 시작, 다시 누르면 끝.</p>
 <p id="c-meet">회의 준비: 버튼 하나가 창 세 개를 차례로 열었어요.</p>
 <p id="c-folder">다운로드: 자주 여는 폴더를 바로 열어요.</p>
+<p id="c-rmt">원격 조작: 폰을 문지르면 PC 마우스가 움직이고, 살짝 누르면 클릭돼요.</p>
+<p id="c-pad">버튼 패드: 자주 쓰는 동작을 버튼 하나로 눌러요.</p>
 <p id="c-vol">PC 볼륨: 슬라이더를 밀면 소리가 따라 바뀌어요.</p>
 </div>
 </div>
 </div>
 </section>
+<!-- 한 앱, 두 가지 일 -->
+<section class="sec s-one" id="one">
+<div class="wrap">
+<div class="sec-head">
+<h2>버튼 패드와 원격 조작,<br/>앱 하나로</h2>
+<p>보통은 버튼 패드 앱과 원격 조작 앱을 따로 써요. 히트덱은 같은 폰, 같은 연결로 둘 다 해요.</p>
+</div>
+<div class="one-grid">
+<div class="one-card">
+<span class="tag">자리에 앉아 있을 때</span>
+<h3>버튼 패드</h3>
+<p>폰이 PC 옆의 버튼판이 돼요. 반복 입력과 단축키를 손끝 하나로.</p>
+<ul><li>문구 입력, 프로그램·폴더·웹사이트 열기</li><li>단축키, 미디어, 볼륨 슬라이더</li><li>포토샵·프리미어·엑셀·회의용 버튼 모음</li><li>두 번·길게 누르기, 폴더, 실시간 칸</li></ul>
+</div>
+<div class="one-card dark">
+<span class="tag">자리를 비웠을 때</span>
+<h3>원격 조작</h3>
+<p>폰으로 PC 화면을 보면서 마우스와 키보드처럼 써요.</p>
+<ul><li>PC 화면 보기, 누른 자리 그대로 클릭</li><li>트랙패드, 폰 키보드 입력</li><li>PC 소리 듣기, PC 화면 가리기</li><li>밖에서는 직접 연결 먼저, 막히면 중계로</li></ul>
+</div>
+</div>
+<div class="cmp vs">
+<div class="cmp-wrap">
+<table>
+<thead><tr><th scope="col"><span class="vh">기능</span></th><th scope="col">버튼 패드 앱<small>보통</small></th><th scope="col">원격 조작 앱<small>보통</small></th><th class="me" scope="col">히트덱</th></tr></thead>
+<tbody>
+<tr><th scope="row">버튼으로 단축키·문구·앱 실행</th><td class="y">✓</td><td class="n">✕</td><td class="me">✓</td></tr>
+<tr><th scope="row">슬라이더·실시간 칸·폴더</th><td class="y">✓</td><td class="n">✕</td><td class="me">✓</td></tr>
+<tr><th scope="row">폰에서 PC 화면 보고 조작</th><td class="n">✕</td><td class="y">✓</td><td class="me">✓</td></tr>
+<tr><th scope="row">트랙패드·폰 키보드</th><td class="n">✕</td><td class="y">✓</td><td class="me">✓</td></tr>
+<tr><th scope="row">밖에서도 연결</th><td class="n">✕</td><td class="y">✓</td><td class="me">✓</td></tr>
+<tr><th scope="row">한국어 업무용 버튼 모음</th><td class="n">✕</td><td class="n">✕</td><td class="me">✓</td></tr>
+</tbody>
+</table>
+</div>
+<p class="vs-note">"보통"은 그 종류의 앱이 흔히 하는 일을 적은 거예요. 앱마다 다를 수 있어요.</p>
+</div>
+</div>
+</section>
+<!-- 쓰임새 -->
+<section class="sec" id="uses" style="padding-top:clamp(56px,7vw,96px)">
+<div class="wrap">
+<div class="sec-head">
+<h2>이런 분들이 써요</h2>
+</div>
+<div class="uses">
+<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/copy.png"/></i></div><h3>사무·고객 응대</h3><p>같은 답장, 주소, 계좌 안내를 버튼 하나로 입력해요. 엑셀·워드 단축키도 폰에.</p></div>
+<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/layers.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/film.png"/></i></div><h3>영상·디자인</h3><p>포토샵, 프리미어, 애프터 이펙트, 다빈치 리졸브 단축키를 버튼으로 모아 써요.</p></div>
+<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/video.png"/></i></div><h3>회의·발표</h3><p>줌·팀즈 마이크와 카메라, 다음 슬라이드, 레이저 포인터를 손안에서.</p></div>
+<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/monitor.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></i></div><h3>자리를 비울 때</h3><p>소파에서, 밖에서 PC 화면을 보고 조작해요. 사무실에선 PC 화면을 가려 둘 수 있어요.</p></div>
+</div>
+</div>
+</section>
+
 <!-- 버튼에 담는 것 -->
 <section class="sec s-actions" id="actions">
 <div class="wrap act-grid">
@@ -508,18 +679,18 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/paste.png"/></picture><span>붙여넣기</span><kbd>Ctrl+V</kbd></div>
 <div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/camera.png"/></picture><span>화면 캡처</span><kbd>Win+Shift+S</kbd></div>
 <div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture><span>창 전환</span><kbd>Alt+Tab</kbd></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></picture><span>화면 잠금</span></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/power.png"/></picture><span>절전 모드</span></div>
-<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/globe.png"/></picture><span>네이버 지도</span></div>
-<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/text.png"/></picture><span>한/영 전환</span></div>
-<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></picture><span>확인했어요</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></picture><span>화면 잠금</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/power.png"/></picture><span>절전 모드</span></div>
+<div class="lt" style="--c:#4F5BFF"><picture><img alt="" loading="lazy" src="pad-icons/white/globe.png"/></picture><span>네이버 지도</span></div>
+<div class="lt" style="--c:#4F5BFF"><picture><img alt="" loading="lazy" src="pad-icons/white/text.png"/></picture><span>한/영 전환</span></div>
+<div class="lt" style="--c:#4F5BFF"><picture><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></picture><span>확인했어요</span></div>
 </div>
 <div class="lib-pane p2">
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/play.png"/></picture><span>재생 / 일시정지</span></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/next.png"/></picture><span>다음 곡</span></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/prev.png"/></picture><span>이전 곡</span></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/mute.png"/></picture><span>음소거</span></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/volume-up.png"/></picture><span>볼륨 올리기</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/play.png"/></picture><span>재생 / 일시정지</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/next.png"/></picture><span>다음 곡</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/prev.png"/></picture><span>이전 곡</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/mute.png"/></picture><span>음소거</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/volume-up.png"/></picture><span>볼륨 올리기</span></div>
 <div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/fullscreen.png"/></picture><span>전체 화면</span></div>
 <div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/film.png"/></picture><span>10초 앞으로</span></div>
 <div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/text.png"/></picture><span>자막 켜기/끄기</span></div>
@@ -530,17 +701,17 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/music.png"/></picture><span>지금 재생 중</span></div>
 <div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/laptop.png"/></picture><span>CPU 사용량</span></div>
 <div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><span>마이크 상태</span></div>
-<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/ph-sliders-bold.png"/></picture><span>PC 볼륨 슬라이더</span></div>
-<div class="lt" style="--c:#C28A00"><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture><span>폰 밝기 슬라이더</span></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/timer.png"/></picture><span>타이머 5분</span></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/alarm.png"/></picture><span>집중 25분</span></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/headphones.png"/></picture><span>출력 장치 바꾸기</span></div>
+<div class="lt" style="--c:#4F5BFF"><picture><img alt="" loading="lazy" src="pad-icons/white/ph-sliders-bold.png"/></picture><span>PC 볼륨 슬라이더</span></div>
+<div class="lt" style="--c:#4F5BFF"><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture><span>폰 밝기 슬라이더</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/timer.png"/></picture><span>타이머 5분</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/alarm.png"/></picture><span>집중 25분</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/headphones.png"/></picture><span>출력 장치 바꾸기</span></div>
 </div>
 <div class="lib-pane p4">
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><span>줌 마이크 켜기/끄기</span></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/video.png"/></picture><span>줌 카메라 켜기/끄기</span></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/share.png"/></picture><span>팀즈 화면 공유</span></div>
-<div class="lt" style="--c:#12A67C"><picture><img alt="" loading="lazy" src="pad-icons/white/users.png"/></picture><span>구글 미트 손들기</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><span>줌 마이크 켜기/끄기</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/video.png"/></picture><span>줌 카메라 켜기/끄기</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/share.png"/></picture><span>팀즈 화면 공유</span></div>
+<div class="lt" style="--c:#272B35"><picture><img alt="" loading="lazy" src="pad-icons/white/users.png"/></picture><span>구글 미트 손들기</span></div>
 <div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/table.png"/></picture><span>자동 합계 (엑셀)</span></div>
 <div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/brush.png"/></picture><span>서식 복사</span></div>
 <div class="lt" style="--c:var(--coral)"><picture><img alt="" loading="lazy" src="pad-icons/white/ph-presentation-bold.png"/></picture><span>다음 슬라이드</span></div>
@@ -638,13 +809,15 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <div class="wrap">
 <div class="sec-head">
 <h2>자리에서 일어나도,<br/>PC는 손안에</h2>
-<p>프로 요금제에서는 폰이 마우스와 키보드가 되고, PC 화면을 폰으로 보면서 그대로 눌러요.</p>
+<p>프로 요금제에서는 폰이 마우스와 키보드가 되고, PC 화면을 폰으로 보면서 그대로 눌러요. 소리도 듣고, 사무실 PC 화면은 가려 둘 수 있어요.</p>
 </div>
 <div class="rm-grid">
 <div class="rm-list">
 <div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/mouse.png"/></picture><span>트랙패드</span></h3><p>폰 화면을 문지르면 PC의 마우스가 움직여요. 살짝 누르면 클릭, 두 손가락으로 스크롤.</p></div>
 <div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/monitor.png"/></picture><span>PC 화면 보기</span></h3><p>그래픽카드로 압축한 영상으로 보내서, 같은 와이파이에서는 1초 최대 60장까지 동영상처럼 부드러워요. 폰에 뜬 PC 화면에서 누른 자리가 그대로 클릭돼요. 두 손가락으로 확대하고 옮기고, 길게 누르면 오른쪽 클릭. 모니터가 여러 대면 골라서 봐요.</p></div>
 <div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/keyboard.png"/></picture><span>폰 키보드로 입력</span></h3><p>PC의 입력 칸을 누르면 폰 키보드가 올라오고, 치는 대로 PC에 들어가요.</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/headphones.png"/></picture><span>PC 소리 듣기</span></h3><p>PC에서 나는 소리를 폰으로 들어요. 영상이나 알림을 놓치지 않아요.</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></picture><span>PC 화면 가리기</span></h3><p>폰으로 조작하는 동안 PC 모니터를 까맣게 덮어요. 폰에서는 원래 화면이 그대로 보여요. 윈도우 10 2004 이상.</p></div>
 </div>
 <div class="rm-demo">
 <div class="rm-mons"><button aria-pressed="true" data-mon="1" type="button">모니터 1</button><button aria-pressed="false" data-mon="2" type="button">모니터 2</button></div>
@@ -667,8 +840,8 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>내 폰</span></div><div class="line"><div class="lb">암호화 연결</div></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>내 PC</span></div></div>
 </div>
 <div class="lane out">
-<div><h3>밖에서는 인터넷 중계로</h3><p>프로 요금제 기능이에요. 다른 와이파이나 LTE에서도 버튼·트랙패드·키보드·PC 화면 보기를 모두 쓸 수 있어요. PC의 [폰 연동] 창에서 ‘밖에서도 연결하기’를 켜 두고 같은 계정으로 로그인하면 돼요.</p></div>
-<div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>내 폰</span></div><div class="line dash"></div><div class="node mid"><i><picture><img alt="" loading="lazy" src="pad-icons/white/globe.png"/></picture></i><span>중계 서버</span></div><div class="line dash"></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>내 PC</span></div></div>
+<div><h3>밖에서는 직접 연결을 먼저, 막히면 중계로</h3><p>프로 요금제 기능이에요. 다른 와이파이나 LTE에서도 먼저 폰과 PC를 직접 이어서(P2P) 화면과 트랙패드가 서버를 거치지 않게 하고, 직접 연결이 막힌 망에서는 중계 서버로 자동으로 이어요. PC의 [폰 연동] 창에서 ‘밖에서도 연결하기’를 켜 두고 같은 계정으로 로그인하면 돼요.</p></div>
+<div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>내 폰</span></div><div class="line dash"></div><div class="node mid"><i><picture><img alt="" loading="lazy" src="pad-icons/white/globe.png"/></picture></i><span>직접 또는 중계</span></div><div class="line dash"></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>내 PC</span></div></div>
 </div>
 </div>
 </div>
@@ -698,6 +871,8 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <h2>무료로 시작하고,<br/>필요한 만큼만</h2>
 </div>
 <p class="beta">지금은 테스트 기간이에요. 스탠다드와 프로 기능까지 모두 무료로 열려 있고, 유료 판매는 준비 중이에요.</p>
+<div class="bill" role="group" aria-label="결제 주기"><button aria-pressed="true" data-bill="mo" type="button">월간</button><button aria-pressed="false" data-bill="yr" type="button">연간<b>20% 할인</b></button></div>
+<p class="trial">정식 출시 후에는 <strong>가입하면 프로를 7일 동안 무료</strong>로 써 볼 수 있어요. 카드 등록 없이, 계정당 한 번.</p>
 <div class="plans">
 <div class="plan p-free">
 <h3>무료</h3>
@@ -714,7 +889,7 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 </div>
 <div class="plan p-std">
 <h3>스탠다드</h3>
-<div class="amt">월 5,500원</div>
+<div class="amt"><span class="mo">월 5,500원</span><span class="yr">연 52,800원</span></div><p class="who yr">월 4,400원꼴</p>
 <p class="who">매일 쓰는 분께</p>
 <ul>
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/layers.png"/>프리셋 3개, 버튼 160개</li>
@@ -728,7 +903,7 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 </div>
 <div class="plan p-pro">
 <h3>프로</h3>
-<div class="amt">월 16,500원</div>
+<div class="amt"><span class="mo">월 9,900원</span><span class="yr">연 95,000원</span></div><p class="who yr">월 7,900원꼴</p>
 <p class="who">폰으로 PC까지 다루는 분께</p>
 <ul>
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-crown-bold.png"/>스탠다드의 모든 기능</li>
@@ -744,7 +919,7 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 <h3 class="cmp-h">요금제 자세히 비교</h3>
 <div class="cmp-wrap">
 <table>
-<thead><tr><th scope="col"><span class="vh">기능</span></th><th scope="col">무료<small>0원</small></th><th scope="col">스탠다드<small>월 5,500원</small></th><th class="pro" scope="col">프로<small>월 16,500원</small></th></tr></thead>
+<thead><tr><th scope="col"><span class="vh">기능</span></th><th scope="col">무료<small>0원</small></th><th scope="col">스탠다드<small>월 5,500원</small></th><th class="pro" scope="col">프로<small>월 9,900원</small></th></tr></thead>
 <tbody>
 <tr class="g"><th colspan="4" scope="rowgroup">덱 기본</th></tr>
 <tr><th scope="row">프리셋</th><td>1개</td><td>3개</td><td>무제한</td></tr>
@@ -794,6 +969,19 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 </div>
 </section>
 <!-- 자주 묻는 질문 -->
+<!-- 안심 -->
+<section class="sec" id="trust" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head">
+<h2>내 PC는 내 폰만</h2>
+</div>
+<div class="trust">
+<div><h3>확인한 내 PC에만 연결</h3><p>QR을 찍거나 같은 계정으로 로그인한 PC에만 붙어요. 연결은 암호화돼요.</p></div>
+<div><h3>화면은 서버를 거치지 않게</h3><p>같은 와이파이에서는 폰과 PC가 바로, 밖에서는 직접 연결을 먼저 시도해요.</p></div>
+<div><h3>언제든 깨끗하게 지우기</h3><p>PC 설정의 [히트덱 완전히 지우기], 계정 삭제 페이지, 문의 메일을 열어 뒀어요.</p></div>
+</div>
+</div>
+</section>
 <section class="sec" id="faq" style="padding-top:0">
 <div class="wrap">
 <div class="faq-grid">
@@ -899,17 +1087,55 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
   vol.addEventListener('input',function(){user=true;setVol(vol.value);say('vol')});
   /* autoplay until the visitor touches it (only while visible, never with reduced motion) */
   if(!reduce&&'IntersectionObserver' in window){
-    var seen=false,order=['hello','vol','play','meet','rec','shot','meet','folder','rec','folder'],n=0;
+    var seen=false,order=['hello','vol','play','rmt','meet','rec','shot','meet','rmt','folder','rec','folder'],n=0;
+    function rmtDemo(){if(!window.__heroMode)return;window.__heroMode('rmt');var pts=[[30,30],[42,38],[52,44]],i=0;
+      (function step(){if(user||window.__heroUser)return;if(i<pts.length){window.__heroGo(pts[i][0],pts[i][1]);i++;setTimeout(step,520)}
+        else{window.__heroClick();setTimeout(function(){if(!user&&!window.__heroUser)window.__heroMode('pad')},2100)}})()}
     new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.35}).observe($('stage'));
     $('stage').addEventListener('pointerdown',function(){user=true});
     setTimeout(function loop(){
-      if(user)return;
+      if(user||window.__heroUser)return;
       if(seen&&!document.hidden){var k=order[n++%order.length];
         if(k==='vol'){var v=+vol.value<60?78:34;vol.value=v;setVol(v);say('vol')}
+        else if(k==='rmt'){rmtDemo();setTimeout(loop,5200);return}
         else{var b=keys.filter(function(x){return x.getAttribute('data-act')===k})[0];if(b)press(b)}}
       setTimeout(loop,2700);
     },1400);
   }
+
+
+  /* v2: 첫 화면 폰 두 모드 — 버튼 패드 / 원격 조작 */
+  (function(){
+    var stage=$('stage'),tabs=[].slice.call(document.querySelectorAll('.pmode button')),deck=document.querySelector('.phone .deck'),rmt=$('heroRmt'),
+        pad=$('heroPad'),cur=$('heroCur'),rip=$('heroRip'),dot=$('heroDot'),scr=document.querySelector('.stage .pc-screen'),cx=55,cy=45,last=null,moved=0;
+    if(!stage||!rmt||!pad)return;
+    function place(){cur.style.left=cx+'%';cur.style.top=cy+'%';dot.style.left=cx+'%';dot.style.top=cy+'%'}
+    function mode(m){
+      tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-mode')===m?'true':'false')});
+      var r=m==='rmt';deck.hidden=r;rmt.hidden=!r;stage.classList.toggle('rmt-on',r);
+      var c=$(r?'c-rmt':'c-pad');if(c)$('cap').textContent=c.textContent;place();
+    }
+    window.__heroMode=mode;
+    tabs.forEach(function(t){t.addEventListener('click',function(e){if(e.isTrusted)window.__heroUser=true;mode(t.getAttribute('data-mode'))})});
+    function click(){rip.style.left=cx+'%';rip.style.top=cy+'%';rip.classList.remove('on');void rip.offsetWidth;rip.classList.add('on');
+      var wins=['wChat','wMemo','wCal','wMeet','wFolder'],r=scr.getBoundingClientRect(),px=r.left+r.width*cx/100,py=r.top+r.height*cy/100;
+      for(var i=0;i<wins.length;i++){var w=$(wins[i]);if(!w.classList.contains('on'))continue;var b=w.getBoundingClientRect();if(px>=b.left&&px<=b.right&&py>=b.top&&py<=b.bottom){front(w);break}}}
+    window.__heroClick=click;
+    window.__heroGo=function(x,y){cx=x;cy=y;place()};
+    pad.addEventListener('pointerdown',function(e){window.__heroUser=true;last=[e.clientX,e.clientY];moved=0;try{pad.setPointerCapture(e.pointerId)}catch(_){}});
+    pad.addEventListener('pointermove',function(e){if(!last)return;var dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];moved+=Math.abs(dx)+Math.abs(dy);
+      cx=Math.max(2,Math.min(96,cx+dx*0.55));cy=Math.max(4,Math.min(92,cy+dy*0.8));place()});
+    pad.addEventListener('pointerup',function(){if(last&&moved<6)click();last=null});
+    pad.addEventListener('keydown',function(e){var k=e.key,s=4;if(k==='ArrowLeft')cx-=s;else if(k==='ArrowRight')cx+=s;else if(k==='ArrowUp')cy-=s;else if(k==='ArrowDown')cy+=s;else if(k==='Enter'||k===' '){click();e.preventDefault();return}else return;
+      cx=Math.max(2,Math.min(96,cx));cy=Math.max(4,Math.min(92,cy));place();e.preventDefault()});
+    place();
+  })();
+
+
+  /* v2: 요금 월간/연간 */
+  [].forEach.call(document.querySelectorAll('.bill button'),function(b,_,all){b.addEventListener('click',function(){
+    [].forEach.call(document.querySelectorAll('.bill button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var p=document.getElementById('pricing');if(p)p.classList.toggle('yearly',b.getAttribute('data-bill')==='yr')})});
 
   /* slider samples */
   [].forEach.call(document.querySelectorAll('.sl'),function(s){
