@@ -1,7 +1,7 @@
 {
-  "version": "0.30.14",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.14/HitDeck.exe",
-  "sha256": "6a86fd2b66e8cd276567702bb64fd0abe1fe7e21fcc19fc27fc740fcd1a0e1d7",
-  "notes": "폰에서 트랙패드를 쓸 때 밖에서 쓰던 연결이 끊기던 문제를 고쳤어요. 와이파이와 LTE를 오가도 PC 화면이 바로 다시 보여요.",
-  "sig": "vCSyf2WRwWd4VU2StTyf20HaZr3sDkBwn3MZsjRTCjUUJZTPrakNWcPNTgg3WsAXshXuHJhFI1MMW4xlXGDZWA=="
+  "version": "0.30.15",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.15/HitDeck.exe",
+  "sha256": "f430b75d6b46aeaa6243259173d63f041349bb9699d4b81f45845580cc9b705e",
+  "notes": "설정 맨 아래에 \"히트덱 완전히 지우기\"가 생겼어요. 창 위 버전 표시도 실제 버전으로 고쳤어요.",
+  "sig": "5iPE5n/pNvZ9BpWOxfaMjNnGo9rqC94w0uqF1kcax3eZjxWvZ86XkmkrNLtvzRSOwhqNwGjMJESA6jAgFmqIGw=="
 }
