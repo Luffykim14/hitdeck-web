@@ -1,7 +1,7 @@
 {
-  "version": "0.30.15",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.15/HitDeck.exe",
-  "sha256": "f430b75d6b46aeaa6243259173d63f041349bb9699d4b81f45845580cc9b705e",
-  "notes": "설정 맨 아래에 \"히트덱 완전히 지우기\"가 생겼어요. 창 위 버전 표시도 실제 버전으로 고쳤어요.",
-  "sig": "5iPE5n/pNvZ9BpWOxfaMjNnGo9rqC94w0uqF1kcax3eZjxWvZ86XkmkrNLtvzRSOwhqNwGjMJESA6jAgFmqIGw=="
+  "version": "0.31.0",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.31.0/HitDeck.exe",
+  "sha256": "43c118b839c7c319de1d3e29a674e7c7c0a49cacca22e60da1c2845876aae3f7",
+  "notes": "새 로고와 차분한 색으로 바뀌었어요. 밖에서도 더 잘 연결되고, 메뉴의 \"친구 초대\"로 친구 1명당 프로 3일을 받아요.",
+  "sig": "eF8VcEQdEzeoqZP93iPXHhUD0L6SFaWTGlt4jwMnhu1lHUy+tSC5RTU329pBopZNc0+CP5ro/2xpTUKZamTI5g=="
 }
