@@ -142,6 +142,7 @@ function linkConnect() {
     if (!a) { reject(new Error('login')); return; }
     let w;
     try { w = new WebSocket(LINK, ['hd1', a.token]); } catch (e) { reject(new Error('ws')); return; }
+    iceLoad(a.token);   // v0.31.0 TURN 인증값 (못 받으면 STUN만)
     w.binaryType = 'arraybuffer';
     link.ws = w;
     let done = false;
@@ -232,7 +233,18 @@ function fastSend(s) {
 /* ══════════ v0.26.0 직접 연결 (WebRTC 데이터 채널) ══════════
    중계로 연결 정보만 주고받고, 연결되면 화면·트랙패드는 폰↔PC가 직접 주고받는다 (UDP — 더 빠르고 서버비가 안 든다).
    직접 연결이 안 되는 망(회사 방화벽 등)이면 지금처럼 중계를 쓴다. PC가 예전 버전이면 답이 없어서 그냥 중계로. */
-const p2p = { pc: null, dc: null, tries: 0, timer: 0, parts: new Map() };
+const p2p = { pc: null, dc: null, tries: 0, timer: 0, parts: new Map(), ice: null, iceAt: 0 };
+/* v0.31.0 (크롬 원격 데스크톱처럼 직접 → STUN → TURN): 중계 서버가 주는 TURN 인증값으로, 직접 연결이 막힌 LTE·회사망에서도 화면이 UDP로 온다 */
+function iceLoad(token) {
+  if (p2p.ice && Date.now() - p2p.iceAt < 3 * 3600000) return;
+  try {
+    const u = new URL(LINK.replace(/^ws/, 'http')); u.pathname = '/v1/ice'; u.search = '';
+    fetch(u.toString(), { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (j && Array.isArray(j.iceServers) && j.iceServers.length) { p2p.ice = j.iceServers; p2p.iceAt = Date.now(); } })
+      .catch(() => {});
+  } catch (e) {}
+}
 function p2pStop() {
   clearTimeout(p2p.timer); p2p.timer = 0;
   const was = p2p.dc && p2p.dc.readyState === 'open';
@@ -247,7 +259,7 @@ function p2pStart() {
   if (p2p.tries >= 3) { if (Date.now() - (p2p.lastTry || 0) < 300000) return; p2p.tries = 0; }
   p2p.tries++; p2p.lastTry = Date.now();
   let pc;
-  try { pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }); } catch (e) { return; }
+  try { pc = new RTCPeerConnection({ iceServers: p2p.ice || [{ urls: 'stun:stun.cloudflare.com:3478' }] }); } catch (e) { try { pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }); } catch (x) { return; } }
   p2p.pc = pc;
   const dc = pc.createDataChannel('hd', { ordered: true });
   dc.binaryType = 'arraybuffer';
