@@ -1,7 +1,7 @@
 {
-  "version": "0.30.12",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.12/HitDeck.exe",
-  "sha256": "7a8d19be0d71d491b04da7f5c17481b85e0abc44a9f2ee0fb1fcb900126c3a3c",
-  "notes": "폰으로 PC를 조작할 때 입력 칸을 직접 누른 경우에만 폰 키보드가 열려요. 확대해서 보던 PC 화면이 트랙패드를 켜고 끄거나 키보드가 올라와도 그 자리 그대로 유지돼요.",
-  "sig": "ZlpzQaJs/Ll/9vTPYlitii71N65aFp1cp+Fqm+uqvPESqit6dQ6NqwRJRm6dCC+HgW19YhI7qK2qbihmlKfpow=="
+  "version": "0.30.13",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.13/HitDeck.exe",
+  "sha256": "5f4e77b4ebe8768b15ededb610cd07a76e4e646c5f4d01b93baf72a5815a0941",
+  "notes": "인터넷 연결이 끊겨도 스스로 빨리 다시 붙어요. 폰에서 PC를 찾으면 기다리지 않고 바로 연결해요.",
+  "sig": "/yla+/UJszwFERE4kVx0pxs2XthGfZUAsVMvq5mSd5HjWizHSl0oRQWp3j0DfNwyp70bqJimUIznREVwIP2nxQ=="
 }
