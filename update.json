@@ -1,7 +1,7 @@
 {
-  "version": "0.30.11",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.11/HitDeck.exe",
-  "sha256": "a1ffba40826822893ae7d07bb18107d96d28335f07e16692b0f7c4434f3a2443",
-  "notes": "여러 PC에서 프리셋을 고쳐도 더 새로운 쪽을 지키고, 겹치면 사본으로 남겨요. 오프라인에서 지운 프리셋이 다시 살아나지 않고, 내가 공유한 덱을 앱에서 내릴 수 있어요. 설정 파일이 깨지면 백업에서 바로 되돌리도록 안내하고, 업데이트가 잘 안 되면 알려 드려요. 폰 연결이 끊기면 더 빨리 알아채요.",
-  "sig": "uEiD6r0JAggr5ervYQp7sqChqQpQuJx0OuEi9uigdZ/bRXl+itWRxxyvcshmEvBAv4yfgxgzkv8eVfcByEed9w=="
+  "version": "0.30.12",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.30.12/HitDeck.exe",
+  "sha256": "7a8d19be0d71d491b04da7f5c17481b85e0abc44a9f2ee0fb1fcb900126c3a3c",
+  "notes": "폰으로 PC를 조작할 때 입력 칸을 직접 누른 경우에만 폰 키보드가 열려요. 확대해서 보던 PC 화면이 트랙패드를 켜고 끄거나 키보드가 올라와도 그 자리 그대로 유지돼요.",
+  "sig": "ZlpzQaJs/Ll/9vTPYlitii71N65aFp1cp+Fqm+uqvPESqit6dQ6NqwRJRm6dCC+HgW19YhI7qK2qbihmlKfpow=="
 }
