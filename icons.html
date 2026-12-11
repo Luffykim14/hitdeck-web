@@ -9,7 +9,7 @@
 <link href="favicon.ico?v=2" rel="icon"/>
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
 <style>
-:root{--cream:#F5F6F8;--white:#fff;--indigo:#4F5BFF;--indigo-d:#3D47E8;--coral:#FF633D;--yellow:#FFC531;--mint:#2ED3A3;--ink:#2B2B33;--ink2:#111318;--sub:#8A8A95;--line:#EDE2D4}
+:root{--cream:#F5F6F8;--white:#fff;--indigo:#4F5BFF;--indigo-d:#3D47E8;--coral:#F0563A;--yellow:#ECEEF3;--mint:#22B07D;--ink:#2B2B33;--ink2:#111318;--sub:#8A8A95;--line:#EDE2D4}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Pretendard,-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer}
@@ -228,14 +228,14 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="tools"><div class="wrap">
 <label class="search"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input aria-label="아이콘 검색" id="q" placeholder="복사, 캡처, 회의, 음악…"/></label>
 <div class="colors" id="colors"><span>버튼 색</span>
-<button aria-label="기본 색" class="sw on" data-c="" style="--c:conic-gradient(#4F5BFF 0 25%,#FFC531 0 50%,#2ED3A3 0 75%,#FF633D 0)"></button>
+<button aria-label="기본 색" class="sw on" data-c="" style="--c:conic-gradient(#4F5BFF 0 25%,#ECEEF3 0 50%,#2F38C9 0 75%,#3A404D 0)"></button>
 <button aria-label="인디고" class="sw" data-c="#4F5BFF" style="--c:#4F5BFF"></button>
-<button aria-label="옐로" class="sw" data-c="#FFC531" style="--c:#FFC531"></button>
-<button aria-label="민트" class="sw" data-c="#2ED3A3" style="--c:#2ED3A3"></button>
-<button aria-label="코랄" class="sw" data-c="#FF633D" style="--c:#FF633D"></button>
-<button aria-label="잉크" class="sw" data-c="#2B2B33" style="--c:#2B2B33"></button>
+<button aria-label="실버" class="sw" data-c="#ECEEF3" style="--c:#ECEEF3"></button>
+<button aria-label="딥 인디고" class="sw" data-c="#2F38C9" style="--c:#2F38C9"></button>
+<button aria-label="그래파이트" class="sw" data-c="#3A404D" style="--c:#3A404D"></button>
+<button aria-label="잉크" class="sw" data-c="#111318" style="--c:#111318"></button>
 <button aria-label="크림" class="sw cream" data-c="#F5F6F8" style="--c:#F5F6F8"></button>
-<label class="custom" title="직접 고르기"><input id="cc" type="color" value="#7B4FBF"/></label>
+<label class="custom" title="직접 고르기"><input id="cc" type="color" value="#8C95FF"/></label>
 </div>
 </div></div>
 <div class="wrap"><div aria-label="모양" class="chips" id="styles"></div><div aria-label="분류" class="chips" id="cats"></div><p class="cnt" id="cnt"></p><div class="wall" id="wall"></div><div class="more"><button id="more" type="button">더 보기</button></div></div>
@@ -256,7 +256,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 let icons=[], symbols={}, color='', style='', cat='', shown=0;
 const PAGE=240;
 const STY=[['','전체 모양'],['hitdeck','히트덱'],['line','기본 선'],['bold','굵은 선'],['fill','채움'],['duo','두 겹'],['thin','가는 선'],['3d','3D 입체'],['pixel','픽셀']];
-const CATC={basic:['#4F5BFF','#FFFFFF'],media:['#FF633D','#FFFFFF'],screen:['#2B2B33','#FFFFFF'],web:['#2ED3A3','#1B1D26'],edit:['#FFC531','#1B1D26'],work:['#F5F6F8','#1B1D26'],fun:['#FF633D','#FFFFFF']};
+const CATC={basic:['#4F5BFF','#FFFFFF'],media:['#3A404D','#FFFFFF'],screen:['#111318','#FFFFFF'],web:['#2F38C9','#FFFFFF'],edit:['#ECEEF3','#1B1D26'],work:['#F5F6F8','#1B1D26'],fun:['#3A404D','#FFFFFF']};
 const CATN={basic:'기본 동작',work:'업무·데이터',screen:'창·화면',media:'미디어',web:'소통·웹',edit:'편집·디자인',fun:'그 외'};
 function dark(hex){const h=hex.replace('#','');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function bgOf(i){return color||i.color}

@@ -13,7 +13,7 @@
 <style>
 :root{
   --cream:#F5F6F8; --cream2:#ECEEF2; --white:#FFFFFF;
-  --indigo:#4F5BFF; --indigo-d:#3D47E8; --coral:#FF633D; --yellow:#FFC531; --mint:#2ED3A3;
+  --indigo:#4F5BFF; --indigo-d:#3D47E8; --coral:#F0563A; --yellow:#ECEEF3; --mint:#22B07D;
   --ink:#2B2B33; --ink2:#111318; --sub:#8A8A95; --line:#EDE2D4;
   --win:#111318; --winbar:#121217; --winpanel:#1E1E24; --wintile:#26262E; --wintext:#F2F2F5; --winsub:#9A9AA5;
 }
@@ -374,8 +374,8 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <script>
 const SB='https://oahaxkyxdwudkqyojzty.supabase.co', KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
 const H={apikey:KEY,Authorization:'Bearer '+KEY};
-const BRAND=['#4F5BFF','#FFC531','#2ED3A3','#FF633D'];
-const TYPES={SendKeys:['단축키','#4F5BFF'],RunApp:['프로그램','#FFC531'],OpenUrl:['웹사이트','#2ED3A3'],MediaKey:['미디어','#FF633D'],TypeText:['텍스트','#7B4FBF'],OpenFile:['파일/폴더','#2E8B8B'],CloseWindow:['창 닫기','#C2426E'],GoProfile:['프리셋 이동','#8A8A95'],Multi:['다중 동작','#2B2B33'],Timer:['타이머','#E0891B'],Info:['실시간 정보','#5C6BC0']};
+const BRAND=['#4F5BFF','#ECEEF3','#2F38C9','#3A404D'];
+const TYPES={SendKeys:['단축키','#4F5BFF'],RunApp:['프로그램','#ECEEF3'],OpenUrl:['웹사이트','#2F38C9'],MediaKey:['미디어','#3A404D'],TypeText:['텍스트','#8C95FF'],OpenFile:['파일/폴더','#22B07D'],CloseWindow:['창 닫기','#F0563A'],GoProfile:['프리셋 이동','#8A8A95'],Multi:['다중 동작','#2B2B33'],Timer:['타이머','#E0891B'],Info:['실시간 정보','#5C6BC0']};
 const MEDIA={playpause:'재생/정지',next:'다음 곡',prev:'이전 곡',stop:'정지',mute:'음소거',volup:'볼륨 +',voldown:'볼륨 −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -387,7 +387,8 @@ function what(b){ // 미리보기 목록용 — 이 버튼이 하는 일
   switch(b.Type){case 'SendKeys':return sub(b);case 'RunApp':return (b.Payload||'').split(/[\\/]/).pop();case 'OpenUrl':try{return new URL(b.Payload).hostname.replace(/^www\./,'')}catch(e){return b.Payload}
   case 'MediaKey':return MEDIA[b.Payload]||'미디어';case 'TypeText':return '텍스트 입력';case 'OpenFile':return (b.Payload||'').split(/[\\/]/).pop();default:return (TYPES[b.Type]||['동작'])[0]}
 }
-function tileCss(b){const bg=b.ColorHex||'#F5F6F8';return `background:${esc(bg)};color:${dark(bg)?'#fff':'#1B1D26'}`}
+const NEWC={'#FFC531':'#ECEEF3','#FFF6EE':'#ECEEF3','#2ED3A3':'#2F38C9','#FF633D':'#3A404D','#2B2B33':'#3A404D','#7B4FBF':'#8C95FF','#2E8B8B':'#22B07D','#C2426E':'#F0563A'};function nc(h){return NEWC[String(h||'').toUpperCase()]||h}   /* v0.31.1 예전 색 → 새 브랜드 색 */
+function tileCss(b){const bg=nc(b.ColorHex)||'#F5F6F8';return `background:${esc(bg)};color:${dark(bg)?'#fff':'#1B1D26'}`}
 function tile(b,cls='tile'){ if(b.ImageBase64) return `<div class="${cls}" style="padding:0;background:#26262E"><img src="data:image/png;base64,${b.ImageBase64}" alt=""></div>`;
   if(b.Icon) return `<div class="${cls} ic" style="${tileCss(b)}">${/^fe-/.test(b.Icon)?`<img class="c3" src="icons/color/${esc(b.Icon)}.png" alt="" loading="lazy">`:/^(ph|px)-/.test(b.Icon)?`<span class="g" style="--m:url('icons/svg/${esc(b.Icon)}.svg')"></span>`:`<svg><use href="icons/sprite.svg#i-${esc(b.Icon)}"/></svg>`}<em>${esc(b.Title)}</em></div>`;
   return `<div class="${cls}" style="${tileCss(b)}">${esc(b.Title)}<small>${esc(sub(b))}</small></div>`}
@@ -459,7 +460,7 @@ async function download(id){
 }
 function open(id){
   const d=decks.find(x=>x.id===id); if(!d) return;
-  const list=(d.data?.Buttons||[]).map(b=>`<li><i style="--c:${esc(b.ColorHex||'#F5F6F8')}"></i>${esc(b.Title)}<span>${esc(what(b))}</span></li>`).join('');
+  const list=(d.data?.Buttons||[]).map(b=>`<li><i style="--c:${esc(nc(b.ColorHex)||'#F5F6F8')}"></i>${esc(b.Title)}<span>${esc(what(b))}</span></li>`).join('');
   $('dlgBody').innerHTML=`<div class="dlg-l">${win(d)}<div class="meta">${meta(d).replace('<div class="meta">','').replace(/<\/div>$/,'')}</div></div>
   <div class="dlg-r"><div class="meta">${d.featured?'<span class="n" style="background:var(--yellow);color:#4a3a00">추천</span>':''}</div><h3>${esc(d.title)}</h3><p class="desc">${esc(d.description)}</p>${typeChips(d)}<ul class="blist">${list}</ul>
   <div class="acts"><button class="btn" data-dl="${d.id}">덱 받기 (.hitdeck)</button></div><p class="hint">히트덱 앱에서는 더 쉬워요. 왼쪽 <b>[덱 갤러리]</b>에서 이 덱을 고르고 [가져오기].</p></div>`;
@@ -473,7 +474,7 @@ $('q').addEventListener('input',render);
 async function promo(){
   try{const r=await fetch('ads.json?v='+Date.now(),{cache:'no-store'});const a=await r.json();
     const items=(a.web?.enabled&&a.web.slots?.gallery)||[]; const it=items[Math.floor(Math.random()*items.length)];
-    if(it) $('promo').innerHTML=`<a href="${esc(it.href)}" ${/^https?:/.test(it.href)?'target="_blank" rel="noopener"':''}><div class="sq" style="--c:${esc(it.color||'#2ED3A3')}"></div><div><b>${esc(it.title)}<em>${esc(it.label||'추천')}</em></b><span>${esc(it.text)}</span></div><span class="go">${esc(it.cta||'보러 가기')}</span></a>`;
+    if(it) $('promo').innerHTML=`<a href="${esc(it.href)}" ${/^https?:/.test(it.href)?'target="_blank" rel="noopener"':''}><div class="sq" style="--c:${esc(it.color||'#4F5BFF')}"></div><div><b>${esc(it.title)}<em>${esc(it.label||'추천')}</em></b><span>${esc(it.text)}</span></div><span class="go">${esc(it.cta||'보러 가기')}</span></a>`;
     if(a.web?.adsense?.client){ // 애드센스 승인 후 ads.json에 client/slot만 넣으면 표시됨
       const s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(a.web.adsense.client);s.crossOrigin='anonymous';document.head.appendChild(s);
       $('adsense').innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(a.web.adsense.client)}" data-ad-slot="${esc(a.web.adsense.slots?.gallery||'')}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
