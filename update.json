@@ -1,7 +1,7 @@
 {
-  "version": "0.31.0",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.31.0/HitDeck.exe",
-  "sha256": "43c118b839c7c319de1d3e29a674e7c7c0a49cacca22e60da1c2845876aae3f7",
-  "notes": "새 로고와 차분한 색으로 바뀌었어요. 밖에서도 더 잘 연결되고, 메뉴의 \"친구 초대\"로 친구 1명당 프로 3일을 받아요.",
-  "sig": "eF8VcEQdEzeoqZP93iPXHhUD0L6SFaWTGlt4jwMnhu1lHUy+tSC5RTU329pBopZNc0+CP5ro/2xpTUKZamTI5g=="
+  "version": "0.31.1",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.31.1/HitDeck.exe",
+  "sha256": "06b13dfaa20dbd8a5c10231dcaaa1f381eee1cc8b4dab2f2ed8586c01adb03c6",
+  "notes": "폰 PC 화면에 게임 모드(조이스틱·키 버튼)와 AI 모드(폰으로 쓴 글을 PC AI 창에 보내기)가 생겼어요. 예전 색이 남아 있던 버튼도 새 색으로 바뀌었어요.",
+  "sig": "JuuWICVJ6gIQkmUx/Y3QjtJTfOFloxVdK0qrIrDE+PB+on9RWVh8itfof+YIbL+Bh74i8r4uiGmVgKlCYQRDmQ=="
 }
