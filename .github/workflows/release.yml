@@ -19,13 +19,57 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF_NAME#rel/}"
+          # v0.30.0: 100MB가 넘는 설치 파일은 조각(HitDeck.exe.001, .002 …)으로 오므로 이어 붙인다
+          if [ ! -f HitDeck.exe ] && ls HitDeck.exe.0* >/dev/null 2>&1; then cat $(ls HitDeck.exe.0* | sort) > HitDeck.exe; fi
           SHA=$(sha256sum HitDeck.exe | cut -d' ' -f1)
+          if [ -f SHA256.txt ] && [ "$(tr -d '[:space:]' < SHA256.txt)" != "$SHA" ]; then echo "조각을 이은 파일의 SHA-256이 다름"; exit 1; fi
           echo "tag=$TAG sha256=$SHA"
+          # v0.30.10 (뮤즈검수 M-032): 서명(SIG.txt)이 없거나 공개키로 확인되지 않으면 릴리스를 만들지 않는다
+          if [ ! -f SIG.txt ]; then echo "::error::SIG.txt가 없어요 (hitdeck release-bin의 SIG.txt를 같이 올려 주세요)"; exit 1; fi
+          SIG=$(tr -d '[:space:]' < SIG.txt)
+          # 뮤즈검수 S-018: 업데이트 안내 문구(NOTES.txt)가 없으면 릴리스를 만들지 않는다 (update.json을 빠뜨리지 않게)
+          if [ ! -s NOTES.txt ]; then echo "::error::NOTES.txt(업데이트 안내 한 줄)가 없어요"; exit 1; fi
+          pip install -q cryptography
+          python3 tools/check_update_sig.py --raw "${TAG#v}" "$SHA" "$SIG"
+          echo "update.json에 넣을 sig: $SIG"
           NOTES="HitDeck $TAG — SHA-256: $SHA"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" HitDeck.exe --clobber
           else
             gh release create "$TAG" HitDeck.exe --title "HitDeck $TAG" --notes "$NOTES" --target main --latest
           fi
+      # 뮤즈검수 S-018: 릴리스가 만들어지면 main의 update.json을 바로 새 버전으로 (버전·주소·지문·서명·안내)
+      # 서명과 지문은 여기서 다시 확인한다 (이 작업이 올린 커밋으로는 update-json-check가 돌지 않으므로)
+      - name: update.json 반영
+        run: |
+          TAG="${GITHUB_REF_NAME#rel/}"
+          SHA=$(sha256sum HitDeck.exe | cut -d' ' -f1)
+          SIG=$(tr -d '[:space:]' < SIG.txt)
+          cp NOTES.txt "$RUNNER_TEMP/notes.txt"
+          # 단계 배포: rel 브랜치에 ROLLOUT.txt(1~100)가 있으면 자동 업데이트를 그 비율의 PC에만 먼저 (없으면 전원)
+          if [ -s ROLLOUT.txt ]; then tr -dc '0-9' < ROLLOUT.txt > "$RUNNER_TEMP/rollout.txt"; else : > "$RUNNER_TEMP/rollout.txt"; fi
+          cp tools/check_update_sig.py "$RUNNER_TEMP/check.py"
+          git fetch -q origin main
+          git worktree add -q "$RUNNER_TEMP/main" origin/main
+          cd "$RUNNER_TEMP/main"
+          VER="${TAG#v}" SHA="$SHA" SIG="$SIG" TAG="$TAG" python3 - <<'PY'
+          import json, os
+          notes = open(os.environ["RUNNER_TEMP"] + "/notes.txt", encoding="utf-8").read().strip()
+          d = json.load(open("update.json", encoding="utf-8"))
+          d.update(version=os.environ["VER"], sha256=os.environ["SHA"], sig=os.environ["SIG"], notes=notes,
+                   url="https://github.com/Luffykim14/hitdeck-web/releases/download/%s/HitDeck.exe" % os.environ["TAG"])
+          r = open(os.environ["RUNNER_TEMP"] + "/rollout.txt").read().strip()
+          if r and 1 <= int(r) < 100: d["rollout"] = int(r)
+          else: d.pop("rollout", None)   # 새 버전은 기본 전원 (예전 버전의 비율이 남지 않게)
+          open("update.json", "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+          PY
+          python3 "$RUNNER_TEMP/check.py" update.json
+          curl -fsSL "$(python3 -c "import json;print(json.load(open('update.json'))['url'])")" -o "$RUNNER_TEMP/got.exe"
+          [ "$(sha256sum "$RUNNER_TEMP/got.exe" | cut -d' ' -f1)" = "$SHA" ] || { echo "::error::릴리스 파일 SHA-256이 다름"; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add update.json
+          git commit -q -m "update.json $TAG (릴리스 자동 반영)"
+          git push origin HEAD:main
       - name: 임시 브랜치 지우기
         run: git push origin --delete "$GITHUB_REF_NAME"
