@@ -17,7 +17,7 @@
       return JSON.parse(localStorage.getItem('hd_src_last') || 'null');
     } catch (e) { return null; }
   }
-  var last = src();
+  var last = null;   /* 광고 아이디가 하나라도 있을 때만 경로를 기억한다 (뮤즈 N-14: 고지 전에는 아무것도 저장하지 않게) */
   var cfg = null;
   function load(u) { var s = document.createElement('script'); s.async = true; s.src = u; document.head.appendChild(s); }
   function startMeta(id) {
@@ -49,13 +49,16 @@
     if (!a || !cfg) return;
     var k = kind(a); if (!k) return;
     var p = { where: k, source: (last && last.utm_source) || '', campaign: (last && last.utm_campaign) || '' };
-    try { if (window.fbq && cfg.meta_pixel) { window.fbq('track', 'Lead', { content_name: 'hitdeck_' + k }); window.fbq('trackCustom', 'HitDeckDownload', p); } } catch (x) { }
-    try { if (window.gtag && cfg.google_ads && cfg.google_ads_download_label) window.gtag('event', 'conversion', { send_to: cfg.google_ads + '/' + cfg.google_ads_download_label }); } catch (x) { }
+    /* 피클 R2: 설치 목표 캠페인에 표준 Lead를 쓰면 '신청서 쓰는 사람'으로 최적화됨 → 커스텀 이벤트만, PC 다운로드와 스토어 클릭을 나눔 */
+    try { if (window.fbq && cfg.meta_pixel) window.fbq('trackCustom', k === 'pc' ? 'HitDeckDownload' : 'StoreClick', p); } catch (x) { }
+    var label = k === 'pc' ? (cfg.google_ads_pc_label || cfg.google_ads_download_label) : k === 'play' ? cfg.google_ads_play_label : cfg.google_ads_store_label;
+    try { if (window.gtag && cfg.google_ads && label) window.gtag('event', 'conversion', { send_to: cfg.google_ads + '/' + label }); } catch (x) { }
   }, true);
   fetch('/marketing.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
     if (!c) return;
     cfg = c;
     if (c.meta_pixel && /^\d{5,20}$/.test(c.meta_pixel)) startMeta(c.meta_pixel); else cfg.meta_pixel = '';
     if (c.google_ads && /^AW-\d{5,15}$/.test(c.google_ads)) startGoogle(c.google_ads); else cfg.google_ads = '';
+    if (cfg.meta_pixel || cfg.google_ads) last = src();
   }).catch(function () { });
 })();
