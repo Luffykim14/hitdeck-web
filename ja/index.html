@@ -551,7 +551,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <button class="btn btn-primary m-pc-btn" data-share-pc="" type="button"><span class="bt">PCで開くリンクを送る</span><span class="bs">メッセージやメールで自分に送っておきましょう</span></button>
 <p class="fine m-pc-done" hidden="">リンクをコピーしました。PCで貼り付けて開いてください。</p>
 </div>
-<p class="fine">会員登録なしですぐ使えます。いまはテスト期間のため、すべての機能を開放しています。</p>
+<p class="fine">会員登録なしですぐ使えます。<span data-beta="">いまはテスト期間のため、すべての機能を開放しています。</span></p>
 </div>
 </div>
 </div>
@@ -873,9 +873,9 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </ol>
 <div class="get">
 <a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">PCアプリを入手</div><div class="bs">Windows 10・11 · v0.31.2 · 約96MB</div></a>
-<a class="btn btn-dark" data-andr="1" href="#android-test"><div class="bt">Androidアプリ（テスト中）</div><div class="bs">HitDeckパッド · 今は招待されたテスターのみ</div></a>
+<a class="btn btn-dark" data-andr="1" data-live="<div class=&quot;bt&quot;>Androidアプリを入手</div><div class=&quot;bs&quot;>HitDeckパッド · Google Play</div>" href="#android-test"><div class="bt">Androidアプリ（テスト中）</div><div class="bs">HitDeckパッド · 今は招待されたテスターのみ</div></a>
 </div>
-<p class="get-note">Androidアプリは正式リリース前のため、今は招待されたテスターのみインストールできます。ボタンを押すとテスター申し込み方法が表示されます。リリース後はGoogle Playからどなたでも入手できます。</p>
+<p class="get-note" data-note-live="AndroidアプリはGoogle Playから入手します。">Androidアプリは正式リリース前のため、今は招待されたテスターのみインストールできます。ボタンを押すとテスター申し込み方法が表示されます。リリース後はGoogle Playからどなたでも入手できます。</p>
 </div>
 </section>
 <!-- 요금 -->
@@ -884,7 +884,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="sec-head">
 <h2>無料ではじめて、<br/>必要な分だけ</h2>
 </div>
-<p class="beta">いまはテスト期間です。スタンダードとプロの機能まですべて無料で開放していて、有料販売は準備中です。</p>
+<p class="beta" data-beta="">いまはテスト期間です。スタンダードとプロの機能まですべて無料で開放していて、有料販売は準備中です。</p>
 <div class="bill" role="group" aria-label="支払い周期"><button aria-pressed="true" data-bill="mo" type="button">月額</button><button aria-pressed="false" data-bill="yr" type="button">年額<b>20%オフ</b></button></div>
 <p class="trial">正式リリース後は、<strong>登録するとプロを3日間無料</strong>で試せます。カード登録不要、アカウントごとに1回。友だちを招待すると、1人ごとに<strong>プロ3日分</strong>をプレゼント。有料プランは現在、韓国のGoogle Playでのみ販売しています。</p>
 <div class="plans">
@@ -1003,7 +1003,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="faq">
 <details>
 <summary>本当に無料ですか？</summary>
-<p>はい。プリセット1個・ボタン20個までは期間の制限なく無料です。無料版では広告が表示されることがあります。いまはテスト期間のため、スタンダードとプロの機能もすべて開放しています。</p>
+<p>はい。プリセット1個・ボタン20個までは期間の制限なく無料です。無料版では広告が表示されることがあります。<span data-beta="">いまはテスト期間のため、スタンダードとプロの機能もすべて開放しています。</span></p>
 </details>
 <details>
 <summary>PCアプリのダウンロード時にWindowsの警告が出ます</summary>
@@ -1192,5 +1192,9 @@ if(g){g.hidden=false}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&g&&!g.hidden)g.hidden=true});
 })();</script>
 <script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script><dialog class="andr-dlg" id="andr-dlg"><h4>Androidアプリはテスト中です</h4><p>正式リリースまでは、招待されたテスターのみGoogle Playからインストールできます。テストに参加したい方は、Googleアカウントのメールアドレスを添えてメールでお知らせください。</p><p>iPhoneはアプリなしで使えます。PCの［スマホ連携］ウィンドウのQRを読み取るとSafariで開き、共有 →「ホーム画面に追加」でアプリのように使えます。</p><div class="dlg-act"><a class="btn btn-primary" href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20Pad%20tester%20request"><div class="bt">テスター申し込みメールを送る</div></a><button class="dlg-x" type="button">閉じる</button></div></dialog><script id="v0312-js">(function(){var h=document.querySelector("header"),b=document.querySelector(".nav-burger");if(h&&b){b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});h.querySelectorAll(".nav-menu a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");b.setAttribute("aria-expanded","false")})})}
-var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal)return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script></body>
+var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal||!a.hasAttribute("data-andr"))return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script><script id="launch-js">/* CL-011: 출시 날 바꿀 문구를 plans.json 하나로 — pro_open=false면 테스트 기간 문구를 숨기고, android_public=true면 안드로이드 버튼을 구글 플레이로 */
+(function(){fetch('plans.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(p){
+if(p.pro_open===false)document.querySelectorAll('[data-beta]').forEach(function(e){e.hidden=true});
+if(p.android_public===true){document.querySelectorAll('a[data-andr]').forEach(function(a){a.removeAttribute('data-andr');a.href='https://play.google.com/store/apps/details?id=com.hitlabs.hitdeckpad';a.target='_blank';a.rel='noopener';var t=a.getAttribute('data-live');if(t)a.innerHTML=t});
+document.querySelectorAll('[data-note-live]').forEach(function(e){e.textContent=e.getAttribute('data-note-live')})}}).catch(function(){})})();</script></body>
 </html>
