@@ -315,7 +315,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 .trust p{font-size:15px;color:var(--sub)}
 @media(max-width:820px){.trust{grid-template-columns:minmax(0,1fr)}}
 
-/* 요금: 월/연 전환 + 7일 체험 */
+/* 요금: 월/연 전환 + 3일 체험 */
 .bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper2);margin-bottom:18px}
 .bill button{border:0;cursor:pointer;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;background:transparent;color:var(--sub)}
 .bill button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -364,7 +364,7 @@ header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</sty
 <p class="lede">よくできたデッキは、ひとりで使うのはもったいない。HitDeckアプリで3回押すだけで、このページとアプリの［デッキギャラリー］にすぐ公開されます。</p>
 <div class="steps">
 <div class="step"><b>1</b><h4>HitDeckにログイン</h4><p>右上の［ログイン］からKakao・Google・Microsoftで。投稿者名として表示されます。</p></div>
-<div class="step"><b>2</b><h4>［デッキを共有］を押す</h4><p>左のプリセット一覧の下にあります。今見ているプリセットがまるごと投稿されます。</p></div>
+<div class="step"><b>2</b><h4>［デッキギャラリーに共有］を選ぶ</h4><p>左のプリセット名の右の［···］を押すとあります。そのプリセットがまるごと投稿されます。</p></div>
 <div class="step"><b>3</b><h4>名前と説明を書く</h4><p>どんな作業に使うデッキか、1行で十分です。投稿するとすぐにここに表示されます。</p></div>
 </div>
 <p class="note"><b>共有する前に確認を。</b> テキストボタンにパスワード・口座番号・住所などの個人情報が入っていたら、消してから投稿してください。投稿したデッキは誰でも見られます。</p>
@@ -382,7 +382,7 @@ const TYPES={SendKeys:['ショートカット','#4F5BFF'],RunApp:['アプリ','#
 const MEDIA={playpause:'再生/停止',next:'次の曲',prev:'前の曲',stop:'停止',mute:'ミュート',volup:'音量 +',voldown:'音量 −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let decks=[], filterType='', filterJob='', APPV='v0.31.2';
+let decks=[], filterType='', filterJob='', APPV='v0.31.3';
 
 function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'メディア'; return (TYPES[b.Type]||[''])[0]; }

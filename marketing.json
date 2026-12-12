@@ -1,0 +1,8 @@
+{
+  "_설명": "광고 측정 아이디. 비어 있으면 아무것도 불러오지 않고 광고 경로도 저장하지 않음. 개인정보처리방침(ko·en·ja) 광고 측정 안내와 같은 배포로 채울 것",
+  "meta_pixel": "",
+  "google_ads": "",
+  "google_ads_pc_label": "",
+  "google_ads_play_label": "",
+  "google_ads_store_label": ""
+}

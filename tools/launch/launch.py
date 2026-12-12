@@ -8,12 +8,15 @@
 하는 일
   1) plans.json : 테스트 기간 'Pro 전체 개방'을 끈다 (--until 이면 그 시각에 PC 앱들이 알아서 끈다)
   2) terms.html : 통신판매업 신고번호를 채운다 (사업자등록번호는 이미 들어 있음)
+  3) ads.json   : 테스트 기간 광고 문구(PC 배너·갤러리 배너)를 출시 문구로 바꾼다 (피클 PK-026)
+  4) --android-public : 구글 플레이 정식 공개 날 함께 주면 plans.json android_public=true(홈페이지 안드로이드 버튼 → 플레이),
+                        ads.json android.test_mode=false(실제 광고). 플레이 공개 전에는 주지 마세요.
 그다음 main·gh-pages에 올리면 끝 (올리는 일은 평소 배포 순서 그대로).
 """
 import argparse, json, re, sys, pathlib, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PLANS, TERMS = ROOT / "plans.json", ROOT / "terms.html"
+PLANS, TERMS, ADS = ROOT / "plans.json", ROOT / "terms.html", ROOT / "ads.json"
 PLACEHOLDER = re.compile(r'통신판매업 신고번호: <span style="color:#C2426E">\([^)]*\)</span>')
 TONGSIN_OK = re.compile(r"^(제\s*)?\d{4}-[가-힣A-Za-z0-9]+-\d{3,6}\s*호?$")
 
@@ -27,7 +30,30 @@ def status():
         "pro_open_until": plans.get("pro_open_until"),
         "terms_tongsin": "아직 비어 있음" if PLACEHOLDER.search(terms) else (m.group(1).strip() if m else "?"),
         "terms_bizno": bool(re.search(r"사업자등록번호: \d{3}-\d{2}-\d{5}", terms)),
+        "android_public": plans.get("android_public"),
+        "ads_test_mode": json.loads(ADS.read_text(encoding="utf-8")).get("android", {}).get("test_mode"),
+        "ads_beta_text": any(k in json.dumps({k2: v for k2, v in json.loads(ADS.read_text(encoding="utf-8")).items() if k2 != "_설명"} | {"android": {}}, ensure_ascii=False)
+                             for k in ("테스트 기간", "준비 중", "test period", "Coming soon")),
     }
+
+
+def launch_ads(android_public):
+    """PK-026: 테스트 기간 문구를 출시 문구로. android_public이면 실제 광고로."""
+    ads = json.loads(ADS.read_text(encoding="utf-8"))
+    for it in ads.get("pc", {}).get("items", []):
+        if "준비 중" in it.get("title", "") or "테스트 기간" in it.get("text", ""):
+            it["title"] = "스탠다드 · 프로 요금제"
+            it["text"] = "버튼 무제한, 폰으로 PC 화면 보기. 폰 앱에서 시작해요"
+    for it in ads.get("web", {}).get("slots", {}).get("gallery", []):
+        if "테스트 기간" in it.get("text", ""):
+            it["label"] = "요금"
+            it["text"] = "스탠다드 월 5,500원, 프로 월 11,500원. 연간으로 하면 20% 할인돼요."
+            it["label_en"], it["text_en"] = "Plans", "Standard ₩5,500/month, Pro ₩11,500/month. 20% off with yearly billing."
+            it["label_ja"], it["text_ja"] = "料金", "スタンダード月5,500ウォン、プロ月11,500ウォン。年額なら20%割引。"
+            it["title_en"], it["title_ja"] = "HitDeck Standard · Pro", "HitDeck スタンダード・プロ"
+    if android_public:
+        ads.setdefault("android", {})["test_mode"] = False
+    ADS.write_text(json.dumps(ads, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
@@ -35,6 +61,7 @@ def main():
     ap.add_argument("--tongsin", help="통신판매업 신고번호 (예: 2026-서울강남-01234)")
     ap.add_argument("--until", help="이 시각(한국 시간, 2026-12-20T00:00)에 Pro 개방을 자동으로 끝냄")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--android-public", action="store_true", help="구글 플레이 정식 공개 날에만")
     a = ap.parse_args()
 
     if a.check:
@@ -56,7 +83,10 @@ def main():
         plans["pro_open"] = False
         plans.pop("pro_open_until", None)
         plans["note"] = "정식 출시 — 무료/Pro 구분이 적용됩니다."
+    if a.android_public:
+        plans["android_public"] = True
     PLANS.write_text(json.dumps(plans, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    launch_ads(a.android_public)
 
     terms = TERMS.read_text(encoding="utf-8")
     if PLACEHOLDER.search(terms):

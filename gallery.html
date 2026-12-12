@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<script>(function(){try{if(localStorage.getItem('hd_lang'))return;if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var l=(navigator.language||'').slice(0,2).toLowerCase();if(!l||l==='ko')return;location.replace((l==='ja'?'ja/':'en/')+location.pathname.split('/').pop().replace('index.html','')+location.hash);}catch(e){}})();</script><meta charset="utf-8"/>
+<script>(function(){try{if(localStorage.getItem('hd_lang'))return;if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var l=(navigator.language||'').slice(0,2).toLowerCase();if(!l||l==='ko')return;location.replace((l==='ja'?'ja/':'en/')+location.pathname.split('/').pop().replace('index.html','')+location.search+location.hash);}catch(e){}})();</script><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>덱 갤러리 | 히트덱</title>
 <meta content="히트덱 사용자들이 공유한 버튼 덱. 영상 편집·사무·음악 덱을 그대로 내 히트덱에 담으세요." name="description"/>
@@ -315,7 +315,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 .trust p{font-size:15px;color:var(--sub)}
 @media(max-width:820px){.trust{grid-template-columns:minmax(0,1fr)}}
 
-/* 요금: 월/연 전환 + 7일 체험 */
+/* 요금: 월/연 전환 + 3일 체험 */
 .bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper2);margin-bottom:18px}
 .bill button{border:0;cursor:pointer;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;background:transparent;color:var(--sub)}
 .bill button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -364,7 +364,7 @@ header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</sty
 <p class="lede">잘 만든 덱은 혼자 쓰기 아깝잖아요. 히트덱 앱에서 세 번만 누르면 이 페이지와 앱의 [덱 갤러리]에 바로 올라가요.</p>
 <div class="steps">
 <div class="step"><b>1</b><h4>히트덱에 로그인해요</h4><p>오른쪽 위 [로그인]에서 카카오·구글·Microsoft로. 올린 사람 이름으로 표시돼요.</p></div>
-<div class="step"><b>2</b><h4>[덱 공유]를 눌러요</h4><p>왼쪽 프리셋 목록 아래에 있어요. 지금 보고 있는 프리셋이 통째로 올라가요.</p></div>
+<div class="step"><b>2</b><h4>[덱 갤러리에 공유]를 골라요</h4><p>왼쪽 프리셋 이름 오른쪽 [···]를 누르면 있어요. 그 프리셋이 통째로 올라가요.</p></div>
 <div class="step"><b>3</b><h4>이름과 설명을 써요</h4><p>어떤 작업에 쓰는 덱인지 한 줄이면 충분해요. 올리면 바로 여기에 보여요.</p></div>
 </div>
 <p class="note"><b>공유 전에 확인해요.</b> 텍스트 버튼에 비밀번호·계좌번호·주소 같은 개인정보가 들어 있으면 지우고 올려요. 올린 덱은 누구나 볼 수 있어요.</p>
@@ -382,7 +382,7 @@ const TYPES={SendKeys:['단축키','#4F5BFF'],RunApp:['프로그램','#ECEEF3'],
 const MEDIA={playpause:'재생/정지',next:'다음 곡',prev:'이전 곡',stop:'정지',mute:'음소거',volup:'볼륨 +',voldown:'볼륨 −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let decks=[], filterType='', filterJob='', APPV='v0.31.2';
+let decks=[], filterType='', filterJob='', APPV='v0.31.3';
 
 function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'미디어'; return (TYPES[b.Type]||[''])[0]; }

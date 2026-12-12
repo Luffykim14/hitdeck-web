@@ -1,7 +1,7 @@
 {
-  "version": "0.31.2",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.31.2/HitDeck.exe",
-  "sha256": "d50e35168e3c1a755211e59e67f023052669b5575949aa8acef495b3b5bc3d49",
-  "notes": "새 로고로 바뀌었어요. 폰 게임 모드에서 버튼마다 위치·조작 방법을 정할 수 있고, 처음 쓰는 분을 위한 안내를 다듬었어요.",
-  "sig": "+GbB9LmbfsBv7XbxlfScFZfg1C0D19hNG7mTjXQIl0u/aJHv3jso/SnDmynPxyvRhH8hTcAfvo0WCVNQhZVdIg=="
+  "version": "0.31.3",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.31.3/HitDeck.exe",
+  "sha256": "e59c22492cc51f2a292bb70816867fca6dfb946e5e52bc6edb50b51ea4cfd00f",
+  "notes": "로그아웃은 이 PC만(모든 기기 로그아웃은 따로), 덱 공유 때 이름 가리기, 친구 초대 보상은 친구 PC 등록 뒤, 결제 확인 안정화, 오프라인 유료 유지 3일",
+  "sig": "t3HvNVkWEOalKH+BrBQPFOvdiQ8tFbGd2WXtps2NI+6fdcxZh5sT/oX4lSrpdQlc/wGV+5gg+Xn96LC1ee38xw=="
 }

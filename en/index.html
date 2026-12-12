@@ -65,12 +65,12 @@ header.open .nav-menu{display:flex;position:absolute;left:0;right:0;top:68px;fle
 header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:1040px){.nav-burger{display:inline-flex}}
 @media(max-width:1240px){:lang(ja) .nav-burger,:lang(en) .nav-burger{display:inline-flex}}
-.get{justify-content:center}
 .andr-dlg{margin:auto;border:0;border-radius:20px;padding:26px;max-width:440px;width:calc(100% - 40px);box-shadow:0 30px 80px rgba(17,19,24,.35);color:var(--ink)}
 .andr-dlg::backdrop{background:rgba(17,19,24,.45)}
 .andr-dlg h4{margin:0 0 10px;font-size:20px}
 .andr-dlg p{margin:0 0 10px;color:var(--sub);line-height:1.6;font-size:15px}
 .dlg-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.dlg-addr{font-size:13px!important;margin-top:12px!important}
 .dlg-x{border:0;background:none;font:inherit;font-weight:700;color:var(--sub);padding:12px;cursor:pointer}
 
 /* 버튼 */
@@ -97,9 +97,9 @@ header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}
 
 /* 첫 화면 */
 .hero{padding:clamp(48px,7vw,96px) 0 0;background-image:radial-gradient(rgba(23,23,28,.075) 1.2px,transparent 1.4px);background-size:22px 22px;overflow:hidden}
-.hero h1{font-size:clamp(40px,8vw,108px);line-height:1.02;letter-spacing:-.05em}
+.hero h1{font-size:clamp(38px,6.2vw,84px);line-height:1.02;letter-spacing:-.05em}
 :lang(en) .hero h1{font-size:clamp(36px,6vw,80px);letter-spacing:-.04em}
-:lang(ja) .hero h1{font-size:clamp(36px,7.2vw,96px)}
+:lang(ja) .hero h1{font-size:clamp(34px,5.8vw,76px)}
 :lang(en) .key,:lang(ja) .key{font-size:10.5px}
 .hero-side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:end;margin-top:clamp(24px,3.4vw,44px)}
 .hero-side .lede{font-size:clamp(17px,1.7vw,22px);line-height:1.6}
@@ -303,7 +303,9 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:4px;border
 .steps li::before{content:counter(s);display:block;font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:18px}
 .steps li:nth-child(1)::before{color:var(--indigo)}.steps li:nth-child(2)::before{color:var(--coral)}.steps li:nth-child(3)::before{color:#12A67C}
 .steps p{color:var(--sub);font-size:16px;margin-top:8px}
-.get{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(36px,5vw,60px)}
+.get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(28px,4vw,44px);align-items:start}
+.get .btn{justify-self:start}
+@media(max-width:860px){.get{grid-template-columns:minmax(0,1fr)}}
 .get-note{margin-top:16px;font-size:14px;color:var(--sub);max-width:46em}
 
 /* 요금 */
@@ -331,7 +333,7 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:4px;border
 .m-card .mi img{width:26px;height:26px}
 .p-free{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
 .p-free .who{color:var(--sub)}.p-free li::before{background:#B9B2A6}
-.p-std{background:#fff;box-shadow:inset 0 0 0 2.5px var(--indigo)}
+.p-std{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 .p-std .who{color:var(--sub)}.p-std li::before{background:var(--indigo)}
 .p-pro{background:var(--ink);color:#F2F2F5}
 .p-pro .who{color:var(--nsub)}.p-pro li::before{background:var(--sun)}
@@ -516,6 +518,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 .trial strong{color:var(--indigo)}
 .yr{display:none}.yearly .yr{display:inline}.yearly .mo{display:none}
 </style>
+<script src="/mkt.js?v=1" defer></script>
 </head>
 <body>
 <header>
@@ -540,18 +543,18 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <h1>One phone to tap,<br/>see and control your PC</h1>
 <div class="hero-side">
 <div class="hero-left"><p class="lede">HitDeck turns the phone you already own into a button pad and a remote for your PC. Your most-used phrases, apps and shortcuts take one tap, and when you step away you can see your PC screen on the phone and control it.</p>
-<ul class="hero-facts"><li>No installer, one file</li><li>Up to 60 fps on the same Wi-Fi</li><li>Direct connection from anywhere</li><li>Ready-made button sets</li></ul></div>
+<ul class="hero-facts"><li>No installer, one file</li><li>Up to 60 fps on the same Wi-Fi (Pro)</li><li>Direct connection from anywhere (Pro)</li><li>Ready-made button sets</li></ul></div>
 <div class="hero-act">
 <div class="cta">
-<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.31.2 · about 96MB</div></a>
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.31.3 · about 96MB</div></a>
 <a class="btn-quiet" href="en/#how">See how to get started</a>
 </div>
 <div class="m-only m-pc">
-<p class="m-pc-t">HitDeck works with a PC program and your phone. You install it on your PC.</p>
+<p class="m-pc-t">HitDeck works with a PC program and your phone. Install it on your PC, then scan the QR code on the PC screen to use your phone, no app needed.</p>
 <button class="btn btn-primary m-pc-btn" data-share-pc="" type="button"><span class="bt">Send the link to your PC</span><span class="bs">Send it to yourself by message or email</span></button>
 <p class="fine m-pc-done" hidden="">Link copied. Paste it on your PC to open it.</p>
 </div>
-<p class="fine">No sign-up needed. During the test period every feature is unlocked.</p>
+<p class="fine">No sign-up needed. <span data-beta="">During the test period every feature is unlocked.</span></p>
 </div>
 </div>
 </div>
@@ -868,14 +871,14 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <ol class="steps">
 <li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-download-simple-bold.png"/></span><h3>Download HitDeck on your PC and run it</h3><p>It runs from a single file, with no installer. New versions download themselves. Windows 10/11 (64-bit).</p></li>
-<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></span><h3>Get HitDeck Pad ready on your phone</h3><p>On Android, install the app. iPhone needs no app: scan the QR code in step 3 to open it in Safari, then tap Share → “Add to Home Screen” to use it like an app.</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></span><h3>Get HitDeck Pad ready on your phone</h3><p>On Android (8.0 or later), install the app. Until the app is public, Android also works in Chrome by scanning the QR code in step 3. iPhone needs no app: scan the QR code in step 3 to open it in Safari, then tap Share → “Add to Home Screen” to use it like an app.</p></li>
 <li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-qr-code-bold.png"/></span><h3>Scan the QR code or sign in</h3><p>Scan the QR code shown in the PC app’s [Phone link] window and you’re done. Sign in on both with Kakao, Google or Microsoft and from then on they find each other automatically.</p></li>
 </ol>
 <div class="get">
-<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Get the PC app</div><div class="bs">Windows 10/11 · v0.31.2 · about 96MB</div></a>
-<a class="btn btn-dark" data-andr="1" href="#android-test"><div class="bt">Android app (in testing)</div><div class="bs">HitDeck Pad · invited testers only for now</div></a>
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Get the PC app</div><div class="bs">Windows 10/11 · v0.31.3 · about 96MB</div></a>
+<a class="btn btn-dark" data-andr="1" data-live="<div class=&quot;bt&quot;>Get the Android app</div><div class=&quot;bs&quot;>HitDeck Pad · Google Play</div>" href="#android-test"><div class="bt">Android app (in testing)</div><div class="bs">HitDeck Pad · invited testers only for now</div></a>
 </div>
-<p class="get-note">Until launch, only invited testers can install the Android app. Tap the button to see how to join the test. After launch anyone can get it on Google Play.</p>
+<p class="get-note" data-note-live="Get the Android app on Google Play.">Until launch, only invited testers can install the Android app. Tap the button to see how to join the test. After launch anyone can get it on Google Play.</p>
 </div>
 </section>
 <!-- 요금 -->
@@ -884,9 +887,8 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="sec-head">
 <h2>Start free,<br/>pay only for what you need</h2>
 </div>
-<p class="beta">This is the test period. Standard and Pro features are all unlocked for free, and paid plans are not on sale yet.</p>
+<p class="beta" data-beta="">This is the test period. Standard and Pro features are all unlocked for free, and paid plans are not on sale yet.</p>
 <div class="bill" role="group" aria-label="Billing period"><button aria-pressed="true" data-bill="mo" type="button">Monthly</button><button aria-pressed="false" data-bill="yr" type="button">Yearly<b>20% off</b></button></div>
-<p class="trial">After launch, <strong>new accounts get Pro free for 3 days</strong>. No card needed, once per account. Invite a friend and get <strong>3 more days of Pro</strong> for each one. Paid plans are sold through Google Play in Korea for now.</p>
 <div class="plans">
 <div class="plan p-free">
 <h3>Free</h3>
@@ -969,7 +971,8 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </table>
 </div>
 </div>
-<p class="price-note">Paid plans are being prepared as monthly subscriptions billed through Google Play. You can cancel anytime, and what you buy works on the PC and phone signed in to the same account. Themes can also be bought separately. See the <a href="terms.html#en">Terms and refund policy</a> for details.</p>
+<p class="trial">After launch, <strong>signing in with your account gets you Pro free for 3 days</strong>. No card needed, once per account. If you sign in now, you get it on launch day too. Invite friends and get <strong>3 more days of Pro</strong> each time a friend signs in on their own PC (once per PC). Paid plans are sold through Google Play in Korea for now.</p>
+<p class="price-note">Paid plans are monthly or yearly (20% off) subscriptions billed through Google Play. For now you can pay only in the HitDeck Pad Android app. Payment for iPhone-only and PC-only users is coming. You can cancel anytime, and what you buy works on the PC and phone signed in to the same account. Themes can also be bought separately. See the <a href="terms.html#en">Terms and refund policy</a> for details.</p>
 </div>
 </section>
 <!-- 더 보기 -->
@@ -1003,7 +1006,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="faq">
 <details>
 <summary>Is it really free?</summary>
-<p>Yes. Up to 1 preset and 20 buttons is free with no time limit. The free version may show ads. During the current test period, Standard and Pro features are unlocked as well.</p>
+<p>Yes. Up to 1 preset and 20 buttons is free with no time limit. The free version may show ads. <span data-beta="">During the current test period, Standard and Pro features are unlocked as well.</span></p>
 </details>
 <details>
 <summary>Windows shows a warning when I download the PC app</summary>
@@ -1033,6 +1036,18 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <summary>How do I remove HitDeck from my PC?</summary>
 <p>In the PC program, open [Settings] and press [Remove HitDeck completely] at the bottom. It removes auto-start, Task Scheduler entries and the program file at once, and you can choose whether to keep your buttons and settings. To delete your account and cloud backup too, use [Delete account] in the account menu first. Cancel subscriptions separately in the Play Store.</p>
 </details>
+<details>
+<summary>My antivirus blocks HitDeck or I see an error</summary>
+<p>HitDeck is a new unsigned program, so some antivirus tools may flag it. If you downloaded HitDeck.exe from this site, add it to your antivirus allow list. If you hit an error, send it from the PC app [Settings] → [Report a problem], or email ad.sinabro@gmail.com with a screenshot, your Windows version and antivirus name.</p>
+</details>
+<details>
+<summary>What happens to my decks if I change PCs?</summary>
+<p>Sign in before you switch and your decks are backed up to your account, so they come back when you sign in on the new PC. If you used HitDeck without signing in, save a file first: click [···] next to the preset name → [Export to file (.hitdeck)].</p>
+</details>
+<details>
+<summary>Which Android versions are supported?</summary>
+<p>The HitDeck Pad app installs on Android 8.0 or later. Older phones can scan the QR code on the PC and use the pad in Chrome (no widget or phone volume control).</p>
+</details>
 </div>
 </div>
 </div>
@@ -1044,7 +1059,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div>
 <h2>Starting today, let buttons<br/>handle the repetitive work</h2>
 <p>Download it, run it, scan the QR code, and press your first button.</p>
-<a class="btn btn-light" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.31.2 · about 96MB</div></a>
+<a class="btn btn-light" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.31.3 · about 96MB</div></a>
 </div>
 <div aria-hidden="true" class="final-keys">
 <div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></picture></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/camera.png"/></picture></div><div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/play.png"/></picture></div><div class="key k-coral"><picture><img alt="" loading="lazy" src="pad-icons/white/record.png"/></picture></div>
@@ -1057,7 +1072,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </main>
 <footer>
 <div class="wrap foot">
-<div>© Sinabro Labs · HitDeck v0.31.2 · Sinabro Labs (Sinabro Marketing) · Business registration no. 711-18-02350</div>
+<div>© Sinabro Labs · HitDeck v0.31.3 · Sinabro Labs (Sinabro Marketing) · Business registration no. 711-18-02350</div>
 <nav aria-label="Footer"><a href="terms.html#en">Terms</a><a href="en/privacy.html">Privacy Policy</a><a href="en/#faq">FAQ</a><a href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20support">Contact ad.sinabro@gmail.com</a><a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></nav>
 </div>
 </footer>
@@ -1191,6 +1206,10 @@ if(mob){e.preventDefault();share();return}
 if(g){g.hidden=false}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&g&&!g.hidden)g.hidden=true});
 })();</script>
-<script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script><dialog class="andr-dlg" id="andr-dlg"><h4>The Android app is in testing</h4><p>Until launch, only invited testers can install it from Google Play. Email us with your Google account address if you would like to test it and we will invite you.</p><p>iPhone works without an app. Scan the QR code in the PC app’s [Phone link] window to open it in Safari, then tap Share → “Add to Home Screen” to use it like an app.</p><div class="dlg-act"><a class="btn btn-primary" href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20Pad%20tester%20request"><div class="bt">Email to join the test</div></a><button class="dlg-x" type="button">Close</button></div></dialog><script id="v0312-js">(function(){var h=document.querySelector("header"),b=document.querySelector(".nav-burger");if(h&&b){b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});h.querySelectorAll(".nav-menu a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");b.setAttribute("aria-expanded","false")})})}
-var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal)return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script></body>
+<script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script><dialog class="andr-dlg" id="andr-dlg"><h4>The Android app is in testing</h4><p>Until launch, only invited testers can install it from Google Play. Email us with your Google account address if you would like to test it and we will invite you.</p><p>You can use it right now without the app. Scan the QR code in the PC app’s [Phone link] window and the pad opens in Chrome on Android or Safari on iPhone. On iPhone, tap Share → “Add to Home Screen” to use it like an app.</p><div class="dlg-act"><a class="btn btn-primary" href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20Pad%20tester%20request&amp;body=Google%20account%20email%3A%20%0A%28we%20will%20send%20the%20test%20invite%20to%20this%20address%29"><div class="bt">Email to join the test</div></a><button class="dlg-x" type="button">Close</button></div><p class="dlg-addr">If your mail app does not open, send your Google account email to ad.sinabro@gmail.com. Requires Android 8.0 or later.</p></dialog><script id="v0312-js">(function(){var h=document.querySelector("header"),b=document.querySelector(".nav-burger");if(h&&b){b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});h.querySelectorAll(".nav-menu a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");b.setAttribute("aria-expanded","false")})})}
+var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal||!a.hasAttribute("data-andr"))return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script><script id="launch-js">/* CL-011: 출시 날 바꿀 문구를 plans.json 하나로 — pro_open=false면 테스트 기간 문구를 숨기고, android_public=true면 안드로이드 버튼을 구글 플레이로 */
+(function(){fetch('plans.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(p){
+var off=p.pro_open===false||(p.pro_open_until&&Date.now()>=Date.parse(p.pro_open_until));if(off)document.querySelectorAll('[data-beta]').forEach(function(e){e.hidden=true});
+if(p.android_public===true){document.querySelectorAll('a[data-andr]').forEach(function(a){a.removeAttribute('data-andr');a.href='https://play.google.com/store/apps/details?id=com.hitlabs.hitdeckpad';a.target='_blank';a.rel='noopener';var t=a.getAttribute('data-live');if(t)a.innerHTML=t});
+document.querySelectorAll('[data-note-live]').forEach(function(e){e.textContent=e.getAttribute('data-note-live')})}}).catch(function(){})})();</script></body>
 </html>
