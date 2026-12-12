@@ -551,7 +551,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <button class="btn btn-primary m-pc-btn" data-share-pc="" type="button"><span class="bt">Send the link to your PC</span><span class="bs">Send it to yourself by message or email</span></button>
 <p class="fine m-pc-done" hidden="">Link copied. Paste it on your PC to open it.</p>
 </div>
-<p class="fine">No sign-up needed. During the test period every feature is unlocked.</p>
+<p class="fine">No sign-up needed. <span data-beta="">During the test period every feature is unlocked.</span></p>
 </div>
 </div>
 </div>
@@ -873,9 +873,9 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </ol>
 <div class="get">
 <a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Get the PC app</div><div class="bs">Windows 10/11 · v0.31.2 · about 96MB</div></a>
-<a class="btn btn-dark" data-andr="1" href="#android-test"><div class="bt">Android app (in testing)</div><div class="bs">HitDeck Pad · invited testers only for now</div></a>
+<a class="btn btn-dark" data-andr="1" data-live="<div class=&quot;bt&quot;>Get the Android app</div><div class=&quot;bs&quot;>HitDeck Pad · Google Play</div>" href="#android-test"><div class="bt">Android app (in testing)</div><div class="bs">HitDeck Pad · invited testers only for now</div></a>
 </div>
-<p class="get-note">Until launch, only invited testers can install the Android app. Tap the button to see how to join the test. After launch anyone can get it on Google Play.</p>
+<p class="get-note" data-note-live="Get the Android app on Google Play.">Until launch, only invited testers can install the Android app. Tap the button to see how to join the test. After launch anyone can get it on Google Play.</p>
 </div>
 </section>
 <!-- 요금 -->
@@ -884,7 +884,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="sec-head">
 <h2>Start free,<br/>pay only for what you need</h2>
 </div>
-<p class="beta">This is the test period. Standard and Pro features are all unlocked for free, and paid plans are not on sale yet.</p>
+<p class="beta" data-beta="">This is the test period. Standard and Pro features are all unlocked for free, and paid plans are not on sale yet.</p>
 <div class="bill" role="group" aria-label="Billing period"><button aria-pressed="true" data-bill="mo" type="button">Monthly</button><button aria-pressed="false" data-bill="yr" type="button">Yearly<b>20% off</b></button></div>
 <p class="trial">After launch, <strong>new accounts get Pro free for 3 days</strong>. No card needed, once per account. Invite a friend and get <strong>3 more days of Pro</strong> for each one. Paid plans are sold through Google Play in Korea for now.</p>
 <div class="plans">
@@ -1003,7 +1003,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="faq">
 <details>
 <summary>Is it really free?</summary>
-<p>Yes. Up to 1 preset and 20 buttons is free with no time limit. The free version may show ads. During the current test period, Standard and Pro features are unlocked as well.</p>
+<p>Yes. Up to 1 preset and 20 buttons is free with no time limit. The free version may show ads. <span data-beta="">During the current test period, Standard and Pro features are unlocked as well.</span></p>
 </details>
 <details>
 <summary>Windows shows a warning when I download the PC app</summary>
@@ -1192,5 +1192,9 @@ if(g){g.hidden=false}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&g&&!g.hidden)g.hidden=true});
 })();</script>
 <script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script><dialog class="andr-dlg" id="andr-dlg"><h4>The Android app is in testing</h4><p>Until launch, only invited testers can install it from Google Play. Email us with your Google account address if you would like to test it and we will invite you.</p><p>iPhone works without an app. Scan the QR code in the PC app’s [Phone link] window to open it in Safari, then tap Share → “Add to Home Screen” to use it like an app.</p><div class="dlg-act"><a class="btn btn-primary" href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20Pad%20tester%20request"><div class="bt">Email to join the test</div></a><button class="dlg-x" type="button">Close</button></div></dialog><script id="v0312-js">(function(){var h=document.querySelector("header"),b=document.querySelector(".nav-burger");if(h&&b){b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});h.querySelectorAll(".nav-menu a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");b.setAttribute("aria-expanded","false")})})}
-var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal)return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script></body>
+var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal||!a.hasAttribute("data-andr"))return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script><script id="launch-js">/* CL-011: 출시 날 바꿀 문구를 plans.json 하나로 — pro_open=false면 테스트 기간 문구를 숨기고, android_public=true면 안드로이드 버튼을 구글 플레이로 */
+(function(){fetch('plans.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(p){
+if(p.pro_open===false)document.querySelectorAll('[data-beta]').forEach(function(e){e.hidden=true});
+if(p.android_public===true){document.querySelectorAll('a[data-andr]').forEach(function(a){a.removeAttribute('data-andr');a.href='https://play.google.com/store/apps/details?id=com.hitlabs.hitdeckpad';a.target='_blank';a.rel='noopener';var t=a.getAttribute('data-live');if(t)a.innerHTML=t});
+document.querySelectorAll('[data-note-live]').forEach(function(e){e.textContent=e.getAttribute('data-note-live')})}}).catch(function(){})})();</script></body>
 </html>
