@@ -9,11 +9,11 @@
 <meta content="HitDeck | 毎日くり返す入力を、ボタンひとつで" property="og:title"/>
 <meta content="いまのスマホがPCのボタンパッドに。文章入力・アプリ起動・ショートカット・音量スライダー、そしてスマホからのPC画面操作まで。" property="og:description"/>
 <meta content="website" property="og:type"/>
-<meta content="https://hitdeck.sinabroad.com/og-image.png" property="og:image"/><meta content="https://hitdeck.sinabroad.com/ja/" property="og:url"/>
+<meta content="https://hitdeck.sinabroad.com/og-image.png?v=3" property="og:image"/><meta content="https://hitdeck.sinabroad.com/ja/" property="og:url"/>
 <meta content="#FFFFFF" name="theme-color"/>
-<link href="favicon.ico?v=2" rel="icon"/>
-<link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
-<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="favicon.ico?v=3" rel="icon"/>
+<link href="icon-192.png?v=3" rel="icon" sizes="192x192" type="image/png"/>
+<link href="apple-touch-icon.png?v=3" rel="apple-touch-icon"/>
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
 <style>
@@ -49,7 +49,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdro
 .logo-mark{width:30px;height:30px;border-radius:9px;background:#fff;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2.5px;padding:4.5px;box-shadow:0 0 0 1px var(--line)}
 .logo-mark i{border-radius:3px}
 .logo-mark i:nth-child(1){background:var(--indigo)}.logo-mark i:nth-child(2){background:var(--sun)}.logo-mark i:nth-child(3){background:var(--mint)}.logo-mark i:nth-child(4){background:var(--coral)}
-.logo-word{height:21px;width:auto}
+.logo-word{height:24px;width:auto}
 .logo small{font-weight:600;color:var(--sub);font-size:11px}
 .nav-menu{display:flex;gap:26px;font-size:15px;font-weight:600;color:#4A4753}
 .nav-menu a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s;white-space:nowrap}
@@ -402,7 +402,7 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 @media(max-width:900px){.nav-menu{display:none}}
 @media(max-width:560px){.logo small{display:none}.btn-nav{padding:8px 14px;font-size:13px}}
 @media(max-width:380px){.logo-mark{display:none}.node{width:66px;font-size:12px}.node i{width:52px;height:52px}.node i img{width:26px;height:26px}.line{margin-top:24px}}
-@media(max-width:360px){.logo-word{height:18px}.btn-nav{padding:7px 11px;font-size:12px}.lang-sw{margin-left:6px}}
+@media(max-width:360px){.logo-word{height:21px}.btn-nav{padding:7px 11px;font-size:12px}.lang-sw{margin-left:6px}}
 .colors{flex-wrap:wrap}
 html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap:break-word}
 </style>
@@ -415,7 +415,7 @@ html[lang=ja] body *{word-break:normal!important;line-break:strict;overflow-wrap
 }
 body{background:#fff}
 .lede{color:#4A4F5C}
-.logo-word{height:26px}
+.logo-word{height:30px}
 header{background:rgba(255,255,255,.88)}
 .cmp td:last-child{background:#F5F6FF}
 .vs td.me{background:#F3F4FF}
@@ -469,6 +469,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 .hero-facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--indigo)}
 
 /* 한 앱, 두 가지 일 */
+.s-demo{background:#fff;border-top:1px solid var(--line)}.demo-vid{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#EEF0F6;aspect-ratio:16/9;box-shadow:0 24px 60px rgba(27,29,38,.10)}.demo-vid video{display:block;width:100%;height:100%;object-fit:cover}.demo-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.demo-bar .fine{flex:1}.demo-tg{flex:none;margin-top:10px;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;background:#fff;color:var(--ink);cursor:pointer}.demo-tg:hover{border-color:var(--ink)}.demo-tg:focus-visible{outline:2px solid #4F5BFF;outline-offset:2px}@media(max-width:720px){.demo-vid{border-radius:16px;aspect-ratio:9/16;max-width:380px;margin:0 auto}.demo-bar{max-width:380px;margin:0 auto}}
 .s-one{background:#fff;border-top:1px solid var(--line)}
 .one-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .one-card{border-radius:26px;padding:clamp(22px,3vw,36px);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
@@ -524,7 +525,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <header>
 <div class="wrap nav">
 <a class="logo" href="ja/#">
-<img alt="HitDeck" class="logo-word" height="26" src="logo.svg" width="163"/> <small>by Sinabro Labs</small>
+<img alt="HitDeck" class="logo-word" height="26" src="logo.svg?v=3" width="112"/> <small>by Sinabro Labs</small>
 </a>
 <nav class="nav-menu"><a href="ja/#actions">機能</a>
 <a href="ja/#phonepad">スマホパッド</a>
@@ -583,7 +584,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="phone">
 <div class="phone-in">
-<div class="phone-top"><picture><img alt="HITDECK" src="logo-dark.png"/></picture><div class="ok">PCと接続中</div></div>
+<div class="phone-top"><picture><img alt="HITDECK" src="logo-dark.png?v=3"/></picture><div class="ok">PCと接続中</div></div>
 <div aria-label="スマホの表示モード" class="pmode" role="tablist"><button aria-selected="true" data-mode="pad" role="tab" type="button">ボタンパッド</button><button aria-selected="false" data-mode="rmt" role="tab" type="button">リモート操作</button></div>
 <div class="deck">
 <button class="key k-indigo" data-act="hello" type="button"><picture><img alt="" src="pad-icons/white/chat.png"/></picture><span>あいさつ</span></button>
@@ -616,6 +617,10 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 </div>
 </section>
+<!-- デモ (2026-12-12) -->
+<section class="sec s-demo" id="demo"><div class="wrap"><div class="sec-head"><h2>実際の動き</h2><p>スマホでボタンを押すと、PCがすぐにその通り動きます。返信の貼り付け、ファイルを開く、日付の入力までボタン一つで。</p></div>
+<div class="demo-vid"><video data-demo data-lang="ja" muted loop playsinline preload="none" poster="media/demo-ja.jpg" width="1280" height="720" aria-label="HitDeckの動作映像"></video></div>
+<div class="demo-bar"><p class="fine">画面はイメージです</p><button class="demo-tg" type="button" hidden>一時停止</button></div></div></section>
 <!-- one app -->
 <section class="sec s-one" id="one">
 <div class="wrap">
@@ -1189,7 +1194,13 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 })();
 </script>
 <div aria-live="polite" class="dl-guide" hidden="" id="dl-guide" role="status"><button aria-label="閉じる" type="button">×</button><h4>ダウンロードを開始しました</h4><ol><li>ダウンロードしたHitDeck.exeを実行します。</li><li>「WindowsによってPCが保護されました」と表示されたら、<b>[詳細情報] → [実行]</b>を押します。</li><li>HitDeckの[スマホ連携]に表示されたQRをスマホで読み取ると接続されます。</li><li>次回はダウンロードフォルダのHitDeck.exeを開けば起動できます。</li></ol></div>
-<script id="dl-help-js">(function(){
+<script id="demo-js">(function(){var v=document.querySelector('video[data-demo]');if(!v)return;var L=v.getAttribute('data-lang')||'ko';var V=(window.matchMedia&&matchMedia('(max-width: 720px)').matches)?'-v':'';var T={ko:['일시정지','재생'],en:['Pause','Play'],ja:['一時停止','再生']}[L];v.poster='media/demo-'+L+V+'.jpg';var b=document.querySelector('.demo-tg');var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var held=false;
+function lab(){if(b){b.textContent=v.paused?T[1]:T[0];b.hidden=false}}
+function load(){if(!v.src){v.src='media/demo-'+L+V+'.mp4'}}
+function play(){load();var p=v.play();if(p&&p.catch)p.catch(function(){lab()});}
+if(b)b.addEventListener('click',function(){if(v.paused){held=false;play()}else{held=true;v.pause()}});v.addEventListener('play',lab);v.addEventListener('pause',lab);
+if(red){if(b){b.textContent=T[1];b.hidden=false}return}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!held)play()}else if(!v.paused){v.pause()}})},{threshold:.35}).observe(v)}else{play()}})();</script><script id="dl-help-js">(function(){
 /* 폰·태블릿으로 들어오면 Windows 설치 파일 대신 "PC에서 열 주소 보내기", PC에서는 받은 뒤 할 일 안내 */
 var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 if(mob)document.documentElement.classList.add('is-mobile');
