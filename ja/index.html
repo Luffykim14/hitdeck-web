@@ -60,6 +60,18 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdro
 @media(max-width:1040px){.nav-menu{display:none}.logo small{display:none}}
 @media(max-width:1240px){:lang(ja) .nav-menu,:lang(en) .nav-menu{display:none}}
 @media(max-width:520px){.btn-dl{display:none}}
+.nav-burger{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--ink);cursor:pointer}
+header.open .nav-menu{display:flex;position:absolute;left:0;right:0;top:68px;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:6px 24px 14px;box-shadow:0 16px 30px -18px rgba(17,19,24,.35)}
+header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:1040px){.nav-burger{display:inline-flex}}
+@media(max-width:1240px){:lang(ja) .nav-burger,:lang(en) .nav-burger{display:inline-flex}}
+.get{justify-content:center}
+.andr-dlg{border:0;border-radius:20px;padding:26px;max-width:440px;width:calc(100% - 40px);box-shadow:0 30px 80px rgba(17,19,24,.35);color:var(--ink)}
+.andr-dlg::backdrop{background:rgba(17,19,24,.45)}
+.andr-dlg h4{margin:0 0 10px;font-size:20px}
+.andr-dlg p{margin:0 0 10px;color:var(--sub);line-height:1.6;font-size:15px}
+.dlg-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.dlg-x{border:0;background:none;font:inherit;font-weight:700;color:var(--sub);padding:12px;cursor:pointer}
 
 /* 버튼 */
 .btn{display:inline-flex;flex-direction:column;justify-content:center;padding:16px 30px;border-radius:18px;font-weight:800;font-size:17.5px;line-height:1.3;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .2s}
@@ -71,8 +83,8 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdro
 .btn-dark:hover{transform:translateY(-2px)}
 .btn-light{background:#fff;color:var(--ink);box-shadow:inset 0 -5px 0 rgba(23,23,28,.12),0 14px 30px rgba(0,0,0,.25)}
 .btn-light:hover{transform:translateY(-2px)}
-.btn-quiet{padding:16px 6px;font-size:16px;font-weight:700;border-radius:8px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--sun)}
-.btn-quiet:hover{text-decoration-color:var(--ink)}
+.btn-quiet{padding:16px 6px;font-size:16px;font-weight:700;border-radius:8px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--ink)}
+.btn-quiet:hover{text-decoration-color:var(--indigo)}
 .cta{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 
 /* 키(버튼) — 페이지 전체가 같은 모양의 키를 쓴다 */
@@ -516,7 +528,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <a href="ja/#remote">PC操作</a>
 <a href="ja/#pricing">料金</a>
 <a href="ja/gallery.html">デッキギャラリー</a>
-<a href="ja/icons.html">アイコン</a></nav><details class="lang-sw"><summary aria-label="言語を選択"><svg aria-hidden="true" class="gl" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>日本語</span><svg aria-hidden="true" class="cv" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></summary><div class="lang-menu"><a href="./" hreflang="ko" lang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a href="en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a aria-current="true" class="on" href="ja/" hreflang="ja" lang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a></div></details>
+<a href="ja/icons.html">アイコン</a></nav><button aria-expanded="false" aria-label="メニュー" class="nav-burger" type="button">☰</button><details class="lang-sw"><summary aria-label="言語を選択"><svg aria-hidden="true" class="gl" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>日本語</span><svg aria-hidden="true" class="cv" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></summary><div class="lang-menu"><a href="./" hreflang="ko" lang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a href="en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a aria-current="true" class="on" href="ja/" hreflang="ja" lang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a></div></details>
 <a class="btn-dl" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">無料ダウンロード</a>
 </div>
 </header>
@@ -861,7 +873,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </ol>
 <div class="get">
 <a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">PCアプリを入手</div><div class="bs">Windows 10・11 · v0.31.1 · 約96MB</div></a>
-<a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.hitlabs.hitdeckpad" rel="noopener" target="_blank"><div class="bt">Androidアプリを入手</div><div class="bs">HitDeckパッド · Google Play</div></a>
+<a class="btn btn-dark" data-andr="1" href="#android-test"><div class="bt">Androidアプリ（テスト中）</div><div class="bs">HitDeckパッド · 今は招待されたテスターのみ</div></a>
 </div>
 <p class="get-note">AndroidアプリはGoogle Playから入手します。正式リリースまでは招待されたテスターのみインストールでき、リリース後はどなたでも入手できます。</p>
 </div>
@@ -1161,7 +1173,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
   })});
 })();
 </script>
-<div aria-live="polite" class="dl-guide" hidden="" id="dl-guide" role="status"><button aria-label="閉じる" type="button">×</button><h4>ダウンロードを開始しました</h4><ol><li>ダウンロードしたHitDeck.exeを実行します。</li><li>「WindowsによってPCが保護されました」と表示されたら、<b>[詳細情報] → [実行]</b>を押します。</li><li>HitDeckの[スマホ連携]に表示されたQRをスマホで読み取ると接続されます。</li></ol></div>
+<div aria-live="polite" class="dl-guide" hidden="" id="dl-guide" role="status"><button aria-label="閉じる" type="button">×</button><h4>ダウンロードを開始しました</h4><ol><li>ダウンロードしたHitDeck.exeを実行します。</li><li>「WindowsによってPCが保護されました」と表示されたら、<b>[詳細情報] → [実行]</b>を押します。</li><li>HitDeckの[スマホ連携]に表示されたQRをスマホで読み取ると接続されます。</li><li>次回はダウンロードフォルダのHitDeck.exeを開けば起動できます。</li></ol></div>
 <script id="dl-help-js">(function(){
 /* 폰·태블릿으로 들어오면 Windows 설치 파일 대신 "PC에서 열 주소 보내기", PC에서는 받은 뒤 할 일 안내 */
 var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
@@ -1179,5 +1191,6 @@ if(mob){e.preventDefault();share();return}
 if(g){g.hidden=false}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&g&&!g.hidden)g.hidden=true});
 })();</script>
-<script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script></body>
+<script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script><dialog class="andr-dlg" id="andr-dlg"><h4>Androidアプリはテスト中です</h4><p>正式リリースまでは、招待されたテスターのみGoogle Playからインストールできます。テストに参加したい方は、Googleアカウントのメールアドレスを添えてメールでお知らせください。</p><p>iPhoneはアプリなしで使えます。PCの［スマホ連携］ウィンドウのQRを読み取るとSafariで開き、共有 →「ホーム画面に追加」でアプリのように使えます。</p><div class="dlg-act"><a class="btn btn-primary" href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20Pad%20tester%20request"><div class="bt">テスター申し込みメールを送る</div></a><button class="dlg-x" type="button">閉じる</button></div></dialog><script id="v0312-js">(function(){var h=document.querySelector("header"),b=document.querySelector(".nav-burger");if(h&&b){b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});h.querySelectorAll(".nav-menu a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");b.setAttribute("aria-expanded","false")})})}
+var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal)return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script></body>
 </html>
