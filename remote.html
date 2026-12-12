@@ -389,6 +389,7 @@ window.hdScrTaken = v => { scrTaken = !!v; if (scrTaken) bar(''); };
 function pcChanged() {
   if (!padShown) return;
   if (link.pc) {
+    scrTaken = false;
     bar(''); clearTimeout(lostTimer); lostTimer = 0;
     if (link.scrCb && link.scrOpts) linkScreen.start(link.scrOpts, link.scrCb);   // 다시 붙었으면 보던 화면을 이어서
     p2p.tries = 0;   // S-010: PC가 다시 붙었으면 직접 연결도 처음부터 다시
