@@ -467,7 +467,7 @@ async function download(id){
 }
 function open(id){
   const d=decks.find(x=>x.id===id); if(!d) return;
-  const list=(d.data?.Buttons||[]).map(b=>`<li><i style="--c:${esc(nc(b.ColorHex)||'#F5F6F8')}"></i>${esc(b.Title)}<span>${esc(what(b))}</span></li>`).join('');
+  const list=(d.data?.Buttons||[]).map(b=>`<li><i style="--c:${(c=>HEX(c)?c:'#F5F6F8')(nc(b.ColorHex))}"></i>${esc(b.Title)}<span>${esc(what(b))}</span></li>`).join('');
   $('dlgBody').innerHTML=`<div class="dlg-l">${win(d)}<div class="meta">${meta(d).replace('<div class="meta">','').replace(/<\/div>$/,'')}</div></div>
   <div class="dlg-r"><div class="meta">${d.featured?'<span class="n" style="background:var(--yellow);color:#4a3a00">Featured</span>':''}</div><h3>${esc(d.title)}</h3><p class="desc">${esc(d.description)}</p>${typeChips(d)}<ul class="blist">${list}</ul>
   <div class="acts"><button class="btn" data-dl="${esc(d.id)}">Get deck (.hitdeck)</button></div><p class="hint">It’s even easier in the HitDeck app: pick this deck in <b>[Deck gallery]</b> on the left and click [Import].</p></div>`;

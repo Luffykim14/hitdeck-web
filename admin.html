@@ -236,7 +236,7 @@ table.list td.r,table.list th.r{text-align:right}
 const SB_URL = 'https://oahaxkyxdwudkqyojzty.supabase.co';
 const SB_KEY = 'sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
 const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } });
-const SELF = location.origin + location.pathname;
+const SELF = location.origin + '/admin';   // 뮤즈 P-006: /admin·/admin.html 어느 쪽으로 들어와도 로그인 뒤 같은 주소로 돌아오게
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const num = (n) => (n || 0).toLocaleString('ko-KR');
@@ -513,7 +513,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeUser(
 /* ── CSV ── */
 $('csv').onclick = () => {
   const d = DEF[page]; if (!d) return;
-  const r = rows(), q = (v) => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const r = rows(), q = (v) => { let s = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;   /* 뮤즈 P-007: 엑셀 수식 주입 막기 */ return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const text = '﻿' + d.csv.join(',') + '\n' + r.map(x => d.csv.map(k => q(x[k])).join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
   a.download = 'hitdeck-' + d.kind + '-' + day(new Date()).replace(/\./g, '') + '.csv'; a.click();

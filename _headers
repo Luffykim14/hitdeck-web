@@ -1,0 +1,14 @@
+# 뮤즈 P-007: 기본 보안 헤더 (Cloudflare 정적 사이트)
+# CSP는 Supabase·광고·글꼴 주소 때문에 잘못 걸면 화면이 깨질 수 있어 따로 시험한 뒤 넣는다
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# 관리자 화면은 다른 사이트 안에 못 띄우게 (클릭 가로채기 방지)
+/admin
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+/admin.html
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
