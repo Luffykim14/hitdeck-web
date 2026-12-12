@@ -325,12 +325,15 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 .trial strong{color:var(--indigo)}
 .yr{display:none}.yearly .yr{display:inline}.yearly .mo{display:none}
 </style>
-</head>
+<style id="v0312-nav">.nav-burger{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--ink);cursor:pointer;margin-left:10px}
+@media(max-width:1040px){.nav-menu{display:none}.nav-burger{display:inline-flex}}
+header.open .nav-menu{display:flex;position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:6px 24px 14px;box-shadow:0 16px 30px -18px rgba(17,19,24,.35)}
+header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</style></head>
 <body>
 <header><div class="wrap nav">
-<a class="logo" href="en/"><img alt="HitDeck" class="logo-word" height="26" src="logo.svg" width="109"/> <small>by Sinabro Labs</small></a>
-<nav class="nav-menu"><a href="en/#actions">Features</a><a href="en/#phonepad">Phone pad</a><a class="on" href="en/gallery.html">Deck gallery</a><a href="en/icons.html">Icons</a><a href="en/#pricing">Pricing</a></nav><details class="lang-sw"><summary aria-label="Choose language"><svg aria-hidden="true" class="gl" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>English</span><svg aria-hidden="true" class="cv" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></summary><div class="lang-menu"><a href="./gallery.html" hreflang="ko" lang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a aria-current="true" class="on" href="en/gallery.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a href="ja/gallery.html" hreflang="ja" lang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a></div></details>
-<a class="btn-nav" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">Free download</a>
+<a class="logo" href="en/"><img alt="HitDeck" class="logo-word" height="26" src="logo.svg" width="163"/> <small>by Sinabro Labs</small></a>
+<nav class="nav-menu"><a href="en/#actions">Features</a><a href="en/#phonepad">Phone pad</a><a href="en/#remote">PC control</a><a href="en/#pricing">Pricing</a><a class="on" href="en/gallery.html">Deck gallery</a><a href="en/icons.html">Icons</a></nav><details class="lang-sw"><summary aria-label="Choose language"><svg aria-hidden="true" class="gl" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>English</span><svg aria-hidden="true" class="cv" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></summary><div class="lang-menu"><a href="./gallery.html" hreflang="ko" lang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a aria-current="true" class="on" href="en/gallery.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a href="ja/gallery.html" hreflang="ja" lang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a></div></details>
+<span style="display:flex;align-items:center"><a class="btn-nav" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">Free download</a><button aria-expanded="false" aria-label="Menu" class="nav-burger" type="button">☰</button></span>
 </div></header>
 <section class="hero">
 <div class="wrap">
@@ -379,7 +382,7 @@ const TYPES={SendKeys:['Shortcut','#4F5BFF'],RunApp:['App','#ECEEF3'],OpenUrl:['
 const MEDIA={playpause:'Play/Stop',next:'Next track',prev:'Previous track',stop:'Stop',mute:'Mute',volup:'Volume +',voldown:'Volume −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let decks=[], filterType='', filterJob='', APPV='v0.31.1';
+let decks=[], filterType='', filterJob='', APPV='v0.31.2';
 
 function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'Media'; return (TYPES[b.Type]||[''])[0]; }
@@ -387,10 +390,14 @@ function what(b){ // 미리보기 목록용 — 이 버튼이 하는 일
   switch(b.Type){case 'SendKeys':return sub(b);case 'RunApp':return (b.Payload||'').split(/[\\/]/).pop();case 'OpenUrl':try{return new URL(b.Payload).hostname.replace(/^www\./,'')}catch(e){return b.Payload}
   case 'MediaKey':return MEDIA[b.Payload]||'Media';case 'TypeText':return 'Type text';case 'OpenFile':return (b.Payload||'').split(/[\\/]/).pop();default:return (TYPES[b.Type]||['Action'])[0]}
 }
-const NEWC={'#FFC531':'#ECEEF3','#FFF6EE':'#ECEEF3','#2ED3A3':'#2F38C9','#FF633D':'#3A404D','#2B2B33':'#3A404D','#7B4FBF':'#8C95FF','#2E8B8B':'#22B07D','#C2426E':'#F0563A'};function nc(h){return NEWC[String(h||'').toUpperCase()]||h}   /* v0.31.1 예전 색 → 새 브랜드 색 */
-function tileCss(b){const bg=nc(b.ColorHex)||'#F5F6F8';return `background:${esc(bg)};color:${dark(bg)?'#fff':'#1B1D26'}`}
-function tile(b,cls='tile'){ if(b.ImageBase64) return `<div class="${cls}" style="padding:0;background:#26262E"><img src="data:image/png;base64,${b.ImageBase64}" alt=""></div>`;
-  if(b.Icon) return `<div class="${cls} ic" style="${tileCss(b)}">${/^fe-/.test(b.Icon)?`<img class="c3" src="icons/color/${esc(b.Icon)}.png" alt="" loading="lazy">`:/^(ph|px)-/.test(b.Icon)?`<span class="g" style="--m:url('icons/svg/${esc(b.Icon)}.svg')"></span>`:`<svg><use href="icons/sprite.svg#i-${esc(b.Icon)}"/></svg>`}<em>${esc(b.Title)}</em></div>`;
+const NEWC={'#FFC531':'#ECEEF3','#FFF6EE':'#ECEEF3','#2ED3A3':'#2F38C9','#FF633D':'#3A404D','#2B2B33':'#3A404D','#7B4FBF':'#8C95FF','#2E8B8B':'#22B07D','#C2426E':'#F0563A'};function nc(h){return NEWC[String(h||'').toUpperCase()]||h}   /* v0.31.2 예전 색 → 새 브랜드 색 */
+/* v0.31.2 보안: 공유 덱 값은 남이 넣은 데이터라 모양을 검사하고 쓴다 */
+const B64=v=>typeof v==='string'&&v.length>0&&/^[A-Za-z0-9+/]*={0,2}$/.test(v);
+const HEX=v=>typeof v==='string'&&/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/.test(v);
+const ICN=v=>typeof v==='string'&&/^[a-z0-9-]+$/.test(v);
+function tileCss(b){const c=nc(b.ColorHex);const bg=HEX(c)?c:'#F5F6F8';return `background:${esc(bg)};color:${dark(bg)?'#fff':'#1B1D26'}`}
+function tile(b,cls='tile'){ if(b.ImageBase64&&B64(b.ImageBase64)) return `<div class="${cls}" style="padding:0;background:#26262E"><img src="data:image/png;base64,${b.ImageBase64}" alt=""></div>`;
+  if(b.Icon&&ICN(b.Icon)) return `<div class="${cls} ic" style="${tileCss(b)}">${/^fe-/.test(b.Icon)?`<img class="c3" src="icons/color/${esc(b.Icon)}.png" alt="" loading="lazy">`:/^(ph|px)-/.test(b.Icon)?`<span class="g" style="--m:url('icons/svg/${esc(b.Icon)}.svg')"></span>`:`<svg><use href="icons/sprite.svg#i-${esc(b.Icon)}"/></svg>`}<em>${esc(b.Title)}</em></div>`;
   return `<div class="${cls}" style="${tileCss(b)}">${esc(b.Title)}<small>${esc(sub(b))}</small></div>`}
 
 function win(d,max){
@@ -403,12 +410,12 @@ function win(d,max){
 }
 function typeChips(d){const set=new Map();(d.data?.Buttons||[]).forEach(b=>{const t=TYPES[b.Type];if(t)set.set(b.Type,(set.get(b.Type)||0)+1)});
   return '<div class="types">'+[...set].map(([k,n])=>`<span><i style="--c:${TYPES[k][1]}"></i>${TYPES[k][0]} ${n}</span>`).join('')+'</div>'}
-function meta(d){return `<div class="meta"><span class="who">${esc(d.author||'HitDeck')}</span><span class="n">${d.button_count} buttons</span>${d.downloads>0?`<span>${d.downloads} downloads</span>`:''}</div>`}
+function meta(d){return `<div class="meta"><span class="who">${esc(d.author||'HitDeck')}</span><span class="n">${(+d.button_count||0)} buttons</span>${d.downloads>0?`<span>${(+d.downloads||0)} downloads</span>`:''}</div>`}
 
-function card(d){return `<article class="card" data-id="${d.id}" tabindex="0" role="button" aria-label="Preview ${esc(d.title)}">${win(d,8)}<h3>${esc(d.title)}</h3>${meta(d)}<p>${esc(d.description)}</p>
-  <div class="acts"><button class="btn" data-dl="${d.id}">Get deck</button><button class="btn line" data-open="${d.id}">Preview</button></div></article>`}
-function lead(d){return `<div class="lead" data-id="${d.id}"><div>${win(d,12)}</div><div><div class="meta"><span class="n" style="background:var(--yellow);color:#4a3a00">Top pick</span></div><h3>${esc(d.title)}</h3><p>${esc(d.description)}</p>${meta(d)}${typeChips(d)}
-  <div class="acts"><button class="btn" data-dl="${d.id}">Get deck</button><button class="btn line" data-open="${d.id}">See every button</button></div></div></div>`}
+function card(d){return `<article class="card" data-id="${esc(d.id)}" tabindex="0" role="button" aria-label="Preview ${esc(d.title)}">${win(d,8)}<h3>${esc(d.title)}</h3>${meta(d)}<p>${esc(d.description)}</p>
+  <div class="acts"><button class="btn" data-dl="${esc(d.id)}">Get deck</button><button class="btn line" data-open="${esc(d.id)}">Preview</button></div></article>`}
+function lead(d){return `<div class="lead" data-id="${esc(d.id)}"><div>${win(d,12)}</div><div><div class="meta"><span class="n" style="background:var(--yellow);color:#4a3a00">Top pick</span></div><h3>${esc(d.title)}</h3><p>${esc(d.description)}</p>${meta(d)}${typeChips(d)}
+  <div class="acts"><button class="btn" data-dl="${esc(d.id)}">Get deck</button><button class="btn line" data-open="${esc(d.id)}">See every button</button></div></div></div>`}
 
 function render(){
   const q=$('q').value.trim().toLowerCase();
@@ -452,7 +459,7 @@ async function download(id){
   const d=decks.find(x=>x.id===id); if(!d) return;
   const blob=new Blob([JSON.stringify(d.data)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(d.title||'deck').replace(/[\\/:*?"<>|]/g,'_')+'.hitdeck'; a.click();
-  toast('Downloaded. Open it with [Import] on the left in HitDeck');
+  toast('Downloaded. In HitDeck, click [Import a deck file] at the bottom left and choose this file');
   /* 뮤즈검수 S-029: 받은 수는 로그인한 사람만, 덱당 한 번 센다(서버가 판단). 로그인 안 했으면 받기만 하고 세지 않는다 */
   const at=hdToken(); if(!at) return;
   try{const r=await fetch(SB+'/rest/v1/rpc/bump_deck_downloads',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({deck_id:id})});
@@ -460,10 +467,10 @@ async function download(id){
 }
 function open(id){
   const d=decks.find(x=>x.id===id); if(!d) return;
-  const list=(d.data?.Buttons||[]).map(b=>`<li><i style="--c:${esc(nc(b.ColorHex)||'#F5F6F8')}"></i>${esc(b.Title)}<span>${esc(what(b))}</span></li>`).join('');
+  const list=(d.data?.Buttons||[]).map(b=>`<li><i style="--c:${(c=>HEX(c)?c:'#F5F6F8')(nc(b.ColorHex))}"></i>${esc(b.Title)}<span>${esc(what(b))}</span></li>`).join('');
   $('dlgBody').innerHTML=`<div class="dlg-l">${win(d)}<div class="meta">${meta(d).replace('<div class="meta">','').replace(/<\/div>$/,'')}</div></div>
   <div class="dlg-r"><div class="meta">${d.featured?'<span class="n" style="background:var(--yellow);color:#4a3a00">Featured</span>':''}</div><h3>${esc(d.title)}</h3><p class="desc">${esc(d.description)}</p>${typeChips(d)}<ul class="blist">${list}</ul>
-  <div class="acts"><button class="btn" data-dl="${d.id}">Get deck (.hitdeck)</button></div><p class="hint">It’s even easier in the HitDeck app: pick this deck in <b>[Deck gallery]</b> on the left and click [Import].</p></div>`;
+  <div class="acts"><button class="btn" data-dl="${esc(d.id)}">Get deck (.hitdeck)</button></div><p class="hint">It’s even easier in the HitDeck app: pick this deck in <b>[Deck gallery]</b> on the left and click [Import].</p></div>`;
   $('dlgBody').querySelector('[data-dl]').onclick=()=>download(d.id);
   $('dlg').showModal();
 }
@@ -474,7 +481,8 @@ $('q').addEventListener('input',render);
 async function promo(){
   try{const r=await fetch('ads.json?v='+Date.now(),{cache:'no-store'});const a=await r.json();
     const items=(a.web?.enabled&&a.web.slots?.gallery)||[]; const it=items[Math.floor(Math.random()*items.length)];
-    if(it) $('promo').innerHTML=`<a href="${esc(it.href)}" ${/^https?:/.test(it.href)?'target="_blank" rel="noopener"':''}><div class="sq" style="--c:${esc(it.color||'#4F5BFF')}"></div><div><b>${esc(it.title)}<em>${esc(it.label||'Featured')}</em></b><span>${esc(it.text)}</span></div><span class="go">${esc(it.cta||'Take a look')}</span></a>`;
+    const LG=document.documentElement.lang; const L=k=>(it&&LG!=='ko'&&it[k+'_'+LG])||(it&&it[k]); /* v0.31.2 en/ja 배너 */
+    if(it&&(LG==='ko'||it['title_'+LG])) $('promo').innerHTML=`<a href="${esc(L('href'))}" ${/^https?:/.test(L('href'))?'target="_blank" rel="noopener"':''}><div class="sq" style="--c:${esc(HEX(it.color)?it.color:'#4F5BFF')}"></div><div><b>${esc(L('title'))}<em>${esc(L('label')||'')}</em></b><span>${esc(L('text'))}</span></div><span class="go">${esc(L('cta')||'')}</span></a>`;
     if(a.web?.adsense?.client){ // 애드센스 승인 후 ads.json에 client/slot만 넣으면 Shown됨
       const s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(a.web.adsense.client);s.crossOrigin='anonymous';document.head.appendChild(s);
       $('adsense').innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(a.web.adsense.client)}" data-ad-slot="${esc(a.web.adsense.slots?.gallery||'')}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
@@ -484,7 +492,7 @@ async function promo(){
 }
 
 (async()=>{
-  try{ const v=await fetch('version.json?v='+Date.now()).then(r=>r.json()); if(v.version) APPV='v'+v.version; }catch(e){}
+  try{ const v=await fetch('update.json?v='+Date.now()).then(r=>r.json()); if(v.version) APPV='v'+v.version; }catch(e){}
   try{
     const r=await fetch(SB+'/rest/v1/shared_decks?select=id,title,description,author,button_count,downloads,featured,created_at,data&lang=eq.'+(document.documentElement.lang||'ko')+'&order=featured.desc,downloads.desc,created_at.desc&limit=300',{headers:H});
     decks=await r.json(); if(!Array.isArray(decks)) throw 0;
@@ -493,5 +501,5 @@ async function promo(){
   promo();
 })();
 </script>
-<script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script></body>
+<script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script><script id="v0312-js">(function(){var h=document.querySelector("header"),b=document.querySelector(".nav-burger");if(!h||!b)return;b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});h.querySelectorAll(".nav-menu a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open")})})})();</script></body>
 </html>

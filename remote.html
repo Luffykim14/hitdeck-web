@@ -383,9 +383,13 @@ const linkScreen = {
 };
 
 let padShown = false, lostTimer = 0;
+/* v0.31.2 (피클 P-032): 다른 기기가 PC 화면 보기를 가져가면 패드가 알려 준다. 그동안은 '연결 끊김' 띠를 띄우지 않는다 */
+let scrTaken = false;
+window.hdScrTaken = v => { scrTaken = !!v; if (scrTaken) bar(''); };
 function pcChanged() {
   if (!padShown) return;
   if (link.pc) {
+    scrTaken = false;
     bar(''); clearTimeout(lostTimer); lostTimer = 0;
     if (link.scrCb && link.scrOpts) linkScreen.start(link.scrOpts, link.scrCb);   // 다시 붙었으면 보던 화면을 이어서
     p2p.tries = 0;   // S-010: PC가 다시 붙었으면 직접 연결도 처음부터 다시
@@ -393,7 +397,7 @@ function pcChanged() {
     return;
   }
   p2pStop();
-  bar(S.lost);
+  if (!scrTaken) bar(S.lost);
   if (!lostTimer) lostTimer = setTimeout(() => { lostTimer = 0; if (!link.pc) { padShown = false; showNoPc(); } }, 20000);
 }
 /* S-010: 네트워크가 바뀌면(와이파이 ↔ LTE) 직접 연결을 다시 해 보고, 1분마다 쉬는 중인지 살펴본다 */
@@ -493,7 +497,7 @@ function showPad(html) {
 function padLang() {
   let v = '';
   try { v = (window.HitDeckApp && HitDeckApp.getLang) ? (HitDeckApp.getLang() || '') : (localStorage.getItem('hd_lang') || ''); } catch (e) { }
-  if (v !== 'ko' && v !== 'en' && v !== 'ja') { const n = String(navigator.language || '').slice(0, 2).toLowerCase(); v = n === 'ko' ? 'ko' : n === 'ja' ? 'ja' : 'en'; }
+  if (v !== 'ko' && v !== 'en' && v !== 'ja') { try { const u = window.HitDeckApp && HitDeckApp.uiLang && HitDeckApp.uiLang(); if (u === 'ko' || u === 'en' || u === 'ja') return u; } catch (e) { } const n = String(navigator.language || '').slice(0, 2).toLowerCase(); v = n === 'ko' ? 'ko' : n === 'ja' ? 'ja' : 'en'; }
   return v;
 }
 window.hdPadReload = () => location.reload();

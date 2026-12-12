@@ -60,6 +60,18 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdro
 @media(max-width:1040px){.nav-menu{display:none}.logo small{display:none}}
 @media(max-width:1240px){:lang(ja) .nav-menu,:lang(en) .nav-menu{display:none}}
 @media(max-width:520px){.btn-dl{display:none}}
+.nav-burger{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--ink);cursor:pointer}
+header.open .nav-menu{display:flex;position:absolute;left:0;right:0;top:68px;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:6px 24px 14px;box-shadow:0 16px 30px -18px rgba(17,19,24,.35)}
+header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:1040px){.nav-burger{display:inline-flex}}
+@media(max-width:1240px){:lang(ja) .nav-burger,:lang(en) .nav-burger{display:inline-flex}}
+.get{justify-content:center}
+.andr-dlg{margin:auto;border:0;border-radius:20px;padding:26px;max-width:440px;width:calc(100% - 40px);box-shadow:0 30px 80px rgba(17,19,24,.35);color:var(--ink)}
+.andr-dlg::backdrop{background:rgba(17,19,24,.45)}
+.andr-dlg h4{margin:0 0 10px;font-size:20px}
+.andr-dlg p{margin:0 0 10px;color:var(--sub);line-height:1.6;font-size:15px}
+.dlg-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.dlg-x{border:0;background:none;font:inherit;font-weight:700;color:var(--sub);padding:12px;cursor:pointer}
 
 /* 버튼 */
 .btn{display:inline-flex;flex-direction:column;justify-content:center;padding:16px 30px;border-radius:18px;font-weight:800;font-size:17.5px;line-height:1.3;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .2s}
@@ -71,8 +83,8 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdro
 .btn-dark:hover{transform:translateY(-2px)}
 .btn-light{background:#fff;color:var(--ink);box-shadow:inset 0 -5px 0 rgba(23,23,28,.12),0 14px 30px rgba(0,0,0,.25)}
 .btn-light:hover{transform:translateY(-2px)}
-.btn-quiet{padding:16px 6px;font-size:16px;font-weight:700;border-radius:8px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--sun)}
-.btn-quiet:hover{text-decoration-color:var(--ink)}
+.btn-quiet{padding:16px 6px;font-size:16px;font-weight:700;border-radius:8px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--ink)}
+.btn-quiet:hover{text-decoration-color:var(--indigo)}
 .cta{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 
 /* 키(버튼) — 페이지 전체가 같은 모양의 키를 쓴다 */
@@ -382,7 +394,7 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<link href="https://hitdeck.sinabroad.com/" hreflang="ko" rel="alternate"/><link href="https://hitdeck.sinabroad.com/en/" hreflang="en" rel="alternate"/><link href="https://hitdeck.sinabroad.com/ja/" hreflang="ja" rel="alternate"/><link href="https://hitdeck.sinabroad.com/" hreflang="x-default" rel="alternate"/><style id="m-dl-css">.m-only{display:none}html.is-mobile .m-only{display:block}html.is-mobile .hero-act>.cta{display:none}.m-pc-t{font-size:15px;font-weight:700;margin-bottom:12px}.m-pc-btn{border:0;cursor:pointer;font:inherit;text-align:left}.m-pc-btn .bt,.m-pc-btn .bs{display:block}.m-pc-btn .bt{font-weight:800}.dl-guide{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(520px,calc(100% - 32px));background:#fff;color:var(--ink,#111318);border:1.5px solid var(--ink,#111318);border-radius:16px;box-shadow:0 18px 48px rgba(23,23,28,.22);padding:18px 20px 16px;z-index:2000}.dl-guide h4{font-size:16px;margin:0 0 8px;padding-right:28px}.dl-guide ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.65}.dl-guide b{font-weight:800}.dl-guide button{position:absolute;top:10px;right:12px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--sub,#8A8694);padding:4px 8px}.dl-guide button:focus-visible{outline:2px solid #4F5BFF;border-radius:6px}</style><style id="lang-sw-css">.lang-sw{position:relative;margin-left:14px;font-size:13px;font-weight:700;flex:none}.lang-sw summary{list-style:none;display:inline-flex;align-items:center;gap:6px;padding:7px 10px 7px 11px;border-radius:999px;border:1.5px solid var(--line,#E3E5EB);background:#fff;color:var(--ink,#2B2B33);cursor:pointer;white-space:nowrap;user-select:none}.lang-sw summary::-webkit-details-marker{display:none}.lang-sw.lang-sw{border:0;margin-top:0;margin-bottom:0}.lang-sw.lang-sw summary{font-size:13px;font-weight:700;letter-spacing:0;justify-content:flex-start;line-height:1.2}.lang-sw.lang-sw summary::after{content:none;display:none}.lang-sw summary:hover{border-color:var(--ink,#2B2B33)}.lang-sw summary:focus-visible{outline:2px solid #4F5BFF;outline-offset:2px}.lang-sw .gl{width:16px;height:16px;color:var(--sub,#8A8694)}.lang-sw .cv{width:14px;height:14px;color:var(--sub,#8A8694);transition:transform .15s}.lang-sw[open] .cv{transform:rotate(180deg)}.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:150px;padding:6px;background:#fff;border:1px solid var(--line,#E3E5EB);border-radius:14px;box-shadow:0 12px 32px rgba(27,29,38,.14);z-index:1000}.lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;color:var(--ink,#2B2B33);text-decoration:none;font-weight:700}.lang-menu a:hover,.lang-menu a:focus-visible{background:#F1F2F5;outline:none}.lang-menu .ck{width:16px;height:16px;color:#4F5BFF;visibility:hidden}.lang-menu a.on .ck{visibility:visible}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:12.5px}.lang-sw summary{padding:6px 8px}.lang-sw summary span{display:none}}@media(prefers-reduced-motion:reduce){.lang-sw .cv{transition:none}}</style><style id="fix-v0302">
+<link href="https://hitdeck.sinabroad.com/" hreflang="ko" rel="alternate"/><link href="https://hitdeck.sinabroad.com/en/" hreflang="en" rel="alternate"/><link href="https://hitdeck.sinabroad.com/ja/" hreflang="ja" rel="alternate"/><link href="https://hitdeck.sinabroad.com/" hreflang="x-default" rel="alternate"/><style id="m-dl-css">html.is-mobile .btn-dl{display:none}.m-only{display:none}html.is-mobile .m-only{display:block}html.is-mobile .hero-act>.cta{display:none}.m-pc-t{font-size:15px;font-weight:700;margin-bottom:12px}.m-pc-btn{border:0;cursor:pointer;font:inherit;text-align:left}.m-pc-btn .bt,.m-pc-btn .bs{display:block}.m-pc-btn .bt{font-weight:800}.dl-guide{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(520px,calc(100% - 32px));background:#fff;color:var(--ink,#111318);border:1.5px solid var(--ink,#111318);border-radius:16px;box-shadow:0 18px 48px rgba(23,23,28,.22);padding:18px 20px 16px;z-index:2000}.dl-guide h4{font-size:16px;margin:0 0 8px;padding-right:28px}.dl-guide ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.65}.dl-guide b{font-weight:800}.dl-guide button{position:absolute;top:10px;right:12px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--sub,#8A8694);padding:4px 8px}.dl-guide button:focus-visible{outline:2px solid #4F5BFF;border-radius:6px}</style><style id="lang-sw-css">.lang-sw{position:relative;margin-left:14px;font-size:13px;font-weight:700;flex:none}.lang-sw summary{list-style:none;display:inline-flex;align-items:center;gap:6px;padding:7px 10px 7px 11px;border-radius:999px;border:1.5px solid var(--line,#E3E5EB);background:#fff;color:var(--ink,#2B2B33);cursor:pointer;white-space:nowrap;user-select:none}.lang-sw summary::-webkit-details-marker{display:none}.lang-sw.lang-sw{border:0;margin-top:0;margin-bottom:0}.lang-sw.lang-sw summary{font-size:13px;font-weight:700;letter-spacing:0;justify-content:flex-start;line-height:1.2}.lang-sw.lang-sw summary::after{content:none;display:none}.lang-sw summary:hover{border-color:var(--ink,#2B2B33)}.lang-sw summary:focus-visible{outline:2px solid #4F5BFF;outline-offset:2px}.lang-sw .gl{width:16px;height:16px;color:var(--sub,#8A8694)}.lang-sw .cv{width:14px;height:14px;color:var(--sub,#8A8694);transition:transform .15s}.lang-sw[open] .cv{transform:rotate(180deg)}.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:150px;padding:6px;background:#fff;border:1px solid var(--line,#E3E5EB);border-radius:14px;box-shadow:0 12px 32px rgba(27,29,38,.14);z-index:1000}.lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;color:var(--ink,#2B2B33);text-decoration:none;font-weight:700}.lang-menu a:hover,.lang-menu a:focus-visible{background:#F1F2F5;outline:none}.lang-menu .ck{width:16px;height:16px;color:#4F5BFF;visibility:hidden}.lang-menu a.on .ck{visibility:visible}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:12.5px}.lang-sw summary{padding:6px 8px}.lang-sw summary span{display:none}}@media(prefers-reduced-motion:reduce){.lang-sw .cv{transition:none}}</style><style id="fix-v0302">
 /* v0.30.2 점검: 작은 화면에서 옆으로 넘치던 것 */
 .btn-nav{white-space:nowrap;flex:none}
 @media(max-width:900px){.nav-menu{display:none}}
@@ -509,14 +521,14 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <header>
 <div class="wrap nav">
 <a class="logo" href="en/#">
-<img alt="HitDeck" class="logo-word" height="26" src="logo.svg" width="109"/> <small>by Sinabro Labs</small>
+<img alt="HitDeck" class="logo-word" height="26" src="logo.svg" width="163"/> <small>by Sinabro Labs</small>
 </a>
 <nav class="nav-menu"><a href="en/#actions">Features</a>
 <a href="en/#phonepad">Phone pad</a>
 <a href="en/#remote">PC control</a>
 <a href="en/#pricing">Pricing</a>
 <a href="en/gallery.html">Deck gallery</a>
-<a href="en/icons.html">Icons</a></nav><details class="lang-sw"><summary aria-label="Choose language"><svg aria-hidden="true" class="gl" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>English</span><svg aria-hidden="true" class="cv" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></summary><div class="lang-menu"><a href="./" hreflang="ko" lang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a aria-current="true" class="on" href="en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a href="ja/" hreflang="ja" lang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a></div></details>
+<a href="en/icons.html">Icons</a></nav><button aria-expanded="false" aria-label="Menu" class="nav-burger" type="button">☰</button><details class="lang-sw"><summary aria-label="Choose language"><svg aria-hidden="true" class="gl" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>English</span><svg aria-hidden="true" class="cv" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></summary><div class="lang-menu"><a href="./" hreflang="ko" lang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a aria-current="true" class="on" href="en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a href="ja/" hreflang="ja" lang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a></div></details>
 <a class="btn-dl" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">Free download</a>
 </div>
 </header>
@@ -531,7 +543,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <ul class="hero-facts"><li>No installer, one file</li><li>Up to 60 fps on the same Wi-Fi</li><li>Direct connection from anywhere</li><li>Ready-made button sets</li></ul></div>
 <div class="hero-act">
 <div class="cta">
-<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.31.1 · about 96MB</div></a>
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.31.2 · about 96MB</div></a>
 <a class="btn-quiet" href="en/#how">See how to get started</a>
 </div>
 <div class="m-only m-pc">
@@ -619,7 +631,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <span class="tag">Away from your desk</span>
 <h3>Remote control</h3>
 <p>See your PC screen on the phone and use it like a mouse and keyboard.</p>
-<ul><li>See the PC screen, tap where you want to click</li><li>Trackpad and phone keyboard</li><li>Hear PC audio, black out the PC screen</li><li>Game mode (on-screen stick and keys), AI mode (send text to an AI window)</li><li>Away from home: direct connection first, relay if blocked</li></ul>
+<ul><li>See the PC screen, tap where you want to click</li><li>Trackpad and phone keyboard</li><li>Hear PC audio, black out the PC screen</li><li>Game mode (on-screen stick and keys, set keys and behavior per button)</li><li>Away from home: direct connection first, relay if blocked</li></ul>
 </div>
 </div>
 <div class="cmp vs">
@@ -652,7 +664,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/video.png"/></i></div><h3>Meetings and talks</h3><p>Zoom and Teams mic and camera, next slide and laser pointer in your hand.</p></div>
 <div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/monitor.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></i></div><h3>When you step away</h3><p>See and control your PC from the couch or outside. At the office, keep the PC screen covered.</p></div>
 <div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/gamepad.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/keyboard.png"/></i></div><h3>PC games</h3><p>Put a stick and key buttons over your PC screen and play from your phone. Keys stay pressed on the PC while you hold them.</p></div>
-<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/sparkles.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></i></div><h3>AI work</h3><p>Send text you type or dictate on your phone to ChatGPT, Claude or any AI running on your PC, and check the answer right away.</p></div>
+<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/ph-broadcast-fill.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></i></div><h3>Streaming</h3><p>Switch OBS scenes, mute your mic and start recording with buttons. Stream with just your phone, no Stream Deck needed.</p></div>
 </div>
 </div>
 </section>
@@ -819,8 +831,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/keyboard.png"/></picture><span>Type with your phone keyboard</span></h3><p>Tap a text field on the PC and your phone keyboard opens. What you type goes straight into the PC.</p></div>
 <div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/headphones.png"/></picture><span>Hear PC audio</span></h3><p>Sound from the PC plays on your phone, so you don't miss a video or an alert.</p></div>
 <div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></picture><span>Cover the PC screen</span></h3><p>While you control it from the phone, the PC monitor is blacked out. Your phone still shows the real screen. Windows 10 2004 or later.</p></div>
-<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/gamepad.png"/></picture><span>Game mode</span></h3><p>A stick (W A S D or arrow keys) and key buttons appear over the PC screen. Keys stay pressed on the PC while you hold them, so games respond as usual. Move buttons and change keys yourself.</p></div>
-<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/sparkles.png"/></picture><span>AI mode</span></h3><p>Text you type or dictate on your phone goes into the AI window open on your PC and is sent, line breaks included. Quick messages like "Continue" plus stop and approve buttons are one tap away.</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/gamepad.png"/></picture><span>Game mode</span></h3><p>A stick (W A S D or arrow keys) and key buttons appear over the PC screen. Set each button position, size, keys (up to three together) and whether it holds, taps once, toggles or rapid-fires.</p></div>
 </div>
 <div class="rm-demo">
 <div class="rm-mons"><button aria-pressed="true" data-mon="1" type="button">Monitor 1</button><button aria-pressed="false" data-mon="2" type="button">Monitor 2</button></div>
@@ -857,14 +868,14 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <ol class="steps">
 <li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-download-simple-bold.png"/></span><h3>Download HitDeck on your PC and run it</h3><p>It runs from a single file, with no installer. New versions download themselves. Windows 10/11 (64-bit).</p></li>
-<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></span><h3>Get HitDeck Pad ready on your phone</h3><p>On Android, install the app. On iPhone, open the pad address in Safari, tap Share, then “Add to Home Screen” and it opens like an app.</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></span><h3>Get HitDeck Pad ready on your phone</h3><p>On Android, install the app. iPhone needs no app: scan the QR code in step 3 to open it in Safari, then tap Share → “Add to Home Screen” to use it like an app.</p></li>
 <li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-qr-code-bold.png"/></span><h3>Scan the QR code or sign in</h3><p>Scan the QR code shown in the PC app’s [Phone link] window and you’re done. Sign in on both with Kakao, Google or Microsoft and from then on they find each other automatically.</p></li>
 </ol>
 <div class="get">
-<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Get the PC app</div><div class="bs">Windows 10/11 · v0.31.1 · about 96MB</div></a>
-<a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.hitlabs.hitdeckpad" rel="noopener" target="_blank"><div class="bt">Get the Android app</div><div class="bs">HitDeck Pad · Google Play</div></a>
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Get the PC app</div><div class="bs">Windows 10/11 · v0.31.2 · about 96MB</div></a>
+<a class="btn btn-dark" data-andr="1" href="#android-test"><div class="bt">Android app (in testing)</div><div class="bs">HitDeck Pad · invited testers only for now</div></a>
 </div>
-<p class="get-note">Get the Android app on Google Play. Until launch, only invited testers can install it; after launch anyone can.</p>
+<p class="get-note">Until launch, only invited testers can install the Android app. Tap the button to see how to join the test. After launch anyone can get it on Google Play.</p>
 </div>
 </section>
 <!-- 요금 -->
@@ -958,7 +969,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </table>
 </div>
 </div>
-<p class="price-note">Paid plans are being prepared as monthly subscriptions billed through Google Play. You can cancel anytime, and what you buy works on the PC and phone signed in to the same account. Themes can also be bought separately. See the <a href="terms.html">Terms and refund policy</a> for details.</p>
+<p class="price-note">Paid plans are being prepared as monthly subscriptions billed through Google Play. You can cancel anytime, and what you buy works on the PC and phone signed in to the same account. Themes can also be bought separately. See the <a href="terms.html#en">Terms and refund policy</a> for details.</p>
 </div>
 </section>
 <!-- 더 보기 -->
@@ -1033,7 +1044,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div>
 <h2>Starting today, let buttons<br/>handle the repetitive work</h2>
 <p>Download it, run it, scan the QR code, and press your first button.</p>
-<a class="btn btn-light" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.31.1 · about 96MB</div></a>
+<a class="btn btn-light" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.31.2 · about 96MB</div></a>
 </div>
 <div aria-hidden="true" class="final-keys">
 <div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></picture></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/camera.png"/></picture></div><div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/play.png"/></picture></div><div class="key k-coral"><picture><img alt="" loading="lazy" src="pad-icons/white/record.png"/></picture></div>
@@ -1046,8 +1057,8 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </main>
 <footer>
 <div class="wrap foot">
-<div>© Sinabro Labs · HitDeck v0.31.1 · Sinabro Labs (Sinabro Marketing) · Business registration no. 711-18-02350</div>
-<nav aria-label="Footer"><a href="terms.html">Terms</a><a href="en/privacy.html">Privacy Policy</a><a href="en/#faq">FAQ</a><a href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20support">Contact ad.sinabro@gmail.com</a><a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></nav>
+<div>© Sinabro Labs · HitDeck v0.31.2 · Sinabro Labs (Sinabro Marketing) · Business registration no. 711-18-02350</div>
+<nav aria-label="Footer"><a href="terms.html#en">Terms</a><a href="en/privacy.html">Privacy Policy</a><a href="en/#faq">FAQ</a><a href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20support">Contact ad.sinabro@gmail.com</a><a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></nav>
 </div>
 </footer>
 <script>
@@ -1162,7 +1173,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
   })});
 })();
 </script>
-<div aria-live="polite" class="dl-guide" hidden="" id="dl-guide" role="status"><button aria-label="Close" type="button">×</button><h4>Your download has started</h4><ol><li>Run the downloaded HitDeck.exe.</li><li>If ‘Windows protected your PC’ appears, press <b>[More info] → [Run anyway]</b>.</li><li>Scan the QR code in HitDeck’s [Phone link] with your phone to connect.</li></ol></div>
+<div aria-live="polite" class="dl-guide" hidden="" id="dl-guide" role="status"><button aria-label="Close" type="button">×</button><h4>Your download has started</h4><ol><li>Run the downloaded HitDeck.exe.</li><li>If ‘Windows protected your PC’ appears, press <b>[More info] → [Run anyway]</b>.</li><li>Scan the QR code in HitDeck’s [Phone link] with your phone to connect.</li><li>Next time, open HitDeck.exe from your Downloads folder.</li></ol></div>
 <script id="dl-help-js">(function(){
 /* 폰·태블릿으로 들어오면 Windows 설치 파일 대신 "PC에서 열 주소 보내기", PC에서는 받은 뒤 할 일 안내 */
 var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
@@ -1180,5 +1191,6 @@ if(mob){e.preventDefault();share();return}
 if(g){g.hidden=false}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&g&&!g.hidden)g.hidden=true});
 })();</script>
-<script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script></body>
+<script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script><dialog class="andr-dlg" id="andr-dlg"><h4>The Android app is in testing</h4><p>Until launch, only invited testers can install it from Google Play. Email us with your Google account address if you would like to test it and we will invite you.</p><p>iPhone works without an app. Scan the QR code in the PC app’s [Phone link] window to open it in Safari, then tap Share → “Add to Home Screen” to use it like an app.</p><div class="dlg-act"><a class="btn btn-primary" href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20Pad%20tester%20request"><div class="bt">Email to join the test</div></a><button class="dlg-x" type="button">Close</button></div></dialog><script id="v0312-js">(function(){var h=document.querySelector("header"),b=document.querySelector(".nav-burger");if(h&&b){b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});h.querySelectorAll(".nav-menu a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");b.setAttribute("aria-expanded","false")})})}
+var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal)return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script></body>
 </html>
