@@ -584,7 +584,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="phone">
 <div class="phone-in">
-<div class="phone-top"><picture><img alt="HITDECK" src="logo-dark.png?v=3"/></picture><div class="ok">Connected to PC</div></div>
+<div class="phone-top"><picture><img alt="HITDECK" src="logo-dark-s.png?v=3"/></picture><div class="ok">Connected to PC</div></div>
 <div aria-label="Phone mode" class="pmode" role="tablist"><button aria-selected="true" data-mode="pad" role="tab" type="button">Button pad</button><button aria-selected="false" data-mode="rmt" role="tab" type="button">Remote control</button></div>
 <div class="deck">
 <button class="key k-indigo" data-act="hello" type="button"><picture><img alt="" src="pad-icons/white/chat.png"/></picture><span>Greeting</span></button>
@@ -1194,11 +1194,12 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 })();
 </script>
 <div aria-live="polite" class="dl-guide" hidden="" id="dl-guide" role="status"><button aria-label="Close" type="button">×</button><h4>Your download has started</h4><ol><li>Run the downloaded HitDeck.exe.</li><li>If ‘Windows protected your PC’ appears, press <b>[More info] → [Run anyway]</b>.</li><li>Scan the QR code in HitDeck’s [Phone link] with your phone to connect.</li><li>Next time, open HitDeck.exe from your Downloads folder.</li></ol></div>
-<script id="demo-js">(function(){var v=document.querySelector('video[data-demo]');if(!v)return;var L=v.getAttribute('data-lang')||'ko';var V=(window.matchMedia&&matchMedia('(max-width: 720px)').matches)?'-v':'';var T={ko:['일시정지','재생'],en:['Pause','Play'],ja:['一時停止','再生']}[L];v.poster='media/demo-'+L+V+'.jpg';var b=document.querySelector('.demo-tg');var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var held=false;
+<script id="demo-js">(function(){var v=document.querySelector('video[data-demo]');if(!v)return;var L=v.getAttribute('data-lang')||'ko';var mq=window.matchMedia?matchMedia('(max-width: 720px)'):null;var V=mq&&mq.matches?'-v':'';var T={ko:['일시정지','재생'],en:['Pause','Play'],ja:['一時停止','再生']}[L];v.poster='media/demo-'+L+V+'.jpg';var b=document.querySelector('.demo-tg');var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var held=false;
 function lab(){if(b){b.textContent=v.paused?T[1]:T[0];b.hidden=false}}
 function load(){if(!v.src){v.src='media/demo-'+L+V+'.mp4'}}
 function play(){load();var p=v.play();if(p&&p.catch)p.catch(function(){lab()});}
 if(b)b.addEventListener('click',function(){if(v.paused){held=false;play()}else{held=true;v.pause()}});v.addEventListener('play',lab);v.addEventListener('pause',lab);
+if(mq){var ch=function(){var nv=mq.matches?'-v':'';if(nv===V)return;V=nv;var was=!v.paused;v.pause();v.poster='media/demo-'+L+V+'.jpg';if(v.src){v.removeAttribute('src');v.load();if(was)play()}};if(mq.addEventListener)mq.addEventListener('change',ch);else if(mq.addListener)mq.addListener(ch)}
 if(red){if(b){b.textContent=T[1];b.hidden=false}return}
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!held)play()}else if(!v.paused){v.pause()}})},{threshold:.35}).observe(v)}else{play()}})();</script><script id="dl-help-js">(function(){
 /* 폰·태블릿으로 들어오면 Windows 설치 파일 대신 "PC에서 열 주소 보내기", PC에서는 받은 뒤 할 일 안내 */
