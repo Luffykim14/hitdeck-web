@@ -18,15 +18,35 @@
           "text": "아침마다 크롬 창을 자동으로 배치해요. 히트덱과 같은 팀이 만들었어요.",
           "href": "./#browser",
           "cta": "보러 가기",
-          "color": "#2ED3A3"
+          "color": "#2F38C9",
+          "title_en": "HitLab Browser Setup",
+          "label_en": "Free",
+          "text_en": "Lays out your Chrome windows automatically every morning. Made by the HitDeck team.",
+          "href_en": "en/#browser",
+          "cta_en": "Take a look",
+          "title_ja": "HitLab ブラウザセッティング",
+          "label_ja": "無料",
+          "text_ja": "毎朝Chromeのウィンドウを自動で配置します。HitDeckと同じチームが作りました。",
+          "href_ja": "ja/#browser",
+          "cta_ja": "見てみる"
         },
         {
           "title": "히트덱 스탠다드 · 프로",
           "label": "준비 중",
-          "text": "스탠다드 월 5,500원, 프로 월 16,500원. 지금은 테스트 기간이라 모든 기능을 무료로 써 볼 수 있어요.",
+          "text": "스탠다드 월 5,500원, 프로 월 11,500원. 지금은 테스트 기간이라 모든 기능을 무료로 써 볼 수 있어요.",
           "href": "./#pricing",
           "cta": "요금 보기",
-          "color": "#4F5BFF"
+          "color": "#4F5BFF",
+          "title_en": "HitDeck Standard · Pro",
+          "label_en": "Coming soon",
+          "text_en": "Standard ₩5,500/month, Pro ₩11,500/month. During the test period every feature is free to try.",
+          "href_en": "en/#pricing",
+          "cta_en": "See pricing",
+          "title_ja": "HitDeck スタンダード・プロ",
+          "label_ja": "準備中",
+          "text_ja": "スタンダード月5,500ウォン、プロ月11,500ウォン。テスト期間中はすべての機能を無料でお試しいただけます。",
+          "href_ja": "ja/#pricing",
+          "cta_ja": "料金を見る"
         }
       ]
     }
@@ -37,7 +57,7 @@
     "items": [
       {
         "title": "스탠다드 · 프로 요금제가 준비 중이에요",
-        "text": "지금은 테스트 기간 — 모든 기능을 무료로 써 볼 수 있어요",
+        "text": "지금은 테스트 기간, 모든 기능을 무료로 써 볼 수 있어요",
         "href": "https://hitdeck.sinabroad.com/#pricing",
         "color": "#4F5BFF"
       },
@@ -45,13 +65,13 @@
         "title": "덱 갤러리",
         "text": "다른 사람이 만든 덱을 그대로 가져와요",
         "href": "https://hitdeck.sinabroad.com/gallery.html",
-        "color": "#FFC531"
+        "color": "#2F38C9"
       },
       {
         "title": "히트랩 브라우저 세팅",
         "text": "아침 크롬 창 자동 배치, 무료",
         "href": "https://hitdeck.sinabroad.com/#browser",
-        "color": "#2ED3A3"
+        "color": "#3A404D"
       }
     ]
   },
