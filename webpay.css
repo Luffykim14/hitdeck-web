@@ -1,0 +1,60 @@
+/* W7 웹 결제 페이지 (pay.html, subscription.html) — 홈페이지와 같은 색 */
+:root{--paper:#F5F6F8;--ink:#111318;--sub:#6B6775;--line:#E3E5EB;--indigo:#4F5BFF;--indigo-d:#3A45E0;--warn:#E0A100;--danger:#E0567E}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic UI','Segoe UI',sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+:lang(ja) body{word-break:normal}
+.wrap{max-width:720px;margin:0 auto;padding:36px 20px 70px}
+.top{display:flex;justify-content:space-between;font-size:14px;margin:0 0 20px}
+.top a{color:var(--indigo);text-decoration:none}
+.top .home{font-weight:800;color:var(--ink)}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 8px}
+p,li,dd,dt{font-size:15px}
+.lead{color:#45424E}
+.msg{color:var(--sub);font-size:14px}
+.small{font-size:13px;color:var(--sub)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.box.warn{border-left:4px solid var(--warn)}
+.test{background:#FFF7DB;border:1px solid #F0D98A;border-radius:10px;padding:10px 14px;font-size:14px}
+.cycle{display:inline-flex;gap:6px;background:var(--paper);padding:4px;border-radius:999px;margin-bottom:14px}
+.cycle button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;color:var(--sub)}
+.cycle button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cycle b{color:var(--indigo);font-size:12px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:16px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:2px}
+.plan[aria-pressed=true]{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,91,255,.12)}
+.plan b{font-size:17px}
+.plan .amt{font-size:20px;font-weight:800}
+.plan small{color:var(--sub);font-size:13px;min-height:1em}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 18px;background:var(--indigo);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+.btn:hover{background:var(--indigo-d)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#EEF0F5;color:var(--ink)}
+.btn.danger{background:var(--danger)}
+.btn.danger.arm{background:#B3123F}
+.btn.big{display:block;width:100%;padding:16px;font-size:17px;margin-top:14px}
+.link{border:0;background:none;color:var(--indigo);font:inherit;font-size:14px;cursor:pointer;padding:0;margin-left:6px;text-decoration:underline}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+select{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+dl.sum{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 14px}
+dl.sum dt{color:var(--sub)}
+dl.sum dd{margin:0;font-weight:600}
+.notice{padding-left:20px;margin:0 0 14px}
+.notice li{margin:4px 0;color:#44444d;font-size:14px}
+.agree{display:flex;gap:8px;align-items:flex-start;font-weight:600;cursor:pointer}
+.agree input{margin-top:6px;width:18px;height:18px}
+.links{font-size:13px}
+.links a{color:var(--indigo)}
+.scroll{overflow-x:auto}
+table.hist{border-collapse:collapse;width:100%;font-size:14px}
+table.hist th,table.hist td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.hist a{color:var(--indigo)}
+.biz-box{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--sub)}
+.biz-box h3{color:var(--sub)}
+dl.biz{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0 0 10px;font-size:13px}
+dl.biz dt,dl.biz dd{font-size:13px;margin:0}
+.tbd{color:#C2426E}
+[hidden]{display:none!important}
+@media (max-width:520px){.plans{grid-template-columns:1fr}h1{font-size:24px}}

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <title>히트덱 패드로 돌아가기</title>
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5F6F8;color:#2B2B33;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -20,26 +21,63 @@
 <div class="box">
   <img src="icon-192.png?v=3" alt="">
   <h1 id="t">히트덱 패드로 돌아가는 중</h1>
-  <p id="m">로그인이 끝났어요. 앱이 자동으로 열리지 않으면 아래 버튼을 눌러 주세요.</p>
+  <p id="m">로그인이 끝났어요. 앱이 열리지 않으면 아래 버튼을 눌러 주세요.</p>
   <a class="btn" id="go" href="#" hidden>히트덱 패드 열기</a>
 </div>
 <script>
-// 히트덱 패드(안드로이드) 구글 로그인 대체 경로:
-// 앱 → 브라우저에서 Supabase 구글 로그인 → 이 페이지(#access_token…) → hitdeckpad://auth 로 앱에 세션 전달
+/* 히트덱 패드(안드로이드) 브라우저 로그인 복귀 (구글 대체 경로·Microsoft)
+   r32 (뮤즈 MZ-008): 토큰을 주소에 싣지 않는다 (PKCE).
+   앱 → 브라우저에서 Supabase 로그인(code_challenge) → 이 페이지(?code=…) → hitdeckpad://auth?code=… 로 코드만 넘긴다.
+   코드는 한 번만 쓸 수 있고, 앱에만 있는 code_verifier가 있어야 세션으로 바뀐다.
+   예전 앱(토큰이 # 뒤에 붙어 옴)은 토큰을 넘기지 않고 업데이트를 안내한다. */
 (function () {
-  var h = new URLSearchParams(location.hash.replace(/^#/, ''));
-  var q = new URLSearchParams(location.search);
-  var at = h.get('access_token'), rt = h.get('refresh_token');
-  var err = h.get('error_description') || q.get('error_description') || h.get('error') || q.get('error');
-  history.replaceState(null, '', location.pathname);   // 주소창에 토큰을 남기지 않는다
-  if (!at || !rt) {
-    document.getElementById('t').textContent = '로그인을 마치지 못했어요';
+  var L = (navigator.language || 'ko').slice(0, 2).toLowerCase();
+  var TR = {
+    en: {
+      '히트덱 패드로 돌아가기': 'Back to HitDeck Pad', '히트덱 패드로 돌아가는 중': 'Returning to HitDeck Pad',
+      '로그인이 끝났어요. 앱이 열리지 않으면 아래 버튼을 눌러 주세요.': 'You’re signed in. If the app doesn’t open, tap the button below.',
+      '히트덱 패드 열기': 'Open HitDeck Pad', '로그인을 마치지 못했어요': 'Couldn’t finish signing in',
+      '히트덱 패드 앱으로 돌아가 다시 시도해 주세요.': 'Go back to the HitDeck Pad app and try again.',
+      '앱을 최신 버전으로 업데이트해 주세요': 'Please update the app',
+      '앱을 최신 버전으로 업데이트한 뒤 다시 로그인해 주세요.': 'Update the app to the latest version, then sign in again.'
+    },
+    ja: {
+      '히트덱 패드로 돌아가기': 'HitDeck Padに戻る', '히트덱 패드로 돌아가는 중': 'HitDeck Padに戻っています',
+      '로그인이 끝났어요. 앱이 열리지 않으면 아래 버튼을 눌러 주세요.': 'ログインしました。アプリが開かない場合は下のボタンを押してください。',
+      '히트덱 패드 열기': 'HitDeck Padを開く', '로그인을 마치지 못했어요': 'ログインを完了できませんでした',
+      '히트덱 패드 앱으로 돌아가 다시 시도해 주세요.': 'HitDeck Padアプリに戻って、もう一度お試しください。',
+      '앱을 최신 버전으로 업데이트해 주세요': 'アプリをアップデートしてください',
+      '앱을 최신 버전으로 업데이트한 뒤 다시 로그인해 주세요.': 'アプリを最新バージョンにアップデートしてから、もう一度ログインしてください。'
+    }
+  };
+  function T(s) { var t = TR[L]; return (t && t[s]) || s; }
+  if (TR[L]) {
+    document.documentElement.lang = L;
+    document.title = T(document.title);
+    ['t', 'm', 'go'].forEach(function (id) { var el = document.getElementById(id); el.textContent = T(el.textContent); });
+  }
+  function fail(title, msg) {
+    document.getElementById('t').textContent = T(title);
     var m = document.getElementById('m');
     m.className = 'err';
-    m.textContent = (err ? err + ' ' : '') + '히트덱 패드 앱으로 돌아가 다시 시도해 주세요.';
+    m.textContent = msg;
+  }
+  var h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var q = new URLSearchParams(location.search);
+  var code = q.get('code') || '';
+  var err = q.get('error_description') || h.get('error_description') || q.get('error') || h.get('error');
+  var oldApp = !!(h.get('access_token') || h.get('refresh_token'));
+  history.replaceState(null, '', location.pathname);   // 주소창·기록에 코드·토큰을 남기지 않는다
+  if (oldApp) {
+    // 예전 앱이 시작한 로그인(토큰이 # 뒤에 옴): 토큰을 앱으로 넘기지 않는다
+    fail('앱을 최신 버전으로 업데이트해 주세요', T('앱을 최신 버전으로 업데이트한 뒤 다시 로그인해 주세요.'));
     return;
   }
-  var qs = 'at=' + encodeURIComponent(at) + '&rt=' + encodeURIComponent(rt);
+  if (!/^[A-Za-z0-9._-]{8,200}$/.test(code)) {
+    fail('로그인을 마치지 못했어요', (err ? String(err).slice(0, 200) + ' ' : '') + T('히트덱 패드 앱으로 돌아가 다시 시도해 주세요.'));
+    return;
+  }
+  var qs = 'code=' + encodeURIComponent(code);
   var url = /Android/i.test(navigator.userAgent)
     ? 'intent://auth?' + qs + '#Intent;scheme=hitdeckpad;package=com.hitlabs.hitdeckpad;end'
     : 'hitdeckpad://auth?' + qs;

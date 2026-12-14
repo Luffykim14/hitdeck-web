@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security | HitDeck</title>
+<meta name="description" content="How HitDeck connects your phone and PC, what it protects, and what it doesn't do yet. We update this page when that changes.">
+<base href="../">
+<link rel="icon" href="favicon.ico?v=3">
+<link rel="canonical" href="https://hitdeck.sinabroad.com/en/security">
+<link rel="alternate" hreflang="ko" href="https://hitdeck.sinabroad.com/security"><link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/security"><link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/security">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+body{font-family:Pretendard,-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;color:#2B2B33;background:#F5F6F8;line-height:1.75;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:60px 24px 80px}
+h1{font-size:28px;letter-spacing:-.02em}
+h2{font-size:18px;margin-top:36px;color:#4F5BFF}
+p,li,td,th{font-size:14.5px;color:#44444d}
+.date{color:#8A8A95;font-size:13px}
+a{color:#4F5BFF}
+.langs{font-size:13px;margin-bottom:18px}.langs a,.langs b{margin-right:10px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E3E5EB;border-radius:14px;overflow:hidden;margin:14px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid #E3E5EB}
+th{background:#F0F1F5;color:#2B2B33}
+tr:last-child td{border-bottom:0}
+td:first-child{width:38%;font-weight:600;color:#2B2B33}
+.ill{margin:18px 0}.ill img{width:100%;height:auto;border-radius:14px}
+.home{margin-top:40px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="langs"><a href="security.html">한국어</a> <b>English</b> <a href="ja/security.html">日本語</a></p>
+<h1>Security</h1>
+<p class="date">As of December 2026 · HitDeck for PC v0.32.0 · HitDeck Pad (Android)</p>
+<p>How HitDeck connects your phone and PC, what it protects, and what it doesn't do yet. We update this page when that changes.</p>
+<h2>1. Only your phone reaches your PC</h2>
+<p>Your PC answers only requests that carry the right connection key. The PC makes the key at random the first time it starts, and your phone gets it by scanning the QR code or signing in to the same account.</p>
+<p>Screen view, trackpad and keyboard need a second key as well, and open only on an encrypted connection.</p>
+<p>To connect from elsewhere, the phone and PC must be signed in to the same account. Paid features are checked again on the PC.</p>
+<!-- 피클 그림 자리 security-1: 내 폰과 내 PC만 이어지는 모습. 그림이 오면 아래 주석을 풀고 media/security-1.png (가로 1200px) 를 넣는다 -->
+<!-- <figure class="ill"><img alt="" loading="lazy" src="media/security-1.png" width="1200" height="675"/></figure> -->
+<h2>2. What is and isn't encrypted</h2>
+<table><tr><th>Connection</th><th>Encrypted</th></tr><tr><td>Same Wi-Fi, Android app</td><td>Yes. The app checks your PC's certificate fingerprint, which it got from the QR code or your account, and won't connect if it doesn't match.</td></tr><tr><td>Same Wi-Fi, phone browser (including iPhone)</td><td><b>No.</b> So this connection can only press buttons. Screen view, trackpad and keyboard are blocked.</td></tr><tr><td>Elsewhere, direct between phone and PC</td><td>Yes. From PC v0.32.0, the PC signs the direct-connection details with its own key, and the phone uses the direct connection only if the signature checks out.</td></tr><tr><td>Elsewhere, through the HitDeck relay server</td><td>Yes (end-to-end encrypted from PC v0.32.0). Each time they connect, the phone and PC make a new key and lock button requests and replies, the trackpad and the PC screen with it. The relay server only passes data on and can't unlock it. The phone checks the signature made with the PC's own key, and won't connect if the key differs from the PC on your account or the PC it connected to before. If the PC runs an older version, only phone to server and server to PC are each encrypted.</td></tr><tr><td>Sign-in and cloud backup</td><td>Yes (HTTPS).</td></tr></table>
+<p>To refuse browser connections on the same Wi-Fi altogether, turn on ‘Accept connections from the phone app only (encrypted)’ in the [Phone link] window on your PC.</p>
+<!-- 피클 그림 자리 security-2: 앱은 암호화, 브라우저는 버튼만. 그림이 오면 아래 주석을 풀고 media/security-2.png (가로 1200px) 를 넣는다 -->
+<!-- <figure class="ill"><img alt="" loading="lazy" src="media/security-2.png" width="1200" height="675"/></figure> -->
+<h2>3. The relay server only links devices</h2>
+<p>When you connect from elsewhere, screen and trackpad first look for a direct path between phone and PC. Only where that is blocked do they go through the HitDeck relay server.</p>
+<p>The relay checks your sign-in and links only the PC and phones on the same account. It doesn't store what passes through. It keeps only timestamps, such as when your PC last connected. Up to 4 phones per account.</p>
+<p>From PC v0.32.0, data is end-to-end encrypted between phone and PC, so the relay server can't read it either. Once a phone and PC have connected with end-to-end encryption, they no longer connect through the relay without it.</p>
+<p>When you sign out or delete your account, all of that account's relay connections are closed.</p>
+<!-- 피클 그림 자리 security-3: 중계 서버는 전달만. 그림이 오면 아래 주석을 풀고 media/security-3.png (가로 1200px) 를 넣는다 -->
+<!-- <figure class="ill"><img alt="" loading="lazy" src="media/security-3.png" width="1200" height="675"/></figure> -->
+<h2>4. Risky buttons are left out of other people's decks</h2>
+<p>When you import a deck from the gallery or a .hitdeck file, these buttons are left out automatically:</p>
+<ul><li>Buttons that run commands, run programs or open files</li><li>Buttons that open addresses other than web (http/https) addresses</li><li>Sound files on a network path</li><li>Shortcuts that use the Windows key</li></ul>
+<p>Buttons you make yourself aren't changed.</p>
+<h2>5. What isn't done yet</h2>
+<ul><li><b>If HitDeck on your PC is older than v0.32.0, the relay is not end-to-end encrypted.</b> In that case data is unencrypted inside the server while it passes through. It is not stored. Please update the PC to the latest version.</li><li><b>End-to-end encryption protects what you send.</b> But your sign-in details pass through the relay server so it can check them, so it can't fully protect you if the server itself is attacked.</li><li><b>Phone-browser connections aren't encrypted.</b> That's why they can only press buttons. Where others on the same Wi-Fi could listen, use the Android app or the ‘phone app only’ option above.</li><li><b>The PC program isn't code-signed yet.</b> So Windows may show a warning the first time you run it. Download it only from this site.</li><li>There's no iPhone app yet.</li></ul>
+<h2>6. If the internet drops</h2>
+<p>Same Wi-Fi connections work without internet. A paid plan keeps working offline for up to 3 days after it was last checked. After that it switches to Free until it can check again.</p>
+<h2>7. Deleting</h2>
+<p>Delete your account from the account menu in the app or on the <a href="delete-account.html">account deletion page</a>, and your account and backed-up presets are deleted right away. For decks you shared in the gallery, you choose whether to delete them or keep them without your name.</p>
+<p>Remove the PC program with [Remove HitDeck completely] at the bottom of [Settings].</p>
+<h2>8. Found a problem?</h2>
+<p>Please report security problems to ad.sinabro@gmail.com. How we handle personal information is in the <a href="en/privacy.html">Privacy Policy</a>.</p>
+<p class="home"><a href="en/">HitDeck home</a></p>
+</div>
+</body>
+</html>
