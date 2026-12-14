@@ -1,14 +1,23 @@
 # 뮤즈 P-007: 기본 보안 헤더 (Cloudflare 정적 사이트)
-# CSP는 Supabase·광고·글꼴 주소 때문에 잘못 걸면 화면이 깨질 수 있어 따로 시험한 뒤 넣는다
+# CSP는 Supabase·광고·글꼴 주소 때문에 잘못 걸면 화면이 깨질 수 있어 따로 시험한 뒤 넣는다.
+# r32: 모든 페이지를 다른 사이트 안에 못 띄우게 (클릭 가로채기 방지).
+#   'self'로 둔 까닭: remote.html이 PC에서 받은 패드 화면을 자기 안의 iframe(srcdoc)으로 띄운다.
+#   우리 페이지를 다른 사이트가 iframe으로 띄우는 곳은 없고, 폰 앱은 iframe이 아니라 화면 전체(WebView)로 연다.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
 
-# 관리자 화면은 다른 사이트 안에 못 띄우게 (클릭 가로채기 방지)
+# 관리자 화면은 우리 사이트 안에서도 못 띄우게 (위의 두 줄을 떼고 더 엄격하게. "! 이름"은 Cloudflare Pages의 머리말 떼기)
 /admin
+  ! X-Frame-Options
+  ! Content-Security-Policy
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
 /admin.html
+  ! X-Frame-Options
+  ! Content-Security-Policy
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
