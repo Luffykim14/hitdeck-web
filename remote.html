@@ -43,12 +43,14 @@
 <iframe id="pad" title="HitDeck"></iframe>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="hdauth.js?v=1"></script>
+<script src="e2e.js?v=1"></script>
 <script>
 /* 히트덱 인터넷 중계.
    폰이 PC와 같은 와이파이에 없을 때: 같은 계정으로 히트덱 중계 서버에 들어가 PC와 이어진다.
    · PC v0.24.0 이상: 새 중계 서버(Cloudflare) — 버튼·트랙패드·키보드·PC 화면 보기 모두
    · PC v0.23.x: 예전 중계(Supabase) — 버튼·상태만
-   패드 화면 자체도 PC에서 받아 오므로 PC 버전과 항상 맞는다. 방은 서버가 로그인을 확인해 본인 계정만 들어갈 수 있다. */
+   패드 화면 자체도 PC에서 받아 오므로 PC 버전과 항상 맞는다. 방은 서버가 로그인을 확인해 본인 계정만 들어갈 수 있다.
+   · PC v0.32.0 이상: 중계 구간도 종단간 암호화 (e2e.js). 중계 서버는 넘겨 주기만 하고 내용을 읽지 못한다. */
 const SB_URL = 'https://oahaxkyxdwudkqyojzty.supabase.co';
 const SB_KEY = 'sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
 const qs = new URLSearchParams(location.search);
@@ -69,6 +71,9 @@ const TR = {
         lastAt: (t, ago) => '<b>PC가 ' + ago + ' 전부터 꺼져 있어요</b> (마지막 연결 ' + t + ')<br>PC 히트덱이 종료됐거나, PC가 절전·꺼짐 상태이거나, PC 인터넷이 끊겼어요. PC를 켜고 히트덱을 실행하면 바로 이어져요.',
         lastNone: (who) => '<b>이 계정' + (who ? '(' + who + ')' : '') + '으로 연결된 PC가 아직 없어요</b><br>PC 히트덱 위쪽에 보이는 로그인 계정이 이 폰과 같은지 먼저 확인해 주세요.',
         ago: (m) => m < 1 ? '방금' : m < 60 ? m + '분' : m < 1440 ? Math.floor(m / 60) + '시간 ' + (m % 60) + '분' : Math.floor(m / 1440) + '일',
+        sec: ['보안 확인이 안 돼요', '연결하려는 PC가 이 계정의 PC가 맞는지 확인하지 못해서 연결을 멈췄어요.'],
+        secTips: ['다른 PC로 바꿨다면, 그 PC 히트덱에서 같은 계정으로 다시 로그인해 주세요', 'PC 히트덱을 껐다 켠 뒤 [다시 시도]를 눌러 주세요', '같은 와이파이에서는 지금처럼 연결할 수 있어요'],
+        old: ['PC 히트덱 업데이트가 필요해요', '이 폰은 인터넷 중계를 암호화해서만 PC와 이어요. PC 히트덱을 최신 버전으로 업데이트하면 바로 연결돼요.'],
         lost: 'PC 연결이 끊겼어요. 다시 연결하는 중…', retry: '다시 시도', goLogin: '로그인하기', wifi: '같은 와이파이로 연결' },
   en: { conn: ['Connecting to your PC…', 'Looking for your PC through the internet relay.'],
         net: ['Can’t reach the HitDeck server', 'This phone’s internet isn’t getting through to the HitDeck server. Please check:'],
@@ -81,6 +86,9 @@ const TR = {
         lastAt: (t, ago) => '<b>Your PC has been offline for ' + ago + '</b> (last seen ' + t + ')<br>HitDeck was closed, the PC is asleep or off, or its internet is down. Start HitDeck on the PC and it reconnects right away.',
         lastNone: (who) => '<b>No PC has connected with this account' + (who ? ' (' + who + ')' : '') + ' yet</b><br>Check that HitDeck on your PC is signed in with the same account as this phone.',
         ago: (m) => m < 1 ? 'a moment' : m < 60 ? m + ' min' : m < 1440 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : Math.floor(m / 1440) + ' days',
+        sec: ['Couldn’t verify your PC', 'We stopped because we couldn’t confirm this is the PC on your account.'],
+        secTips: ['If you switched to another PC, sign in again in HitDeck on that PC with the same account', 'Restart HitDeck on your PC, then tap Try again', 'You can still connect on the same Wi-Fi as before'],
+        old: ['Please update HitDeck on your PC', 'This phone only connects to your PC over the internet relay with encryption. Update HitDeck on your PC to the latest version and it connects right away.'],
         lost: 'Lost the PC. Reconnecting…', retry: 'Try again', goLogin: 'Sign in', wifi: 'Connect on the same Wi-Fi' },
   ja: { conn: ['PCに接続中…', 'インターネット中継でPCを探しています。'],
         net: ['HitDeckのサーバーに届きません', 'このスマホのネットがHitDeckのサーバーまで届いていません。次を確認してください。'],
@@ -93,6 +101,9 @@ const TR = {
         lastAt: (t, ago) => '<b>PCは' + ago + '前からオフラインです</b>（最後の接続 ' + t + '）<br>HitDeckが終了したか、PCがスリープ・電源オフ、またはPCのネット接続が切れています。PCでHitDeckを起動するとすぐつながります。',
         lastNone: (who) => '<b>このアカウント' + (who ? '（' + who + '）' : '') + 'で接続したPCがまだありません</b><br>PCのHitDeckが、このスマホと同じアカウントでログインしているか確認してください。',
         ago: (m) => m < 1 ? '少し' : m < 60 ? m + '分' : m < 1440 ? Math.floor(m / 60) + '時間' + (m % 60) + '分' : Math.floor(m / 1440) + '日',
+        sec: ['PCを確認できません', '接続先がこのアカウントのPCか確認できなかったため、接続を止めました。'],
+        secTips: ['別のPCに替えた場合は、そのPCのHitDeckで同じアカウントにもう一度ログインしてください', 'PCのHitDeckを再起動してから［再試行］を押してください', '同じWi-Fiではこれまでどおり接続できます'],
+        old: ['PCのHitDeckの更新が必要です', 'このスマホはインターネット中継を暗号化した状態でのみPCと接続します。PCのHitDeckを最新版に更新するとすぐにつながります。'],
         lost: 'PCとの接続が切れました。再接続中…', retry: '再試行', goLogin: 'ログイン', wifi: '同じWi-Fiで接続' },
 };
 const S = TR[LANG] || TR.ko;
@@ -103,7 +114,7 @@ function show(kind) {
   $('box').style.display = 'flex'; $('pad').style.display = 'none'; $('bar').style.display = 'none';
   $('dot').style.display = kind === 'conn' ? 'block' : 'none';
   $('title').textContent = S[kind][0]; $('text').textContent = S[kind][1];
-  $('list').innerHTML = kind === 'nopc' ? S.tips.map(t => '<li>' + t + '</li>').join('') : kind === 'net' ? S.netTips.map(t => '<li>' + t + '</li>').join('') : '';
+  $('list').innerHTML = kind === 'nopc' ? S.tips.map(t => '<li>' + t + '</li>').join('') : kind === 'net' ? S.netTips.map(t => '<li>' + t + '</li>').join('') : kind === 'sec' ? S.secTips.map(t => '<li>' + t + '</li>').join('') : '';
   $('who').textContent = kind === 'nopc' && whoText ? S.who + whoText : '';
   const why = $('why'); why.style.display = 'none';
   if (kind === 'nopc' && link.last !== undefined) {
@@ -117,7 +128,7 @@ function show(kind) {
   const a = $('acts'); a.innerHTML = '';
   const add = (label, fn, ghost) => { const b = document.createElement('button'); b.className = 'btn' + (ghost ? ' ghost' : ''); b.textContent = label; b.onclick = fn; a.appendChild(b); };
   if (kind === 'login' || kind === 'denied') add(S.goLogin, () => { location.href = 'connect.html'; });
-  if (kind === 'nopc' || kind === 'net' || kind === 'offline') { add(S.retry, () => start()); add(S.wifi, () => { location.href = 'connect.html'; }, true); }
+  if (kind === 'nopc' || kind === 'net' || kind === 'offline' || kind === 'sec' || kind === 'old') { add(S.retry, () => start()); add(S.wifi, () => { location.href = 'connect.html'; }, true); }
 }
 function bar(t) { $('bar').textContent = t || ''; $('bar').style.display = t ? 'block' : 'none'; }
 
@@ -143,12 +154,101 @@ async function auth() {
 }
 
 /* ══════════ 새 중계 (PC v0.24.0 이상) ══════════ */
-const link = { ws: null, pc: false, open: false, seq: 0, pending: new Map(), retry: 0, timer: 0, onPc: null, ctl: null, scrCb: null, scrUrl: '', scrOld: '', want: false, rxAt: 0, scrP2p: false };
+const link = { ws: null, pc: false, open: false, seq: 0, pending: new Map(), retry: 0, timer: 0, onPc: null, ctl: null, scrCb: null, scrUrl: '', scrOld: '', want: false, rxAt: 0, scrP2p: false,
+  e2e: null, e2eSt: '', e2eWhy: '', e2eGen: 0, e2eWait: [], e2eHello: null, e2eTimer: 0, e2eRetry: 0, uid: '', acct: undefined, acctP: null };
+
+/* ══════════ v0.32.0 종단간 암호화 (PC v0.32.0 이상) ══════════
+   PC가 붙으면 먼저 인사(E)를 나눠 이번 연결만의 키를 만들고, PC 장기 키의 서명과 기억해 둔 PC 키를 확인한다.
+   그 뒤로 버튼 요청·답·트랙패드·화면은 모두 암호문으로만 오간다 (중계 서버는 칸 번호만 본다).
+   e2eSt: '' (PC 없음) · 'wait' (인사 중) · 'on' (종단간) · 'plain' (예전 PC, 암호화 없음) · 'fail' (확인 실패 — 이어 붙이지 않음) */
+const E2E = window.HDE2E || null;
+/* 같은 와이파이 패드 화면이 넘겨 준 PC 장기 공개키 (#e=) — 처음 볼 때만 쓰고, 이미 기억한 키를 바꾸지는 않는다 */
+const HASHKEY = (() => {
+  const m = /^#e=([A-Za-z0-9_-]{87})$/.exec(location.hash || '');
+  if (m) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
+  return m ? m[1] : null;
+})();
+let e2eTx = Promise.resolve(), e2eRx = Promise.resolve();
+function e2eMust() { try { return !!(E2E && E2E.required(link.uid, link.acct)); } catch (e) { return false; } }
+function e2eSet(st, why) {
+  link.e2eSt = st; link.e2eWhy = why || '';
+  if (st !== 'wait') { const w = link.e2eWait; link.e2eWait = []; w.forEach(f => { try { f(st); } catch (e) { } }); }
+}
+function e2eReady() { return link.e2eSt === 'wait' ? new Promise(r => link.e2eWait.push(r)) : Promise.resolve(link.e2eSt); }
+function e2eReset() { link.e2eGen++; link.e2e = null; link.e2eHello = null; clearTimeout(link.e2eTimer); e2eSet(''); }
+/* 계정 연결 정보: PC가 계정에 올린 패드 주소(# 뒤 e=) 또는 계정 기기 정보 칸에서 PC 장기 공개키를 읽는다 (중계 서버를 거치지 않는 길) */
+function acctLoad(token) {
+  if (!E2E) return Promise.resolve();
+  link.acctP = fetch(SB_URL + '/rest/v1/pad_endpoints?select=*', { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + token }, cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(rows => { if (Array.isArray(rows)) link.acct = rows.length ? E2E.keyFromRow(rows[0]) : undefined; })
+    .catch(() => { });
+  return link.acctP;
+}
+function e2eStart() {
+  e2eReset();
+  const my = link.e2eGen, w = link.ws;
+  if (!w || w.readyState !== 1) return;
+  if (!E2E || !E2E.supported) { e2eSet(e2eMust() ? 'fail' : 'plain', 'nocrypto'); return; }
+  e2eSet('wait');
+  E2E.hello().then(h => {
+    if (my !== link.e2eGen || link.ws !== w) return;
+    link.e2eHello = h;
+    try { w.send(h.msg); } catch (e) { }
+    link.e2eTimer = setTimeout(async () => {
+      if (my !== link.e2eGen || link.e2eSt !== 'wait') return;
+      try { await Promise.race([link.acctP, new Promise(r => setTimeout(r, 2000))]); } catch (e) { }
+      if (my !== link.e2eGen || link.e2eSt !== 'wait') return;
+      /* 답이 없음 = 예전 PC. 한 번 종단간으로 이어졌던 계정이면 암호화 없이 이어 붙이지 않는다 (되돌리기 막기) */
+      e2eSet(e2eMust() ? 'fail' : 'plain', 'old');
+    }, 5000);
+  }).catch(() => { if (my === link.e2eGen) e2eSet(e2eMust() ? 'fail' : 'plain', 'nocrypto'); });
+}
+async function e2eReply(j) {
+  let m; try { m = JSON.parse(j); } catch (e) { return; }
+  if (m.err) {
+    /* PC가 다시 붙어 키가 없어졌다고 하면 인사부터 다시 (몇 번만) */
+    if (m.err === 'nokey' && link.e2eSt === 'on' && link.pc && ++link.e2eRetry <= 3) { e2eStart(); e2eReady().then(st => st === 'fail' ? e2eFail() : pcChanged()); }
+    else if (link.e2eSt === 'wait') e2eSet('fail', 'bad');
+    return;
+  }
+  const my = link.e2eGen, h = link.e2eHello;
+  if (link.e2eSt !== 'wait' || !h) return;
+  clearTimeout(link.e2eTimer);
+  let s;
+  try { s = await E2E.finish(h.st, m); } catch (e) { if (my === link.e2eGen) e2eSet('fail', 'sig'); return; }
+  if (my !== link.e2eGen) return;
+  try { await Promise.race([link.acctP, new Promise(r => setTimeout(r, 3000))]); } catch (e) { }
+  if (my !== link.e2eGen) return;
+  const d = E2E.decide(s.id, link.acct, E2E.pinGet(link.uid), HASHKEY);
+  if (!d.ok) { e2eSet('fail', d.why); return; }
+  E2E.pinSet(link.uid, s.id, d.src);
+  link.e2e = s;
+  e2eTx = Promise.resolve(); e2eRx = Promise.resolve();
+  e2eSet('on');
+}
+/* 확인 실패: 패드를 내리고 알려 준다 (암호화 없이 몰래 이어 붙이지 않는다) */
+function e2eFail() {
+  if (padShown) { padShown = false; try { $('pad').srcdoc = ''; } catch (e) { } }
+  p2pStop();
+  show(link.e2eWhy === 'old' ? 'old' : 'sec');
+}
+/* PC → 폰 바이너리: 종단간이면 풀어서 글자('T')나 화면('F')으로, 예전 PC면 화면 그대로 */
+function onBin(buf) {
+  const s = link.e2e;
+  if (s) {
+    e2eRx = e2eRx.then(() => s.open(buf)).then(r => { if (!r || link.e2e !== s) return; if (r.t === 'T') onPcText(r.s); else onFrame(r.b); }).catch(() => { });
+    return;
+  }
+  if (link.e2eSt === 'plain') onFrame(buf);
+}
 
 function linkConnect() {
   return new Promise(async (resolve, reject) => {
     let a; try { a = await auth(); } catch (e) { reject(new Error('login')); return; }
     if (!a) { reject(new Error('login')); return; }
+    if (a.uid !== link.uid) { link.uid = a.uid || ''; link.acct = undefined; }
+    acctLoad(a.token);   // v0.32.0 계정 연결 정보의 PC 장기 공개키 (중계와 따로 받는다)
     let w;
     try { w = new WebSocket(LINK, ['hd1', a.token]); } catch (e) { reject(new Error('ws')); return; }
     iceLoad(a.token);   // v0.31.0 TURN 인증값 (못 받으면 STUN만)
@@ -158,33 +258,28 @@ function linkConnect() {
     const fail = setTimeout(() => { if (!done) { done = true; reject(new Error('timeout')); try { w.close(); } catch (e) {} } }, 9000);
     w.onmessage = (e) => {
       if (link.ws === w) link.rxAt = Date.now();   // 무엇이든 오면 살아 있는 길
-      if (typeof e.data !== 'string') { onFrame(e.data); return; }
+      if (typeof e.data !== 'string') { if (link.ws === w) onBin(e.data); return; }
       const m = e.data, k = m.charAt(0);
       if (k === 'H') {
         let h = {}; try { h = JSON.parse(m.slice(1)); } catch (x) {}
         if ('last' in h) link.last = h.last;
-        if (h.t === 'hello') { link.open = true; link.pc = !!h.pc; if (!done) { done = true; clearTimeout(fail); resolve(link.pc); } }
-        else if (h.t === 'pc') { link.pc = !!h.on; pcChanged(); }
+        if (h.t === 'hello') { link.open = true; link.pc = !!h.pc; if (link.pc) e2eStart(); if (!done) { done = true; clearTimeout(fail); resolve(link.pc); } }
+        else if (h.t === 'pc') {
+          link.pc = !!h.on;
+          if (!link.pc) { e2eReset(); pcChanged(); }
+          else { e2eStart(); if (link.onPc) pcChanged(); else e2eReady().then(st => st === 'fail' ? e2eFail() : pcChanged()); }   // v0.32.0 인사를 마친 뒤 이어서
+        }
         return;
       }
-      if (k === 'R') {
-        let r; try { r = JSON.parse(m.slice(1)); } catch (x) { return; }
-        const p = link.pending.get(String(r.r));
-        if (p) { link.pending.delete(String(r.r)); clearTimeout(p.t); p.ok(r); }
-        return;
-      }
-      if (k === 'C') {
-        /* 직접 연결이 열려 있으면 커서 자리("p x y")는 직접 연결 것만 쓴다 — 중계로 늦게 온 옛 자리와 섞이면 커서가 앞뒤로 떨린다 */
-        if (m.charCodeAt(1) === 112 && m.charCodeAt(2) === 32 && p2p.dc && p2p.dc.readyState === 'open') return;
-        const c = link.ctl; if (c && c.onmessage) try { c.onmessage({ data: m.slice(1) }); } catch (x) {}
-      }
-      if (k === 'W') p2pSignal(m.slice(1));
+      if (k === 'E') { if (link.ws === w) e2eReply(m.slice(1)); return; }   // v0.32.0 종단간 인사 답
+      /* 종단간이거나 인사 중이면 암호화 안 된 R·C·W는 버린다 (중계가 끼워 넣은 것일 수 있다) */
+      if (link.e2eSt === 'plain') onPcText(m);
     };
     /* 망이 바뀌어 죽은 길은 닫힘 알림이 한참 늦게 온다 → linkDrop이 이걸 바로 불러 끊긴 것으로 처리한다 */
     w._lost = (ev) => {
       if (link.ws !== w) return;
       if (ev.code === 4003 || (!w._opened && ev.code === 1006)) link.fresh = true;   // 로그아웃으로 닫혔거나 접속 거절(401 등) → 다음엔 토큰을 새로
-      link.ws = null; link.open = false; link.pc = false; p2pStop();
+      link.ws = null; link.open = false; link.pc = false; p2pStop(); e2eReset();
       link.pending.forEach(p => { clearTimeout(p.t); p.no(new Error('closed')); }); link.pending.clear();
       if (link.ctl) { const c = link.ctl; link.ctl = null; c.readyState = 3; if (c.onclose) try { c.onclose({}); } catch (x) {} }
       if (!done) { done = true; clearTimeout(fail); reject(new Error(ev.code === 1006 && !link.everOpen ? 'ws' : 'closed')); return; }
@@ -201,7 +296,7 @@ function linkSchedule() {
   const ms = Math.round(Math.min(5000, 500 * Math.pow(2, link.retry++)) * (0.7 + Math.random() * 0.6));   // 뮤즈 MZ-006: ±30% 흩어서 중계가 살아날 때 몰리지 않게   // 0.5초, 1초, 2초, 4초, 그다음부터 5초마다 (예전 최대 15초)
   link.timer = setTimeout(async () => {
     link.timer = 0;
-    try { await linkConnect(); link.retry = 0; pcChanged(); } catch (e) { if (e.message === 'login') { show('denied'); return; } linkSchedule(); }
+    try { await linkConnect(); link.retry = 0; e2eReady().then(st => st === 'fail' ? e2eFail() : pcChanged()); } catch (e) { if (e.message === 'login') { show('denied'); return; } linkSchedule(); }
   }, ms);
 }
 /* 10초마다 살아 있는지 확인 (중계 서버가 방을 깨우지 않고 바로 pong으로 답한다). 25초 넘게 아무것도 안 오면 죽은 길 → 바로 다시 건다 */
@@ -232,7 +327,35 @@ function linkProbe() {
   setTimeout(() => { if (link.ws === w && link.rxAt < t0) linkDrop(w); }, 3000);
 }
 
-function linkSend(s) { if (link.ws && link.ws.readyState === 1) { link.ws.send(s); return true; } return false; }
+/* PC로 한 줄: 종단간이면 암호문("X…")으로 (부른 순서대로 번호를 매겨 보낸다), 예전 PC면 그대로, 인사 중·실패면 보내지 않는다 */
+function linkSend(s) {
+  const w = link.ws;
+  if (!w || w.readyState !== 1) return false;
+  const se = link.e2e;
+  if (se) {
+    e2eTx = e2eTx.then(() => se.sealText(s)).then(x => { if (link.ws === w && link.e2e === se && w.readyState === 1) w.send(x); }).catch(() => { });
+    return true;
+  }
+  if (link.e2eSt === 'plain') { w.send(s); return true; }
+  return false;
+}
+/* PC가 보낸 글자 한 줄 (R 답 · C 알림 · W 직접 연결 정보) */
+function onPcText(m) {
+  const k = m.charAt(0);
+  if (k === 'R') {
+    let r; try { r = JSON.parse(m.slice(1)); } catch (x) { return; }
+    const p = link.pending.get(String(r.r));
+    if (p) { link.pending.delete(String(r.r)); clearTimeout(p.t); p.ok(r); }
+    return;
+  }
+  if (k === 'C') {
+    /* 직접 연결이 열려 있으면 커서 자리("p x y")는 직접 연결 것만 쓴다 — 중계로 늦게 온 옛 자리와 섞이면 커서가 앞뒤로 떨린다 */
+    if (m.charCodeAt(1) === 112 && m.charCodeAt(2) === 32 && p2p.dc && p2p.dc.readyState === 'open') return;
+    const c = link.ctl; if (c && c.onmessage) try { c.onmessage({ data: m.slice(1) }); } catch (x) {}
+    return;
+  }
+  if (k === 'W') p2pSignal(m.slice(1));
+}
 /* v0.26.0: 트랙패드·화면은 직접 연결이 열려 있으면 그쪽으로 (중계 서버를 안 거친다) */
 function fastSend(s) {
   if (p2p.dc && p2p.dc.readyState === 'open') { try { p2p.dc.send(s); return true; } catch (e) {} }
@@ -259,11 +382,12 @@ function p2pStop() {
   const was = p2p.dc && p2p.dc.readyState === 'open';
   try { if (p2p.dc) p2p.dc.close(); } catch (e) {}
   try { if (p2p.pc) p2p.pc.close(); } catch (e) {}
-  p2p.pc = null; p2p.dc = null; p2p.parts.clear();
+  p2p.pc = null; p2p.dc = null; p2p.parts.clear(); p2p.cq = null;
   if (was) p2pMoved();
 }
 function p2pStart() {
   if (!window.RTCPeerConnection || p2p.pc || !link.pc) return;
+  if (!link.e2e && link.e2eSt !== 'plain') return;   // v0.32.0 인사를 마친 뒤에만
   /* 뮤즈검수 S-010: 3번 연달아 안 되면 쉬었다가, 마지막 시도 5분 뒤(또는 PC가 다시 붙거나 네트워크가 바뀌면) 다시 해 본다 */
   if (p2p.tries >= 3) { if (Date.now() - (p2p.lastTry || 0) < 300000) return; p2p.tries = 0; }
   p2p.tries++; p2p.lastTry = Date.now();
@@ -289,8 +413,22 @@ function p2pStart() {
 function p2pSignal(j) {
   let m; try { m = JSON.parse(j); } catch (e) { return; }
   const pc = p2p.pc; if (!pc) return;
-  if (m.t === 'answer') pc.setRemoteDescription({ type: 'answer', sdp: m.sdp }).catch(() => p2pStop());
-  else if (m.t === 'cand' && m.c && m.c.candidate) pc.addIceCandidate(m.c).catch(() => {});
+  if (m.t === 'answer') {
+    const go = () => pc.setRemoteDescription({ type: 'answer', sdp: m.sdp }).then(() => {
+      const q = p2p.cq || []; p2p.cq = null; q.forEach(c => pc.addIceCandidate(c).catch(() => {}));
+    }).catch(() => p2pStop());
+    const s = link.e2e;
+    if (!s) { if (link.e2eSt === 'plain') go(); else p2pStop(); return; }
+    /* v0.32.0 직접 연결 열쇠 확인: PC 장기 키로 서명된 DTLS 지문(폰·PC 둘 다)일 때만 직접 연결을 쓴다. 아니면 암호화된 중계로 계속 */
+    s.verifyDtls(pc.localDescription && pc.localDescription.sdp, m.sdp, m.fs).then(ok => {
+      if (p2p.pc !== pc) return;
+      if (ok) go(); else { p2p.tries = 3; p2p.lastTry = Date.now(); p2pStop(); }
+    });
+  } else if (m.t === 'cand' && m.c && m.c.candidate) {
+    /* answer 확인이 끝나기 전에 온 후보는 모아 두었다가 넣는다 */
+    if (!pc.remoteDescription) { (p2p.cq = p2p.cq || []).push(m.c); if (p2p.cq.length > 60) p2p.cq.shift(); }
+    else pc.addIceCandidate(m.c).catch(() => {});
+  }
 }
 /* 직접 연결이 열리거나 닫히면: 보던 화면을 새 길로 다시 부탁하고, 커서 알림도 새 길로 */
 function p2pMoved() {
@@ -323,13 +461,14 @@ function p2pFrame(buf) {
 }
 
 function linkFetch(path) {
-  return new Promise((ok, no) => {
+  return e2eReady().then(st => new Promise((ok, no) => {
+    if (st === 'fail') { no(new Error('e2e')); return; }
     if (!link.pc) { no(new Error('nopc')); return; }
     const q = String(++link.seq);
     const t = setTimeout(() => { link.pending.delete(q); no(new Error('timeout')); }, 9000);
     link.pending.set(q, { ok: (r) => ok(wrap(r.s, r.t, r.e, r.b)), no, t });
     if (!linkSend('R' + JSON.stringify({ q: +q, p: path }))) { clearTimeout(t); link.pending.delete(q); no(new Error('closed')); }
-  });
+  }));
 }
 
 /* 트랙패드·키보드: 패드 화면은 같은 와이파이 때처럼 웹소켓을 쓰는 것처럼 쓴다 */
@@ -340,7 +479,7 @@ function linkCtl() {
   link.ctl = c;
   setTimeout(() => {
     if (link.ctl !== c) return;
-    if (link.ws && link.ws.readyState === 1 && link.pc) { c.readyState = 1; if (c.onopen) try { c.onopen({}); } catch (x) {} }
+    if (link.ws && link.ws.readyState === 1 && link.pc && (link.e2e || link.e2eSt === 'plain')) { c.readyState = 1; if (c.onopen) try { c.onopen({}); } catch (x) {} }
     else c.close();
   }, 0);
   return c;
@@ -511,6 +650,8 @@ async function start() {
   show('conn');
   try {
     link.want = true;
+    /* v0.32.0 확인에 실패했던 연결이면 버리고 처음부터 (계정 연결 정보·토큰도 새로) */
+    if (link.e2eSt === 'fail' && link.ws) { const w = link.ws; link.ws = null; link.open = false; link.pc = false; e2eReset(); try { w.onclose = null; w.close(); } catch (e) { } }
     let pc = false, newOk = false;
     try {
       if (link.ws && link.ws.readyState === 1) pc = link.pc;
@@ -524,14 +665,16 @@ async function start() {
       pc = await new Promise(r => { const t = setTimeout(() => { link.onPc = null; r(false); }, 2500); link.onPc = () => { clearTimeout(t); link.onPc = null; r(true); }; });
     }
     if (pc) {
-      window.HD_RELAY = { fetch: linkFetch, base: BASE, ws: linkCtl, screen: linkScreen, screenV: 1 };
+      const st = await e2eReady();   // v0.32.0 종단간 인사가 끝날 때까지
+      if (st === 'fail') { e2eFail(); return; }
+      window.HD_RELAY = { fetch: linkFetch, base: BASE, ws: linkCtl, screen: linkScreen, screenV: 1, e2e: !!link.e2e };
       const r = await linkFetch('/pad?lang=' + padLang());
       if (!r.ok) throw new Error('http ' + r.status);
       showPad(await r.text());
       return;
     }
-    /* 새 중계에 PC가 없으면 예전 방식(PC v0.23.x)으로 한 번 찾아본다 */
-    try {
+    /* 새 중계에 PC가 없으면 예전 방식(PC v0.23.x)으로 한 번 찾아본다 (종단간이 꼭 필요한 계정이면 찾지 않는다) */
+    if (!e2eMust()) try {
       const r = await legacyFetch('/pad?lang=' + padLang(), 6000);
       if (r.ok) {
         window.HD_RELAY = { fetch: legacyFetch, base: BASE };

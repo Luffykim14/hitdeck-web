@@ -1,0 +1,50 @@
+{
+  "note": "시험용 고정 벡터 (키는 시험 전용으로 만든 것, 실제로 쓰지 않음). C# tests/e2e-crypto 와 홈페이지 tools/e2e-test.js 가 같은 파일을 쓴다",
+  "phoneEph": {
+    "d": "JWYawoexxR6SxIUWed1fLcCoR7c3p5nGji0dKsWNqJ0",
+    "x": "m0dGANuh7lVv1nB9wZYy1jhJeDBjIhnBv_S1NGgdVMQ",
+    "y": "NlGeZEvVqjuu6_fyFMjQZjvDT_i_6bmK21UXv2DRI7Y"
+  },
+  "pcEph": {
+    "d": "80-O9HgZ-_Q9aANh4frM5MbyXntB05_NYfQhxTOsQDc",
+    "x": "KuiW_MtDVyhpzXRdqT4fzKhQHeUpd177olmZaO5XaBg",
+    "y": "11u46tyVsgCgt4lmG-SCfBSrzK5Yv0ak2zlINg0cUJc"
+  },
+  "id": {
+    "d": "hVmGrZH6nS7jhhj3ml8gEPl4v0kuwcXXpWDjJMw0p7k",
+    "x": "Hwnql1HJoCT9qR4nZE3W5ZG4OuGuSvvpytw3uTMuOr4",
+    "y": "t7dytPCzu6suBe4DYDWUoIt-92mZHYC88Pm9w_b4eOI"
+  },
+  "phoneN": "0102030405060708090a0b0c0d0e0f10",
+  "pcN": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+  "phoneK": "BJtHRgDboe5Vb9ZwfcGWMtY4SXgwYyIZwb_0tTRoHVTENlGeZEvVqjuu6_fyFMjQZjvDT_i_6bmK21UXv2DRI7Y",
+  "pcK": "BCrolvzLQ1coac10Xak-H8yoUB3lKXde-6JZmWjuV2gY11u46tyVsgCgt4lmG-SCfBSrzK5Yv0ak2zlINg0cUJc",
+  "idK": "BB8J6pdRyaAk_akeJ2RN1uWRuDrhrkr76crcN7kzLjq-t7dytPCzu6suBe4DYDWUoIt-92mZHYC88Pm9w_b4eOI",
+  "transcript": "484445324531049b474600dba1ee556fd6707dc19632d638497830632219c1bff4b534681d54c436519e644bd5aa3baeebf7f214c8d0663bc34ff8bfe9b98adb5517bf60d123b60102030405060708090a0b0c0d0e0f10042ae896fccb43572869cd745da93e1fcca8501de529775efba2599968ee576818d75bb8eadc95b200a0b789661be4827c14abccae58bf46a4db3948360d1c5097a0a1a2a3a4a5a6a7a8a9aaabacadaeaf041f09ea9751c9a024fda91e27644dd6e591b83ae1ae4afbe9cadc37b9332e3abeb7b772b4f0b3bbab2e05ee03603594a08b7ef769991d80bcf0f9bdc3f6f878e2",
+  "h": "bf736e6e4db5f0da79f329553c2bd3d872e3bdb41e01a22533d09e70c995e8b2",
+  "z": "136bda69c1930d86661c764ec80b59163e4a00f9165c2ba4aee2d8f675ba3aa9",
+  "okm": "0b1b090c54be0a3356dc7007a90c3429096ee657a49a7d30dd1bce49e3a6534908e28e358ee28eae9dd754ddab110d3899319e16625383b7f4fdf27a98f0828e",
+  "sig": "P3Gb97K2fPMvCa80fcn3SUq4Ptj3-uTfad3GVwDdd-dF0BK9vQDEiWsFGAvdq-OZE7WIa_ZJWPQbSgoQJuOwhw",
+  "up": {
+    "counter": 1,
+    "plain": "R{\"q\":1,\"p\":\"/state\"}",
+    "sealed": "e1000000000000000152f0cfb669553da1b7d92b24956af31918338d634edd3052748932477db602fefa0f238f79"
+  },
+  "down": {
+    "counter": 1,
+    "plain": "54527b2272223a2231222c2273223a3230302c2274223a226170706c69636174696f6e2f6a736f6e222c2265223a22222c2262223a227b5c226f6b5c223a317d227d",
+    "sealed": "e10000000000000001643afa0388cf9a85e183985193ef585f74e0c26f55264d95ac2fcfe80a8b5e26eda5254ff8bff7e9d5ccdf1be4617e416cdfa25b21f599ffadb17dee58cfa62a6ba3d13ecebe0a75ef45f9e6ac52dffa9262"
+  },
+  "frame": {
+    "counter": 2,
+    "plain": "4600000007ffd8ffd9",
+    "sealed": "e10000000000000002cc84288dd29bf30e37aab88ae4ec5a451a61cccbbf802720d0"
+  },
+  "dtls": {
+    "offer": "v=0\r\na=fingerprint:sha-256 ab:cd:ef:01:23:45:67:89:ab:cd:ef:01:23:45:67:89:ab:cd:ef:01:23:45:67:89:ab:cd:ef:01:23:45:67:89\r\n",
+    "answer": "v=0\r\na=fingerprint:sha-256 10:32:54:76:98:BA:DC:FE:10:32:54:76:98:BA:DC:FE:10:32:54:76:98:BA:DC:FE:10:32:54:76:98:BA:DC:FE\r\n",
+    "offerFp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+    "answerFp": "10:32:54:76:98:BA:DC:FE:10:32:54:76:98:BA:DC:FE:10:32:54:76:98:BA:DC:FE:10:32:54:76:98:BA:DC:FE",
+    "fs": "D_UJU7dxeqtIAuTVf4LQ_ZeFVMNd0CKIkYJc4RE1InrKu-twOBSbHbPyUCQ4H-HE9Oq_PYEYKNtC5LsYCEntKQ"
+  }
+}
