@@ -47,9 +47,9 @@ def launch_ads(android_public):
     for it in ads.get("web", {}).get("slots", {}).get("gallery", []):
         if "테스트 기간" in it.get("text", ""):
             it["label"] = "요금"
-            it["text"] = "스탠다드 월 5,500원, 프로 월 11,500원. 연간으로 하면 20% 할인돼요."
-            it["label_en"], it["text_en"] = "Plans", "Standard ₩5,500/month, Pro ₩11,500/month. 20% off with yearly billing."
-            it["label_ja"], it["text_ja"] = "料金", "スタンダード月5,500ウォン、プロ月11,500ウォン。年額なら20%割引。"
+            it["text"] = "스탠다드 월 6,200원, 프로 월 12,300원. 연간으로 하면 20% 할인돼요."
+            it["label_en"], it["text_en"] = "Plans", "Standard ₩6,200/month, Pro ₩12,300/month. 20% off with yearly billing."
+            it["label_ja"], it["text_ja"] = "料金", "スタンダード月6,200ウォン、プロ月12,300ウォン。年額なら20%割引。"
             it["title_en"], it["title_ja"] = "HitDeck Standard · Pro", "HitDeck スタンダード・プロ"
     if android_public:
         ads.setdefault("android", {})["test_mode"] = False
