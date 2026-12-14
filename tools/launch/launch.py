@@ -11,6 +11,9 @@
   3) ads.json   : 테스트 기간 광고 문구(PC 배너·갤러리 배너)를 출시 문구로 바꾼다 (피클 PK-026)
   4) --android-public : 구글 플레이 정식 공개 날 함께 주면 plans.json android_public=true(홈페이지 안드로이드 버튼 → 플레이),
                         ads.json android.test_mode=false(실제 광고). 플레이 공개 전에는 주지 마세요.
+  5) --store-live : 마이크로소프트 스토어 공개 날 주면 plans.json store_live=true
+                     (홈페이지 Windows 받기 버튼 → 스토어, exe 직접 받기는 버튼 아래 작은 링크).
+                     이것만 따로 켤 때: python3 tools/launch/launch.py --store-live
 그다음 main·gh-pages에 올리면 끝 (올리는 일은 평소 배포 순서 그대로).
 """
 import argparse, json, re, sys, pathlib, datetime
@@ -31,6 +34,7 @@ def status():
         "terms_tongsin": "아직 비어 있음" if PLACEHOLDER.search(terms) else (m.group(1).strip() if m else "?"),
         "terms_bizno": bool(re.search(r"사업자등록번호: \d{3}-\d{2}-\d{5}", terms)),
         "android_public": plans.get("android_public"),
+        "store_live": plans.get("store_live"),
         "ads_test_mode": json.loads(ADS.read_text(encoding="utf-8")).get("android", {}).get("test_mode"),
         "ads_beta_text": any(k in json.dumps({k2: v for k2, v in json.loads(ADS.read_text(encoding="utf-8")).items() if k2 != "_설명"} | {"android": {}}, ensure_ascii=False)
                              for k in ("테스트 기간", "준비 중", "test period", "Coming soon")),
@@ -62,10 +66,17 @@ def main():
     ap.add_argument("--until", help="이 시각(한국 시간, 2026-12-20T00:00)에 Pro 개방을 자동으로 끝냄")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--android-public", action="store_true", help="구글 플레이 정식 공개 날에만")
+    ap.add_argument("--store-live", action="store_true", help="마이크로소프트 스토어 공개 날에만")
     a = ap.parse_args()
 
     if a.check:
         print(json.dumps(status(), ensure_ascii=False, indent=1)); return
+    if a.store_live:
+        plans = json.loads(PLANS.read_text(encoding="utf-8"))
+        plans["store_live"] = True
+        PLANS.write_text(json.dumps(plans, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if not a.tongsin:
+            print(json.dumps(status(), ensure_ascii=False, indent=1)); return
     if not a.tongsin:
         sys.exit("통신판매업 신고번호가 필요해요:  --tongsin \"2026-서울강남-01234\"")
     if not TONGSIN_OK.match(a.tongsin.strip()):
