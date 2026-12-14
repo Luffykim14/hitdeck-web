@@ -43,6 +43,7 @@
 <iframe id="pad" title="HitDeck"></iframe>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="hdauth.js?v=1"></script>
+<script src="hdlink.js?v=1"></script>
 <script>
 /* 히트덱 인터넷 중계.
    폰이 PC와 같은 와이파이에 없을 때: 같은 계정으로 히트덱 중계 서버에 들어가 PC와 이어진다.
@@ -69,7 +70,8 @@ const TR = {
         lastAt: (t, ago) => '<b>PC가 ' + ago + ' 전부터 꺼져 있어요</b> (마지막 연결 ' + t + ')<br>PC 히트덱이 종료됐거나, PC가 절전·꺼짐 상태이거나, PC 인터넷이 끊겼어요. PC를 켜고 히트덱을 실행하면 바로 이어져요.',
         lastNone: (who) => '<b>이 계정' + (who ? '(' + who + ')' : '') + '으로 연결된 PC가 아직 없어요</b><br>PC 히트덱 위쪽에 보이는 로그인 계정이 이 폰과 같은지 먼저 확인해 주세요.',
         ago: (m) => m < 1 ? '방금' : m < 60 ? m + '분' : m < 1440 ? Math.floor(m / 60) + '시간 ' + (m % 60) + '분' : Math.floor(m / 1440) + '일',
-        lost: 'PC 연결이 끊겼어요. 다시 연결하는 중…', retry: '다시 시도', goLogin: '로그인하기', wifi: '같은 와이파이로 연결' },
+        lost: 'PC 연결이 끊겼어요. 다시 연결하는 중…', retry: '다시 시도', goLogin: '로그인하기', wifi: '같은 와이파이로 연결',
+        replaced: ['이 폰 연결이 끊겼어요', '다른 폰에서 같은 계정으로 로그인해서 이 폰 연결이 끊겼어요. 이 폰을 다시 쓰려면 다시 로그인해 주세요.'], relogin: '다시 로그인', nowPhone: '지금 쓰는 폰: ' },
   en: { conn: ['Connecting to your PC…', 'Looking for your PC through the internet relay.'],
         net: ['Can’t reach the HitDeck server', 'This phone’s internet isn’t getting through to the HitDeck server. Please check:'],
         offline: ['No internet connection', 'It tries again automatically when your phone is back on Wi-Fi or mobile data.'],
@@ -81,7 +83,8 @@ const TR = {
         lastAt: (t, ago) => '<b>Your PC has been offline for ' + ago + '</b> (last seen ' + t + ')<br>HitDeck was closed, the PC is asleep or off, or its internet is down. Start HitDeck on the PC and it reconnects right away.',
         lastNone: (who) => '<b>No PC has connected with this account' + (who ? ' (' + who + ')' : '') + ' yet</b><br>Check that HitDeck on your PC is signed in with the same account as this phone.',
         ago: (m) => m < 1 ? 'a moment' : m < 60 ? m + ' min' : m < 1440 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : Math.floor(m / 1440) + ' days',
-        lost: 'Lost the PC. Reconnecting…', retry: 'Try again', goLogin: 'Sign in', wifi: 'Connect on the same Wi-Fi' },
+        lost: 'Lost the PC. Reconnecting…', retry: 'Try again', goLogin: 'Sign in', wifi: 'Connect on the same Wi-Fi',
+        replaced: ['This phone was disconnected', 'Someone signed in with the same account on another phone, so this phone was disconnected. To use this phone again, please sign in again.'], relogin: 'Sign in again', nowPhone: 'Phone in use now: ' },
   ja: { conn: ['PCに接続中…', 'インターネット中継でPCを探しています。'],
         net: ['HitDeckのサーバーに届きません', 'このスマホのネットがHitDeckのサーバーまで届いていません。次を確認してください。'],
         offline: ['インターネットに接続されていません', 'Wi-FiやLTEにつながると自動で再試行します。'],
@@ -93,7 +96,8 @@ const TR = {
         lastAt: (t, ago) => '<b>PCは' + ago + '前からオフラインです</b>（最後の接続 ' + t + '）<br>HitDeckが終了したか、PCがスリープ・電源オフ、またはPCのネット接続が切れています。PCでHitDeckを起動するとすぐつながります。',
         lastNone: (who) => '<b>このアカウント' + (who ? '（' + who + '）' : '') + 'で接続したPCがまだありません</b><br>PCのHitDeckが、このスマホと同じアカウントでログインしているか確認してください。',
         ago: (m) => m < 1 ? '少し' : m < 60 ? m + '分' : m < 1440 ? Math.floor(m / 60) + '時間' + (m % 60) + '分' : Math.floor(m / 1440) + '日',
-        lost: 'PCとの接続が切れました。再接続中…', retry: '再試行', goLogin: 'ログイン', wifi: '同じWi-Fiで接続' },
+        lost: 'PCとの接続が切れました。再接続中…', retry: '再試行', goLogin: 'ログイン', wifi: '同じWi-Fiで接続',
+        replaced: ['このスマホの接続が切れました', '別のスマホで同じアカウントにログインしたため、このスマホの接続が切れました。このスマホをもう一度使うには、再ログインしてください。'], relogin: '再ログイン', nowPhone: 'いま使っているスマホ: ' },
 };
 const S = TR[LANG] || TR.ko;
 document.documentElement.lang = TR[LANG] ? LANG : 'ko';
@@ -104,7 +108,7 @@ function show(kind) {
   $('dot').style.display = kind === 'conn' ? 'block' : 'none';
   $('title').textContent = S[kind][0]; $('text').textContent = S[kind][1];
   $('list').innerHTML = kind === 'nopc' ? S.tips.map(t => '<li>' + t + '</li>').join('') : kind === 'net' ? S.netTips.map(t => '<li>' + t + '</li>').join('') : '';
-  $('who').textContent = kind === 'nopc' && whoText ? S.who + whoText : '';
+  $('who').textContent = kind === 'nopc' && whoText ? S.who + whoText : kind === 'replaced' && window.HD_LINK && HD_LINK.by ? S.nowPhone + HD_LINK.by : '';
   const why = $('why'); why.style.display = 'none';
   if (kind === 'nopc' && link.last !== undefined) {
     if (typeof link.last === 'number' && link.last > 0) {
@@ -117,6 +121,7 @@ function show(kind) {
   const a = $('acts'); a.innerHTML = '';
   const add = (label, fn, ghost) => { const b = document.createElement('button'); b.className = 'btn' + (ghost ? ' ghost' : ''); b.textContent = label; b.onclick = fn; a.appendChild(b); };
   if (kind === 'login' || kind === 'denied') add(S.goLogin, () => { location.href = 'connect.html'; });
+  if (kind === 'replaced') add(S.relogin, () => { location.href = 'connect.html?relogin=1'; });   // r33: 커넥트 페이지가 로그인 화면을 연다
   if (kind === 'nopc' || kind === 'net' || kind === 'offline') { add(S.retry, () => start()); add(S.wifi, () => { location.href = 'connect.html'; }, true); }
 }
 function bar(t) { $('bar').textContent = t || ''; $('bar').style.display = t ? 'block' : 'none'; }
@@ -502,7 +507,34 @@ function padLang() {
 }
 window.hdPadReload = () => location.reload();
 /* v0.31.0: 인터넷이 돌아오면 바로 다시 시도 (진단 화면에 머물러 있을 때) */
-window.addEventListener('online', () => { if ($('box').style.display === 'flex' && !starting) start(); });
+window.addEventListener('online', () => { if ($('box').style.display === 'flex' && !starting && !linkGone) start(); });
+
+/* ══════════ r33 계정 자동 연결 (루피 결정 2026-12-14: 1PC = 1폰) ══════════
+   같은 계정으로 다른 폰에서 로그인하면 이 폰은 끊고 다시 로그인하라고 알린다. 확인은 hdlink.js (서버에 기능이 없으면 그냥 지나간다).
+   이 페이지는 빼앗지 않는다 (take=false) — 지금 폰이 되는 것은 로그인할 때(앱, 또는 커넥트 페이지)다. */
+let linkGone = false;
+async function linkReplaced() {
+  if (LOCAL || linkGone) return linkGone;
+  let a = null; try { a = await auth(); } catch (e) { }
+  if (!a) return false;
+  const L = await HDLink.claim(a.token, a.uid, false);
+  if (!L || L.active !== false) return false;
+  linkGone = true;
+  link.want = false;
+  if (link.timer) { clearTimeout(link.timer); link.timer = 0; }
+  padShown = false; link.onPc = null;   // 먼저 내려야 끊김 띠·'PC를 찾지 못했어요' 화면이 뒤따라 뜨지 않는다
+  clearTimeout(lostTimer); lostTimer = 0;
+  const w = link.ws;
+  if (w) { if (w._lost) w._lost({ code: 4000 }); try { w.close(); } catch (e) { } }
+  p2pStop();
+  try { if (lws) { const o = lws; lws = null; o.close(); } } catch (e) { }
+  try { $('pad').srcdoc = ''; } catch (e) { }
+  show('replaced');
+  return true;
+}
+/* 2분마다, 그리고 앱·탭으로 돌아왔을 때 다시 확인 (1분 안에는 마지막 답을 쓴다) */
+setInterval(() => { if (link.want) linkReplaced(); }, 120000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && link.want) linkReplaced(); });
 
 let starting = false;
 async function start() {
@@ -510,6 +542,7 @@ async function start() {
   starting = true;
   show('conn');
   try {
+    if (await linkReplaced()) return;   // r33 1PC = 1폰: 다른 폰에서 로그인했으면 중계에 붙지 않는다
     link.want = true;
     let pc = false, newOk = false;
     try {
