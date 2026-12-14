@@ -4,10 +4,10 @@
 <head><base href="../"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>HitDeck | 毎日くり返す入力を、ボタンひとつで</title>
-<meta content="HitDeckは、いま使っているスマホをPC用のボタンパッドにするアプリです。よく使う文章・アプリ・ショートカット・マクロをボタンに入れて、スマホで押すだけ。無料ではじめられます。" name="description"/>
-<meta content="HitDeck | 毎日くり返す入力を、ボタンひとつで" property="og:title"/>
-<meta content="いまのスマホがPCのボタンパッドに。文章入力・アプリ起動・ショートカット・音量スライダー、そしてスマホからのPC画面操作まで。" property="og:description"/>
+<title>HitDeck | スマホをPCのボタンパッドに</title>
+<meta content="手元のスマホをPCのボタンパッドとして使うソフトです。よく使う文章、アプリ、ショートカットをボタンに入れて、スマホから押せます。無料で始められます。" name="description"/>
+<meta content="HitDeck | スマホをPCのボタンパッドに" property="og:title"/>
+<meta content="スマホをPCのボタンパッドに。プロプランでは、スマホからPC画面を見て操作することもできます。" property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://hitdeck.sinabroad.com/og-image.png?v=3" property="og:image"/><meta content="https://hitdeck.sinabroad.com/ja/" property="og:url"/>
 <meta content="#FFFFFF" name="theme-color"/>
@@ -395,8 +395,16 @@ footer{padding:44px 0 64px;font-size:14px;color:var(--sub)}
 .foot a{text-decoration:underline;text-underline-offset:4px}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* r32 */
+.ex-tag{display:inline-block;margin-top:clamp(28px,4vw,48px);padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:12px;font-weight:700;color:var(--sub)}
+.ex-tag+.stage{margin-top:12px}
+.rm-note{max-width:46em;margin-top:22px}
+.trust-more{margin-top:18px}.trust-more a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.real-vid video{width:100%;height:auto;border-radius:22px;background:#000}
+.real-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}.real-pics figure{margin:0}.real-pics img{width:100%;border-radius:16px}
+@media(max-width:820px){.real-pics{grid-template-columns:minmax(0,1fr)}}
 </style>
-<link href="https://hitdeck.sinabroad.com/" hreflang="ko" rel="alternate"/><link href="https://hitdeck.sinabroad.com/en/" hreflang="en" rel="alternate"/><link href="https://hitdeck.sinabroad.com/ja/" hreflang="ja" rel="alternate"/><link href="https://hitdeck.sinabroad.com/" hreflang="x-default" rel="alternate"/><style id="m-dl-css">html.is-mobile .btn-dl{display:none}.m-only{display:none}html.is-mobile .m-only{display:block}html.is-mobile .hero-act>.cta{display:none}.m-pc-t{font-size:15px;font-weight:700;margin-bottom:12px}.m-pc-btn{border:0;cursor:pointer;font:inherit;text-align:left}.m-pc-btn .bt,.m-pc-btn .bs{display:block}.m-pc-btn .bt{font-weight:800}.dl-guide{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(520px,calc(100% - 32px));background:#fff;color:var(--ink,#111318);border:1.5px solid var(--ink,#111318);border-radius:16px;box-shadow:0 18px 48px rgba(23,23,28,.22);padding:18px 20px 16px;z-index:2000}.dl-guide h4{font-size:16px;margin:0 0 8px;padding-right:28px}.dl-guide ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.65}.dl-guide b{font-weight:800}.dl-guide button{position:absolute;top:10px;right:12px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--sub,#8A8694);padding:4px 8px}.dl-guide button:focus-visible{outline:2px solid #4F5BFF;border-radius:6px}</style><style id="lang-sw-css">.lang-sw{position:relative;margin-left:14px;font-size:13px;font-weight:700;flex:none}.lang-sw summary{list-style:none;display:inline-flex;align-items:center;gap:6px;padding:7px 10px 7px 11px;border-radius:999px;border:1.5px solid var(--line,#E3E5EB);background:#fff;color:var(--ink,#2B2B33);cursor:pointer;white-space:nowrap;user-select:none}.lang-sw summary::-webkit-details-marker{display:none}.lang-sw.lang-sw{border:0;margin-top:0;margin-bottom:0}.lang-sw.lang-sw summary{font-size:13px;font-weight:700;letter-spacing:0;justify-content:flex-start;line-height:1.2}.lang-sw.lang-sw summary::after{content:none;display:none}.lang-sw summary:hover{border-color:var(--ink,#2B2B33)}.lang-sw summary:focus-visible{outline:2px solid #4F5BFF;outline-offset:2px}.lang-sw .gl{width:16px;height:16px;color:var(--sub,#8A8694)}.lang-sw .cv{width:14px;height:14px;color:var(--sub,#8A8694);transition:transform .15s}.lang-sw[open] .cv{transform:rotate(180deg)}.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:150px;padding:6px;background:#fff;border:1px solid var(--line,#E3E5EB);border-radius:14px;box-shadow:0 12px 32px rgba(27,29,38,.14);z-index:1000}.lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;color:var(--ink,#2B2B33);text-decoration:none;font-weight:700}.lang-menu a:hover,.lang-menu a:focus-visible{background:#F1F2F5;outline:none}.lang-menu .ck{width:16px;height:16px;color:#4F5BFF;visibility:hidden}.lang-menu a.on .ck{visibility:visible}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:12.5px}.lang-sw summary{padding:6px 8px}.lang-sw summary span{display:none}}@media(prefers-reduced-motion:reduce){.lang-sw .cv{transition:none}}</style><style id="fix-v0302">
+<link href="https://hitdeck.sinabroad.com/" hreflang="ko" rel="alternate"/><link href="https://hitdeck.sinabroad.com/en/" hreflang="en" rel="alternate"/><link href="https://hitdeck.sinabroad.com/ja/" hreflang="ja" rel="alternate"/><link href="https://hitdeck.sinabroad.com/" hreflang="x-default" rel="alternate"/><style id="store-css">.dl-exe{margin:10px 0 0;font-size:13px}.dl-exe a{color:inherit;opacity:.75;text-decoration:underline}.dl-exe a:hover{opacity:1}html.is-mobile .dl-exe{display:none}</style><style id="m-dl-css">html.is-mobile .btn-dl{display:none}.m-only{display:none}html.is-mobile .m-only{display:block}html.is-mobile .hero-act>.cta{display:none}.m-pc-t{font-size:15px;font-weight:700;margin-bottom:12px}.m-pc-btn{border:0;cursor:pointer;font:inherit;text-align:left}.m-pc-btn .bt,.m-pc-btn .bs{display:block}.m-pc-btn .bt{font-weight:800}.dl-guide{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(520px,calc(100% - 32px));background:#fff;color:var(--ink,#111318);border:1.5px solid var(--ink,#111318);border-radius:16px;box-shadow:0 18px 48px rgba(23,23,28,.22);padding:18px 20px 16px;z-index:2000}.dl-guide h4{font-size:16px;margin:0 0 8px;padding-right:28px}.dl-guide ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.65}.dl-guide b{font-weight:800}.dl-guide p{margin:0 0 8px;font-size:14.5px;line-height:1.65}.dl-guide p a{font-weight:700;text-decoration:underline}.dl-guide button{position:absolute;top:10px;right:12px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--sub,#8A8694);padding:4px 8px}.dl-guide button:focus-visible{outline:2px solid #4F5BFF;border-radius:6px}</style><style id="lang-sw-css">.lang-sw{position:relative;margin-left:14px;font-size:13px;font-weight:700;flex:none}.lang-sw summary{list-style:none;display:inline-flex;align-items:center;gap:6px;padding:7px 10px 7px 11px;border-radius:999px;border:1.5px solid var(--line,#E3E5EB);background:#fff;color:var(--ink,#2B2B33);cursor:pointer;white-space:nowrap;user-select:none}.lang-sw summary::-webkit-details-marker{display:none}.lang-sw.lang-sw{border:0;margin-top:0;margin-bottom:0}.lang-sw.lang-sw summary{font-size:13px;font-weight:700;letter-spacing:0;justify-content:flex-start;line-height:1.2}.lang-sw.lang-sw summary::after{content:none;display:none}.lang-sw summary:hover{border-color:var(--ink,#2B2B33)}.lang-sw summary:focus-visible{outline:2px solid #4F5BFF;outline-offset:2px}.lang-sw .gl{width:16px;height:16px;color:var(--sub,#8A8694)}.lang-sw .cv{width:14px;height:14px;color:var(--sub,#8A8694);transition:transform .15s}.lang-sw[open] .cv{transform:rotate(180deg)}.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:150px;padding:6px;background:#fff;border:1px solid var(--line,#E3E5EB);border-radius:14px;box-shadow:0 12px 32px rgba(27,29,38,.14);z-index:1000}.lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;color:var(--ink,#2B2B33);text-decoration:none;font-weight:700}.lang-menu a:hover,.lang-menu a:focus-visible{background:#F1F2F5;outline:none}.lang-menu .ck{width:16px;height:16px;color:#4F5BFF;visibility:hidden}.lang-menu a.on .ck{visibility:visible}@media(max-width:720px){.lang-sw{margin-left:8px;font-size:12.5px}.lang-sw summary{padding:6px 8px}.lang-sw summary span{display:none}}@media(prefers-reduced-motion:reduce){.lang-sw .cv{transition:none}}</style><style id="fix-v0302">
 /* v0.30.2 점검: 작은 화면에서 옆으로 넘치던 것 */
 .btn-nav{white-space:nowrap;flex:none}
 @media(max-width:900px){.nav-menu{display:none}}
@@ -541,24 +549,25 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <section class="hero">
 <div class="wrap">
 <div class="hero-top">
-<h1>スマホでPCを<br/>押して、見て、操作する</h1>
+<h1>手元のスマホを<br/>PCのボタンパッドに</h1>
 <div class="hero-side">
-<div class="hero-left"><p class="lede">HitDeckは、いま使っているスマホをPCのボタンパッド兼リモコンにします。よく使う文章・アプリ・ショートカットはボタンひとつで。席を離れたときは、スマホでPC画面を見ながらそのまま操作できます。</p>
-<ul class="hero-facts"><li>インストール不要、ファイルひとつ</li><li>同じWi-Fiで最大60fps（プロ）</li><li>外からも直接接続（プロ）</li><li>すぐ使えるボタン集</li></ul></div>
+<div class="hero-left"><p class="lede">よく使う文章、アプリ、ショートカットをボタンに入れて、スマホから押します。PCでHitDeckを起動し、スマホでQRコードを読み取るとつながります。</p>
+<ul class="hero-facts"><li>同じWi-Fiなら、スマホに何も入れずQRで接続</li><li>外からの接続はログインとプロプランで</li></ul></div>
 <div class="hero-act">
 <div class="cta">
 <a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Windows版を無料ダウンロード</div><div class="bs">Windows 10・11 · v0.31.4 · 約96MB</div></a>
-<a class="btn-quiet" href="ja/#how">はじめかたを見る</a>
+<a class="btn-quiet" href="ja/#how">つなぎ方を見る</a>
 </div>
 <div class="m-only m-pc">
-<p class="m-pc-t">HitDeckはPCプログラムとスマホを一緒に使います。インストールはPCで行い、スマホはPC画面のQRを読み取るだけでアプリなしですぐ使えます。</p>
+<p class="m-pc-t">HitDeckはPCに入れるソフトです。スマホはPC画面のQRコードを読み取ってつなぎます。</p>
 <button class="btn btn-primary m-pc-btn" data-share-pc="" type="button"><span class="bt">PCで開くリンクを送る</span><span class="bs">メッセージやメールで自分に送っておきましょう</span></button>
 <p class="fine m-pc-done" hidden="">リンクをコピーしました。PCで貼り付けて開いてください。</p>
 </div>
-<p class="fine">会員登録なしですぐ使えます。<span data-beta="">いまはテスト期間のため、すべての機能を開放しています。</span></p>
+<p class="fine">会員登録なしで使えます。 <span data-beta="">テスト期間中は、すべての機能が使えます。</span></p>
 </div>
 </div>
 </div>
+<p class="ex-tag">画面の例</p>
 <div class="stage" id="stage">
 <div aria-hidden="true" class="pc">
 <div class="pc-screen" data-live="スマホで表示中">
@@ -598,10 +607,10 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="key k-dark"><div class="val" id="cpu">23%</div><span>CPU</span></div>
 <a aria-label="ボタンに入れられることを見る" class="key add" href="ja/#actions">+</a>
 </div>
-<div class="rmt" hidden="" id="heroRmt"><div aria-hidden="true" class="rmt-scr"><i class="rw rw1"></i><i class="rw rw2"></i><i class="rmt-dot" id="heroDot"></i></div><div class="rmt-pad" id="heroPad" tabindex="0">ここをなぞってください。タップでクリック。</div><div class="rmt-row"><span><img alt="" src="pad-icons/white/keyboard.png"/>キーボード</span><span><img alt="" src="pad-icons/white/mouse.png"/>右クリック</span></div><p class="rmt-note">リモート操作はプロの機能です。同じWi-Fiでは直接、外ではまず直接接続を試します。</p></div>
+<div class="rmt" hidden="" id="heroRmt"><div aria-hidden="true" class="rmt-scr"><i class="rw rw1"></i><i class="rw rw2"></i><i class="rmt-dot" id="heroDot"></i></div><div class="rmt-pad" id="heroPad" tabindex="0">ここをなぞってください。タップでクリック。</div><div class="rmt-row"><span><img alt="" src="pad-icons/white/keyboard.png"/>キーボード</span><span><img alt="" src="pad-icons/white/mouse.png"/>右クリック</span></div><p class="rmt-note">リモート操作はプロの機能です。</p></div>
 </div>
 </div>
-<p aria-live="polite" class="stage-cap" id="cap">スマホのボタンを押してみてください。PC画面が連動します。</p>
+<p aria-live="polite" class="stage-cap" id="cap">スマホのボタンを押してみてください。</p>
 <div hidden="">
 <p id="t-hello">こんにちは！本日午後に発送し、明日お届け予定です。</p>
 <p id="c-hello">あいさつ: よく使う返信がそのまま入力されました。</p>
@@ -617,62 +626,52 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 </div>
 </section>
-<!-- デモ (2026-12-12) -->
-<section class="sec s-demo" id="demo"><div class="wrap"><div class="sec-head"><h2>実際の動き</h2><p>スマホでボタンを押すと、PCがすぐにその通り動きます。返信の貼り付け、ファイルを開く、日付の入力までボタン一つで。</p></div>
-<div class="demo-vid"><video data-demo data-lang="ja" muted loop playsinline preload="none" poster="media/demo-ja.jpg" width="1280" height="720" aria-label="HitDeckの動作映像"></video></div>
+<!-- 작동 모습 (연출 영상) -->
+<section class="sec s-demo" id="demo"><div class="wrap"><div class="sec-head"><h2>使っているところ</h2><p>スマホでボタンを押すと、PCですぐに実行されます。</p></div>
+<div class="demo-vid"><video data-demo data-name="use" data-lang="ja" muted loop playsinline preload="none" poster="media/use-ja.jpg" width="1280" height="720" aria-label="HitDeckの動作映像"></video></div>
 <div class="demo-bar"><p class="fine">画面はイメージです</p><button class="demo-tg" type="button" hidden>一時停止</button></div></div></section>
-<!-- one app -->
+<!-- 실제 사용 (r32: 자리만 마련. 실제로 찍은 영상 1개와 사진 3장이 오면 hidden을 지우고 아래 주석의 파일 이름대로 넣는다.
+     가짜 그림·AI로 만든 그림은 넣지 않는다. 파일: media/real-ja.mp4 + media/real-ja.jpg(첫 장면), media/real-1.jpg · real-2.jpg · real-3.jpg) -->
+<section class="sec s-real" hidden="" id="real"><div class="wrap"><div class="sec-head"><h2>実際の使用</h2><p>HitDeckを実際に使っている様子です。</p></div>
+<div class="real-vid"><!-- <video controls playsinline preload="none" poster="media/real-ja.jpg" src="media/real-ja.mp4" width="1280" height="720"></video> --></div>
+<div class="real-pics"><figure><!-- <img alt="" loading="lazy" src="media/real-1.jpg"/> --></figure><figure><!-- <img alt="" loading="lazy" src="media/real-2.jpg"/> --></figure><figure><!-- <img alt="" loading="lazy" src="media/real-3.jpg"/> --></figure></div>
+</div></section>
+<!-- 한 앱, 두 가지 일 -->
 <section class="sec s-one" id="one">
 <div class="wrap">
 <div class="sec-head">
-<h2>ボタンパッドとリモート操作を、<br/>ひとつのアプリで</h2>
-<p>ふつうはボタンパッドのアプリとリモート操作のアプリを別々に使います。HitDeckは同じスマホ、同じ接続で両方できます。</p>
+<h2>ボタンパッドとリモート操作を<br/>ひとつのアプリで</h2>
+<p>ボタンパッドは無料から、リモート操作はプロプランで使えます。</p>
 </div>
 <div class="one-grid">
 <div class="one-card">
 <span class="tag">席にいるとき</span>
 <h3>ボタンパッド</h3>
-<p>スマホがPCの横のボタン盤になります。くり返しの入力やショートカットを指先ひとつで。</p>
-<ul><li>文章の入力、アプリ・フォルダ・サイトを開く</li><li>ショートカット、メディア、音量スライダー</li><li>Photoshop・Premiere・Excel・会議用のボタン集</li><li>ダブルタップ・長押し、フォルダ、ライブタイル</li></ul>
+<p>スマホをPCの横に置くボタン盤として使います。</p>
+<ul><li>文章の入力、アプリ・フォルダ・サイトを開く</li><li>ショートカット、メディア操作、音量スライダー</li><li>Photoshop・Premiere・Excel・会議用のボタン集</li></ul>
 </div>
 <div class="one-card dark">
 <span class="tag">席を離れたとき</span>
 <h3>リモート操作</h3>
-<p>スマホでPC画面を見ながら、マウスとキーボードのように使えます。</p>
-<ul><li>PC画面を表示、タップした場所をそのままクリック</li><li>トラックパッド、スマホのキーボード入力</li><li>PCの音を聞く、PC画面を隠す</li><li>ゲームモード（画面上のスティック・キー、ボタンごとにキーと操作方法を設定）</li><li>外ではまず直接接続、だめなら中継</li></ul>
+<p>スマホでPC画面を見ながら、マウスとキーボードのように使います。</p>
+<ul><li>PC画面を見る、押した場所をクリック</li><li>トラックパッド、スマホのキーボードで入力</li><li>PCの音を聞く、PC画面を隠す</li><li>ゲームモード</li><li>別のWi-FiやLTEからも接続</li></ul>
 </div>
-</div>
-<div class="cmp vs">
-<div class="cmp-wrap">
-<table>
-<thead><tr><th scope="col"><span class="vh">機能</span></th><th scope="col">ボタンパッドのアプリ<small>一般的に</small></th><th scope="col">リモート操作のアプリ<small>一般的に</small></th><th class="me" scope="col">HitDeck</th></tr></thead>
-<tbody>
-<tr><th scope="row">ボタンでショートカット・文章・アプリ起動</th><td class="y">✓</td><td class="n">✕</td><td class="me">✓</td></tr>
-<tr><th scope="row">スライダー・ライブタイル・フォルダ</th><td class="y">✓</td><td class="n">✕</td><td class="me">✓</td></tr>
-<tr><th scope="row">スマホでPC画面を見て操作</th><td class="n">✕</td><td class="y">✓</td><td class="me">✓</td></tr>
-<tr><th scope="row">トラックパッド・スマホのキーボード</th><td class="n">✕</td><td class="y">✓</td><td class="me">✓</td></tr>
-<tr><th scope="row">外からも接続</th><td class="n">✕</td><td class="y">✓</td><td class="me">✓</td></tr>
-<tr><th scope="row">仕事用アプリのボタン集</th><td class="n">✕</td><td class="n">✕</td><td class="me">✓</td></tr>
-</tbody>
-</table>
-</div>
-<p class="vs-note">「一般的に」は、その種類のアプリがよく備えている機能です。アプリによって異なる場合があります。</p>
 </div>
 </div>
 </section>
-<!-- uses -->
+<!-- 쓰임새 -->
 <section class="sec" id="uses" style="padding-top:clamp(56px,7vw,96px)">
 <div class="wrap">
 <div class="sec-head">
-<h2>こんな方に</h2>
+<h2>こんなときに</h2>
 </div>
 <div class="uses">
-<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/copy.png"/></i></div><h3>事務・お客様対応</h3><p>同じ返信や住所、案内文をボタンひとつで入力。Excel・Wordのショートカットもスマホに。</p></div>
-<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/layers.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/film.png"/></i></div><h3>動画・デザイン</h3><p>Photoshop、Premiere、After Effects、DaVinci Resolveのショートカットをボタンにまとめて。</p></div>
-<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/video.png"/></i></div><h3>会議・発表</h3><p>Zoom・Teamsのマイクとカメラ、次のスライド、レーザーポインターを手元で。</p></div>
-<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/monitor.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></i></div><h3>席を離れるとき</h3><p>ソファーからも外からも、PC画面を見て操作。オフィスではPC画面を隠しておけます。</p></div>
-<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/gamepad.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/keyboard.png"/></i></div><h3>PCゲーム</h3><p>PC画面の上にスティックとキーボタンを重ねて、スマホでゲーム。押している間はPCでも押されたままです。</p></div>
-<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/ph-broadcast-fill.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></i></div><h3>配信・ストリーミング</h3><p>OBSのシーン切替、マイクのミュート、録画開始をボタンで。Stream Deckなしでスマホひとつで配信できます。</p></div>
+<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/copy.png"/></i></div><h3>事務・お客様対応</h3><p>よく送る返信、住所、振込先の案内をボタンで入力します。</p></div>
+<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/layers.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/film.png"/></i></div><h3>映像・デザイン</h3><p>Photoshop、Premiere、DaVinci Resolveのショートカットをボタンにまとめます。</p></div>
+<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/video.png"/></i></div><h3>会議・プレゼン</h3><p>ZoomやTeamsのマイクとカメラ、次のスライドをスマホで操作します。</p></div>
+<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/monitor.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></i></div><h3>席を外すとき</h3><p>別の部屋からでもスマホでPC画面を見て操作できます。プロの機能です。</p></div>
+<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/gamepad.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/keyboard.png"/></i></div><h3>PCゲーム</h3><p>PC画面の上にジョイスティックとキーボタンを出して、スマホで操作します。プロの機能です。</p></div>
+<div class="use"><div class="ui"><i class="a"><img alt="" loading="lazy" src="pad-icons/white/ph-broadcast-fill.png"/></i><i><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></i></div><h3>配信</h3><p>OBSのシーン切り替え、マイクのミュート、録画開始をボタンで行います。</p></div>
 </div>
 </div>
 </section>
@@ -681,8 +680,8 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <section class="sec s-actions" id="actions">
 <div class="wrap act-grid">
 <div>
-<h2>ボタンひとつに入れられること</h2>
-<p class="lede" style="margin-top:20px">アクションは18種類。ひとつずつ作っても、用意されたボタンから選ぶだけでも大丈夫です。</p>
+<h2>ボタンに入れられるもの</h2>
+<p class="lede" style="margin-top:20px">自分で作っても、用意されたボタン集から選んでもかまいません。</p>
 <ul class="kinds">
 <li>テキスト入力</li><li>アプリを起動</li><li>Webサイトを開く</li><li>ショートカット送信</li><li>メディア操作</li><li>ファイル・フォルダを開く</li><li>複数アクションをまとめる</li><li>トグル</li><li>タイマー</li><li>効果音</li><li>音声出力デバイスの切り替え</li><li>プリセット切り替え</li><li>ウィンドウを閉じる</li><li>別のPCを起動</li><li>コマンド実行</li><li>フォルダ</li><li>スライダー</li><li>リアルタイム表示</li>
 </ul>
@@ -690,7 +689,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="lib">
 <input checked="" id="lib1" name="lib" type="radio"/><input id="lib2" name="lib" type="radio"/><input id="lib3" name="lib" type="radio"/><input id="lib4" name="lib" type="radio"/><input id="lib5" name="lib" type="radio"/>
 <div class="lib-tabs">
-<label for="lib1">よく使うもの</label><label for="lib2">メディア・動画</label><label for="lib3">かしこいボタン</label><label for="lib4">仕事・会議</label><label for="lib5">編集ソフト</label>
+<label for="lib1">よく使うもの</label><label for="lib2">メディア・動画</label><label for="lib3">状態・タイマー</label><label for="lib4">仕事・会議</label><label for="lib5">編集ソフト</label>
 </div>
 <div class="lib-pane p1">
 <div class="lt"><picture><img alt="" loading="lazy" src="pad-icons/white/calculator.png"/></picture><span>電卓</span></div>
@@ -754,21 +753,21 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <section class="sec" id="phonepad">
 <div class="wrap">
 <div class="sec-head">
-<h2>画面だからできること</h2>
-<p>スマホは画面のあるボタンパッドです。押すボタンだけでなく、動かして調整するスライダーや、値が変わり続けるタイルも置けます。</p>
+<h2>画面があるからできること</h2>
+<p>押すボタンのほかに、スライダーや値が変わるマスも置けます。</p>
 </div>
 <div class="bento">
 <div class="cell c-slider">
-<h3>音量はスライドで</h3>
-<p>PC音量、マイク音量、スマホの音、スマホの明るさをスライダーで置けます。会議中も画面を隠さずに調整できます。</p>
+<h3>音量はスライダーで</h3>
+<p>PCの音量、マイク、スマホの音量と明るさをスライドで調整します。</p>
 <div class="vis">
 <div class="sl-row"><picture><img alt="" loading="lazy" src="pad-icons/white/volume-up.png"/></picture><div class="n">PC音量</div><input aria-label="PC音量の例" class="sl" max="100" min="0" type="range" value="62"/><output>62</output></div>
 <div class="sl-row"><picture><img alt="" loading="lazy" src="pad-icons/white/mic.png"/></picture><div class="n">マイク</div><input aria-label="マイク音量の例" class="sl" max="100" min="0" type="range" value="80"/><output>80</output></div>
 </div>
 </div>
 <div class="cell c-info">
-<h3>リアルタイム表示</h3>
-<p>時計、天気、再生中の曲、CPUとメモリ、バッテリー、マイクの状態をボタンの位置に表示します。</p>
+<h3>リアルタイムマス</h3>
+<p>時計、天気、再生中の曲、CPU、バッテリー、マイクの状態をボタンの位置に表示します。</p>
 <div class="vis"><div class="minis">
 <div class="key k-dark"><div class="val" id="clock2">--:--</div><span>時計</span></div>
 <div class="key k-dark"><div class="val">82%</div><span>バッテリー</span></div>
@@ -777,15 +776,15 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="cell c-three">
 <h3>ひとつのボタンに3つの動作</h3>
-<p>1回押し、2回押し、長押しに、それぞれ別の動作を割り当てます。</p>
+<p>1回押し、2回押し、長押しで別の動作をさせます。</p>
 <div class="vis"><div class="three">
 <div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/music.png"/></picture><span>音楽</span></div>
 <ol><li>1回: 再生 / 停止</li><li>2回: 次の曲</li><li>長押し: ミュート</li></ol>
 </div></div>
 </div>
 <div class="cell c-folder">
-<h3>フォルダと大きなボタン</h3>
-<p>ボタンをフォルダにまとめて1画面にたくさん置き、よく使うものは大きくできます。</p>
+<h3>フォルダと大きいボタン</h3>
+<p>ボタンをフォルダにまとめ、よく使うボタンは大きくします。</p>
 <div class="vis"><div class="fold">
 <div class="key k-coral big"><picture><img alt="" loading="lazy" src="pad-icons/white/record.png"/></picture><span>録画開始</span></div>
 <div class="key k-dark"><picture><img alt="" loading="lazy" src="pad-icons/white/folder.png"/></picture><span>会議</span></div>
@@ -794,7 +793,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="cell c-gif">
 <h3>自分の画像とGIF</h3>
-<p>ボタンに自分の写真や動くGIFを載せられます。6,626個のアイコンから選ぶこともできます。</p>
+<p>ボタンに自分の写真や動くGIFを入れられます。6,626個のアイコンから選ぶこともできます。</p>
 <div class="vis"><div class="gifrow">
 <div class="key k-indigo"><div class="pulse"></div></div>
 <div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/image.png"/></picture></div>
@@ -803,15 +802,15 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="cell c-widget">
 <h3>ホーム画面ウィジェット</h3>
-<p>Androidのホーム画面にボタンを置けば、アプリを開かずに押せます。スマホとタブレットで別々のプリセットを表示することもできます。</p>
+<p>Androidのホーム画面にボタンを置いて、アプリを開かずに押せます。</p>
 <div class="vis"><div class="home">
 <div class="app"></div><div class="app"></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/play.png"/></picture></div><div class="key k-coral"><picture><img alt="" loading="lazy" src="pad-icons/white/mute.png"/></picture></div>
 <div class="app"></div><div class="app"></div><div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/lock.png"/></picture></div><div class="key k-dark"><picture><img alt="" loading="lazy" src="pad-icons/white/camera.png"/></picture></div>
 </div></div>
 </div>
 <div class="cell c-theme">
-<h3>目にやさしいテーマ</h3>
-<p>標準のダーク・ライトに加えて、セピア、フォレストグリーン、あたたかい夜、ミッドナイト、ミントクリームを選べます。</p>
+<h3>テーマ</h3>
+<p>ダークとライトのほかに、5種類のカラーテーマがあります。</p>
 <div class="vis"><div class="swatches">
 <div class="sw" style="--b:#111318;--a:#4F5BFF">ダーク</div>
 <div class="sw" style="--b:#FFF6EE;--a:#4F5BFF">ライト</div>
@@ -829,17 +828,17 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <section class="sec s-remote" id="remote">
 <div class="wrap">
 <div class="sec-head">
-<h2>席を離れても、<br/>PCは手のなかに</h2>
-<p>プロプランでは、スマホがマウスとキーボードになり、PC画面をスマホで見ながらそのままタップできます。PCの音も聞けて、オフィスのPC画面は隠しておけます。</p>
+<h2>席にいなくても<br/>スマホでPCを</h2>
+<p>プロプランでは、スマホがマウスとキーボードになり、PC画面を見ながら操作できます。</p>
 </div>
 <div class="rm-grid">
 <div class="rm-list">
-<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/mouse.png"/></picture><span>トラックパッド</span></h3><p>スマホの画面をなぞるとPCのマウスが動きます。軽くタップでクリック、2本指でスクロール。</p></div>
-<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/monitor.png"/></picture><span>PC画面を見る</span></h3><p>グラフィックカードで圧縮した映像で送るので、同じWi-Fiなら最大毎秒60コマ、動画のようになめらかです。スマホに映ったPC画面で押した場所がそのままクリックされます。2本指で拡大・移動、長押しで右クリック。モニターが複数あれば選んで見られます。</p></div>
-<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/keyboard.png"/></picture><span>スマホのキーボードで入力</span></h3><p>PCの入力欄をタップするとスマホのキーボードが開き、打った文字がそのままPCに入力されます。</p></div>
-<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/headphones.png"/></picture><span>PCの音を聞く</span></h3><p>PCの音をスマホで聞けます。動画や通知を聞き逃しません。</p></div>
-<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></picture><span>PC画面を隠す</span></h3><p>スマホで操作している間、PCのモニターを黒く覆います。スマホには元の画面がそのまま見えます。Windows 10 2004以降。</p></div>
-<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/gamepad.png"/></picture><span>ゲームモード</span></h3><p>PC画面の上にスティック（W A S Dまたは矢印キー）とキーボタンが出ます。ボタンごとに位置・大きさ・キー（3つまで同時）と、押し続ける・1回・オンオフ・連打を設定できます。</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/mouse.png"/></picture><span>トラックパッド</span></h3><p>スマホの画面をなぞるとPCのマウスが動きます。軽く押すとクリック、2本指でスクロールします。</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/monitor.png"/></picture><span>PC画面を見る</span></h3><p>スマホに映ったPC画面で押した場所がクリックされます。2本指で拡大、長押しで右クリックです。モニターが複数あれば選んで見られます。</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/keyboard.png"/></picture><span>スマホのキーボードで入力</span></h3><p>PCの入力欄を押すとスマホのキーボードが開き、入力した文字がPCに入ります。</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/headphones.png"/></picture><span>PCの音を聞く</span></h3><p>PCの音をスマホで聞けます。</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/lock.png"/></picture><span>PC画面を隠す</span></h3><p>スマホで操作している間、PCのモニターを黒く隠します。Windows 10 2004以降で使えます。</p></div>
+<div><h3><picture><img alt="" loading="lazy" src="pad-icons/white/gamepad.png"/></picture><span>ゲームモード</span></h3><p>PC画面の上にジョイスティックとキーボタンを出します。ボタンごとに位置、大きさ、キーを決められます。</p></div>
 </div>
 <div class="rm-demo">
 <div class="rm-mons"><button aria-pressed="true" data-mon="1" type="button">モニター1</button><button aria-pressed="false" data-mon="2" type="button">モニター2</button></div>
@@ -847,22 +846,23 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="rm-pad" id="rmPad" tabindex="0">この上で指やマウスを動かしてみてください。押すとクリックされます。</div>
 </div>
 </div>
+<p class="fine rm-note">同じWi-Fiでのリモート操作はAndroidアプリで行います。スマホのブラウザで接続した場合は、安全のためボタンだけ使えます。</p>
 </div>
 </section>
 <!-- 연결 -->
 <section class="sec s-link" id="connect">
 <div class="wrap">
 <div class="sec-head">
-<h2>家ではそのまま、<br/>外では中継で</h2>
-<p>スマホとPCがどこにあるかで、つながり方が変わります。</p>
+<h2>家では直接、<br/>外ではインターネットで</h2>
+<p>スマホとPCの場所によって、つなぎ方が変わります。</p>
 </div>
 <div class="lanes">
 <div class="lane">
-<div><h3>同じWi-Fiでは、スマホとPCが直接つながる</h3><p>インターネットのサーバーを通さず、2台が直接つながります。Androidアプリは接続を暗号化し、QRコードやアカウントで確認した自分のPCにだけ接続します。</p></div>
-<div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>自分のスマホ</span></div><div class="line"><div class="lb">暗号化接続</div></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>自分のPC</span></div></div>
+<div><h3>同じWi-Fi：スマホとPCが直接つながる</h3><p>インターネットのサーバーを通りません。AndroidアプリはPCの証明書を確認し、接続を暗号化します。スマホのブラウザで接続した場合は暗号化されないため、ボタンだけ使えます。</p></div>
+<div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>自分のスマホ</span></div><div class="line"><div class="lb">アプリは暗号化</div></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>自分のPC</span></div></div>
 </div>
 <div class="lane out">
-<div><h3>外では、まず直接接続、だめなら中継</h3><p>プロプランの機能です。別のWi-FiやLTEからでも、まずスマホとPCを直接つなぎ(P2P)、画面とトラックパッドがサーバーを通らないようにします。直接接続がふさがれたネットワークでは自動で中継サーバーにつなぎます。PCの［スマホ連携］画面で「外からも接続」をオンにし、同じアカウントでログインしてください。</p></div>
+<div><h3>別のWi-Fi・LTE：インターネットで接続（プロ）</h3><p>PCの［スマホ連携］画面で「外からも接続」をオンにし、スマホとPCで同じアカウントにログインします。画面とトラックパッドはまずスマホとPCを直接つなぐ経路を探し、それがふさがれている場所ではHitDeckの中継サーバーを通ります。</p></div>
 <div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>自分のスマホ</span></div><div class="line dash"></div><div class="node mid"><i><picture><img alt="" loading="lazy" src="pad-icons/white/globe.png"/></picture></i><span>直接または中継</span></div><div class="line dash"></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>自分のPC</span></div></div>
 </div>
 </div>
@@ -872,12 +872,12 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <section class="sec" id="how">
 <div class="wrap">
 <div class="sec-head">
-<h2>3ステップで最初のボタンを押せます</h2>
+<h2>つなぎ方</h2>
 </div>
 <ol class="steps">
-<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-download-simple-bold.png"/></span><h3>PCにHitDeckをダウンロードして実行</h3><p>インストール不要、ファイルひとつで動きます。新しいバージョンはアプリが自動で取得します。Windows 10・11（64ビット）。</p></li>
-<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></span><h3>スマホにHitDeckパッドを用意</h3><p>Android（8.0以上）は専用アプリをインストールします。アプリ公開前は、Androidもステップ3でQRコードを読み取るとChromeですぐ使えます。iPhoneはアプリがなくても使えます。ステップ3でQRコードを読み取るとSafariで開き、共有 →「ホーム画面に追加」でアプリのように使えます。</p></li>
-<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-qr-code-bold.png"/></span><h3>QRコードを読み取るか、ログイン</h3><p>PCの［スマホ連携］ウィンドウに表示されたQRコードをスマホで読み取れば完了。Kakao・Google・Microsoftアカウントで両方にログインしておけば、次からは自動で見つけて接続します。</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-download-simple-bold.png"/></span><h3>PCでHitDeckをダウンロードして実行</h3><p>インストール作業なしで、ファイルひとつで動きます。新しいバージョンは自動で受け取ります。Windows 10・11（64ビット）。</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-qr-code-bold.png"/></span><h3>スマホでQRを読み取る</h3><p>PCの［スマホ連携］画面に出たQRをスマホのカメラで読み取ると、ブラウザでボタンパッドが開きます。スマホにアプリを入れる必要はありません。iPhoneはSafariの共有メニューで「ホーム画面に追加」を押すと、アプリのように使えます。</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></span><h3>もっと使うならアプリとログイン</h3><p>Androidアプリ（HitDeckパッド、Android 8.0以降）を使うと接続が暗号化され、ウィジェットやリモート操作も使えます。カカオ・Google・Microsoftアカウントで両方にログインしておくと次から自動でつながり、プロプランなら外からも接続できます。</p></li>
 </ol>
 <div class="get">
 <a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">PCアプリを入手</div><div class="bs">Windows 10・11 · v0.31.4 · 約96MB</div></a>
@@ -890,7 +890,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <section class="sec s-price" id="pricing">
 <div class="wrap">
 <div class="sec-head">
-<h2>無料ではじめて、<br/>必要な分だけ</h2>
+<h2>無料で始められます</h2>
 </div>
 <p class="beta" data-beta="">いまはテスト期間です。スタンダードとプロの機能まですべて無料で開放していて、有料販売は準備中です。</p>
 <div class="bill" role="group" aria-label="支払い周期"><button aria-pressed="true" data-bill="mo" type="button">月額</button><button aria-pressed="false" data-bill="yr" type="button">年額<b>20%オフ</b></button></div>
@@ -910,7 +910,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="plan p-std">
 <h3>スタンダード</h3>
-<div class="amt"><span class="mo">月額 ₩5,500</span><span class="yr">年額 ₩52,800</span></div><p class="who yr">月あたり約₩4,400</p>
+<div class="amt"><span class="mo">月額 ₩6,200</span><span class="yr">年額 ₩59,520</span></div><p class="who yr">月あたり約₩4,960</p>
 <p class="who">毎日使う方に</p>
 <ul>
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/layers.png"/>プリセット3個、ボタン160個</li>
@@ -924,7 +924,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="plan p-pro">
 <h3>プロ</h3>
-<div class="amt"><span class="mo">月額 ₩11,500</span><span class="yr">年額 ₩110,400</span></div><p class="who yr">月あたり約₩9,200</p>
+<div class="amt"><span class="mo">月額 ₩12,300</span><span class="yr">年額 ₩118,080</span></div><p class="who yr">月あたり約₩9,840</p>
 <p class="who">スマホでPCまで操作したい方に</p>
 <ul>
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-crown-bold.png"/>スタンダードのすべての機能</li>
@@ -940,7 +940,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <h3 class="cmp-h">プランを詳しく比較</h3>
 <div class="cmp-wrap">
 <table>
-<thead><tr><th scope="col"><span class="vh">機能</span></th><th scope="col">無料<small>₩0</small></th><th scope="col">スタンダード<small>月額 ₩5,500</small></th><th class="pro" scope="col">プロ<small>月額 ₩11,500</small></th></tr></thead>
+<thead><tr><th scope="col"><span class="vh">機能</span></th><th scope="col">無料<small>₩0</small></th><th scope="col">スタンダード<small>月額 ₩6,200</small></th><th class="pro" scope="col">プロ<small>月額 ₩12,300</small></th></tr></thead>
 <tbody>
 <tr class="g"><th colspan="4" scope="rowgroup">デッキの基本</th></tr>
 <tr><th scope="row">プリセット</th><td>1個</td><td>3個</td><td>無制限</td></tr>
@@ -963,12 +963,11 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <tr><th scope="row">端末ごとのプリセット(このスマホにはこのプリセット)</th><td class="n">✕</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr class="g"><th colspan="4" scope="rowgroup">スマホでPCを操作</th></tr>
 <tr><th scope="row">トラックパッド・スマホキーボード入力</th><td class="n">✕</td><td class="n">✕</td><td class="y">✓</td></tr>
-<tr><th scope="row">スマホでPC画面を見て操作(映像、同じWi-Fiなら最大毎秒60コマ)</th><td class="n">✕</td><td class="n">✕</td><td class="y">✓</td></tr>
+<tr><th scope="row">スマホでPC画面を見て操作</th><td class="n">✕</td><td class="n">✕</td><td class="y">✓</td></tr>
 <tr><th scope="row">画質モード・PCの音を聞く・PC画面を隠す</th><td class="n">✕</td><td class="n">✕</td><td class="y">✓</td></tr>
 <tr><th scope="row">外出先からも接続(LTE・別のWi-Fi)</th><td class="n">✕</td><td class="n">✕</td><td class="y">✓</td></tr>
 <tr class="g"><th colspan="4" scope="rowgroup">見た目・アカウント</th></tr>
 <tr><th scope="row">テーマ</th><td>基本テーマ</td><td>すべてのテーマ</td><td>すべてのテーマ</td></tr>
-<tr><th scope="row">テーマを個別購入</th><td class="y">✓</td><td class="n">✕</td><td class="n">✕</td></tr>
 <tr><th scope="row">クラウドバックアップ・アカウントごとのプリセット</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><th scope="row">広告</th><td>表示</td><td>なし</td><td>なし</td></tr>
 <tr><th scope="row">有料機能を使うPC</th><td>なし</td><td>1台（30日に3回まで入れ替え可）</td><td>1台（30日に3回まで入れ替え可）</td></tr>
@@ -976,32 +975,37 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </table>
 </div>
 </div>
-<p class="trial">正式リリース後は、<strong>アカウントでログインするとプロを3日間無料</strong>で試せます。カード登録不要、アカウントごとに1回。いまログインしている方もリリース日に同じく受け取れます。友だちを招待すると、友だちが自分のPCでログインするたびに<strong>プロ3日分</strong>をプレゼント（PC1台につき1回）。有料プランは現在、韓国のGoogle Playでのみ販売しています。</p>
-<p class="price-note">有料プランは、Google Playで月額または年額（20%割引）でお支払いいただく定期購入です。現在、お支払いはAndroidのHitDeckパッドアプリでのみ可能です。iPhoneのみ・PCのみの方向けのお支払いは準備中です。いつでも解約でき、購入した内容は同じアカウントのPCとスマホで一緒に使えます。テーマは個別に購入することもできます。詳しくは<a href="terms.html#ja">利用規約と返金ポリシー</a>をご覧ください。</p>
+<p class="trial">正式リリース後、<strong>初めてログインして登録すると、プロを3日間無料</strong>で使えます。カード登録は不要で、3日たつと自動で無料（または支払い中のプラン）に戻ります。ログインアカウントごとに1回です。リリース前に登録した方も、リリース日に同じく3日分を受け取れます。友だちに招待コードを渡し、友だちが自分のPCでログインすると、あなたに<strong>プロ3日</strong>を追加します（PC1台につき1回）。</p>
+<p class="price-note" data-webpay-off="">有料プランは、Google Playでお支払いいただく月額または年額の定期購入です。年額は20%割引です。現在、お支払いはAndroidのHitDeckパッドアプリでのみでき、iPhoneやPCだけをお使いの方向けのお支払いは準備中です。いつでも解約でき、同じアカウントのPCとスマホで一緒に使えます。詳しくは<a href="terms.html#ja">利用規約と返金ポリシー</a>をご覧ください。</p>
+<p class="price-note" data-webpay="" hidden="">iPhoneやPCだけでも<a href="pay.html?lang=ja">ウェブサイトで支払う</a>ことができます。カードで月額・年額プランを支払い、<a href="subscription.html?lang=ja">サブスクリプション管理</a>でいつでも解約できます。AndroidのHitDeckパッドアプリでは、これまでどおりGoogle Playで支払います。</p>
 </div>
 </section>
 <!-- 더 보기 -->
 <section class="sec" id="browser">
 <div class="wrap">
 <div class="more">
-<a class="m-card m-gal" href="ja/gallery.html"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-squares-four-bold.png"/></span><h3>デッキギャラリー</h3><p>ほかの人が作ったデッキをまるごと取り込めます。自分のデッキを公開することもできます。</p></div><div class="go">デッキを見る</div></a>
-<a class="m-card m-ico" href="ja/icons.html"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-sparkle-bold.png"/></span><h3>アイコン6,626個</h3><p>ボタンにすぐ使えるアイコンです。名前で探せます。</p></div><div class="go">アイコンを見る</div></a>
-<div class="m-card m-lab"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-browsers-bold.png"/></span><h3>HitLab ブラウザセットアップ</h3><p>Sinabro Labsのもうひとつのツールです。毎朝開くウィンドウを、いつも同じ位置にワンクリックで並べます。</p></div><div class="soon">公開準備中</div></div>
+<a class="m-card m-gal" href="ja/gallery.html"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-squares-four-bold.png"/></span><h3>デッキギャラリー</h3><p>ほかの人が作ったデッキを取り込んだり、自分のデッキを公開したりできます。</p></div><div class="go">デッキを見る</div></a>
+<a class="m-card m-ico" href="ja/icons.html"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-sparkle-bold.png"/></span><h3>アイコン6,626個</h3><p>ボタンに使えるアイコンです。名前で探せます。</p></div><div class="go">アイコンを見る</div></a>
+<div class="m-card m-lab"><div><span class="mi"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-browsers-bold.png"/></span><h3>HitLab ブラウザセッティング</h3><p>同じチームが作った別のソフトです。毎朝開くウィンドウを決まった位置に並べます。</p></div><div class="soon">公開準備中</div></div>
 </div>
 </div>
 </section>
-<!-- 자주 묻는 질문 -->
-<!-- trust -->
+<!-- 안심 -->
 <section class="sec" id="trust" style="padding-top:0">
 <div class="wrap">
 <div class="sec-head">
-<h2>自分のPCは、自分のスマホだけに</h2>
+<h2>セキュリティ</h2>
+<p>HitDeckが接続とデータをどう守っているかをまとめました。</p>
 </div>
 <div class="trust">
-<div><h3>確認したPCにだけ接続</h3><p>QRコードで登録したか、同じアカウントでログインしたPCにだけつながります。通信は暗号化されます。</p></div>
-<div><h3>画面はまず直接接続で</h3><p>同じWi-FiではスマホとPCが直接、外ではまず直接接続を試します。</p></div>
-<div><h3>いつでもきれいに削除</h3><p>PC設定の［HitDeckを完全に削除］、アカウント削除ページ、お問い合わせメールを用意しています。</p></div>
+<div><h3>自分のスマホだけ</h3><p>PCは、QRコードかアカウントで受け取った接続キーを持つリクエストにだけ応えます。画面表示とリモート操作には、もうひとつのキーも必要です。</p></div>
+<div><h3>暗号化されるもの</h3><p>AndroidアプリとPCの間、外からの直接接続、中継サーバーやクラウドバックアップとの通信は暗号化されます。同じWi-Fiでスマホのブラウザから接続したときだけは暗号化されないため、ボタンだけ使えます。</p></div>
+<div><h3>中継サーバーは渡すだけ</h3><p>外から接続するとき、中継サーバーは同じアカウントの端末どうしだけをつなぎ、やり取りの内容は保存しません。</p></div>
+<div><h3>危ないボタンは外します</h3><p>ギャラリーやファイルからデッキを取り込むとき、PCでプログラムやコマンドを実行するボタンは自動で外します。</p></div>
+<div><h3>いつでも削除</h3><p>アプリかアカウント削除ページから、アカウントとバックアップをすぐに削除できます。PCの設定の［HitDeckを完全に削除］でソフトも削除できます。</p></div>
+<div><h3>ネットが切れても</h3><p>有料プランは、ネットが切れても最後に確認したときから3日間はそのまま使えます。同じWi-Fiでの接続はインターネットなしでも使えます。</p></div>
 </div>
+<p class="fine trust-more"><a href="ja/security.html">セキュリティの詳細</a> · まだできていないことも書いています。</p>
 </div>
 </section>
 <section class="sec" id="faq" style="padding-top:0">
@@ -1011,47 +1015,47 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="faq">
 <details>
 <summary>本当に無料ですか？</summary>
-<p>はい。プリセット1個・ボタン20個までは期間の制限なく無料です。無料版では広告が表示されることがあります。<span data-beta="">いまはテスト期間のため、スタンダードとプロの機能もすべて開放しています。</span></p>
+<p>はい。プリセット1個、ボタン20個までは期間の制限なく無料です。無料プランでは広告が表示されることがあります。<span data-beta="">テスト期間中は、スタンダードとプロの機能も使えます。</span></p>
 </details>
 <details>
-<summary>PCアプリのダウンロード時にWindowsの警告が出ます</summary>
-<p>HitDeckはまだ有料のコード署名証明書を適用していないため、初めてのファイルにWindowsが「不明な発行元」の警告を表示することがあります。<b>［詳細情報］→［実行］</b>を押すと起動します。一度起動したあとは、アプリ内でアップデートを受け取ります。</p>
+<summary>PCで実行するとWindowsの警告が出ます</summary>
+<p>PCソフトにはまだコード署名がないため、初回の実行時にWindowsが「不明な発行元」の警告を出すことがあります。<b>［詳細情報］→［実行］</b>を押すと実行できます。その後は、ソフトの中でアップデートを受け取ります。</p>
 </details>
 <details>
-<summary>スマホがPCに接続できません</summary>
-<p>まず、スマホとPCが<b>同じWi-Fi</b>（同じルーター）にあるか確認してください。初回にWindowsファイアウォールの画面が出たら［アクセスを許可］を押し、Windowsのネットワークが「パブリック」なら「プライベート」に変更してください。ゲスト用Wi-Fiのように端末同士の通信を遮断する環境では接続できません。</p>
+<summary>スマホがPCにつながりません</summary>
+<p>まずスマホとPCが<b>同じWi-Fi</b>（同じルーター）にあるか確認してください。最初の起動時にWindowsファイアウォールの画面が出たら［アクセスを許可する］を押してください。Windowsのネットワークが「パブリック」なら「プライベート」に変えてください。ゲスト用Wi-Fiのように端末どうしの通信をふさぐ環境ではつながりません。</p>
 </details>
 <details>
-<summary>外出先でも使えますか？</summary>
-<p>プロプランのインターネット中継を使うと、別のWi-FiやLTEからでもボタン・トラックパッド・キーボード・PC画面表示がすべて使えます。PCの［スマホ連携］画面で「外からも接続」をオンにしてください。同じWi-Fiでは直接つながるので、より速くなります。</p>
+<summary>外からも使えますか？</summary>
+<p>はい、プロプランで使えます。PCの［スマホ連携］画面で「外からも接続」をオンにし、スマホとPCで同じアカウントにログインすると、別のWi-FiやLTEからもボタン、トラックパッド、キーボード、PC画面の表示が使えます。</p>
 </details>
 <details>
 <summary>接続とデータは安全ですか？</summary>
-<p>同じWi-FiではスマホとPCが直接つながり、Androidアプリはその接続を暗号化します。プリセットは基本的に自分のPCに保存され、ログインすると自分のアカウント専用の領域に暗号化通信でバックアップされます。詳しくは<a href="ja/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+<p>AndroidアプリはPCの証明書を確認し、接続を暗号化します。スマホのブラウザで接続した場合は暗号化されないため、ボタンだけ使えます。プリセットはPCに保存され、ログインすると自分のアカウントにだけバックアップされます。詳しくは<a href="ja/security.html">セキュリティ</a>と<a href="ja/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
 </details>
 <details>
 <summary>iPhoneでも使えますか？</summary>
-<p>専用アプリはまだAndroidのみです。iPhoneはSafariでパッドのアドレスを開き、「ホーム画面に追加」するとボタンパッドを全画面で使えます。ホーム画面ウィジェットなど、アプリ限定の機能は使えません。</p>
+<p>iPhoneアプリはまだありません。PCの［スマホ連携］画面のQRを読み取ってSafariで開くとボタンパッドが使え、「ホーム画面に追加」すると全画面で使えます。ウィジェットなどアプリだけの機能は使えません。</p>
 </details>
 <details>
-<summary>定期購入はどうやって解約しますか？</summary>
-<p>有料販売が始まったら、Playストアの［お支払いと定期購入］からいつでも解約できます。解約しても支払い済みの期間が終わるまではそのまま使え、作成したボタンやプリセットは消えません。</p>
+<summary>解約はどうすればいいですか？</summary>
+<p>有料販売が始まったら、Playストアの［お支払いと定期購入］でいつでも解約できます。支払い済みの期間が終わるまではそのまま使え、作ったボタンとプリセットは消えません。</p>
 </details>
 <details>
 <summary>PCからHitDeckを削除するには？</summary>
-<p>PCプログラムの[設定]の一番下にある[HitDeckを完全に削除]を押すと、自動起動、タスク スケジューラの項目、プログラム ファイルをまとめて削除します。ボタンと設定を残すかどうかも選べます。アカウントとクラウド バックアップも削除する場合は、先にアカウント メニューの[アカウント削除]を行ってください。サブスクリプションはPlayストアで別途解約します。</p>
+<p>PCソフトの［設定］のいちばん下にある［HitDeckを完全に削除］を押すと、自動起動、タスクスケジューラの項目、ソフトのファイルを削除します。ボタンと設定を残すかどうかも選べます。アカウントとクラウドバックアップも消すときは、先にアカウントメニューの［アカウント削除］を行ってください。定期購入はPlayストアで別に解約してください。</p>
 </details>
 <details>
-<summary>ウイルス対策ソフトがHitDeckをブロックする・エラーが出る</summary>
-<p>署名のない新しいプログラムのため、一部のウイルス対策ソフトが疑わしいファイルとして止めることがあります。このサイトからダウンロードしたHitDeck.exeなら、許可リスト（例外）に追加してください。エラーが出たら、PCアプリの［設定］→［問題を報告］から送るか、ad.sinabro@gmail.com に画面のキャプチャ、Windowsのバージョン、ウイルス対策ソフト名をお送りください。</p>
+<summary>ウイルス対策ソフトがHitDeckを止めます</summary>
+<p>署名のない新しいソフトのため、一部のウイルス対策ソフトがブロックすることがあります。このサイトから入手したHitDeck.exeなら、ウイルス対策ソフトの［許可］や［除外］に追加してください。エラーが出たら、PCソフトの［設定］→［問題を報告］から送るか、ad.sinabro@gmail.com に画面キャプチャ、Windowsのバージョン、ウイルス対策ソフトの名前をお送りください。</p>
 </details>
 <details>
-<summary>PCを買い替えたら作ったデッキはどうなりますか？</summary>
-<p>買い替える前にログインしておけばデッキはアカウントにバックアップされ、新しいPCでログインするだけで戻ります。ログインせずに使っていた場合は、プリセット名の右の［···］→［ファイルに書き出す（.hitdeck）］でファイルを保存してください。</p>
+<summary>PCを変えるとデッキはどうなりますか？</summary>
+<p>ログインしておけばデッキはアカウントにバックアップされ、新しいPCでログインするとそのまま戻ります。ログインしていない場合は、プリセット名の右の［···］→［ファイルに書き出す (.hitdeck)］でファイルを保存しておいてください。</p>
 </details>
 <details>
 <summary>Androidは何バージョンから使えますか？</summary>
-<p>HitDeckパッドアプリはAndroid 8.0以上でインストールできます。それより古いスマホは、PCのQRコードを読み取ってChromeで使えます（ウィジェット・スマホの音量調整は使えません）。</p>
+<p>HitDeckパッドアプリはAndroid 8.0以降にインストールできます。それより古いスマホでは、QRを読み取ってChromeでボタンパッドを使えます（ウィジェットとスマホの音量調整は使えません）。</p>
 </details>
 </div>
 </div>
@@ -1062,8 +1066,8 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="wrap">
 <div class="final">
 <div>
-<h2>今日から、くり返しの作業は<br/>ボタンにおまかせ</h2>
-<p>ダウンロードして実行し、QRコードを読み取れば、最初のボタンを押せます。</p>
+<h2>PCに入れてQRを読み取れば<br/>すぐ使えます</h2>
+<p>無料で、会員登録なしで使えます。</p>
 <a class="btn btn-light" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Windows版を無料ダウンロード</div><div class="bs">Windows 10・11 · v0.31.4 · 約96MB</div></a>
 </div>
 <div aria-hidden="true" class="final-keys">
@@ -1078,7 +1082,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <footer>
 <div class="wrap foot">
 <div>© Sinabro Labs · HitDeck v0.31.4 · Sinabro Labs（シナブロマーケティング）· 事業者登録番号 711-18-02350</div>
-<nav aria-label="フッター"><a href="terms.html#ja">利用規約</a><a href="ja/privacy.html">プライバシーポリシー</a><a href="ja/#faq">よくある質問</a><a href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">お問い合わせ ad.sinabro@gmail.com</a><a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></nav>
+<nav aria-label="フッター"><a href="terms.html#ja">利用規約</a><a href="ja/privacy.html">プライバシーポリシー</a><a href="ja/security.html">セキュリティ</a><a href="ja/#faq">よくある質問</a><a href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">お問い合わせ ad.sinabro@gmail.com</a><a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></nav>
 </div>
 </footer>
 <script>
@@ -1193,13 +1197,13 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
   })});
 })();
 </script>
-<div aria-live="polite" class="dl-guide" hidden="" id="dl-guide" role="status"><button aria-label="閉じる" type="button">×</button><h4>ダウンロードを開始しました</h4><ol><li>ダウンロードしたHitDeck.exeを実行します。</li><li>「WindowsによってPCが保護されました」と表示されたら、<b>[詳細情報] → [実行]</b>を押します。</li><li>HitDeckの[スマホ連携]に表示されたQRをスマホで読み取ると接続されます。</li><li>次回はダウンロードフォルダのHitDeck.exeを開けば起動できます。</li></ol></div>
-<script id="demo-js">(function(){var v=document.querySelector('video[data-demo]');if(!v)return;var L=v.getAttribute('data-lang')||'ko';var mq=window.matchMedia?matchMedia('(max-width: 720px)'):null;var V=mq&&mq.matches?'-v':'';var T={ko:['일시정지','재생'],en:['Pause','Play'],ja:['一時停止','再生']}[L];v.poster='media/demo-'+L+V+'.jpg';var b=document.querySelector('.demo-tg');var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var held=false;
+<div aria-live="polite" class="dl-guide" hidden="" id="mac-guide" role="status"><button aria-label="閉じる" type="button">×</button><h4>HitDeckのPCアプリはWindows用です</h4><p>Macではまだ使えません。Windows 10・11のPCでこのページを開いてダウンロードしてください。</p><p>Mac版はリリース後、利用者の声を聞いて決めます。</p><p><a data-mac-ok="" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">それでもダウンロード</a></p></div><div aria-live="polite" class="dl-guide" hidden="" id="dl-guide" role="status"><button aria-label="閉じる" type="button">×</button><h4>ダウンロードを開始しました</h4><ol><li>ダウンロードしたHitDeck.exeを実行します。</li><li>「WindowsによってPCが保護されました」と表示されたら、<b>[詳細情報] → [実行]</b>を押します。</li><li>HitDeckの[スマホ連携]に表示されたQRをスマホで読み取ると接続されます。</li><li>次回はダウンロードフォルダのHitDeck.exeを開けば起動できます。</li></ol></div>
+<script id="demo-js">(function(){var v=document.querySelector('video[data-demo]');if(!v)return;var L=v.getAttribute('data-lang')||'ko';var N=v.getAttribute('data-name')||'demo';var mq=window.matchMedia?matchMedia('(max-width: 720px)'):null;var V=mq&&mq.matches?'-v':'';var T={ko:['일시정지','재생'],en:['Pause','Play'],ja:['一時停止','再生']}[L];v.poster='media/'+N+'-'+L+V+'.jpg';var b=document.querySelector('.demo-tg');var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var held=false;
 function lab(){if(b){b.textContent=v.paused?T[1]:T[0];b.hidden=false}}
-function load(){if(!v.src){v.src='media/demo-'+L+V+'.mp4'}}
+function load(){if(!v.src){v.src='media/'+N+'-'+L+V+'.mp4'}}
 function play(){load();var p=v.play();if(p&&p.catch)p.catch(function(){lab()});}
 if(b)b.addEventListener('click',function(){if(v.paused){held=false;play()}else{held=true;v.pause()}});v.addEventListener('play',lab);v.addEventListener('pause',lab);
-if(mq){var ch=function(){var nv=mq.matches?'-v':'';if(nv===V)return;V=nv;var was=!v.paused;v.pause();v.poster='media/demo-'+L+V+'.jpg';if(v.src){v.removeAttribute('src');v.load();if(was)play()}};if(mq.addEventListener)mq.addEventListener('change',ch);else if(mq.addListener)mq.addListener(ch)}
+if(mq){var ch=function(){var nv=mq.matches?'-v':'';if(nv===V)return;V=nv;var was=!v.paused;v.pause();v.poster='media/'+N+'-'+L+V+'.jpg';if(v.src){v.removeAttribute('src');v.load();if(was)play()}};if(mq.addEventListener)mq.addEventListener('change',ch);else if(mq.addListener)mq.addListener(ch)}
 if(red){if(b){b.textContent=T[1];b.hidden=false}return}
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!held)play()}else if(!v.paused){v.pause()}})},{threshold:.35}).observe(v)}else{play()}})();</script><script id="dl-help-js">(function(){
 /* 폰·태블릿으로 들어오면 Windows 설치 파일 대신 "PC에서 열 주소 보내기", PC에서는 받은 뒤 할 일 안내 */
@@ -1211,17 +1215,25 @@ if(navigator.share){navigator.share({title:document.title,url:u}).catch(function
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(shown,function(){window.prompt('',u)});return}
 window.prompt('',u)}
 var g=document.getElementById('dl-guide');
+/* 맥 컴퓨터(터치 없는 Macintosh)에서 Windows 파일을 누르면 먼저 안내 */
+var mac=!mob&&/Macintosh|Mac OS X/.test(navigator.userAgent);var m=document.getElementById('mac-guide');
+if(m){m.querySelector('button').addEventListener('click',function(){m.hidden=true})}
 if(g){g.querySelector('button').addEventListener('click',function(){g.hidden=true})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-share-pc]');if(b){e.preventDefault();share();return}
-var a=e.target.closest&&e.target.closest('a[href*="HitDeck.exe"]');if(!a)return;
+var a=e.target.closest&&e.target.closest('a[href*="HitDeck.exe"],a[data-store]');if(!a)return;
 if(mob){e.preventDefault();share();return}
-if(g){g.hidden=false}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&g&&!g.hidden)g.hidden=true});
+if(mac&&!a.hasAttribute('data-mac-ok')){e.preventDefault();if(m)m.hidden=false;return}
+if(m)m.hidden=true;if(g&&!a.hasAttribute('data-store')){g.hidden=false}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(g&&!g.hidden)g.hidden=true;if(m&&!m.hidden)m.hidden=true}});
 })();</script>
 <script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script><dialog class="andr-dlg" id="andr-dlg"><h4>Androidアプリはテスト中です</h4><p>正式リリースまでは、招待されたテスターのみGoogle Playからインストールできます。テストに参加したい方は、Googleアカウントのメールアドレスを添えてメールでお知らせください。</p><p>アプリがなくても今すぐ使えます。PCの［スマホ連携］ウィンドウのQRを読み取ると、AndroidはChrome、iPhoneはSafariでパッドが開きます。iPhoneは共有 →「ホーム画面に追加」でアプリのように使えます。</p><div class="dlg-act"><a class="btn btn-primary" href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20Pad%20tester%20request&amp;body=Google%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%AE%E3%83%A1%E3%83%BC%E3%83%AB%3A%20%0A%EF%BC%88%E3%81%93%E3%81%AE%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AB%E3%83%86%E3%82%B9%E3%83%88%E6%8B%9B%E5%BE%85%E3%82%92%E9%80%81%E3%82%8A%E3%81%BE%E3%81%99%EF%BC%89"><div class="bt">テスター申し込みメールを送る</div></a><button class="dlg-x" type="button">閉じる</button></div><p class="dlg-addr">メールアプリが開かない場合は、ad.sinabro@gmail.com にGoogleアカウントのメールアドレスをお送りください。Android 8.0以上で使えます。</p></dialog><script id="v0312-js">(function(){var h=document.querySelector("header"),b=document.querySelector(".nav-burger");if(h&&b){b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});h.querySelectorAll(".nav-menu a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");b.setAttribute("aria-expanded","false")})})}
 var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal||!a.hasAttribute("data-andr"))return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script><script id="launch-js">/* CL-011: 출시 날 바꿀 문구를 plans.json 하나로 — pro_open=false면 테스트 기간 문구를 숨기고, android_public=true면 안드로이드 버튼을 구글 플레이로 */
 (function(){fetch('plans.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(p){
 var off=p.pro_open===false||(p.pro_open_until&&Date.now()>=Date.parse(p.pro_open_until));if(off)document.querySelectorAll('[data-beta]').forEach(function(e){e.hidden=true});
-if(p.android_public===true){document.querySelectorAll('a[data-andr]').forEach(function(a){a.removeAttribute('data-andr');a.href='https://play.google.com/store/apps/details?id=com.hitlabs.hitdeckpad';a.target='_blank';a.rel='noopener';var t=a.getAttribute('data-live');if(t)a.innerHTML=t});
-document.querySelectorAll('[data-note-live]').forEach(function(e){e.textContent=e.getAttribute('data-note-live')})}}).catch(function(){})})();</script></body>
+if(p.web_pay===true&&!/HitDeckPad/.test(navigator.userAgent)){document.querySelectorAll('[data-webpay]').forEach(function(e){e.hidden=false});document.querySelectorAll('[data-webpay-off]').forEach(function(e){e.hidden=true})}
+if(p.android_public===true){document.querySelectorAll('a[data-andr]').forEach(function(a){a.removeAttribute('data-andr');a.href='https://play.google.com/store/apps/details?id=com.hitlabs.hitdeckpad&referrer=utm_source%3Dhitdeck_web%26utm_medium%3Dsite%26utm_content%3Dja';a.target='_blank';a.rel='noopener';var t=a.getAttribute('data-live');if(t)a.innerHTML=t});
+document.querySelectorAll('[data-note-live]').forEach(function(e){e.textContent=e.getAttribute('data-note-live')})}
+/* store_live=true(마이크로소프트 스토어 공개 날)면 Windows 받기 버튼을 스토어로 바꾸고, exe 직접 받기는 버튼 아래 작은 링크로 */
+if(p.store_live===true){var X={ko:'exe 파일로 직접 받기',en:'Or download the .exe file directly',ja:'.exeファイルを直接ダウンロード'}[document.documentElement.lang]||'exe';document.querySelectorAll('a[href*="HitDeck.exe"]:not([data-mac-ok]):not([data-exe-alt])').forEach(function(a){var exe=a.href;a.href='https://apps.microsoft.com/detail/9P21WMR5WHL8';a.removeAttribute('download');a.target='_blank';a.rel='noopener';a.setAttribute('data-store','');var bs=a.querySelector('.bs');if(bs)bs.textContent='Microsoft Store \u00b7 Windows 10\u00b711';if(!a.classList.contains('btn'))return;var q=document.createElement('p');q.className='dl-exe';var l=document.createElement('a');l.href=exe;l.setAttribute('download','');l.setAttribute('data-exe-alt','');l.textContent=X;q.appendChild(l);var h=a.parentElement&&a.parentElement.matches('.cta,.get')?a.parentElement:a;h.insertAdjacentElement('afterend',q)})}
+}).catch(function(){})})();</script></body>
 </html>

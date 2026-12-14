@@ -62,4 +62,19 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/privacy"/>
   </url>
+  <url><loc>https://hitdeck.sinabroad.com/security</loc><lastmod>2026-12-14</lastmod><priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hitdeck.sinabroad.com/security"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/security"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/security"/>
+  </url>
+  <url><loc>https://hitdeck.sinabroad.com/en/security</loc><lastmod>2026-12-14</lastmod><priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hitdeck.sinabroad.com/security"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/security"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/security"/>
+  </url>
+  <url><loc>https://hitdeck.sinabroad.com/ja/security</loc><lastmod>2026-12-14</lastmod><priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hitdeck.sinabroad.com/security"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/security"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/security"/>
+  </url>
 </urlset>

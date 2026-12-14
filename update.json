@@ -1,7 +1,7 @@
 {
-  "version": "0.31.4",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.31.4/HitDeck.exe",
-  "sha256": "daf62a45e1a83ed3a9edcb59dd63e7d39a7fd1ab933d2f6da97eb17c7eda2471",
-  "notes": "새 로고, 버튼 색 직접 고르기(색 19개 + 원하는 색), 슬라이더 칸 이름을 다른 버튼과 같은 크기로",
-  "sig": "dIGNVc3QOibOi43G/jCipgcOn4Gp0hfb9oY+E+EgLuRX9Q0uW+kdrz56nK6r1/jZBUqfTy0nioG6ijGmr5bMCA=="
+  "version": "0.32.0",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.32.0/HitDeck.exe",
+  "sha256": "d59aa0019953e08b31aad6bbc9f79de6fc91362786afe2b730b1ba38ad378359",
+  "notes": "같은 계정으로 로그인하면 폰이 QR 없이 자동 연결, 밖에서 연결 종단간 암호화, 방화벽 고치기 버튼, 폰 위젯 프리셋, 앱 안 공지",
+  "sig": "YmUBXRNNsdwa2VopZGQdhf4mQT9MmKl55UC79BJercKR/xOpMVLxGnRR/KrdIFNgNm/oX5xc+59LD2KlxuKy2A=="
 }

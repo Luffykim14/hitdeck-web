@@ -1310,5 +1310,9 @@
  "1대 (30일에 3번까지 바꾸기)": [
   "1 (switch up to 3 times in 30 days)",
   "1台（30日に3回まで入れ替え可）"
+ ],
+ "아이폰이나 PC만 써도 <a href=\"pay.html\">홈페이지에서 결제</a>할 수 있어요. 카드로 월간·연간 구독을 결제하고, <a href=\"subscription.html\">내 구독 관리</a>에서 언제든 해지해요. 안드로이드 히트덱 패드 앱에서는 지금처럼 구글 플레이로 결제해요.": [
+  "Even with only an iPhone or a PC, you can <a href=\"pay.html?lang=en\">pay on the website</a>. Pay for a monthly or yearly plan by card and cancel any time on <a href=\"subscription.html?lang=en\">My subscription</a>. In the HitDeck Pad Android app you pay through Google Play as before.",
+  "iPhoneやPCだけでも<a href=\"pay.html?lang=ja\">ウェブサイトで支払う</a>ことができます。カードで月額・年額プランを支払い、<a href=\"subscription.html?lang=ja\">サブスクリプション管理</a>でいつでも解約できます。AndroidのHitDeckパッドアプリでは、これまでどおりGoogle Playで支払います。"
  ]
 }
