@@ -976,7 +976,8 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 </div>
 <p class="trial">正式リリース後、<strong>初めてログインして登録すると、プロを3日間無料</strong>で使えます。カード登録は不要で、3日たつと自動で無料（または支払い中のプラン）に戻ります。ログインアカウントごとに1回です。リリース前に登録した方も、リリース日に同じく3日分を受け取れます。友だちに招待コードを渡し、友だちが自分のPCでログインすると、あなたに<strong>プロ3日</strong>を追加します（PC1台につき1回）。</p>
-<p class="price-note">有料プランは、Google Playでお支払いいただく月額または年額の定期購入です。年額は20%割引です。現在、お支払いはAndroidのHitDeckパッドアプリでのみでき、iPhoneやPCだけをお使いの方向けのお支払いは準備中です。いつでも解約でき、同じアカウントのPCとスマホで一緒に使えます。詳しくは<a href="terms.html#ja">利用規約と返金ポリシー</a>をご覧ください。</p>
+<p class="price-note" data-webpay-off="">有料プランは、Google Playでお支払いいただく月額または年額の定期購入です。年額は20%割引です。現在、お支払いはAndroidのHitDeckパッドアプリでのみでき、iPhoneやPCだけをお使いの方向けのお支払いは準備中です。いつでも解約でき、同じアカウントのPCとスマホで一緒に使えます。詳しくは<a href="terms.html#ja">利用規約と返金ポリシー</a>をご覧ください。</p>
+<p class="price-note" data-webpay="" hidden="">iPhoneやPCだけでも<a href="pay.html?lang=ja">ウェブサイトで支払う</a>ことができます。カードで月額・年額プランを支払い、<a href="subscription.html?lang=ja">サブスクリプション管理</a>でいつでも解約できます。AndroidのHitDeckパッドアプリでは、これまでどおりGoogle Playで支払います。</p>
 </div>
 </section>
 <!-- 더 보기 -->
@@ -1229,6 +1230,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(g&&!g.hi
 var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal||!a.hasAttribute("data-andr"))return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script><script id="launch-js">/* CL-011: 출시 날 바꿀 문구를 plans.json 하나로 — pro_open=false면 테스트 기간 문구를 숨기고, android_public=true면 안드로이드 버튼을 구글 플레이로 */
 (function(){fetch('plans.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(p){
 var off=p.pro_open===false||(p.pro_open_until&&Date.now()>=Date.parse(p.pro_open_until));if(off)document.querySelectorAll('[data-beta]').forEach(function(e){e.hidden=true});
+if(p.web_pay===true&&!/HitDeckPad/.test(navigator.userAgent)){document.querySelectorAll('[data-webpay]').forEach(function(e){e.hidden=false});document.querySelectorAll('[data-webpay-off]').forEach(function(e){e.hidden=true})}
 if(p.android_public===true){document.querySelectorAll('a[data-andr]').forEach(function(a){a.removeAttribute('data-andr');a.href='https://play.google.com/store/apps/details?id=com.hitlabs.hitdeckpad&referrer=utm_source%3Dhitdeck_web%26utm_medium%3Dsite%26utm_content%3Dja';a.target='_blank';a.rel='noopener';var t=a.getAttribute('data-live');if(t)a.innerHTML=t});
 document.querySelectorAll('[data-note-live]').forEach(function(e){e.textContent=e.getAttribute('data-note-live')})}}).catch(function(){})})();</script></body>
 </html>
