@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>내 구독 관리 | 히트덱</title>
+<link rel="icon" href="favicon.ico?v=3">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="webpay.css?v=1">
+</head>
+<body>
+<!-- W7 (2026-12-14): 홈페이지에서 결제한 구독 보기·해지·해지 취소·요금제 바꾸기·결제 내역 -->
+<div class="wrap">
+<p class="top"><a href="./" class="home">HitDeck</a> <a href="pay.html" data-t="go_pay">요금제 결제하러 가기</a></p>
+<h1 data-t="h_sub">내 구독 관리</h1>
+<p class="test" id="testBanner" hidden data-t="test_banner"></p>
+<p class="msg" id="loading" data-t="loading">불러오는 중…</p>
+<p class="box warn" id="inApp" hidden data-t="in_app"></p>
+
+<section class="card" id="loginBox" hidden>
+  <p data-t="sub_login"></p>
+  <p class="acts"><button class="btn ghost" type="button" id="kakaoBtn" data-t="kakao"></button>
+  <button class="btn ghost" type="button" id="googleBtn" data-t="google"></button>
+  <button class="btn ghost" type="button" id="msBtn" data-t="ms"></button></p>
+</section>
+
+<div id="main" hidden>
+  <p class="who"><span data-t="signed_as"></span>: <b id="who"></b> <button class="link" type="button" id="outBtn" data-t="other_account"></button></p>
+  <p class="box" id="playBox" hidden><span data-t="sub_play"></span> <a href="https://play.google.com/store/account/subscriptions?package=com.hitlabs.hitdeckpad" target="_blank" rel="noopener" data-t="play_link"></a></p>
+
+  <section class="card" id="noneBox" hidden>
+    <p data-t="sub_none"></p>
+    <p class="acts"><a class="btn" href="pay.html" data-t="go_pay"></a></p>
+  </section>
+
+  <section class="card" id="subBox" hidden>
+    <dl class="sum">
+      <dt data-t="l_plan"></dt><dd id="vPlan"></dd>
+      <dt data-t="l_state"></dt><dd id="vState"></dd>
+      <dt data-t="l_period"></dt><dd id="vPeriod"></dd>
+      <dt data-t="l_next"></dt><dd id="vNext"></dd>
+      <dt data-t="l_card"></dt><dd id="vCard"></dd>
+    </dl>
+    <p class="box warn" id="pastDue" hidden></p>
+    <p class="box" id="schedBox" hidden><span id="schedText"></span> <button class="link" type="button" id="unschedBtn" data-t="unschedule"></button></p>
+    <p class="acts"><button class="btn" type="button" id="resumeBtn" hidden data-t="resume_btn"></button></p>
+    <p class="msg" id="subMsg"></p>
+  </section>
+
+  <section class="card" id="changeBox" hidden>
+    <h2 data-t="change_h"></h2>
+    <p data-t="change_p"></p>
+    <p class="acts">
+      <select id="chPlan"><option value="standard" data-t="standard"></option><option value="pro" data-t="pro"></option></select>
+      <select id="chCycle"><option value="month" data-t="month"></option><option value="year" data-t="year"></option></select>
+      <button class="btn ghost" type="button" id="quoteBtn" data-t="change_btn"></button>
+    </p>
+    <p id="quoteText"></p>
+    <p class="acts"><button class="btn" type="button" id="changeBtn" hidden></button></p>
+  </section>
+
+  <section class="card" id="cancelBox" hidden>
+    <h2 data-t="cancel_h"></h2>
+    <p id="cancelText"></p>
+    <p class="acts"><button class="btn danger" type="button" id="cancelBtn" data-t="cancel_btn"></button></p>
+  </section>
+
+  <section class="card" id="histBox" hidden>
+    <h2 data-t="hist_h"></h2>
+    <div class="scroll"><table class="hist"><thead><tr><th data-t="h_date"></th><th data-t="h_item"></th><th data-t="h_amount"></th><th data-t="h_state"></th></tr></thead><tbody id="hist"></tbody></table></div>
+    <p class="small" data-t="refund_p"></p>
+  </section>
+</div>
+
+<footer class="biz-box" id="biz"></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="hdauth.js?v=1"></script>
+<script src="webpay.js?v=1"></script>
+<script>
+(function () {
+  var W = window.WebPay, T = W.T, $ = W.$;
+  W.applyText();
+  document.title = T('t_sub');
+  $('biz').innerHTML = W.bizHtml();
+  var SELF = new URL('subscription.html', location.href).href.split(/[?#]/)[0] + '?lang=' + W.LANG;
+  var st = null, quote = null, arm = 0;
+  if (W.IN_APP) { W.show('loading', false); W.show('inApp', true); return; }
+
+  $('kakaoBtn').addEventListener('click', function () { W.login('kakao', SELF); });
+  $('googleBtn').addEventListener('click', function () { W.login('google', SELF); });
+  $('msBtn').addEventListener('click', function () { W.login('azure', SELF); });
+  $('outBtn').addEventListener('click', async function () { await W.logout(); load(); });
+
+  function planName(p, c) { return T(p) + ' (' + T(c) + ')'; }
+  function msg(t) { $('subMsg').textContent = t || ''; }
+  function err(j) { return j && j.error === 'net' ? T('net') : j && j.error === 'charge' ? T('fail_charge', j.message ? '(' + j.message + ')' : '') : T('generic'); }
+
+  async function load() {
+    W.show('loading', true);
+    var s = await W.session();
+    if (!s) { W.show('loading', false); W.show('main', false); W.show('loginBox', true); return; }
+    var m = s.user.user_metadata || {};
+    $('who').textContent = s.user.email || m.name || m.full_name || s.user.id.slice(0, 8);
+    st = await W.api('status');
+    W.show('loading', false); W.show('loginBox', false); W.show('main', true);
+    if (st.error) { msg(err(st)); return; }
+    if (st.mode === 'test') W.show('testBanner', true);
+    render();
+  }
+
+  function render() {
+    var sub = st.sub, live = sub && sub.alive;
+    W.show('playBox', !!st.playAlive);
+    W.show('noneBox', !live && !(sub && sub.status === 'processing'));
+    W.show('subBox', !!sub && (live || sub.status === 'processing' || sub.status === 'past_due'));
+    W.show('changeBox', !!live && sub.status === 'active');
+    W.show('cancelBox', !!sub && (sub.status === 'active' || sub.status === 'past_due'));
+    W.show('histBox', !!(st.payments && st.payments.length));
+    if (sub) {
+      $('vPlan').textContent = planName(sub.plan, sub.cycle);
+      $('vState').textContent = T('st_' + sub.status);
+      $('vPeriod').textContent = sub.current_period_start ? W.day(sub.current_period_start) + ' – ' + W.day(sub.current_period_end) : '';
+      $('vNext').textContent = sub.next_charge_at && sub.status === 'active' ? T('next_v', W.day(sub.next_charge_at), W.money(sub.next_amount)) : T('l_none');
+      $('vCard').textContent = sub.card_label || '';
+      W.show('pastDue', sub.status === 'past_due');
+      if (sub.status === 'past_due') $('pastDue').textContent = T('past_due_p', W.day(sub.current_period_end));
+      W.show('resumeBtn', sub.status === 'canceled' && live);
+      W.show('schedBox', !!sub.next_plan);
+      if (sub.next_plan) $('schedText').textContent = T('scheduled', W.day(sub.current_period_end), T(sub.next_plan), T(sub.next_cycle || sub.cycle));
+      $('chPlan').value = sub.plan; $('chCycle').value = sub.cycle;
+      $('cancelText').textContent = T('cancel_p', W.day(sub.current_period_end));
+    }
+    var rows = '';
+    (st.payments || []).forEach(function (p) {
+      var state = p.status === 'done' ? T('pay_done') : p.status === 'canceled' ? T('pay_canceled') : T('pay_partial', W.money(p.canceled_amount));
+      var r = p.receipt_url && /^https:\/\//.test(p.receipt_url) ? ' <a href="' + p.receipt_url.replace(/"/g, '') + '" target="_blank" rel="noopener">' + T('receipt') + '</a>' : '';
+      rows += '<tr><td>' + W.day(p.approved_at || p.created_at) + '</td><td>' + planName(p.plan, p.cycle) + ' · ' + T('k_' + p.kind) + '</td><td>' + W.money(p.amount) + '</td><td>' + state + r + '</td></tr>';
+    });
+    $('hist').innerHTML = rows;
+    $('quoteText').textContent = ''; W.show('changeBtn', false); quote = null;
+  }
+
+  $('quoteBtn').addEventListener('click', async function () {
+    var plan = $('chPlan').value, cycle = $('chCycle').value, sub = st.sub;
+    W.show('changeBtn', false);
+    if (plan === sub.plan && cycle === sub.cycle) { $('quoteText').textContent = T('same_plan'); return; }
+    var j = await W.api('change', { plan: plan, cycle: cycle, quote: true });
+    if (!j.ok) { $('quoteText').textContent = err(j); return; }
+    quote = { plan: plan, cycle: cycle, immediate: j.immediate, amount: j.amount };
+    if (j.immediate) {
+      $('quoteText').textContent = T('quote_now', W.money(j.amount), W.money(j.price), W.money(j.credit));
+      $('changeBtn').textContent = T('confirm_now', W.money(j.amount));
+    } else {
+      $('quoteText').textContent = T('quote_later', W.day(j.at), W.money(j.price));
+      $('changeBtn').textContent = T('confirm_later');
+    }
+    W.show('changeBtn', true);
+  });
+  $('changeBtn').addEventListener('click', async function () {
+    if (!quote) return;
+    var b = $('changeBtn'); b.disabled = true;
+    var j = await W.api('change', { plan: quote.plan, cycle: quote.cycle, confirm: true });
+    b.disabled = false;
+    if (j.ok && j.immediate) { await load(); msg(T('changed_now', W.day(j.current_period_end))); return; }
+    if (j.ok && j.scheduled) { await load(); msg(T('changed_later', W.day(j.at))); return; }
+    if (j.pending) { await load(); msg(T('pending_p')); return; }
+    $('quoteText').textContent = err(j);
+  });
+  $('unschedBtn').addEventListener('click', async function () {
+    var j = await W.api('change', { plan: st.sub.plan, cycle: st.sub.cycle });
+    await load(); msg(j.ok ? T('unscheduled') : err(j));
+  });
+  $('cancelBtn').addEventListener('click', async function () {
+    var b = $('cancelBtn');
+    if (Date.now() - arm > 4000) { arm = Date.now(); b.textContent = T('cancel_arm'); b.classList.add('arm');
+      setTimeout(function () { if (Date.now() - arm >= 3900) { b.textContent = T('cancel_btn'); b.classList.remove('arm'); } }, 4000); return; }
+    arm = 0; b.disabled = true;
+    var j = await W.api('cancel');
+    b.disabled = false; b.textContent = T('cancel_btn'); b.classList.remove('arm');
+    await load();
+    msg(j.ok ? (j.ended ? T('ended_ok') : T('canceled_ok', W.day(j.until))) : err(j));
+  });
+  $('resumeBtn').addEventListener('click', async function () {
+    var j = await W.api('resume');
+    await load(); msg(j.ok ? T('resume_ok', W.day(j.next_charge_at)) : err(j));
+  });
+
+  if (W.sb) W.sb.auth.onAuthStateChange(function (e) { if (e === 'SIGNED_IN') load(); });
+  load();
+})();
+</script>
+</body>
+</html>

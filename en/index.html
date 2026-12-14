@@ -976,7 +976,8 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 </div>
 <p class="trial">After launch, <strong>new accounts get Pro free for 3 days</strong>. No card needed, and when the 3 days end you go back to Free (or the plan you paid for). Once per sign-in account. If you sign up before launch, you get the same 3 days on launch day. Give a friend your invite code, and when they sign in on their own PC you get <strong>3 more days of Pro</strong> (once per PC).</p>
-<p class="price-note">Paid plans are monthly or yearly subscriptions through Google Play. Yearly is 20% off. For now you can pay only in the HitDeck Pad Android app; payment for iPhone-only or PC-only users is in preparation. You can cancel any time, and a plan works on the PC and phones of the same account. See the <a href="terms.html#en">Terms and refund policy</a>.</p>
+<p class="price-note" data-webpay-off="">Paid plans are monthly or yearly subscriptions through Google Play. Yearly is 20% off. For now you can pay only in the HitDeck Pad Android app; payment for iPhone-only or PC-only users is in preparation. You can cancel any time, and a plan works on the PC and phones of the same account. See the <a href="terms.html#en">Terms and refund policy</a>.</p>
+<p class="price-note" data-webpay="" hidden="">Even with only an iPhone or a PC, you can <a href="pay.html?lang=en">pay on the website</a>. Pay for a monthly or yearly plan by card and cancel any time on <a href="subscription.html?lang=en">My subscription</a>. In the HitDeck Pad Android app you pay through Google Play as before.</p>
 </div>
 </section>
 <!-- 더 보기 -->
@@ -1229,6 +1230,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(g&&!g.hi
 var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal||!a.hasAttribute("data-andr"))return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script><script id="launch-js">/* CL-011: 출시 날 바꿀 문구를 plans.json 하나로 — pro_open=false면 테스트 기간 문구를 숨기고, android_public=true면 안드로이드 버튼을 구글 플레이로 */
 (function(){fetch('plans.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(p){
 var off=p.pro_open===false||(p.pro_open_until&&Date.now()>=Date.parse(p.pro_open_until));if(off)document.querySelectorAll('[data-beta]').forEach(function(e){e.hidden=true});
+if(p.web_pay===true&&!/HitDeckPad/.test(navigator.userAgent)){document.querySelectorAll('[data-webpay]').forEach(function(e){e.hidden=false});document.querySelectorAll('[data-webpay-off]').forEach(function(e){e.hidden=true})}
 if(p.android_public===true){document.querySelectorAll('a[data-andr]').forEach(function(a){a.removeAttribute('data-andr');a.href='https://play.google.com/store/apps/details?id=com.hitlabs.hitdeckpad&referrer=utm_source%3Dhitdeck_web%26utm_medium%3Dsite%26utm_content%3Den';a.target='_blank';a.rel='noopener';var t=a.getAttribute('data-live');if(t)a.innerHTML=t});
 document.querySelectorAll('[data-note-live]').forEach(function(e){e.textContent=e.getAttribute('data-note-live')})}}).catch(function(){})})();</script></body>
 </html>

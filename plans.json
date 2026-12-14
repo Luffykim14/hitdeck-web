@@ -1,6 +1,7 @@
 {
   "pro_open": true,
-  "note": "정식 출시 전 테스트 기간: pro_open=true면 모든 Pro 기능을 모두에게 엽니다(출시 날 false). android_public은 구글 플레이 정식 공개 날 true (홈페이지 안드로이드 버튼이 플레이로 바뀜).",
+  "note": "정식 출시 전 테스트 기간: pro_open=true면 모든 Pro 기능을 모두에게 엽니다(출시 날 false). android_public은 구글 플레이 정식 공개 날 true (홈페이지 안드로이드 버튼이 플레이로 바뀜). web_pay는 홈페이지 웹 결제(토스페이먼츠)를 연 날 true (요금 칸에 웹 결제 안내가 보임).",
   "ai_deck": false,
-  "android_public": false
+  "android_public": false,
+  "web_pay": false
 }
