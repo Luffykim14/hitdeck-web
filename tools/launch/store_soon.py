@@ -1,6 +1,6 @@
 """홈페이지 exe 직접 다운로드 막기 (루피 결정 2026-12-15)
 - 지금(출시 전): exe 링크를 모두 '공개 준비 중' 버튼으로 (href 없음 → 눌러도 안 받아짐)
-- 출시 날: `python3 tools/launch/store_soon.py --open` → 같은 버튼이 Microsoft 스토어로, exe 직접 받기 링크 없음
+- 출시 날 (저장소 맨 위에서): `python3 tools/launch/store_soon.py --open` → 같은 버튼이 Microsoft 스토어로, exe 직접 받기 링크 없음
 문자열 치환만 씀 (tools/i18n build는 쓰지 않음)."""
 import re, sys, json
 STORE = 'https://apps.microsoft.com/detail/9P21WMR5WHL8'
@@ -53,14 +53,24 @@ def open_(s, L):
     s, n = re.subn(r'<a[^>]*data-soon=""[^>]*>.*?</a>', rep, s, flags=re.S)
     return s, n
 
+EXPECT = 24   # 9개 페이지의 Windows 받기 버튼 수 (페이지가 바뀌면 이 숫자도 같이)
+
 if __name__ == '__main__':
+    import os
+    if not os.path.exists('index.html') or not os.path.exists('plans.json'):
+        sys.exit('저장소 맨 위(hitdeck-web)에서 실행 필요')
     mode = '--open' if '--open' in sys.argv else 'soon'
-    total = 0
+    total = 0; out = {}
     for p, L in PAGES.items():
         s = open(p, encoding='utf-8').read()
         s, n = (open_ if mode == '--open' else soon)(s, L)
-        open(p, 'w', encoding='utf-8').write(s); total += n
+        out[p] = s; total += n
         print(p, n)
+    # 뮤즈 7726883790: 바꾼 곳이 24곳이 아니면 아무 파일도 쓰지 않고 멈춤 (일부만 스토어로 바뀐 채 출시되지 않게)
+    if total != EXPECT:
+        sys.exit(f'바꿀 곳이 {total}곳 (예상 {EXPECT}곳) → 아무것도 안 바꾸고 멈춤. 페이지 버튼 수를 확인할 것')
+    for p, s in out.items():
+        open(p, 'w', encoding='utf-8').write(s)
     if mode == '--open':
         pj = json.load(open('plans.json', encoding='utf-8')); pj['store_live'] = True
         open('plans.json', 'w', encoding='utf-8').write(json.dumps(pj, ensure_ascii=False, indent=2) + '\n')
