@@ -29,7 +29,7 @@ button,.btn{display:block;width:100%;box-sizing:border-box;font:inherit;font-wei
 <div class="wrap">
 <img class="logo" src="logo.svg?v=3" alt="HITDECK">
 <h1 id="h1">히트덱 테스터 가입</h1>
-<p class="lead" id="lead">출시 전 테스트 기간. 이 초대 링크로 가입한 계정만 히트덱 사용 가능.</p>
+<p class="lead" id="lead">출시 전 테스트 기간, 이 초대 링크로 가입한 계정만 히트덱 사용 가능</p>
 
 <div class="card" id="c1">
   <p class="step" id="s1">1단계</p>
@@ -48,15 +48,15 @@ button,.btn{display:block;width:100%;box-sizing:border-box;font:inherit;font-wei
 <div class="card" id="c2">
   <p class="step" id="s2">2단계</p>
   <h2 id="h2b">테스터 등록</h2>
-  <p class="msg" id="joinMsg">로그인하면 자동으로 등록.</p>
+  <p class="msg" id="joinMsg">로그인하면 자동으로 등록</p>
 </div>
 
 <div class="card dim" id="c3">
   <p class="step" id="s3">3단계</p>
   <h2 id="h2c">PC 프로그램 설치</h2>
   <a class="btn primary" id="dlBtn" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe" download>Windows PC 프로그램 받기</a>
-  <p class="fine" id="fine1">설치 뒤 PC 히트덱 오른쪽 위 [로그인]에서 같은 계정으로 로그인. 처음 실행 때 'Windows의 PC 보호' 창이 뜨면 [추가 정보] → [실행].</p>
-  <p class="fine" id="fine2">안드로이드 앱 테스트는 구글 계정 이메일을 ad.sinabro@gmail.com 으로 보내면 초대.</p>
+  <p class="fine" id="fine1">설치 뒤 PC 히트덱 오른쪽 위 [로그인]에서 같은 계정으로 로그인, 처음 실행 때 'Windows의 PC 보호' 창이 뜨면 [추가 정보] → [실행]</p>
+  <p class="fine" id="fine2">안드로이드 앱 테스트는 구글 계정 이메일을 ad.sinabro@gmail.com 으로 보내면 초대</p>
 </div>
 </div>
 
@@ -72,7 +72,7 @@ let code=(qs.get('c')||'').trim().toUpperCase();
 try{if(code)sessionStorage.setItem('hd_tester_code',code);else code=sessionStorage.getItem('hd_tester_code')||'';}catch(e){}
 const lang=(function(){var l=(navigator.language||'ko').slice(0,2).toLowerCase();return l==='ko'?'ko':(l==='ja'?'ja':'en');})();
 const D={
- ko:{wait:'등록하는 중…',ok:'테스터 등록 완료. 이제 PC 프로그램에서 이 계정으로 로그인.',already:'이미 등록된 계정. 이 계정으로 PC 프로그램에 로그인.',bad:'초대 코드가 맞지 않거나 마감됨. 받은 링크를 다시 확인.',nocode:'초대 코드가 없는 주소. 받은 초대 링크를 그대로 열기.',fail:'등록 실패. 잠시 후 다시 시도.',nosb:'로그인 기능을 불러오지 못함. 새로고침 필요.'},
+ ko:{wait:'등록하는 중…',ok:'테스터 등록 완료, 이제 PC 프로그램에서 이 계정으로 로그인',already:'이미 등록된 계정, 이 계정으로 PC 프로그램에 로그인',bad:'초대 코드가 맞지 않거나 마감됨, 받은 링크를 다시 확인',nocode:'초대 코드가 없는 주소, 받은 초대 링크를 그대로 열기',fail:'등록 실패, 잠시 후 다시 시도',nosb:'로그인 기능을 불러오지 못함, 새로고침 필요'},
  en:{h1:'Join the HitDeck test',lead:'Pre-launch test period. Only accounts that join through this invite link can use HitDeck.',s1:'Step 1',h2a:'Sign in',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',msBtn:'Sign in with Microsoft',tIn:'Signed in as:',outBtn:'Sign in with another account',s2:'Step 2',h2b:'Tester registration',joinMsg:'Registers automatically after you sign in.',s3:'Step 3',h2c:'Install the PC app',dlBtn:'Download for Windows PC',fine1:"After installing, sign in with the same account from [Sign in] at the top right of HitDeck on your PC. If 'Windows protected your PC' appears the first time, choose [More info] → [Run anyway].",fine2:'To test the Android app, send your Google account email to ad.sinabro@gmail.com for an invite.',wait:'Registering…',ok:'You are registered as a tester. Now sign in with this account in the PC app.',already:'This account is already registered. Sign in with it in the PC app.',bad:'The invite code is wrong or no longer available. Check your invite link.',nocode:'This address has no invite code. Open the invite link exactly as you received it.',fail:'Registration failed. Try again shortly.',nosb:'Could not load sign-in. Please refresh.'},
  ja:{h1:'HitDeck テスター登録',lead:'リリース前のテスト期間。この招待リンクで登録したアカウントのみHitDeckを利用可能。',s1:'ステップ1',h2a:'ログイン',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',msBtn:'Microsoftでログイン',tIn:'ログイン中のアカウント:',outBtn:'別のアカウントでログイン',s2:'ステップ2',h2b:'テスター登録',joinMsg:'ログインすると自動で登録。',s3:'ステップ3',h2c:'PCアプリのインストール',dlBtn:'Windows PCアプリをダウンロード',fine1:'インストール後、PCのHitDeck右上の[ログイン]から同じアカウントでログイン。初回に「WindowsによってPCが保護されました」と出たら[詳細情報]→[実行]。',fine2:'Androidアプリのテストは、Googleアカウントのメールを ad.sinabro@gmail.com へ送ると招待。',wait:'登録中…',ok:'テスター登録完了。PCアプリでこのアカウントでログイン。',already:'登録済みのアカウント。このアカウントでPCアプリにログイン。',bad:'招待コードが違うか、受付終了。招待リンクを再確認。',nocode:'招待コードのないアドレス。受け取った招待リンクをそのまま開く。',fail:'登録に失敗。しばらくしてから再試行。',nosb:'ログイン機能を読み込めません。再読み込みが必要。'}
 };

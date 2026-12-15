@@ -21,33 +21,33 @@
 <div class="box">
   <img src="icon-192.png?v=3" alt="">
   <h1 id="t">히트덱 패드로 돌아가는 중</h1>
-  <p id="m">로그인 완료. 앱이 열리지 않을 땐 아래 버튼으로 열기.</p>
+  <p id="m">로그인 완료, 앱이 열리지 않을 땐 아래 버튼으로 열기</p>
   <a class="btn" id="go" href="#" hidden>히트덱 패드 열기</a>
 </div>
 <script>
 /* 히트덱 패드(안드로이드) 브라우저 로그인 복귀 (구글 대체 경로·Microsoft)
-   r32 (뮤즈 MZ-008): 토큰을 주소에 싣지 않는다 (PKCE).
-   앱 → 브라우저에서 Supabase 로그인(code_challenge) → 이 페이지(?code=…) → hitdeckpad://auth?code=… 로 코드만 넘긴다.
-   코드는 한 번만 쓸 수 있고, 앱에만 있는 code_verifier가 있어야 세션으로 바뀐다.
+   r32 (뮤즈 MZ-008): 토큰을 주소에 싣지 않는다 (PKCE)
+   앱 → 브라우저에서 Supabase 로그인(code_challenge) → 이 페이지(?code=…) → hitdeckpad://auth?code=… 로 코드만 넘긴다
+   코드는 한 번만 쓸 수 있고, 앱에만 있는 code_verifier가 있어야 세션으로 바뀐다
    예전 앱(토큰이 # 뒤에 붙어 옴)은 토큰을 넘기지 않고 업데이트를 안내한다. */
 (function () {
   var L = (navigator.language || 'ko').slice(0, 2).toLowerCase();
   var TR = {
     en: {
       '히트덱 패드로 돌아가기': 'Back to HitDeck Pad', '히트덱 패드로 돌아가는 중': 'Returning to HitDeck Pad',
-      '로그인 완료. 앱이 열리지 않을 땐 아래 버튼으로 열기.': 'You’re signed in. If the app doesn’t open, tap the button below.',
+      '로그인 완료, 앱이 열리지 않을 땐 아래 버튼으로 열기': 'You’re signed in. If the app doesn’t open, tap the button below.',
       '히트덱 패드 열기': 'Open HitDeck Pad', '로그인 실패': 'Couldn’t finish signing in',
-      '히트덱 패드 앱으로 돌아가서 다시 시도.': 'Go back to the HitDeck Pad app and try again.',
+      '히트덱 패드 앱으로 돌아가서 다시 시도': 'Go back to the HitDeck Pad app and try again.',
       '앱 업데이트 필요': 'Please update the app',
-      '앱을 최신 버전으로 업데이트한 뒤 다시 로그인.': 'Update the app to the latest version, then sign in again.'
+      '앱을 최신 버전으로 업데이트한 뒤 다시 로그인': 'Update the app to the latest version, then sign in again.'
     },
     ja: {
       '히트덱 패드로 돌아가기': 'HitDeck Padに戻る', '히트덱 패드로 돌아가는 중': 'HitDeck Padに戻っています',
-      '로그인 완료. 앱이 열리지 않을 땐 아래 버튼으로 열기.': 'ログインしました。アプリが開かない場合は下のボタンを押してください。',
+      '로그인 완료, 앱이 열리지 않을 땐 아래 버튼으로 열기': 'ログインしました。アプリが開かない場合は下のボタンを押してください。',
       '히트덱 패드 열기': 'HitDeck Padを開く', '로그인 실패': 'ログインを完了できませんでした',
-      '히트덱 패드 앱으로 돌아가서 다시 시도.': 'HitDeck Padアプリに戻って、もう一度お試しください。',
+      '히트덱 패드 앱으로 돌아가서 다시 시도': 'HitDeck Padアプリに戻って、もう一度お試しください。',
       '앱 업데이트 필요': 'アプリをアップデートしてください',
-      '앱을 최신 버전으로 업데이트한 뒤 다시 로그인.': 'アプリを最新バージョンにアップデートしてから、もう一度ログインしてください。'
+      '앱을 최신 버전으로 업데이트한 뒤 다시 로그인': 'アプリを最新バージョンにアップデートしてから、もう一度ログインしてください。'
     }
   };
   function T(s) { var t = TR[L]; return (t && t[s]) || s; }
@@ -70,11 +70,11 @@
   history.replaceState(null, '', location.pathname);   // 주소창·기록에 코드·토큰을 남기지 않는다
   if (oldApp) {
     // 예전 앱이 시작한 로그인(토큰이 # 뒤에 옴): 토큰을 앱으로 넘기지 않는다
-    fail('앱 업데이트 필요', T('앱을 최신 버전으로 업데이트한 뒤 다시 로그인.'));
+    fail('앱 업데이트 필요', T('앱을 최신 버전으로 업데이트한 뒤 다시 로그인'));
     return;
   }
   if (!/^[A-Za-z0-9._-]{8,200}$/.test(code)) {
-    fail('로그인 실패', (err ? String(err).slice(0, 200) + ' ' : '') + T('히트덱 패드 앱으로 돌아가서 다시 시도.'));
+    fail('로그인 실패', (err ? String(err).slice(0, 200) + ' ' : '') + T('히트덱 패드 앱으로 돌아가서 다시 시도'));
     return;
   }
   var qs = 'code=' + encodeURIComponent(code);
