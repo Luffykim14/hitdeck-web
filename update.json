@@ -1,7 +1,7 @@
 {
-  "version": "0.32.5",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.32.5/HitDeck.exe",
-  "sha256": "c165266484389337deb02f9f67004e2ec8bcf92cd846d948fea2f46bc5a4a16b",
-  "notes": "로그인 필수(출시 전 초대 전용) · 버튼 복사·붙여넣기 · 설정 메뉴 글자 깨짐 보완",
-  "sig": "dl+j8mIswZS3SmYwSCSHHF//+NdP3PVPk2MMxEAoSfe22v8EaXPLxZ6p2qSuuXHZJSzH+kOvQD6sc9Ib9tFdSA=="
+  "version": "0.32.6",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.32.6/HitDeck.exe",
+  "sha256": "647a05e202f64ddf631562991ddcaa6e3ae17abb494f68f5d70c8e41f3053a4f",
+  "notes": "설정(⚙) 메뉴 글자 깨짐 수정",
+  "sig": "joPP7Z6VSGHxNlAKZspTJ/wjjUPac1UTrT4VAZRet/THYPPQv62gkl/7o7aZBTVpQeB4js4U/sA//r6BpuYJDw=="
 }
