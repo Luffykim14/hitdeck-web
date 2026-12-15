@@ -183,7 +183,7 @@ $('logoutLink').onclick=async(e)=>{e.preventDefault();
   if(HDAuth.app){try{HitDeckApp.logout();}catch(err){}return;}   /* 앱이 중계 끊기·서버 로그아웃·토큰 지우기를 한다 */
   await kickRelay();try{const s=await getSess();if(s)await HDLink.release(s.access_token);}catch(err){}await sb.auth.signOut({scope:'local'});check();};
 /* v0.30.10 N-2: PC 프로그램 받는 링크 */
-const DL_URL='https://hitdeck.sinabroad.com/'+(HD_LANG==='en'?'en/':HD_LANG==='ja'?'ja/':'');
+const DL_URL='https://hitdeck.sinabroad.com/'+(HD_LANG==='en'?'en/':HD_LANG==='ja'?'ja/':'')+'pc';  /* PC 다운로드 페이지 (이슈 #4 댓글 7722930292) */
 $('dlAddr').textContent=DL_URL.replace('https://','').replace(/\/$/,'');
 function dlText(){return T('히트덱 PC 프로그램(Windows) 무료 다운로드: ')+DL_URL;}
 $('dlShare').onclick=async()=>{

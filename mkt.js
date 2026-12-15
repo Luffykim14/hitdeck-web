@@ -41,6 +41,7 @@
     var h = a.getAttribute('href') || '';
     if (/releases\/(latest\/)?download\/HitDeck\.exe/.test(h)) return 'pc';
     if (/apps\.microsoft\.com|microsoft\.com\/store/.test(h)) return 'msstore';
+    if (/apps\.apple\.com\//.test(h)) return 'macstore';
     if (/play\.google\.com\/store\/apps/.test(h)) return 'play';
     return '';
   }
