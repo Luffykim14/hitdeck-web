@@ -1,7 +1,7 @@
 {
-  "version": "0.32.0",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.32.0/HitDeck.exe",
-  "sha256": "d59aa0019953e08b31aad6bbc9f79de6fc91362786afe2b730b1ba38ad378359",
-  "notes": "같은 계정으로 로그인하면 폰이 QR 없이 자동 연결, 밖에서 연결 종단간 암호화, 방화벽 고치기 버튼, 폰 위젯 프리셋, 앱 안 공지",
-  "sig": "YmUBXRNNsdwa2VopZGQdhf4mQT9MmKl55UC79BJercKR/xOpMVLxGnRR/KrdIFNgNm/oX5xc+59LD2KlxuKy2A=="
+  "version": "0.32.3",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.32.3/HitDeck.exe",
+  "sha256": "7dadb03fb53364cd3b3fe5931ecfe47bbcb77e626a9791f9ae033f89b683835f",
+  "notes": "화면 문구를 짧은 명사형으로 정리, '폰' 표기를 '스마트폰'으로 통일, 아이패드·갤럭시탭에서 패드 버튼이 화면에 맞게 커짐",
+  "sig": "cHwPE67tT/r53amoOLuFYhjkZUe67kWWPqwXKKVU4nuZDNW1v0RjNHSNfS4g320RI993xgA62kWbJsUBSuWduA=="
 }
