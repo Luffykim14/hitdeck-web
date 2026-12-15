@@ -27,8 +27,11 @@
     var label = MS.getAttribute('data-pre');
     if (label) MS.innerHTML = MS_HTML.replace(/<\/svg>[\s\S]*$/, '</svg>' + label);
   }
+  function storeLive() { MS.href = MS_HREF; MS.setAttribute('target', '_blank'); MS.innerHTML = MS_HTML; }
+  /* 뮤즈 잔여: plans.json을 읽기 전 잠깐 스토어 버튼이 보여 느린 망에서 비공개 스토어로 가던 것 → 처음부터 직접 받기로 두고, 공개 날에만 스토어로 */
+  preStore();
   fetch('/plans.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (p) {
-    if (p.store_live !== true) preStore();
+    if (p.store_live === true) storeLive();
     var u = typeof p.mac_store_url === 'string' ? p.mac_store_url : '';
     if (p.mac_live === true && /^https:\/\/apps\.apple\.com\//.test(u)) { MAC.href = u; layout(true); }
   }).catch(function () { preStore(); });   /* plans.json을 못 읽으면 공개 전으로 본다 */
