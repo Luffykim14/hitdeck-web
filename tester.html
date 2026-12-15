@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>히트덱 테스터 가입 | HitDeck</title>
+<link rel="icon" href="favicon.ico?v=3">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+body{font-family:Pretendard,-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;color:#111318;background:#F5F6F8;line-height:1.7;margin:0}
+.wrap{max-width:520px;margin:0 auto;padding:48px 22px 70px}
+.logo{height:30px;display:block;margin-bottom:28px}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:#5B6070;font-size:15px;margin:0 0 26px}
+.card{background:#fff;border:1px solid #E3E5EB;border-radius:16px;padding:22px;margin:0 0 14px}
+.step{font-size:12.5px;font-weight:700;color:#4F5BFF;margin:0 0 4px}
+h2{font-size:17px;margin:0 0 12px}
+button,.btn{display:block;width:100%;box-sizing:border-box;font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:13px 16px;margin:8px 0 0;cursor:pointer;text-align:center;text-decoration:none}
+.kakao{background:#FEE500;color:#191919}.google{background:#fff;color:#111318;border:1px solid #D9DCE3}.ms{background:#2F2F2F;color:#fff}
+.primary{background:#4F5BFF;color:#fff}.ghost{background:#EEF0F6;color:#111318}
+.who{font-weight:700}.msg{font-size:14px;color:#5B6070;margin-top:10px}.ok{color:#1F8A5B;font-weight:700}.err{color:#C2264D;font-weight:700}
+.dim{opacity:.45;pointer-events:none}
+.fine{font-size:12.5px;color:#8A8F9C;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<img class="logo" src="logo.svg?v=3" alt="HITDECK">
+<h1 id="h1">히트덱 테스터 가입</h1>
+<p class="lead" id="lead">출시 전 테스트 기간. 이 초대 링크로 가입한 계정만 히트덱 사용 가능.</p>
+
+<div class="card" id="c1">
+  <p class="step" id="s1">1단계</p>
+  <h2 id="h2a">로그인</h2>
+  <div id="out">
+    <button class="kakao" id="kakaoBtn">카카오로 로그인</button>
+    <button class="google" id="googleBtn">구글로 로그인</button>
+    <button class="ms" id="msBtn">Microsoft로 로그인</button>
+  </div>
+  <div id="in" style="display:none">
+    <p class="msg"><span id="tIn">로그인한 계정:</span> <span class="who" id="who"></span></p>
+    <button class="ghost" id="outBtn">다른 계정으로 로그인</button>
+  </div>
+</div>
+
+<div class="card" id="c2">
+  <p class="step" id="s2">2단계</p>
+  <h2 id="h2b">테스터 등록</h2>
+  <p class="msg" id="joinMsg">로그인하면 자동으로 등록.</p>
+</div>
+
+<div class="card dim" id="c3">
+  <p class="step" id="s3">3단계</p>
+  <h2 id="h2c">PC 프로그램 설치</h2>
+  <a class="btn primary" id="dlBtn" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe" download>Windows PC 프로그램 받기</a>
+  <p class="fine" id="fine1">설치 뒤 PC 히트덱 오른쪽 위 [로그인]에서 같은 계정으로 로그인. 처음 실행 때 'Windows의 PC 보호' 창이 뜨면 [추가 정보] → [실행].</p>
+  <p class="fine" id="fine2">안드로이드 앱 테스트는 구글 계정 이메일을 ad.sinabro@gmail.com 으로 보내면 초대.</p>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="hdauth.js?v=1"></script>
+<script>
+(function(){
+const SB_URL='https://oahaxkyxdwudkqyojzty.supabase.co', SB_KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
+const $=id=>document.getElementById(id);
+const qs=new URLSearchParams(location.search);
+/* 초대 코드는 주소의 ?c= 로 받고, 로그인하러 다녀오는 동안 잃지 않게 잠깐 보관 */
+let code=(qs.get('c')||'').trim().toUpperCase();
+try{if(code)sessionStorage.setItem('hd_tester_code',code);else code=sessionStorage.getItem('hd_tester_code')||'';}catch(e){}
+const lang=(function(){var l=(navigator.language||'ko').slice(0,2).toLowerCase();return l==='ko'?'ko':(l==='ja'?'ja':'en');})();
+const D={
+ ko:{wait:'등록하는 중…',ok:'테스터 등록 완료. 이제 PC 프로그램에서 이 계정으로 로그인.',already:'이미 등록된 계정. 이 계정으로 PC 프로그램에 로그인.',bad:'초대 코드가 맞지 않거나 마감됨. 받은 링크를 다시 확인.',nocode:'초대 코드가 없는 주소. 받은 초대 링크를 그대로 열기.',fail:'등록 실패. 잠시 후 다시 시도.',nosb:'로그인 기능을 불러오지 못함. 새로고침 필요.'},
+ en:{h1:'Join the HitDeck test',lead:'Pre-launch test period. Only accounts that join through this invite link can use HitDeck.',s1:'Step 1',h2a:'Sign in',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',msBtn:'Sign in with Microsoft',tIn:'Signed in as:',outBtn:'Sign in with another account',s2:'Step 2',h2b:'Tester registration',joinMsg:'Registers automatically after you sign in.',s3:'Step 3',h2c:'Install the PC app',dlBtn:'Download for Windows PC',fine1:"After installing, sign in with the same account from [Sign in] at the top right of HitDeck on your PC. If 'Windows protected your PC' appears the first time, choose [More info] → [Run anyway].",fine2:'To test the Android app, send your Google account email to ad.sinabro@gmail.com for an invite.',wait:'Registering…',ok:'You are registered as a tester. Now sign in with this account in the PC app.',already:'This account is already registered. Sign in with it in the PC app.',bad:'The invite code is wrong or no longer available. Check your invite link.',nocode:'This address has no invite code. Open the invite link exactly as you received it.',fail:'Registration failed. Try again shortly.',nosb:'Could not load sign-in. Please refresh.'},
+ ja:{h1:'HitDeck テスター登録',lead:'リリース前のテスト期間。この招待リンクで登録したアカウントのみHitDeckを利用可能。',s1:'ステップ1',h2a:'ログイン',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',msBtn:'Microsoftでログイン',tIn:'ログイン中のアカウント:',outBtn:'別のアカウントでログイン',s2:'ステップ2',h2b:'テスター登録',joinMsg:'ログインすると自動で登録。',s3:'ステップ3',h2c:'PCアプリのインストール',dlBtn:'Windows PCアプリをダウンロード',fine1:'インストール後、PCのHitDeck右上の[ログイン]から同じアカウントでログイン。初回に「WindowsによってPCが保護されました」と出たら[詳細情報]→[実行]。',fine2:'Androidアプリのテストは、Googleアカウントのメールを ad.sinabro@gmail.com へ送ると招待。',wait:'登録中…',ok:'テスター登録完了。PCアプリでこのアカウントでログイン。',already:'登録済みのアカウント。このアカウントでPCアプリにログイン。',bad:'招待コードが違うか、受付終了。招待リンクを再確認。',nocode:'招待コードのないアドレス。受け取った招待リンクをそのまま開く。',fail:'登録に失敗。しばらくしてから再試行。',nosb:'ログイン機能を読み込めません。再読み込みが必要。'}
+};
+const T=Object.assign({},D.ko,D[lang]||{});
+if(lang!=='ko'){document.documentElement.lang=lang;for(const k of ['h1','lead','s1','h2a','kakaoBtn','googleBtn','msBtn','tIn','outBtn','s2','h2b','joinMsg','s3','h2c','dlBtn','fine1','fine2']) if(T[k]&&$(k)) $(k).textContent=T[k];}
+function say(t,cls){const m=$('joinMsg');m.textContent=t;m.className='msg'+(cls?' '+cls:'');}
+if(!code){say(T.nocode,'err');}
+if(!window.supabase||!window.HDAuth){say(T.nosb,'err');return;}
+const APP=HDAuth.app;
+const sb=HDAuth.client(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
+async function getSess(){if(APP)return HDAuth.session(false);const {data:{session}}=await sb.auth.getSession();return session;}
+const SELF=new URL('tester.html',location.href).href.split(/[?#]/)[0]+'?c='+encodeURIComponent(code);
+let joining=false;
+async function render(){
+  const s=await getSess();
+  if(!s){$('in').style.display='none';$('out').style.display='block';$('c3').classList.add('dim');return;}
+  const m=s.user.user_metadata||{};
+  $('who').textContent=s.user.email||m.name||m.full_name||s.user.id.slice(0,8);
+  $('in').style.display='block';$('out').style.display='none';
+  if(!code||joining)return;
+  joining=true;say(T.wait);
+  try{
+    const {data,error}=await sb.rpc('hd_join_tester',{p_code:code});
+    if(error){say(T.fail+' ('+(error.message||'')+')','err');}
+    else if(data&&data.ok){say(data.already?T.already:T.ok,'ok');$('c3').classList.remove('dim');}
+    else say(T.bad,'err');
+  }catch(e){say(T.fail,'err');}
+  joining=false;
+}
+$('kakaoBtn').addEventListener('click',()=>APP?HitDeckApp.login('kakao'):sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:SELF}}));
+$('googleBtn').addEventListener('click',()=>APP?HitDeckApp.login('google'):sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:SELF,queryParams:{prompt:'select_account'}}}));
+$('msBtn').addEventListener('click',()=>APP?HitDeckApp.login('azure'):sb.auth.signInWithOAuth({provider:'azure',options:{scopes:'email',redirectTo:SELF}}));
+$('outBtn').addEventListener('click',async()=>{if(APP){try{HitDeckApp.logout();}catch(e){}return;}try{await sb.auth.signOut({scope:'local'});}catch(e){}render();});
+if(!APP)sb.auth.onAuthStateChange(()=>render());
+render();
+})();
+</script>
+</body>
+</html>
