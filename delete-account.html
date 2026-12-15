@@ -128,7 +128,7 @@ $('delBtn').addEventListener('click',async()=>{
   /* 뮤즈검수 M-071: 마지막으로 어떤 계정인지 보여 주고 한 번 더 확인 */
   if(!confirm((T.confirm||D.ko.confirm)+'\n\n'+$('who').textContent)){b.classList.remove('arm');b.textContent=T.delBtn||'계정 삭제';arm=0;return;}
   b.disabled=true;$('nowMsg').textContent=T.busy||D.ko.busy;
-  try{const session=await getSess();if(session)await fetch('https://hitdeck-relay.luffykim14.workers.dev/v1/kick',{method:'POST',headers:{Authorization:'Bearer '+session.access_token}});}catch(e){}   /* M-019 */
+  try{const session=await getSess();if(session)await (async()=>{for(const u of (/(^|\.)hitdeck\.sinabroad\.com$/.test(location.hostname)?['/relay/v1/kick']:[]).concat(['https://hitdeck-relay.luffykim14.workers.dev/v1/kick'])){try{const r=await fetch(u,{method:'POST',headers:{Authorization:'Bearer '+session.access_token}});if(r.ok)break;}catch(e){}}})();}catch(e){}   /* M-019 */
   const {error}=await sb.rpc('delete_my_account',{keep_shared:!$('delShared').checked});
   if(error){b.disabled=false;$('nowMsg').textContent=(T.fail||D.ko.fail)+' ('+(error.message||'')+')';return;}
   try{Object.keys(localStorage).filter(k=>k.startsWith('sb-')).forEach(k=>localStorage.removeItem(k));localStorage.removeItem('padUrl');}catch(e){}
