@@ -18,8 +18,18 @@
     if (macFirst) BOX.insertBefore(MAC, MS); else BOX.insertBefore(MS, MAC);
   }
   layout(false);
+  /* 12/15: 마이크로소프트 스토어 공개(plans.json store_live) 전에는 스토어 주소가 열리지 않으므로 같은 자리에 PC 프로그램 직접 받기.
+     공개 날 store_live가 true가 되면 HTML 그대로(스토어 버튼) */
+  var EXE = 'https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe';
+  var MS_HREF = MS.getAttribute('href'), MS_HTML = MS.innerHTML;
+  function preStore() {
+    MS.href = EXE; MS.removeAttribute('target');
+    var label = MS.getAttribute('data-pre');
+    if (label) MS.innerHTML = MS_HTML.replace(/<\/svg>[\s\S]*$/, '</svg>' + label);
+  }
   fetch('/plans.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (p) {
+    if (p.store_live !== true) preStore();
     var u = typeof p.mac_store_url === 'string' ? p.mac_store_url : '';
     if (p.mac_live === true && /^https:\/\/apps\.apple\.com\//.test(u)) { MAC.href = u; layout(true); }
-  }).catch(function () { });
+  }).catch(function () { preStore(); });   /* plans.json을 못 읽으면 공개 전으로 본다 */
 })();
