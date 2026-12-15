@@ -328,12 +328,12 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <style id="v0312-nav">.nav-burger{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--ink);cursor:pointer;margin-left:10px}
 @media(max-width:1040px){.nav-menu{display:none}.nav-burger{display:inline-flex}}
 header.open .nav-menu{display:flex;position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:6px 24px 14px;box-shadow:0 16px 30px -18px rgba(17,19,24,.35)}
-header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</style></head>
+header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</style><style id="win-soon">a[data-soon]{opacity:.55;cursor:default}</style></head>
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="ja/"><img alt="HitDeck" class="logo-word" height="26" src="logo.svg?v=3" width="112"/> <small>by Sinabro Labs</small></a>
 <nav class="nav-menu"><a href="ja/#actions">機能</a><a href="ja/#phonepad">スマホパッド</a><a href="ja/#remote">PC操作</a><a href="ja/#pricing">料金</a><a class="on" href="ja/gallery.html">デッキギャラリー</a><a href="ja/icons.html">アイコン</a></nav><details class="lang-sw"><summary aria-label="言語を選択"><svg aria-hidden="true" class="gl" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>日本語</span><svg aria-hidden="true" class="cv" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></summary><div class="lang-menu"><a href="./gallery.html" hreflang="ko" lang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a href="en/gallery.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a aria-current="true" class="on" href="ja/gallery.html" hreflang="ja" lang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a></div></details>
-<span style="display:flex;align-items:center"><a class="btn-nav" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">無料ダウンロード</a><button aria-expanded="false" aria-label="メニュー" class="nav-burger" type="button">☰</button></span>
+<span style="display:flex;align-items:center"><a class="btn-nav" data-win="" data-soon="" aria-disabled="true" data-live="無料ダウンロード">公開準備中</a><button aria-expanded="false" aria-label="メニュー" class="nav-burger" type="button">☰</button></span>
 </div></header>
 <section class="hero">
 <div class="wrap">
@@ -368,7 +368,7 @@ header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</sty
 <div class="step"><b>3</b><h4>名前と説明を書く</h4><p>どんな作業に使うデッキか、1行で十分です。投稿するとすぐにここに表示されます。</p></div>
 </div>
 <p class="note"><b>共有する前に確認を。</b> テキストボタンにパスワード・口座番号・住所などの個人情報が入っていたら、消してから投稿してください。投稿したデッキは誰でも見られます。</p>
-<div class="getapp"><p>まだHitDeckがない方は、まずダウンロード。Windows 10/11、無料。</p><a download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">HitDeckをダウンロード</a></div>
+<div class="getapp"><p>まだHitDeckがない方は、まずダウンロード。Windows 10/11、無料。</p><a data-win="" data-soon="" aria-disabled="true" data-live="HitDeckをダウンロード">公開準備中</a></div>
 </div></section>
 <div class="wrap"><footer><span>© Sinabro Labs · HitDeck</span><span><a href="ja/#how">使い方</a> <a href="ja/#faq">FAQ</a> <a href="ja/privacy.html">プライバシーポリシー（韓国語）</a> <a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></span></footer></div>
 <dialog id="dlg"><button aria-label="閉じる" class="close" id="dlgClose">×</button><div class="dlg" id="dlgBody"></div></dialog>
