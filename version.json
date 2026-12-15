@@ -4,10 +4,11 @@
   "sha256": "c3334b01ec1bb7301da74cf6051846983e1ac53486617a7ce8d0f37254794174",
   "notes": "홈페이지 주소가 hitdeck.sinabroad.com 으로 바뀌었어요. 업데이트 파일은 더 빠르고 안정적인 곳에서 받아요.",
   "android": {
-    "versionCode": 22,
+    "versionCode": 46,
     "apk": "https://hitdeck.sinabroad.com/download/HitDeckPad.apk",
-    "notes": "이 폰에서 로그아웃하면 로그인 화면이 바로 다시 떠요. 밖에서 인터넷으로 쓰다가 같은 와이파이로 돌아오면 PC에 직접 연결로 자동으로 바뀌어요(더 빨라요).",
-    "notes_en": "Signing out on this phone now takes you straight back to the sign-in screen. When you come back to the same Wi-Fi while using the internet relay, it switches to a direct connection to your PC automatically (faster).",
-    "notes_ja": "このスマホでログアウトすると、すぐにログイン画面に戻ります。外でインターネット経由で使っていて同じWi-Fiに戻ると、PCへの直接接続に自動で切り替わります（より速い）。"
+    "notes": "새 버전 (1.0.0 c46): 로그인 필수, 위젯 글자 크기 버튼, PC 링크 보내기 개선, 앞으로는 구글 플레이 버전 권장",
+    "notes_en": "New version (1.0.0 c46): sign-in required, widget text size button, better PC link sharing. Google Play version recommended from now on.",
+    "notes_ja": "新しいバージョン (1.0.0 c46): ログイン必須、ウィジェットの文字サイズボタン、PCリンク送信の改善。今後はGoogle Play版をおすすめします。",
+    "sha256": "82f5dcfd6410e5ca3250742914dc10ab6d4c7088084da38aa378de443702afb1"
   }
 }
