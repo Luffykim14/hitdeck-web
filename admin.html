@@ -222,9 +222,9 @@ table.list td.r,table.list th.r{text-align:right}
       <!-- 12/17 피클 A-1: 1줄 돈(크게) → 2줄 회원(보통) → 한 줄 요약 → 3줄 나머지(작게) -->
       <div class="kpis k4 big" style="margin-top:0">
         <div class="kpi hl"><div class="k">오늘 매출</div><div class="v num" id="kToday">-</div><div class="s" id="kTodayS"></div></div>
-        <div class="kpi"><div class="k">오늘 순수익 <span class="mute">(부가세·수수료 뺀 돈)</span></div><div class="v num" id="kTodayN">-</div><div class="s" id="kTodayNS"></div></div>
+        <div class="kpi"><div class="k">오늘 남는 돈 <span class="mute">(부가세·수수료 뺀 돈)</span></div><div class="v num" id="kTodayN">-</div><div class="s" id="kTodayNS"></div></div>
         <div class="kpi"><div class="k">이번 달 매출</div><div class="v num" id="kMonthG">-</div><div class="s" id="kMonthGS"></div></div>
-        <div class="kpi hl"><div class="k">이번 달 순수익</div><div class="v num" id="kMonth">-</div><div class="s" id="kMonthS"></div></div>
+        <div class="kpi hl"><div class="k">이번 달 남는 돈</div><div class="v num" id="kMonth">-</div><div class="s" id="kMonthS"></div></div>
       </div>
       <div class="kpis k4">
         <div class="kpi"><div class="k">결제 중 회원</div><div class="v num" id="kPaid">-</div><div class="s" id="kPaidS"></div></div>
@@ -240,7 +240,7 @@ table.list td.r,table.list th.r{text-align:right}
         <div class="kpi"><div class="k">최근 7일 오류</div><div class="v num" id="kErr"></div><div class="s" id="kErrS"></div></div>
       </div>
       <div class="row r2">
-        <div class="panel"><h2>일별 순수익 <small>최근 30일, 부가세·수수료 뺀 값</small></h2><div class="chart" id="chRev"></div><div class="axis"><span id="ra0"></span><span id="ra1"></span></div></div>
+        <div class="panel"><h2>일별 남는 돈 <small>최근 30일, 부가세·수수료 뺀 값</small></h2><div class="chart" id="chRev"></div><div class="axis"><span id="ra0"></span><span id="ra1"></span></div></div>
         <div class="panel"><h2>오늘 할 일</h2><div class="alerts" id="alerts"></div></div>
       </div>
       <div class="row r3">
@@ -269,7 +269,7 @@ table.list td.r,table.list th.r{text-align:right}
       </div>
     </section>
 
-    <!-- 매출·순수익 -->
+    <!-- 매출·남는 돈 -->
     <section id="p-rev" class="hide">
       <div class="tools"><div class="seg2" id="revPer">
         <button data-v="m0" class="on">이번 달</button><button data-v="m1">지난달</button><button data-v="d30">최근 30일</button><button data-v="d90">최근 90일</button><button data-v="y0">올해</button>
@@ -311,9 +311,9 @@ table.list td.r,table.list th.r{text-align:right}
           <p class="mute" style="font-size:12px;margin-top:8px">Workers 유료 요금: 요청 월 1,000만(중계와 홈페이지 함수 합계), Durable Objects 요청 월 100만까지 포함</p></div>
       </div>
       <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)">
-        <div class="panel"><h2>순수익 계산 기준 <small>첫 정산금이 들어오면 실제 값으로 맞추기</small></h2>
+        <div class="panel"><h2>남는 돈 계산 기준 <small>첫 정산금이 들어오면 실제 값으로 맞추기</small></h2>
           <table class="kv" id="setKv"></table>
-          <p class="note">순수익 = 결제 금액 − 부가세(국내 결제분 1/11, '우리가 냄'일 때) − 수수료(부가세 뺀 금액 × %). 크리에이터 몫도 이 순수익 기준</p>
+          <p class="note">남는 돈 = 결제 금액 − 부가세(국내 결제분 1/11, '우리가 냄'일 때) − 수수료(부가세 뺀 금액 × %). 크리에이터 몫도 이 남는 돈 기준</p>
         </div>
         <div class="panel"><h2>관리자 기록 <small>최근 100건, 고치거나 지울 수 없음</small></h2><div class="tbl" style="max-height:420px;border:0;margin-top:6px"><table class="list" id="audit"></table></div></div>
       </div>
@@ -430,15 +430,15 @@ function renderOv() {
     hbars($('srcBars'), Object.entries(py.by_source || {}).map(([k, v]) => [SRC[k] || k, v]).sort((x, y) => y[1] - x[1]), { '구글 플레이': '#0F9D6E', '앱스토어': '#17171C', '홈페이지(카드)': '#4F5BFF' });
     hbars($('cycBars'), Object.entries(py.by_plan || {}).map(([k, v]) => { const [pl, cy] = k.split('_'); return [(PLAN[pl] || pl) + ' ' + (CYC[cy] || cy), v]; }).sort((x, y) => y[1] - x[1]));
     $('cGift').textContent = g.active_codes ? num(g.active_codes) : '';
-    $('sumLine').textContent = '이번 달 결제 ' + won(r.month_gross) + ', 순수익 ' + won(r.month_net) + ', 결제 중 ' + num(py.total) + '명';
+    $('sumLine').textContent = '이번 달 결제 ' + won(r.month_gross) + ', 남는 돈 ' + won(r.month_net) + ', 결제 중 ' + num(py.total) + '명';
   } else {
     ['kToday', 'kTodayN', 'kMonthG', 'kMonth'].forEach(id => $(id).textContent = '-');
     $('kMonthS').textContent = '결제 장부(서버 업데이트) 적용 전';
     $('kPaid').textContent = num(paid); $('kPaidS').textContent = '스탠다드 ' + num(p.standard) + ' · 프로 ' + num(p.pro) + ' (선물 포함, 결제 장부 적용 전)';
-    $('chRev').innerHTML = '<div class="pending">결제 장부가 서버에 적용되면 여기에 일별 순수익이 나옴</div>';
+    $('chRev').innerHTML = '<div class="pending">결제 장부가 서버에 적용되면 여기에 일별 남는 돈이 나옴</div>';
     hbars($('srcBars'), Object.entries(p.by_source || {}).map(([k, v]) => [SRC[k] || (k === '?' ? '직접 지급' : k), v]));
     $('cycBars').innerHTML = '<div class="mute" style="margin-top:10px">적용 전</div>';
-    $('sumLine').textContent = '결제 장부가 서버에 적용되면 이번 달 결제·순수익 요약이 여기에 나옴';
+    $('sumLine').textContent = '결제 장부가 서버에 적용되면 이번 달 결제·남는 돈 요약이 여기에 나옴';
   }
   chart($('chSign'), S.signups_daily || [], '명');
   chart($('chAct'), S.active_daily || [], '명');
@@ -474,15 +474,15 @@ async function loadOvExtra() {
     if (RM && RP) {
       const diff = RP.net ? Math.round((RM.net - RP.net) / RP.net * 100) : null;
       $('kMonthS').innerHTML = diff === null ? '지난달 같은 기간(1~' + n.getDate() + '일) 결제 없음' : '지난달 같은 기간(1~' + n.getDate() + '일) 대비 <span class="' + (diff >= 0 ? 'pos' : 'neg') + '">' + (diff >= 0 ? '+' : '') + diff + '%</span>';
-      if (O) $('sumLine').textContent = '이번 달 결제 ' + won(O.revenue.month_gross) + ', 순수익 ' + won(O.revenue.month_net) + ', 결제 중 ' + num(O.paying.total) + '명' + (diff === null ? '' : ', 지난달 같은 기간보다 ' + (diff >= 0 ? '+' : '') + diff + '%');
+      if (O) $('sumLine').textContent = '이번 달 결제 ' + won(O.revenue.month_gross) + ', 남는 돈 ' + won(O.revenue.month_net) + ', 결제 중 ' + num(O.paying.total) + '명' + (diff === null ? '' : ', 지난달 같은 기간보다 ' + (diff >= 0 ? '+' : '') + diff + '%');
     }
     /* 12/17 피클 A-5: 대시보드에 없던 돈 숫자 — 크리에이터에게 줄 돈·아직 안 준 돈·환불·선물 코드 사용 */
     const CRR = (C0 && C0.rows) || [], crTot = CRR.reduce((a, x) => a + (x.share_krw || 0), 0), crUnpaid = CRR.filter(x => x.share_krw > 0 && !x.paid).reduce((a, x) => a + x.share_krw, 0);
-    $('moneyKv').innerHTML = [['순수익 − 크리에이터에게 줄 돈 (남는 돈)', RM ? won(RM.net - (R0.creator_share || 0)) : '-'], ['크리에이터에게 줄 돈', won(crTot)], ['그중 아직 안 준 돈', crUnpaid ? '<span class="neg">' + won(crUnpaid) + '</span>' : '없음'],
+    $('moneyKv').innerHTML = [['최종 남는 돈 (크리에이터에게 줄 돈까지 뺀 돈)', RM ? won(RM.net - (R0.creator_share || 0)) : '-'], ['크리에이터에게 줄 돈', won(crTot)], ['그중 아직 안 준 돈', crUnpaid ? '<span class="neg">' + won(crUnpaid) + '</span>' : '없음'],
       ['환불', RM ? num(RM.refunds) + '건 · ' + won(RM.refund_krw) : '-'], ['선물 코드 사용', O ? num(O.gifts.redeemed_month) + '번 · 남은 코드 ' + num(O.gifts.active_codes) + '개' : '-']]
       .map(r => '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td></tr>').join('');
     const rec = (R0 && R0.recent || []).slice(0, 8);
-    $('recentPay').innerHTML = '<thead><tr><th>시각</th><th>계정</th><th>경로</th><th>요금제</th><th class="r">결제</th><th class="r">순수익</th></tr></thead><tbody>'
+    $('recentPay').innerHTML = '<thead><tr><th>시각</th><th>계정</th><th>경로</th><th>요금제</th><th class="r">결제</th><th class="r">남는 돈</th></tr></thead><tbody>'
       + (rec.length ? rec.map(x => '<tr class="click" data-em="' + esc(x.email || '') + '"><td class="num">' + dt(x.paid_at) + '</td><td>' + esc(x.email || '(없음)') + (x.creator ? ' <span class="tag warn">' + esc(x.creator) + '</span>' : '') + '</td><td>' + (SRC[x.source] || x.source) + '</td><td>' + (PLAN[x.plan] || esc(x.plan)) + ' ' + (CYC[x.cycle] || '') + (x.refunded ? ' <span class="tag off">환불</span>' : '') + '</td><td class="r num">' + won(x.gross) + '</td><td class="r num">' + won(x.net) + '</td></tr>').join('')
         : '<tr><td class="empty" colspan="6">아직 결제 없음</td></tr>') + '</tbody>';
     const top = (C0 && C0.rows || []).slice(0, 5);
@@ -621,7 +621,7 @@ const NOTREADY = '<div class="pending">이 기능은 서버 업데이트(관리�
 async function audit(act, info) { try { const { data } = await sb.rpc('hd_admin_audit', { act, info }); return data === true; } catch (e) { return false; } }
 function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
-/* ── 매출·순수익 ── */
+/* ── 매출·남는 돈 ── */
 let revPer = 'm0', REV = null;
 $('revPer').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; revPer = b.dataset.v; $('revPer').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderRev(); });
 function perRange() {
@@ -645,13 +645,13 @@ async function renderRev() {
   const srcRows = ['play', 'apple', 'web'].map(k => { const v = bs[k] || { count: 0, gross: 0, net: 0 }; return '<tr><td>' + SRC[k] + '</td><td class="r num">' + num(v.count) + '</td><td class="r num">' + won(v.gross) + '</td><td class="r num">−' + won(v.gross - v.net) + '</td><td class="r num"><b>' + won(v.net) + '</b></td><td class="r mute">수수료 ' + esc(st['fee_' + k]) + '% · 부가세 ' + (st['vat_' + k] === '1' ? '뺌' : '안 뺌') + '</td></tr>'; }).join('');
   const planRows = Object.entries(bp).sort((a, b) => b[1].net - a[1].net).map(([k, v]) => { const [pl, cy] = k.split('_'); return '<tr><td>' + (PLAN[pl] || esc(pl)) + ' ' + (CYC[cy] || esc(cy)) + '</td><td class="r num">' + num(v.count) + '</td><td class="r num">' + won(v.gross) + '</td><td class="r num"><b>' + won(v.net) + '</b></td></tr>'; }).join('') || '<tr><td class="mute" colspan="4">없음</td></tr>';
   $('revBody').innerHTML =
-    '<div class="kpis k8">' + kpi('결제 금액', won(T.gross), num(T.count) + '건') + kpi('부가세·수수료', (fees ? '−' : '') + won(fees), '설정값으로 계산') + kpi('순수익', won(T.net), '결제 − 부가세 − 수수료', true)
-    + kpi('크리에이터에게 줄 돈', (data.creator_share ? '−' : '') + won(data.creator_share), '순수익 × 각 비율') + kpi('남는 돈', won(kept), '순수익 − 크리에이터에게 줄 돈', true) + kpi('환불', won(T.refund_krw), num(T.refunds) + '건')
-    + kpi('건당 순수익', won(T.count ? T.net / T.count : 0), '') + kpi('기간', esc(String(data.from)).replace(/-/g, '.'), '~ ' + esc(String(data.to)).replace(/-/g, '.')) + '</div>'
-    + '<div class="row r2"><div class="panel"><h2>일별 순수익</h2><div class="chart" id="chRev2"></div><div class="axis"><span>' + esc(String(data.from)).slice(5).replace('-', '/') + '</span><span>' + esc(String(data.to)).slice(5).replace('-', '/') + '</span></div></div>'
-    + '<div class="panel"><h2>요금제별</h2><div class="tbl" style="border:0;max-height:none"><table class="list"><thead><tr><th>요금제</th><th class="r">건</th><th class="r">결제</th><th class="r">순수익</th></tr></thead><tbody>' + planRows + '</tbody></table></div></div></div>'
-    + '<div class="row"><div class="panel"><h2>결제 경로별 <small>수수료·부가세 기준은 [설정·기록]</small></h2><div class="tbl" style="border:0;max-height:none"><table class="list"><thead><tr><th>경로</th><th class="r">건</th><th class="r">결제</th><th class="r">부가세·수수료</th><th class="r">순수익</th><th class="r">기준</th></tr></thead><tbody>' + srcRows + '</tbody></table></div></div></div>'
-    + '<div class="row"><div class="panel"><h2>결제 내역 <small>최근 100건 · CSV는 오른쪽 위</small></h2><div class="tbl" style="border:0"><table class="list"><thead><tr><th>시각</th><th>계정</th><th>크리에이터</th><th>경로</th><th>요금제</th><th>구분</th><th class="r">결제</th><th class="r">순수익</th></tr></thead><tbody>'
+    '<div class="kpis k8">' + kpi('결제 금액', won(T.gross), num(T.count) + '건') + kpi('부가세·수수료', (fees ? '−' : '') + won(fees), '설정값으로 계산') + kpi('남는 돈', won(T.net), '결제 − 부가세 − 수수료', true)
+    + kpi('크리에이터에게 줄 돈', (data.creator_share ? '−' : '') + won(data.creator_share), '남는 돈 × 각 비율') + kpi('최종 남는 돈', won(kept), '남는 돈 − 크리에이터에게 줄 돈', true) + kpi('환불', won(T.refund_krw), num(T.refunds) + '건')
+    + kpi('건당 남는 돈', won(T.count ? T.net / T.count : 0), '') + kpi('기간', esc(String(data.from)).replace(/-/g, '.'), '~ ' + esc(String(data.to)).replace(/-/g, '.')) + '</div>'
+    + '<div class="row r2"><div class="panel"><h2>일별 남는 돈</h2><div class="chart" id="chRev2"></div><div class="axis"><span>' + esc(String(data.from)).slice(5).replace('-', '/') + '</span><span>' + esc(String(data.to)).slice(5).replace('-', '/') + '</span></div></div>'
+    + '<div class="panel"><h2>요금제별</h2><div class="tbl" style="border:0;max-height:none"><table class="list"><thead><tr><th>요금제</th><th class="r">건</th><th class="r">결제</th><th class="r">남는 돈</th></tr></thead><tbody>' + planRows + '</tbody></table></div></div></div>'
+    + '<div class="row"><div class="panel"><h2>결제 경로별 <small>수수료·부가세 기준은 [설정·기록]</small></h2><div class="tbl" style="border:0;max-height:none"><table class="list"><thead><tr><th>경로</th><th class="r">건</th><th class="r">결제</th><th class="r">부가세·수수료</th><th class="r">남는 돈</th><th class="r">기준</th></tr></thead><tbody>' + srcRows + '</tbody></table></div></div></div>'
+    + '<div class="row"><div class="panel"><h2>결제 내역 <small>최근 100건 · CSV는 오른쪽 위</small></h2><div class="tbl" style="border:0"><table class="list"><thead><tr><th>시각</th><th>계정</th><th>크리에이터</th><th>경로</th><th>요금제</th><th>구분</th><th class="r">결제</th><th class="r">남는 돈</th></tr></thead><tbody>'
     + ((data.recent || []).map(x => '<tr><td class="num">' + dt(x.paid_at) + '</td><td>' + esc(x.email || '(없음)') + '</td><td>' + (x.creator ? '<span class="tag warn">' + esc(x.creator) + '</span>' : '<span class="mute">없음</span>') + '</td><td>' + (SRC[x.source] || esc(x.source)) + '</td><td>' + (PLAN[x.plan] || esc(x.plan)) + ' ' + (CYC[x.cycle] || '') + '</td><td>' + ({ charge: '첫 결제', renewal: '갱신', upgrade: '올리기' }[x.kind] || esc(x.kind)) + (x.refunded ? ' <span class="tag off">환불</span>' : '') + '</td><td class="r num">' + won(x.gross) + (x.currency !== 'KRW' ? ' <span class="mute">(' + esc(x.currency) + ' ' + esc(x.raw) + ')</span>' : '') + '</td><td class="r num">' + won(x.net) + '</td></tr>').join('') || '<tr><td class="empty" colspan="8">이 기간 결제 없음</td></tr>')
     + '</tbody></table></div></div></div>';
   chartMoney($('chRev2'), data.daily || []);
@@ -671,9 +671,9 @@ async function renderCr() {
   $('crBody').innerHTML = '<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">'
     + '<div class="kpi"><div class="k">크리에이터</div><div class="v sm num">' + num(CR.filter(x => x.active).length) + '명</div><div class="s">꺼 둔 코드 ' + num(CR.filter(x => !x.active).length) + '</div></div>'
     + '<div class="kpi"><div class="k">코드로 가입 (그달)</div><div class="v sm num">' + num(CR.reduce((a, x) => a + x.signups_month, 0)) + '명</div><div class="s">전체 ' + num(CR.reduce((a, x) => a + x.signups, 0)) + '명</div></div>'
-    + '<div class="kpi hl"><div class="k">그달 지급할 몫</div><div class="v sm num">' + won(tot) + '</div><div class="s">순수익 ' + won(CR.reduce((a, x) => a + x.net_krw, 0)) + ' 기준</div></div>'
+    + '<div class="kpi hl"><div class="k">그달 지급할 몫</div><div class="v sm num">' + won(tot) + '</div><div class="s">남는 돈 ' + won(CR.reduce((a, x) => a + x.net_krw, 0)) + ' 기준</div></div>'
     + '<div class="kpi"><div class="k">아직 안 준 몫</div><div class="v sm num ' + (unpaid ? 'neg' : '') + '">' + won(unpaid) + '</div><div class="s">[지급 기록]으로 표시</div></div></div>'
-    + '<div class="tbl" style="margin-top:12px"><table class="list"><thead><tr><th>크리에이터</th><th>코드·링크</th><th class="r">비율</th><th class="r">가입</th><th class="r">지금 유료</th><th class="r">그달 결제</th><th class="r">그달 순수익</th><th class="r">그달 몫</th><th>지급</th><th class="r">누적 몫 / 누적 지급</th><th></th></tr></thead><tbody>'
+    + '<div class="tbl" style="margin-top:12px"><table class="list"><thead><tr><th>크리에이터</th><th>코드·링크</th><th class="r">비율</th><th class="r">가입</th><th class="r">지금 유료</th><th class="r">그달 결제</th><th class="r">그달 남는 돈</th><th class="r">그달 몫</th><th>지급</th><th class="r">누적 몫 / 누적 지급</th><th></th></tr></thead><tbody>'
     + (CR.length ? CR.map((x, i) => '<tr><td><b>' + esc(x.name) + '</b>' + (x.active ? '' : ' <span class="tag off">꺼짐</span>') + (x.contact ? '<br><span class="mute" style="font-size:12px">' + esc(x.contact) + '</span>' : '') + '</td>'
       + '<td><span class="num">' + esc(x.code) + '</span> <button class="btn mini" data-cp="' + i + '">링크 복사</button></td>'
       + '<td class="r num">' + esc(x.share_pct) + '%</td><td class="r num">' + num(x.signups) + ' <span class="mute">(+' + num(x.signups_month) + ')</span></td><td class="r num">' + num(x.paying_now) + '</td>'
@@ -682,7 +682,7 @@ async function renderCr() {
       + '<td class="r num">' + won(x.all_share_krw) + ' / ' + won(x.paid_total) + '</td>'
       + '<td><button class="btn mini" data-pay="' + i + '">지급 기록</button> <button class="btn mini" data-ed="' + i + '">수정</button></td></tr>').join('')
       : '<tr><td class="empty" colspan="11">아직 크리에이터 없음, 오른쪽 위 [+ 크리에이터 추가]</td></tr>')
-    + '</tbody></table></div><p class="note">크리에이터 몫 = 그 코드로 들어온 사람이 코드를 넣은 뒤 낸 결제의 순수익 × 비율 (환불 제외). 링크로 들어온 사람은 hitdeck.sinabroad.com/code 에서 로그인하면 코드가 자동으로 들어감</p>';
+    + '</tbody></table></div><p class="note">크리에이터 몫 = 그 코드로 들어온 사람이 코드를 넣은 뒤 낸 결제의 남는 돈 × 비율 (환불 제외). 링크로 들어온 사람은 hitdeck.sinabroad.com/code 에서 로그인하면 코드가 자동으로 들어감</p>';
 }
 $('crBody').addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b || !CR) return;
@@ -701,7 +701,7 @@ function crForm(x) {
   const f = $('crForm'); f.classList.remove('hide');
   f.innerHTML = '<h2>' + (x ? '크리에이터 수정' : '크리에이터 추가') + ' <small>코드는 영문·숫자·-·_ (대문자로 저장)</small></h2><div class="form">'
     + '<label>채널 이름<input id="cfName" maxlength="80"></label><label>코드<input id="cfCode" maxlength="30" placeholder="예: TECHTUBE"></label>'
-    + '<label>돌려줄 비율 (순수익의 %)<input id="cfPct" type="number" min="0" max="100" step="0.5" value="30"></label>'
+    + '<label>돌려줄 비율 (남는 돈의 %)<input id="cfPct" type="number" min="0" max="100" step="0.5" value="30"></label>'
     + '<label>상태<select id="cfAct"><option value="true">켜짐</option><option value="false">꺼짐 (새로 못 넣음)</option></select></label>'
     + '<label class="wide">연락처·정산 메모 (관리자만 봄)<input id="cfContact" maxlength="200"></label><label class="wide">메모<input id="cfNote" maxlength="300"></label>'
     + '<div class="acts"><button class="btn" id="cfX">닫기</button><button class="btn pri" id="cfSave">저장</button></div></div>';
