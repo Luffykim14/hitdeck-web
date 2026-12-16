@@ -673,6 +673,7 @@ function wrap(s, t, e, b) {
 }
 const BASE = location.origin + location.pathname.replace(/[^/]*$/, '');
 /* 앱(결제 결과)이 이 창에 알려 주는 것을 패드 화면으로 넘긴다 */
+window.hdBack = () => { try { const w = $('pad').contentWindow; return !!(padShown && w && w.hdBack && w.hdBack()); } catch (e) { return false; } };   // 12/16 피클: 안드로이드 뒤로가기는 패드의 열린 층부터
 window.hdPurchased = (ok, msg) => { try { const w = $('pad').contentWindow; if (w && w.hdPurchased) w.hdPurchased(ok, msg); } catch (e) {} };
 
 function showPad(html) {
