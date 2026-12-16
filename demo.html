@@ -100,7 +100,9 @@ function demoFetch(path){
 const BASE=location.origin+location.pathname.replace(/[^/]*$/,'');
 window.HD_RELAY={fetch:demoFetch,base:BASE,demo:true};
 /* 패드 화면 안에서 언어를 바꾸면 그 언어로 이 페이지를 다시 연다 */
-window.hdPadReload=function(w){var q=new URLSearchParams(location.search);if(w==='ko'||w==='en'||w==='ja')q.set('lang',w);location.replace(location.pathname+'?'+q.toString());};
+window.hdPadReload=function(w){var q=new URLSearchParams(location.search);if(w==='ko'||w==='en'||w==='ja'){q.set('lang',w);try{localStorage.setItem('hd_lang_pick',w);}catch(e){}}location.replace(location.pathname+'?'+q.toString());};
+/* 12/16 배포 뒤 발견: 패드 화면은 예전에 저장된 hd_lang(예: 일본어)을 보고 한 번 스스로 언어를 바꾸려 해서, ?lang=ko로 열어도 일본어로 바뀌던 것 → 이 페이지가 고른 언어를 쓰므로 패드의 '자동 한 번 바꾸기'는 이미 한 것으로 표시 (패드 메뉴에서 직접 바꾸는 건 그대로 됨) */
+try{['ko','en','ja'].forEach(function(l){sessionStorage.setItem('hd_lr_'+l,'1');});}catch(e){}
 
 /* 패드 화면을 아래쪽에 맞추기 (위 안내 띠 높이만큼 비움) */
 function fit(){const h=document.getElementById('bar').offsetHeight;const f=document.getElementById('pad');f.style.top=h+'px';f.style.height='calc(100% - '+h+'px)';}
