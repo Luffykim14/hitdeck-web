@@ -438,7 +438,11 @@ function p2pStart() {
       try { if ('jitterBufferTarget' in tr.receiver) tr.receiver.jitterBufferTarget = 0; else if ('playoutDelayHint' in tr.receiver) tr.receiver.playoutDelayHint = 0; } catch (x) {}
       p2p.vidTried = true;
     } catch (x) {}
-    pc.ontrack = (e) => { if (p2p.pc !== pc) return; p2p.stream = (e.streams && e.streams[0]) || new MediaStream([e.track]); };
+    pc.ontrack = (e) => {
+      if (p2p.pc !== pc) return; p2p.stream = (e.streams && e.streams[0]) || new MediaStream([e.track]);
+      // 뮤즈 12번 낮음 1: 영상 트랙이 데이터 채널보다 늦게 오면, 이미 보는 중인 화면을 영상 트랙으로 다시 부탁
+      if (link.scrCb && link.scrOpts && link.scrOpts.rtp && !link.scrRtp && p2p.dc && p2p.dc.readyState === 'open') { try { linkScreen.start(link.scrOpts, link.scrCb); } catch (x) {} }
+    };
   }
   dc.onopen = () => { if (p2p.dc !== dc) return; clearTimeout(p2p.timer); p2p.tries = 0; p2pMoved(); };
   dc.onclose = () => { if (p2p.dc !== dc) return; p2pStop(); setTimeout(p2pStart, 3000); };
@@ -746,7 +750,7 @@ async function start() {
     if (pc) {
       const st = await e2eReady();   // v0.32.0 종단간 인사가 끝날 때까지
       if (st === 'fail') { e2eFail(); return; }
-      window.HD_RELAY = { fetch: linkFetch, base: BASE, ws: linkCtl, screen: linkScreen, screenV: 1, screenRtp: 1, e2e: !!link.e2e };
+      window.HD_RELAY = { fetch: linkFetch, base: BASE, ws: linkCtl, screen: linkScreen, screenV: 1, screenRtp: 1, e2e: !!link.e2e, p2pOn: () => !!(p2p.dc && p2p.dc.readyState === 'open') };   // 12/16 뮤즈 14번: 직접 연결이면 파일 4GB, 중계면 100MB
       const r = await linkFetch('/pad?lang=' + padLang());
       if (!r.ok) throw new Error('http ' + r.status);
       showPad(await r.text());

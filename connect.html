@@ -205,11 +205,15 @@ $('refreshBtn3').onclick=check;
   try{ if(A&&A.wolInfo) info=A.wolInfo()||''; }catch(e){}
   if(!info||!A.wakePc) return;
   const btn=$('wolBtn'), msg=$('wolMsg'); btn.style.display='';
+  let wired=true; try{ wired=JSON.parse(info).wired!==false; }catch(e){}
   const L=(document.documentElement.lang||'ko').slice(0,2);
   const TX={ko:['PC 켜는 중 · ','초 · 켜지면 자동 연결','이 와이파이에서 신호를 보냈지만 PC가 안 켜짐 · PC의 원격 켜기(WoL) 설정과 같은 와이파이인지 확인','같은 와이파이에서만 켤 수 있음'],
             en:['Turning on your PC · ',' s · connects automatically','Sent the wake signal on this Wi-Fi but the PC did not start · check the PC’s Wake-on-LAN setting and that you are on the same Wi-Fi','Works on the same Wi-Fi only'],
             ja:['PCを起動中 · ','秒 · 起動したら自動で接続','このWi-Fiで信号を送ったがPCが起動しない · PCのWake-on-LAN設定と同じWi-Fiかを確認','同じWi-Fiでのみ起動可能']}[L]||null;
   const T=TX||{0:0};
+  /* 뮤즈 13번: 무선으로만 연결된 PC는 꺼진 상태에서 잘 안 켜짐 → 버튼 아래 한 줄 */
+  const WL={ko:'이 PC는 와이파이로 연결되어 있어 꺼진 상태에서는 안 켜질 수 있음, 랜선 연결 추천',en:'This PC is on Wi-Fi, so it may not turn on when fully off, a wired connection is recommended',ja:'このPCはWi-Fi接続のため電源オフからは起動しないことがある、有線LAN接続がおすすめ'}[L];
+  if(!wired && WL){ msg.style.display=''; msg.textContent=WL; }
   /* 안 켜졌을 때 PC 쪽 준비 안내 (설정 이름은 윈도우 화면에 보이는 그대로) */
   const HELP={ko:['PC 쪽 준비 (한 번만)','PC를 공유기에 랜선으로 연결 (와이파이로 연결된 PC는 꺼진 상태에서 잘 안 켜짐)','윈도우 [장치 관리자] → [네트워크 어댑터] → 쓰는 어댑터 → [전원 관리] → [이 장치가 컴퓨터의 대기 모드를 해제할 수 있음] 켜기','같은 창 [고급] → [Wake on Magic Packet] 사용','완전히 끈 상태에서도 켜려면 PC 바이오스(UEFI)에서 Wake on LAN(또는 Power On By PCI-E) 켜기'],
             en:['Set up on the PC (once)','Connect the PC to the router with a cable (PCs on Wi-Fi often cannot be woken when off)','Windows [Device Manager] → [Network adapters] → your adapter → [Power Management] → turn on [Allow this device to wake the computer]','Same window [Advanced] → [Wake on Magic Packet] Enabled','To turn on a fully shut down PC, enable Wake on LAN (or Power On By PCI-E) in the PC BIOS (UEFI)'],
