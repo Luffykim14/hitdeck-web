@@ -1,5 +1,5 @@
 {
-  "_설명": "히트덱 광고/추천 설정. 이 파일만 고치면 홈페이지·PC 앱·폰 앱에 반영돼요. Pro 사용자는 전부 숨겨요.",
+  "_설명": "히트덱 광고/추천 설정, 이 파일만 고치면 홈페이지·PC 앱·스마트폰 앱에 반영, Pro 사용자는 전부 숨김",
   "web": {
     "enabled": true,
     "adsense": {
@@ -8,14 +8,14 @@
         "gallery": "",
         "icons": ""
       },
-      "note": "애드센스 승인 후 client에 ca-pub-5873052582499478, slots에 광고 단위 ID. 비어 있으면 표시 안 함."
+      "note": "애드센스 승인 후 client에 ca-pub-5873052582499478, slots에 광고 단위 ID. 비어 있으면 표시 안 함"
     },
     "slots": {
       "gallery": [
         {
           "title": "히트랩 브라우저 세팅",
           "label": "무료",
-          "text": "아침마다 크롬 창을 자동으로 배치해요. 히트덱과 같은 팀이 만들었어요.",
+          "text": "아침마다 크롬 창 자동 배치, 히트덱과 같은 팀이 만든 도구",
           "href": "./#browser",
           "cta": "보러 가기",
           "color": "#2F38C9",
@@ -33,7 +33,7 @@
         {
           "title": "히트덱 스탠다드 · 프로",
           "label": "준비 중",
-          "text": "스탠다드 월 6,200원, 프로 월 12,300원. 지금은 테스트 기간이라 모든 기능을 무료로 써 볼 수 있어요.",
+          "text": "스탠다드 월 6,200원, 프로 월 12,300원, 지금은 테스트 기간이라 모든 기능 무료 체험 가능",
           "href": "./#pricing",
           "cta": "요금 보기",
           "color": "#4F5BFF",
@@ -56,14 +56,14 @@
     "interval_minutes": 30,
     "items": [
       {
-        "title": "스탠다드 · 프로 요금제가 준비 중이에요",
-        "text": "지금은 테스트 기간, 모든 기능을 무료로 써 볼 수 있어요",
+        "title": "스탠다드 · 프로 요금제 준비 중",
+        "text": "지금은 테스트 기간, 모든 기능 무료 체험 가능",
         "href": "https://hitdeck.sinabroad.com/#pricing",
         "color": "#4F5BFF"
       },
       {
         "title": "덱 갤러리",
-        "text": "다른 사람이 만든 덱을 그대로 가져와요",
+        "text": "다른 사람이 만든 덱 그대로 가져오기",
         "href": "https://hitdeck.sinabroad.com/gallery.html",
         "color": "#2F38C9"
       },
@@ -80,6 +80,6 @@
     "test_mode": true,
     "admob_app_id": "ca-app-pub-5873052582499478~9825296690",
     "banner_unit_id": "ca-app-pub-5873052582499478/8731319834",
-    "note": "test_mode=true면 구글 테스트 배너가 나옴(비공개 테스트 기간). 정식 출시 후 test_mode를 false로 바꾸면 실제 광고. enabled=false면 배너 자체를 숨김."
+    "note": "test_mode=true면 구글 테스트 배너가 나옴(비공개 테스트 기간), 정식 출시 후 test_mode를 false로 바꾸면 실제 광고, enabled=false면 배너 자체를 숨김"
   }
 }

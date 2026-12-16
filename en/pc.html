@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../">
+<title>HitDeck for PC</title>
+<link rel="icon" href="favicon.ico?v=3">
+<link rel="canonical" href="https://hitdeck.sinabroad.com/en/pc">
+<link rel="alternate" hreflang="ko" href="https://hitdeck.sinabroad.com/pc"><link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/pc"><link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/pc">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{--cream:#F5F6F8;--ink:#111318;--sub:#6B6775;--indigo:#4F5BFF;--card:#FFFFFF;--line:#E3E5EB}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px 28px 32px;text-align:center;box-shadow:0 10px 40px rgba(27,29,38,.07)}
+.mark{width:72px;height:72px;border-radius:20px;display:block;margin:0 auto 28px;box-shadow:0 6px 18px rgba(17,19,24,.12)}
+#btns{display:flex;flex-direction:column;align-items:center;gap:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:14px;font-weight:700;text-decoration:none}
+.btn svg{flex:none}
+.big{padding:18px 0;font-size:17px;background:var(--indigo);color:#fff;box-shadow:0 8px 20px rgba(79,91,255,.3)}
+.small{width:auto;padding:10px 18px;font-size:14px;background:transparent;color:var(--sub);border:1px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+<script src="/mkt.js?v=2" defer></script>
+</head>
+<body>
+<main class="card">
+<a href="/en/"><img class="mark" src="icon-192.png?v=3" width="72" height="72" alt="HitDeck"></a>
+<div id="btns">
+<a class="btn big" id="ms" data-pre="Get the Windows PC app" href="https://apps.microsoft.com/detail/9P21WMR5WHL8" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M0 0h8.5v8.5H0zM9.5 0H18v8.5H9.5zM0 9.5h8.5V18H0zM9.5 9.5H18V18H9.5z"/></svg>Microsoft Store</a>
+<a class="btn small" id="mac" href="#" target="_blank" rel="noopener" hidden><svg width="16" height="18" viewBox="0 0 16 19" aria-hidden="true"><path fill="currentColor" d="M13.2 10.1c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8C3.7 4.9 2.3 5.8 1.5 7.2-.1 10-.9 14.1 1.1 17c.8 1.2 1.7 2.4 2.9 2.4 1.2 0 1.6-.8 3-.8s1.8.8 3 .7c1.3 0 2-1.2 2.8-2.3.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.9-1.1-2.9-4.3zM10.9 3.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>Mac App Store</a>
+</div>
+</main>
+<script src="/pc.js?v=2"></script>
+</body>
+</html>
