@@ -1,7 +1,7 @@
 {
-  "version": "0.32.6",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.32.6/HitDeck.exe",
-  "sha256": "647a05e202f64ddf631562991ddcaa6e3ae17abb494f68f5d70c8e41f3053a4f",
-  "notes": "설정(⚙) 메뉴 글자 깨짐 수정",
-  "sig": "joPP7Z6VSGHxNlAKZspTJ/wjjUPac1UTrT4VAZRet/THYPPQv62gkl/7o7aZBTVpQeB4js4U/sA//r6BpuYJDw=="
+  "version": "0.32.7",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.32.7/HitDeck.exe",
+  "sha256": "5eed6c8b686d8e7e44065f795e58888c4f00b5c2b4bcbb5d60510a6178a0af1b",
+  "notes": "Apple로 로그인, PC 화면 보기 안내, 밖에서 연결 안정화, 리뷰 남기기 창",
+  "sig": "s0gsCx7LtUhhgdoav1IW56VbAjywZtZHine8/YyXNCZfniKNup2aaOcgzuIcKm0YEZwth8bXX+Et8FT4QGbM4w=="
 }
