@@ -130,6 +130,33 @@ table.list td.r,table.list th.r{text-align:right}
 .drawer .x{position:absolute;right:16px;top:16px;width:34px;height:34px;border-radius:9px;border:1px solid var(--line)}
 
 @media(max-width:1200px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 관리자 v2 (12/16): 한눈에 보는 대시보드·매출·크리에이터·선물 코드·설정 */
+.kpis.k8{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi .v.sm{font-size:22px}
+.kpi .s .dn{color:var(--coral);font-weight:700}
+.kpi.hl{border-color:#C9CDFF;background:linear-gradient(180deg,#F7F8FF,#fff)}
+.alerts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--line2);font-size:13.5px}
+.alert b{font-weight:700}
+.alert.w{background:var(--sun2)}.alert.e{background:var(--coral2)}.alert.g{background:var(--mint2)}
+.alert .go{margin-left:auto;color:var(--blue);font-weight:700;white-space:nowrap;cursor:pointer}
+.seg2{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:3px;flex-wrap:wrap}
+.seg2 button{height:30px;padding:0 11px;border-radius:7px;font-weight:600;color:var(--sub);font-size:13px}
+.seg2 button.on{background:var(--ink);color:#fff}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--sub);font-weight:600}
+.form input,.form select,.form textarea{height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fff;font-size:13.5px;color:var(--ink)}
+.form textarea{height:auto;min-height:60px;padding:8px 10px;resize:vertical}
+.form .wide{grid-column:span 2}.form .full{grid-column:1/-1}
+.form .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.codes{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#FAFAFB;border:1px solid var(--line2);border-radius:9px;padding:10px 12px;white-space:pre-wrap;max-height:220px;overflow:auto;margin-top:10px}
+.note{font-size:12.5px;color:var(--sub);margin-top:8px}
+.mini{height:28px;padding:0 9px;font-size:12.5px;border-radius:7px}
+.pos{color:var(--mint);font-weight:700}.neg{color:var(--coral);font-weight:700}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pending{padding:16px;border:1px dashed var(--line);border-radius:10px;color:var(--sub);font-size:13.5px;margin-top:10px}
+@media(max-width:1200px){.kpis.k8{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 @media(max-width:860px){
   .app{grid-template-columns:1fr}
   .side{position:static;height:auto;flex-direction:row;align-items:center;gap:6px;overflow-x:auto;padding:10px}
@@ -158,11 +185,15 @@ table.list td.r,table.list th.r{text-align:right}
   <aside class="side">
     <div class="brand"><img class="mark" src="icon-192.png?v=3" alt=""><div>히트덱 관리자<small>Sinabro Labs</small></div></div>
     <nav class="nav" id="nav">
-      <a data-p="ov" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>개요</a>
+      <a data-p="ov" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>대시보드</a>
+      <a data-p="rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>매출·순수익</a>
+      <a data-p="cr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>크리에이터<span class="c" id="cCr"></span></a>
+      <a data-p="gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 4.5 9 8 12 8zm0 0s1.5-5 4.5-3.5S15 8 12 8z"/></svg>선물 코드<span class="c" id="cGift"></span></a>
       <a data-p="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-1.8-5.6-4.5-6.6"/></svg>회원<span class="c" id="cUsers"></span></a>
-      <a data-p="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>결제·요금제<span class="c" id="cPay"></span></a>
+      <a data-p="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>구독 상태<span class="c" id="cPay"></span></a>
       <a data-p="err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>오류 신고<span class="c" id="cErr"></span></a>
       <a data-p="decks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>공유 덱<span class="c" id="cDecks"></span></a>
+      <a data-p="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정·기록</a>
     </nav>
     <div class="foot"><b id="me"></b><button id="logout">로그아웃</button></div>
   </aside>
@@ -176,46 +207,91 @@ table.list td.r,table.list th.r{text-align:right}
       <button class="btn pri" id="reload">새로고침</button>
     </div>
 
-    <!-- 개요 -->
+    <!-- 대시보드 (관리자 v2: 한눈에) -->
     <section id="p-ov">
-      <div class="kpis">
+      <div class="kpis k8">
+        <div class="kpi hl"><div class="k">이번 달 순수익</div><div class="v num" id="kMonth">-</div><div class="s" id="kMonthS"></div></div>
+        <div class="kpi"><div class="k">오늘 결제</div><div class="v num" id="kToday">-</div><div class="s" id="kTodayS"></div></div>
+        <div class="kpi"><div class="k">유료 회원</div><div class="v num" id="kPaid">-</div><div class="s" id="kPaidS"></div></div>
+        <div class="kpi"><div class="k">크리에이터 몫 (이번 달)</div><div class="v num" id="kCr">-</div><div class="s" id="kCrS"></div></div>
         <div class="kpi"><div class="k">전체 회원</div><div class="v num" id="kTotal"></div><div class="s" id="kTotalS"></div></div>
         <div class="kpi"><div class="k">최근 7일 활동</div><div class="v num" id="kAct"></div><div class="s" id="kActS"></div></div>
-        <div class="kpi"><div class="k">유료 회원</div><div class="v num" id="kPaid"></div><div class="s" id="kPaidS"></div></div>
-        <div class="kpi"><div class="k">예상 월 순수익</div><div class="v num" id="kNet"></div><div class="s" id="kNetS"></div></div>
         <div class="kpi"><div class="k">지금 켜진 PC</div><div class="v num" id="kLive"></div><div class="s" id="kLiveS"></div></div>
         <div class="kpi"><div class="k">최근 7일 오류</div><div class="v num" id="kErr"></div><div class="s" id="kErrS"></div></div>
       </div>
       <div class="row r2">
-        <div class="panel"><h2>일별 가입 <small>최근 30일</small></h2><div class="chart" id="chSign"></div><div class="axis"><span id="sa0"></span><span id="sa1"></span></div></div>
+        <div class="panel"><h2>일별 순수익 <small>최근 30일, 부가세·수수료 뺀 값</small></h2><div class="chart" id="chRev"></div><div class="axis"><span id="ra0"></span><span id="ra1"></span></div></div>
+        <div class="panel"><h2>확인할 것</h2><div class="alerts" id="alerts"></div></div>
+      </div>
+      <div class="row r3">
         <div class="panel"><h2>요금제 분포</h2>
           <div class="stack" id="planStack"></div><div class="legend" id="planLeg"></div>
           <table class="kv" id="planKv"></table>
         </div>
+        <div class="panel"><h2>결제 경로 <small>지금 유료</small></h2><div id="srcBars"></div>
+          <h2 style="margin-top:18px">요금제·주기 <small>지금 유료</small></h2><div id="cycBars"></div></div>
+        <div class="panel"><h2>크리에이터 순위 <small>이번 달 몫</small></h2><table class="kv" id="crTop"></table>
+          <p class="note"><a class="go" data-go="cr" style="color:var(--blue);cursor:pointer;font-weight:700">크리에이터 전체 보기</a></p></div>
       </div>
       <div class="row r2">
+        <div class="panel"><h2>일별 가입 <small>최근 30일</small></h2><div class="chart" id="chSign"></div><div class="axis"><span id="sa0"></span><span id="sa1"></span></div></div>
         <div class="panel"><h2>일별 활동 회원 <small>최근 14일</small></h2><div class="chart" id="chAct"></div><div class="axis"><span id="aa0"></span><span id="aa1"></span></div></div>
-        <div class="panel"><h2>로그인 방식</h2><div id="provBars"></div>
-          <h2 style="margin-top:18px">쓰임새</h2><table class="kv" id="useKv"></table>
-        </div>
       </div>
       <div class="row r2">
-        <div class="panel"><h2>최근 가입 <small>상세 목록은 [회원]</small></h2><div class="tbl" style="max-height:none;border:0;margin-top:6px"><table class="list" id="recent"></table></div></div>
-        <div class="panel"><h2>월 매출 계산 <small>지금 유료 회원 기준</small></h2>
-          <table class="kv">
-            <tr><td>스탠다드 <span id="mStdN"></span>명 × <input id="pStd" value="6200" inputmode="numeric">원</td><td class="num" id="mStd"></td></tr>
-            <tr><td>프로 <span id="mProN"></span>명 × <input id="pPro" value="12300" inputmode="numeric">원</td><td class="num" id="mPro"></td></tr>
-            <tr><td>결제 금액 합계</td><td class="num" id="mGross"></td></tr>
-            <tr><td>구글 수수료 (<input id="pFee" value="15" inputmode="numeric">%)</td><td class="num" id="mFee"></td></tr>
-            <tr><td>부가세 (결제 금액의 1/11)</td><td class="num" id="mVat"></td></tr>
-            <tr><td>서버비 (<input id="pSrv" value="0" inputmode="numeric">원)</td><td class="num" id="mSrv"></td></tr>
-            <tr class="tot"><td>남는 돈</td><td class="num" id="mNet"></td></tr>
-          </table>
-        </div>
+        <div class="panel"><h2>최근 결제 <small>상세는 [매출·순수익]</small></h2><div class="tbl" style="max-height:none;border:0;margin-top:6px"><table class="list" id="recentPay"></table></div></div>
+        <div class="panel"><h2>최근 가입 <small>상세는 [회원]</small></h2><div class="tbl" style="max-height:none;border:0;margin-top:6px"><table class="list" id="recent"></table></div></div>
       </div>
-      <div class="row r2">
+      <div class="row r3">
+        <div class="panel"><h2>로그인 방식</h2><div id="provBars"></div></div>
+        <div class="panel"><h2>쓰임새</h2><table class="kv" id="useKv"></table></div>
         <div class="panel"><h2>Cloudflare 사용량 <small id="cfWhen">이번 달</small></h2><table class="kv" id="cfKv"><tr><td class="mute">불러오는 중</td><td></td></tr></table>
-          <p class="mute" style="font-size:12px;margin-top:8px">Workers 유료 요금: 요청 월 1,000만(중계와 홈페이지 함수 합계), Durable Objects 요청 월 100만까지 포함 (넘으면 추가 요금)</p></div>
+          <p class="mute" style="font-size:12px;margin-top:8px">Workers 유료 요금: 요청 월 1,000만(중계와 홈페이지 함수 합계), Durable Objects 요청 월 100만까지 포함</p></div>
+      </div>
+    </section>
+
+    <!-- 매출·순수익 -->
+    <section id="p-rev" class="hide">
+      <div class="tools"><div class="seg2" id="revPer">
+        <button data-v="m0" class="on">이번 달</button><button data-v="m1">지난달</button><button data-v="d30">최근 30일</button><button data-v="d90">최근 90일</button><button data-v="y0">올해</button>
+      </div><span class="mute" id="revRange"></span></div>
+      <div id="revBody"></div>
+    </section>
+
+    <!-- 크리에이터 -->
+    <section id="p-cr" class="hide">
+      <div class="tools"><input type="month" id="crMonth" class="btn" style="height:38px"><span class="mute">그달 결제분 기준 정산 (코드를 넣은 뒤 결제만, 환불 제외)</span><span class="sp" style="flex:1"></span><button class="btn pri" id="crNew">+ 크리에이터 추가</button></div>
+      <div class="panel hide" id="crForm"></div>
+      <div id="crBody" style="margin-top:12px"></div>
+    </section>
+
+    <!-- 선물 코드 -->
+    <section id="p-gift" class="hide">
+      <div class="panel"><h2>선물 코드 만들기 <small>받는 사람이 hitdeck.sinabroad.com/code 에서 넣으면 바로 적용, 결제 중이면 결제가 끝난 뒤 적용</small></h2>
+        <div class="form">
+          <label>등급<select id="gPlan"><option value="pro">프로</option><option value="standard">스탠다드</option></select></label>
+          <label>며칠<input id="gDays" type="number" min="1" max="3650" value="30"></label>
+          <label>코드 개수<input id="gCount" type="number" min="1" max="500" value="1"></label>
+          <label>코드 하나를 몇 명이 쓸 수 있나<input id="gUses" type="number" min="1" value="1"></label>
+          <label>사용 마감 (비우면 기한 없음)<input id="gExp" type="date"></label>
+          <label>코드 앞글자 (영문·숫자, 비우면 GIFT)<input id="gPre" maxlength="10" placeholder="예: YT, EVENT"></label>
+          <label class="wide">메모 (누구에게 주는지)<input id="gNote" maxlength="200"></label>
+          <div class="acts"><button class="btn pri" id="gMake">코드 만들기</button></div>
+        </div>
+        <div id="gOut"></div>
+      </div>
+      <div class="tools" style="margin-top:14px"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" placeholder="코드·메모·사용한 사람으로 찾기"></div>
+        <div class="seg2" id="gf"><button data-v="" class="on">전체</button><button data-v="live">쓸 수 있음</button><button data-v="used">다 씀</button><button data-v="off">끔·만료</button></div></div>
+      <div class="tbl"><table class="list" id="gList"></table></div>
+    </section>
+
+    <!-- 설정·기록 -->
+    <section id="p-set" class="hide">
+      <div class="row" style="margin-top:0;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)">
+        <div class="panel"><h2>순수익 계산 기준 <small>첫 정산금이 들어오면 실제 값으로 맞추기</small></h2>
+          <table class="kv" id="setKv"></table>
+          <p class="note">순수익 = 결제 금액 − 부가세(국내 결제분 1/11, '우리가 냄'일 때) − 수수료(부가세 뺀 금액 × %). 크리에이터 몫도 이 순수익 기준</p>
+        </div>
+        <div class="panel"><h2>관리자 기록 <small>최근 100건, 고치거나 지울 수 없음</small></h2><div class="tbl" style="max-height:420px;border:0;margin-top:6px"><table class="list" id="audit"></table></div></div>
       </div>
     </section>
 
@@ -246,7 +322,7 @@ const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&
 const num = (n) => (n || 0).toLocaleString('ko-KR');
 const won = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
 const PLAN = { pro: '프로', standard: '스탠다드', free: '무료' };
-const PROV = { kakao: '카카오', google: '구글', azure: 'MS', email: '이메일' };
+const PROV = { kakao: '카카오', google: '구글', azure: 'MS', apple: 'Apple', email: '이메일' };
 function day(t) { if (!t) return ''; const d = new Date(t); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); }
 function dt(t) { if (!t) return ''; const d = new Date(t); return day(t) + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function ago(t) {
@@ -255,7 +331,7 @@ function ago(t) {
   const v = s < 60 ? '방금' : s < 3600 ? Math.floor(s / 60) + '분 전' : s < 86400 ? Math.floor(s / 3600) + '시간 전' : s < 86400 * 30 ? Math.floor(s / 86400) + '일 전' : day(t);
   return '<span title="' + dt(t) + '">' + v + '</span>';
 }
-let S = null, page = 'ov';
+let S = null, O = null, page = 'ov';
 const L = {};   // 목록 캐시
 const V = { q: '', f1: '', f2: '', sort: '', dir: -1, pg: 0, per: 50 };
 
@@ -267,7 +343,6 @@ let lastAct = Date.now();
 ['click', 'keydown', 'mousemove', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true }));
 setInterval(async () => { if (Date.now() - lastAct > 30 * 60 * 1000) { lastAct = Date.now(); try { await sb.auth.signOut({ scope: 'local' }); } catch (e) { } location.reload(); } }, 60 * 1000);
 $('reload').onclick = () => { for (const k in L) delete L[k]; load(); };
-['pStd', 'pPro', 'pFee', 'pSrv'].forEach(id => $(id).addEventListener('input', money));
 function gate(msg) { $('app').classList.add('hide'); $('gate').classList.remove('hide'); if (msg) $('gateMsg').textContent = msg; }
 
 async function load() {
@@ -277,12 +352,13 @@ async function load() {
   if (error) { gate('불러오기 실패: ' + (error.message || '') + ', 잠시 뒤 새로고침 필요'); return; }
   if (!data) { gate('관리자 계정 아님, 관리자 계정으로 다시 로그인 필요'); await sb.auth.signOut({ scope: 'local' }); return; }
   S = data;
+  try { const o = await sb.rpc('hd_admin_overview'); O = o.error ? null : o.data; } catch (e) { O = null; }   // 관리자 v2 SQL 적용 전이면 null
   $('me').textContent = session.user.email || '관리자';
   $('gate').classList.add('hide'); $('app').classList.remove('hide');
   $('when').textContent = dt(S.now) + ' 기준';
   renderOv();
   loadCf();
-  if (page !== 'ov') show(page);
+  show(page);
 }
 
 /* ── 개요 ── */
@@ -291,15 +367,49 @@ function chart(el, list, unit) {
   el.innerHTML = [top, Math.round(top / 2)].map(v => '<div class="gl" style="bottom:' + (v / top * 100) + '%"><span>' + v + '</span></div>').join('')
     + list.map(x => '<i class="' + (x.n ? '' : 'z') + '" style="height:' + Math.max(1.5, x.n / top * 100) + '%" data-t="' + x.d.slice(5).replace('-', '/') + ' · ' + x.n + unit + '"></i>').join('');
 }
+function chartMoney(el, list) {
+  const max = Math.max(1, ...list.map(x => x.net)), top = max;
+  const lab = (v) => v >= 10000 ? Math.round(v / 1000) / 10 + '만' : num(Math.round(v));
+  el.innerHTML = [top, top / 2].map(v => '<div class="gl" style="bottom:' + (v / top * 100) + '%"><span>' + lab(v) + '</span></div>').join('')
+    + list.map(x => '<i class="' + (x.net ? '' : 'z') + '" style="height:' + Math.max(1.5, x.net / top * 100) + '%;background:var(--mint)" data-t="' + x.d.slice(5).replace('-', '/') + ' · ' + won(x.net) + '"></i>').join('');
+}
+function hbars(el, entries, colors) {
+  const mx = Math.max(1, ...entries.map(x => x[1]));
+  el.innerHTML = entries.length ? entries.map(([k, v]) => '<div class="hbar"><span>' + esc(k) + '</span><div class="t"><i style="width:' + (v / mx * 100) + '%;background:' + ((colors && colors[k]) || 'var(--blue)') + '"></i></div><span class="n num">' + num(v) + '</span></div>').join('')
+    : '<div class="mute" style="margin-top:10px">없음</div>';
+}
+const SRC = { play: '구글 플레이', apple: '앱스토어', web: '홈페이지(카드)' };
+const CYC = { month: '월간', year: '연간' };
 function renderOv() {
   const u = S.users, p = S.plans, a = S.active, d = S.devices, prov = u.by_provider || {};
   const paid = (p.standard || 0) + (p.pro || 0);
   $('kTotal').textContent = num(u.total); $('kTotalS').innerHTML = '오늘 <b>+' + num(u.today) + '</b> · 7일 +' + num(u.d7) + ' · 30일 +' + num(u.d30);
-  $('kAct').textContent = num(a.d7); $('kActS').textContent = '오늘 ' + num(a.d1) + ' · 30일 ' + num(a.d30) + (u.total ? ' · 7일 활동률 ' + Math.round(a.d7 / u.total * 100) + '%' : '');
-  $('kPaid').textContent = num(paid); $('kPaidS').textContent = '스탠다드 ' + num(p.standard) + ' · 프로 ' + num(p.pro) + (u.total ? ' · 전환 ' + (paid / u.total * 100).toFixed(1) + '%' : '');
+  $('kAct').textContent = num(a.d7); $('kActS').textContent = '오늘 ' + num(a.d1) + ' · 30일 ' + num(a.d30) + (u.total ? ' · 활동률 ' + Math.round(a.d7 / u.total * 100) + '%' : '');
   $('kLive').textContent = num(d.live); $('kLiveS').textContent = '등록 PC ' + num(d.registered) + ' · 30일 교체 ' + num(d.removals30);
   $('kErr').textContent = num(S.errors7); $('kErrS').textContent = S.errors7 ? '[오류 신고]에서 확인' : '문제 없음';
   $('cUsers').textContent = num(u.total);
+  if (O) {
+    const r = O.revenue, py = O.paying, cr = O.creators, g = O.gifts;
+    const diff = r.prev_month_net ? Math.round((r.month_net - r.prev_month_net) / r.prev_month_net * 100) : null;
+    $('kMonth').textContent = won(r.month_net);
+    $('kMonthS').innerHTML = '결제 ' + won(r.month_gross) + ' · ' + num(r.month_count) + '건' + (diff === null ? '' : ' · 지난달 대비 <span class="' + (diff >= 0 ? 'pos' : 'neg') + '">' + (diff >= 0 ? '+' : '') + diff + '%</span>');
+    $('kToday').textContent = won(r.today_gross); $('kTodayS').textContent = '순수익 ' + won(r.today_net);
+    $('kPaid').textContent = num(py.total);
+    $('kPaidS').textContent = Object.entries(py.by_source || {}).map(([k, v]) => (SRC[k] || k) + ' ' + v).join(' · ') + (py.free_grants ? ' · 무료 지급 ' + py.free_grants : '') || '아직 없음';
+    $('kCr').textContent = won(cr.share_month); $('kCrS').textContent = '크리에이터 ' + num(cr.count) + '명 · 이번 달 코드 가입 ' + num(cr.signups_month);
+    const rd = O.revenue_daily || []; chartMoney($('chRev'), rd);
+    if (rd.length) { $('ra0').textContent = rd[0].d.slice(5).replace('-', '/'); $('ra1').textContent = '오늘'; }
+    hbars($('srcBars'), Object.entries(py.by_source || {}).map(([k, v]) => [SRC[k] || k, v]).sort((x, y) => y[1] - x[1]), { '구글 플레이': '#0F9D6E', '앱스토어': '#17171C', '홈페이지(카드)': '#4F5BFF' });
+    hbars($('cycBars'), Object.entries(py.by_plan || {}).map(([k, v]) => { const [pl, cy] = k.split('_'); return [(PLAN[pl] || pl) + ' ' + (CYC[cy] || cy), v]; }).sort((x, y) => y[1] - x[1]));
+    $('cGift').textContent = g.active_codes ? num(g.active_codes) : '';
+  } else {
+    ['kMonth', 'kToday', 'kCr'].forEach(id => $(id).textContent = '-');
+    $('kMonthS').textContent = '결제 장부(서버 업데이트) 적용 전';
+    $('kPaid').textContent = num(paid); $('kPaidS').textContent = '스탠다드 ' + num(p.standard) + ' · 프로 ' + num(p.pro);
+    $('chRev').innerHTML = '<div class="pending">결제 장부가 서버에 적용되면 여기에 일별 순수익이 나옴</div>';
+    hbars($('srcBars'), Object.entries(p.by_source || {}).map(([k, v]) => [SRC[k] || (k === '?' ? '직접 지급' : k), v]));
+    $('cycBars').innerHTML = '<div class="mute" style="margin-top:10px">적용 전</div>';
+  }
   chart($('chSign'), S.signups_daily || [], '명');
   chart($('chAct'), S.active_daily || [], '명');
   const sd = S.signups_daily || [], ad = S.active_daily || [];
@@ -308,28 +418,46 @@ function renderOv() {
   const free = Math.max(0, u.total - paid), seg = [['무료', free, '#C9CAD1'], ['스탠다드', p.standard || 0, '#4F5BFF'], ['프로', p.pro || 0, '#17171C']];
   $('planStack').innerHTML = seg.map(s => '<i style="width:' + (u.total ? s[1] / u.total * 100 : 0) + '%;background:' + s[2] + '"></i>').join('');
   $('planLeg').innerHTML = seg.map(s => '<span style="--c:' + s[2] + '">' + s[0] + ' ' + num(s[1]) + '명</span>').join('');
-  const src = Object.entries(p.by_source || {}).map(([k, v]) => (k === '?' ? '직접 지급' : k) + ' ' + v).join(', ') || '없음';
-  $('planKv').innerHTML = [['최근 30일 새로 유료', num(p.new30) + '명'], ['최근 30일 해지·만료', num(p.expired30) + '명'], ['7일 안에 갱신', num(p.expiring7) + '명'],
-    ['평생 이용권', num(p.lifetime) + '명'], ['결제 경로', esc(src)], ['판매된 테마', num(S.themes_sold) + '개']].map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('');
-  const pv = Object.entries(prov).sort((x, y) => y[1] - x[1]), pmax = Math.max(1, ...pv.map(x => x[1]));
-  const pc = { kakao: '#E6C700', google: '#4F5BFF' };
-  $('provBars').innerHTML = pv.map(([k, v]) => '<div class="hbar"><span>' + (PROV[k] || k) + '</span><div class="t"><i style="width:' + (v / pmax * 100) + '%;background:' + (pc[k] || '#9A9AA6') + '"></i></div><span class="n num">' + num(v) + '</span></div>').join('') || '<div class="mute" style="margin-top:10px">없음</div>';
-  $('useKv').innerHTML = [['저장된 프리셋', num(S.presets)], ['갤러리 공유 덱', num(S.shared_decks)], ['폰 연결 주소를 올린 PC (하루)', num(S.pcs_published)]]
+  $('planKv').innerHTML = [['유료 전환율', u.total ? (paid / u.total * 100).toFixed(1) + '%' : '-'], ['최근 30일 새로 유료', num(p.new30) + '명'], ['최근 30일 해지·만료', num(p.expired30) + '명'], ['7일 안에 갱신', num(p.expiring7) + '명']]
+    .map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('');
+  const pv = Object.entries(prov).sort((x, y) => y[1] - x[1]).map(([k, v]) => [PROV[k] || k, v]);
+  hbars($('provBars'), pv, { '카카오': '#E6C700', '구글': '#4F5BFF', 'Apple': '#17171C', 'MS': '#0F9D6E' });
+  $('useKv').innerHTML = [['저장된 프리셋', num(S.presets)], ['갤러리 공유 덱', num(S.shared_decks)], ['스마트폰 연결 주소를 올린 PC (하루)', num(S.pcs_published)], ['판매된 테마', num(S.themes_sold)]]
     .map(r => '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td></tr>').join('');
   $('recent').innerHTML = '<thead><tr><th>가입</th><th>계정</th><th>로그인</th><th>요금제</th><th>마지막 활동</th></tr></thead><tbody>'
-    + (S.recent || []).slice(0, 10).map(r => '<tr><td class="num">' + dt(r.created_at) + '</td><td>' + esc(r.who) + '</td><td>' + (PROV[r.prov] || esc(r.prov)) + '</td><td><span class="tag ' + r.plan + '">' + (PLAN[r.plan] || r.plan) + '</span></td><td>' + ago(r.last) + '</td></tr>').join('') + '</tbody>';
-  money();
+    + (S.recent || []).slice(0, 8).map(r => '<tr><td class="num">' + dt(r.created_at) + '</td><td>' + esc(r.who) + '</td><td>' + (PROV[r.prov] || esc(r.prov)) + '</td><td><span class="tag ' + r.plan + '">' + (PLAN[r.plan] || r.plan) + '</span></td><td>' + ago(r.last) + '</td></tr>').join('') + '</tbody>';
+  loadOvExtra();
+  alerts();
 }
-function money() {
-  if (!S) return;
-  const nStd = S.plans.standard || 0, nPro = S.plans.pro || 0;
-  const pStd = +$('pStd').value || 0, pPro = +$('pPro').value || 0, fee = (+$('pFee').value || 0) / 100, srv = +$('pSrv').value || 0;
-  const gStd = nStd * pStd, gPro = nPro * pPro, gross = gStd + gPro, f = gross * fee, vat = gross / 11, net = gross - f - vat - srv;
-  $('mStdN').textContent = num(nStd); $('mProN').textContent = num(nPro);
-  $('mStd').textContent = won(gStd); $('mPro').textContent = won(gPro); $('mGross').textContent = won(gross);
-  $('mFee').textContent = '−' + won(f); $('mVat').textContent = '−' + won(vat); $('mSrv').textContent = '−' + won(srv);
-  $('mNet').textContent = won(net); $('kNet').textContent = won(net); $('kNetS').textContent = '결제 금액 ' + won(gross) + ' 기준';
+/* 대시보드 아래쪽: 최근 결제·크리에이터 순위 (관리자 v2 함수) */
+async function loadOvExtra() {
+  if (!O) { $('recentPay').innerHTML = '<tbody><tr><td class="empty">결제 장부 적용 전</td></tr></tbody>'; $('crTop').innerHTML = '<tr><td class="mute">적용 전</td><td></td></tr>'; return; }
+  try {
+    const [rv, cr] = await Promise.all([sb.rpc('hd_admin_revenue', { p_from: null, p_to: null }), sb.rpc('hd_admin_creators', { p_month: null })]);
+    R0 = rv.data; C0 = cr.data;
+    const rec = (R0 && R0.recent || []).slice(0, 8);
+    $('recentPay').innerHTML = '<thead><tr><th>시각</th><th>계정</th><th>경로</th><th>요금제</th><th class="r">결제</th><th class="r">순수익</th></tr></thead><tbody>'
+      + (rec.length ? rec.map(x => '<tr><td class="num">' + dt(x.paid_at) + '</td><td>' + esc(x.email || '(없음)') + (x.creator ? ' <span class="tag warn">' + esc(x.creator) + '</span>' : '') + '</td><td>' + (SRC[x.source] || x.source) + '</td><td>' + (PLAN[x.plan] || esc(x.plan)) + ' ' + (CYC[x.cycle] || '') + (x.refunded ? ' <span class="tag off">환불</span>' : '') + '</td><td class="r num">' + won(x.gross) + '</td><td class="r num">' + won(x.net) + '</td></tr>').join('')
+        : '<tr><td class="empty" colspan="6">아직 결제 없음</td></tr>') + '</tbody>';
+    const top = (C0 && C0.rows || []).slice(0, 5);
+    $('crTop').innerHTML = top.length ? top.map(x => '<tr><td>' + esc(x.name) + ' <span class="mute">' + esc(x.code) + '</span><br><span class="mute" style="font-size:12px">가입 ' + num(x.signups) + ' · 유료 ' + num(x.paying_now) + '</span></td><td class="num">' + won(x.share_krw) + '</td></tr>').join('')
+      : '<tr><td class="mute">아직 크리에이터 없음</td><td></td></tr>';
+    $('cCr').textContent = (C0 && C0.rows || []).length || '';
+  } catch (e) { }
 }
+function alerts() {
+  const out = [], p = S.plans;
+  if (!O) out.push(['w', '<b>서버 업데이트 적용 전</b> · 결제 장부·크리에이터·선물 코드 기능이 아직 꺼져 있음', '']);
+  if (S.errors7) out.push(['e', '<b>오류 신고 ' + num(S.errors7) + '건</b> (최근 7일)', 'err']);
+  if (p.expiring7) out.push(['', '<b>7일 안에 갱신 ' + num(p.expiring7) + '명</b> · 결제 실패에 대비', 'pay']);
+  if (p.expired30) out.push(['', '<b>최근 30일 해지·만료 ' + num(p.expired30) + '명</b>', 'pay']);
+  if (O && O.creators.share_month) out.push(['', '<b>이번 달 크리에이터 몫 ' + won(O.creators.share_month) + '</b> · 월말 정산', 'cr']);
+  if (O && !O.revenue.all_net) out.push(['g', '아직 실제 결제 없음 · 첫 정산금이 들어오면 [설정·기록]에서 수수료를 실제 값으로', 'set']);
+  if (!out.length) out.push(['g', '확인할 것 없음', '']);
+  $('alerts').innerHTML = out.map(x => '<div class="alert ' + x[0] + '"><span>' + x[1] + '</span>' + (x[2] ? '<span class="go" data-go="' + x[2] + '">보기 ›</span>' : '') + '</div>').join('');
+}
+document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
+let R0 = null, C0 = null;
 
 /* ── 목록 정의 ── */
 const DEF = {
@@ -356,7 +484,7 @@ const DEF = {
     detail: true,
   },
   pay: {
-    title: '결제·요금제', kind: 'payments', ph: '이메일로 찾기',
+    title: '구독 상태', kind: 'payments', ph: '이메일로 찾기',
     f1: [['', '전체'], ['standard', '스탠다드'], ['pro', '프로']],
     f2: [['', '모두'], ['act', '이용 중'], ['end', '끝남']],
     match: (r, q) => (r.email || '').toLowerCase().includes(q),
@@ -409,12 +537,18 @@ const DEF = {
 
 /* ── 화면 바꾸기 ── */
 $('nav').addEventListener('click', (e) => { const a = e.target.closest('a[data-p]'); if (a) show(a.dataset.p); });
+const SPECIAL = { ov: '대시보드', rev: '매출·순수익', cr: '크리에이터', gift: '선물 코드', set: '설정·기록' };
 async function show(p) {
   page = p; location.hash = p === 'ov' ? '' : p;
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.p === p));
-  $('p-ov').classList.toggle('hide', p !== 'ov'); $('p-list').classList.toggle('hide', p === 'ov');
-  $('csv').style.display = p === 'ov' ? 'none' : '';
-  if (p === 'ov') { $('title').textContent = '개요'; return; }
+  Object.keys(SPECIAL).forEach(k => $('p-' + k).classList.toggle('hide', p !== k));
+  $('p-list').classList.toggle('hide', !!SPECIAL[p]);
+  $('csv').style.display = SPECIAL[p] && p !== 'rev' ? 'none' : '';
+  if (SPECIAL[p]) {
+    $('title').textContent = SPECIAL[p];
+    if (p === 'rev') renderRev(); else if (p === 'cr') renderCr(); else if (p === 'gift') renderGift(); else if (p === 'set') renderSet();
+    return;
+  }
   const d = DEF[p];
   $('title').textContent = d.title; $('q').placeholder = d.ph;
   Object.assign(V, { q: '', f1: '', f2: '', sort: d.cols[0][0], dir: -1, pg: 0 }); $('q').value = '';
@@ -422,12 +556,176 @@ async function show(p) {
   if (!L[d.kind]) {
     $('list').innerHTML = '<tbody><tr><td class="empty">불러오는 중…</td></tr></tbody>';
     const { data, error } = await sb.rpc('hd_admin_list', { kind: d.kind });
-    if (error) { $('list').innerHTML = '<tbody><tr><td class="empty">불러오지 못했어요: ' + esc(error.message) + '</td></tr></tbody>'; return; }
+    if (error) { $('list').innerHTML = '<tbody><tr><td class="empty">불러오지 못함: ' + esc(error.message) + '</td></tr></tbody>'; return; }
     L[d.kind] = data || [];
     const cnt = { users: 'cUsers', payments: 'cPay', errors: 'cErr', decks: 'cDecks' }[d.kind]; if (cnt) $(cnt).textContent = num(L[d.kind].length);
   }
   if (page === p) draw();
 }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); }
+const NOTREADY = '<div class="pending">이 기능은 서버 업데이트(관리자 v2) 적용 뒤에 켜짐</div>';
+async function audit(act, info) { try { const { data } = await sb.rpc('hd_admin_audit', { act, info }); return data === true; } catch (e) { return false; } }
+function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+/* ── 매출·순수익 ── */
+let revPer = 'm0', REV = null;
+$('revPer').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; revPer = b.dataset.v; $('revPer').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderRev(); });
+function perRange() {
+  const n = new Date(), t = ymd(n);
+  if (revPer === 'm0') return [ymd(new Date(n.getFullYear(), n.getMonth(), 1)), t];
+  if (revPer === 'm1') return [ymd(new Date(n.getFullYear(), n.getMonth() - 1, 1)), ymd(new Date(n.getFullYear(), n.getMonth(), 0))];
+  if (revPer === 'd90') return [ymd(new Date(n - 89 * 864e5)), t];
+  if (revPer === 'y0') return [ymd(new Date(n.getFullYear(), 0, 1)), t];
+  return [ymd(new Date(n - 29 * 864e5)), t];
+}
+async function renderRev() {
+  const [f, t] = perRange(); $('revRange').textContent = f.replace(/-/g, '.') + ' ~ ' + t.replace(/-/g, '.');
+  $('revBody').innerHTML = '<div class="empty">불러오는 중…</div>';
+  const { data, error } = await sb.rpc('hd_admin_revenue', { p_from: f, p_to: t });
+  if (error || !data) { $('revBody').innerHTML = NOTREADY; return; }
+  REV = data;
+  const T = data.total, st = data.settings || {}, bs = data.by_source || {}, bp = data.by_plan || {};
+  const fees = Object.entries(bs).reduce((a, [k, v]) => a + (v.gross - v.net), 0);
+  const kept = T.net - data.creator_share;
+  const kpi = (k, v, s, hl) => '<div class="kpi' + (hl ? ' hl' : '') + '"><div class="k">' + k + '</div><div class="v sm num">' + v + '</div><div class="s">' + (s || '') + '</div></div>';
+  const srcRows = ['play', 'apple', 'web'].map(k => { const v = bs[k] || { count: 0, gross: 0, net: 0 }; return '<tr><td>' + SRC[k] + '</td><td class="r num">' + num(v.count) + '</td><td class="r num">' + won(v.gross) + '</td><td class="r num">−' + won(v.gross - v.net) + '</td><td class="r num"><b>' + won(v.net) + '</b></td><td class="r mute">수수료 ' + esc(st['fee_' + k]) + '% · 부가세 ' + (st['vat_' + k] === '1' ? '뺌' : '안 뺌') + '</td></tr>'; }).join('');
+  const planRows = Object.entries(bp).sort((a, b) => b[1].net - a[1].net).map(([k, v]) => { const [pl, cy] = k.split('_'); return '<tr><td>' + (PLAN[pl] || esc(pl)) + ' ' + (CYC[cy] || esc(cy)) + '</td><td class="r num">' + num(v.count) + '</td><td class="r num">' + won(v.gross) + '</td><td class="r num"><b>' + won(v.net) + '</b></td></tr>'; }).join('') || '<tr><td class="mute" colspan="4">없음</td></tr>';
+  $('revBody').innerHTML =
+    '<div class="kpis k8">' + kpi('결제 금액', won(T.gross), num(T.count) + '건') + kpi('부가세·수수료', (fees ? '−' : '') + won(fees), '설정값으로 계산') + kpi('순수익', won(T.net), '결제 − 부가세 − 수수료', true)
+    + kpi('크리에이터 몫', (data.creator_share ? '−' : '') + won(data.creator_share), '순수익 × 각 비율') + kpi('남는 돈', won(kept), '순수익 − 크리에이터 몫', true) + kpi('환불', won(T.refund_krw), num(T.refunds) + '건')
+    + kpi('건당 순수익', won(T.count ? T.net / T.count : 0), '') + kpi('기간', esc(String(data.from)).replace(/-/g, '.'), '~ ' + esc(String(data.to)).replace(/-/g, '.')) + '</div>'
+    + '<div class="row r2"><div class="panel"><h2>일별 순수익</h2><div class="chart" id="chRev2"></div><div class="axis"><span>' + esc(String(data.from)).slice(5).replace('-', '/') + '</span><span>' + esc(String(data.to)).slice(5).replace('-', '/') + '</span></div></div>'
+    + '<div class="panel"><h2>요금제별</h2><div class="tbl" style="border:0;max-height:none"><table class="list"><thead><tr><th>요금제</th><th class="r">건</th><th class="r">결제</th><th class="r">순수익</th></tr></thead><tbody>' + planRows + '</tbody></table></div></div></div>'
+    + '<div class="row"><div class="panel"><h2>결제 경로별 <small>수수료·부가세 기준은 [설정·기록]</small></h2><div class="tbl" style="border:0;max-height:none"><table class="list"><thead><tr><th>경로</th><th class="r">건</th><th class="r">결제</th><th class="r">부가세·수수료</th><th class="r">순수익</th><th class="r">기준</th></tr></thead><tbody>' + srcRows + '</tbody></table></div></div></div>'
+    + '<div class="row"><div class="panel"><h2>결제 내역 <small>최근 100건 · CSV는 오른쪽 위</small></h2><div class="tbl" style="border:0"><table class="list"><thead><tr><th>시각</th><th>계정</th><th>크리에이터</th><th>경로</th><th>요금제</th><th>구분</th><th class="r">결제</th><th class="r">순수익</th></tr></thead><tbody>'
+    + ((data.recent || []).map(x => '<tr><td class="num">' + dt(x.paid_at) + '</td><td>' + esc(x.email || '(없음)') + '</td><td>' + (x.creator ? '<span class="tag warn">' + esc(x.creator) + '</span>' : '<span class="mute">없음</span>') + '</td><td>' + (SRC[x.source] || esc(x.source)) + '</td><td>' + (PLAN[x.plan] || esc(x.plan)) + ' ' + (CYC[x.cycle] || '') + '</td><td>' + ({ charge: '첫 결제', renewal: '갱신', upgrade: '올리기' }[x.kind] || esc(x.kind)) + (x.refunded ? ' <span class="tag off">환불</span>' : '') + '</td><td class="r num">' + won(x.gross) + (x.currency !== 'KRW' ? ' <span class="mute">(' + esc(x.currency) + ' ' + esc(x.raw) + ')</span>' : '') + '</td><td class="r num">' + won(x.net) + '</td></tr>').join('') || '<tr><td class="empty" colspan="8">이 기간 결제 없음</td></tr>')
+    + '</tbody></table></div></div></div>';
+  chartMoney($('chRev2'), data.daily || []);
+}
+
+/* ── 크리에이터 ── */
+$('crMonth').value = ymd(new Date()).slice(0, 7);
+$('crMonth').addEventListener('change', renderCr);
+$('crNew').onclick = () => crForm(null);
+let CR = null;
+async function renderCr() {
+  $('crBody').innerHTML = '<div class="empty">불러오는 중…</div>';
+  const { data, error } = await sb.rpc('hd_admin_creators', { p_month: ($('crMonth').value || ymd(new Date()).slice(0, 7)) + '-01' });
+  if (error || !data) { $('crBody').innerHTML = NOTREADY; $('crNew').disabled = true; return; }
+  CR = data.rows || []; $('cCr').textContent = CR.length || '';
+  const tot = CR.reduce((a, x) => a + x.share_krw, 0), unpaid = CR.filter(x => x.share_krw > 0 && !x.paid).reduce((a, x) => a + x.share_krw, 0);
+  $('crBody').innerHTML = '<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">'
+    + '<div class="kpi"><div class="k">크리에이터</div><div class="v sm num">' + num(CR.filter(x => x.active).length) + '명</div><div class="s">꺼 둔 코드 ' + num(CR.filter(x => !x.active).length) + '</div></div>'
+    + '<div class="kpi"><div class="k">코드로 가입 (그달)</div><div class="v sm num">' + num(CR.reduce((a, x) => a + x.signups_month, 0)) + '명</div><div class="s">전체 ' + num(CR.reduce((a, x) => a + x.signups, 0)) + '명</div></div>'
+    + '<div class="kpi hl"><div class="k">그달 지급할 몫</div><div class="v sm num">' + won(tot) + '</div><div class="s">순수익 ' + won(CR.reduce((a, x) => a + x.net_krw, 0)) + ' 기준</div></div>'
+    + '<div class="kpi"><div class="k">아직 안 준 몫</div><div class="v sm num ' + (unpaid ? 'neg' : '') + '">' + won(unpaid) + '</div><div class="s">[지급 기록]으로 표시</div></div></div>'
+    + '<div class="tbl" style="margin-top:12px"><table class="list"><thead><tr><th>크리에이터</th><th>코드·링크</th><th class="r">비율</th><th class="r">가입</th><th class="r">지금 유료</th><th class="r">그달 결제</th><th class="r">그달 순수익</th><th class="r">그달 몫</th><th>지급</th><th class="r">누적 몫 / 누적 지급</th><th></th></tr></thead><tbody>'
+    + (CR.length ? CR.map((x, i) => '<tr><td><b>' + esc(x.name) + '</b>' + (x.active ? '' : ' <span class="tag off">꺼짐</span>') + (x.contact ? '<br><span class="mute" style="font-size:12px">' + esc(x.contact) + '</span>' : '') + '</td>'
+      + '<td><span class="num">' + esc(x.code) + '</span> <button class="btn mini" data-cp="' + i + '">링크 복사</button></td>'
+      + '<td class="r num">' + esc(x.share_pct) + '%</td><td class="r num">' + num(x.signups) + ' <span class="mute">(+' + num(x.signups_month) + ')</span></td><td class="r num">' + num(x.paying_now) + '</td>'
+      + '<td class="r num">' + won(x.gross_krw) + '</td><td class="r num">' + won(x.net_krw) + '</td><td class="r num"><b>' + won(x.share_krw) + '</b></td>'
+      + '<td>' + (x.paid ? '<span class="tag on">' + won(x.paid.amount) + ' 지급</span>' : (x.share_krw ? '<span class="tag warn">미지급</span>' : '<span class="mute">없음</span>')) + '</td>'
+      + '<td class="r num">' + won(x.all_share_krw) + ' / ' + won(x.paid_total) + '</td>'
+      + '<td><button class="btn mini" data-pay="' + i + '">지급 기록</button> <button class="btn mini" data-ed="' + i + '">수정</button></td></tr>').join('')
+      : '<tr><td class="empty" colspan="11">아직 크리에이터 없음, 오른쪽 위 [+ 크리에이터 추가]</td></tr>')
+    + '</tbody></table></div><p class="note">크리에이터 몫 = 그 코드로 들어온 사람이 코드를 넣은 뒤 낸 결제의 순수익 × 비율 (환불 제외). 링크로 들어온 사람은 hitdeck.sinabroad.com/code 에서 로그인하면 코드가 자동으로 들어감</p>';
+}
+$('crBody').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b || !CR) return;
+  if (b.dataset.cp != null) { const x = CR[+b.dataset.cp]; const url = 'https://hitdeck.sinabroad.com/code?c=' + encodeURIComponent(x.code); try { await navigator.clipboard.writeText(url); toast('복사함: ' + url); } catch (er) { prompt('링크', url); } }
+  if (b.dataset.ed != null) crForm(CR[+b.dataset.ed]);
+  if (b.dataset.pay != null) {
+    const x = CR[+b.dataset.pay], m = $('crMonth').value;
+    const v = prompt(x.name + ' · ' + m + ' 지급한 금액 (원, 0이면 기록 지우기)', String(x.paid ? x.paid.amount : x.share_krw));
+    if (v == null) return; const amt = parseInt(v.replace(/[^0-9]/g, ''), 10) || 0;
+    const memo = amt ? (prompt('메모 (예: 이체일·계좌, 비워도 됨)', x.paid ? x.paid.memo || '' : '') || '') : '';
+    const { data, error } = await sb.rpc('hd_admin_creator_paid', { p_creator: x.id, p_month: m + '-01', p_amount: amt, p_memo: memo });
+    toast(error || !data ? '저장 실패' : (amt ? '지급 기록 저장' : '지급 기록 지움')); renderCr();
+  }
+});
+function crForm(x) {
+  const f = $('crForm'); f.classList.remove('hide');
+  f.innerHTML = '<h2>' + (x ? '크리에이터 수정' : '크리에이터 추가') + ' <small>코드는 영문·숫자·-·_ (대문자로 저장)</small></h2><div class="form">'
+    + '<label>채널 이름<input id="cfName" maxlength="80"></label><label>코드<input id="cfCode" maxlength="30" placeholder="예: TECHTUBE"></label>'
+    + '<label>돌려줄 비율 (순수익의 %)<input id="cfPct" type="number" min="0" max="100" step="0.5" value="30"></label>'
+    + '<label>상태<select id="cfAct"><option value="true">켜짐</option><option value="false">꺼짐 (새로 못 넣음)</option></select></label>'
+    + '<label class="wide">연락처·정산 메모 (관리자만 봄)<input id="cfContact" maxlength="200"></label><label class="wide">메모<input id="cfNote" maxlength="300"></label>'
+    + '<div class="acts"><button class="btn" id="cfX">닫기</button><button class="btn pri" id="cfSave">저장</button></div></div>';
+  if (x) { $('cfName').value = x.name; $('cfCode').value = x.code; $('cfPct').value = x.share_pct; $('cfAct').value = String(x.active); $('cfContact').value = x.contact || ''; $('cfNote').value = x.note || ''; }
+  $('cfX').onclick = () => f.classList.add('hide');
+  $('cfSave').onclick = async () => {
+    const p = { name: $('cfName').value.trim(), code: $('cfCode').value.trim(), share_pct: $('cfPct').value, active: $('cfAct').value === 'true', contact: $('cfContact').value.trim(), note: $('cfNote').value.trim() };
+    if (x) p.id = x.id;
+    if (!p.code) { toast('코드 필요'); return; }
+    const { data, error } = await sb.rpc('hd_admin_creator_save', { p });
+    if (error || !data || !data.ok) { toast(data && data.why === 'dup' ? '이미 있는 코드 (선물·친구 코드와도 겹치면 안 됨)' : '저장 실패'); return; }
+    toast('저장함'); f.classList.add('hide'); renderCr();
+  };
+  f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* ── 선물 코드 ── */
+let GF = '', GL = null;
+$('gf').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; GF = b.dataset.v; $('gf').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); drawGift(); });
+$('gq').addEventListener('input', drawGift);
+$('gMake').onclick = async () => {
+  const plan = $('gPlan').value, days = +$('gDays').value, count = +$('gCount').value, uses = +$('gUses').value;
+  if (!(days >= 1 && days <= 3650 && count >= 1 && count <= 500 && uses >= 1)) { toast('일수 1~3650, 개수 1~500, 사용 횟수 1 이상'); return; }
+  const exp = $('gExp').value ? new Date($('gExp').value + 'T23:59:59+09:00').toISOString() : null;
+  if (!confirm((PLAN[plan]) + ' ' + days + '일 코드 ' + count + '개 (코드당 ' + uses + '명) 만들기')) return;
+  const { data, error } = await sb.rpc('hd_admin_gift_create', { p_plan: plan, p_days: days, p_count: count, p_max_uses: uses, p_expires: exp, p_note: $('gNote').value.trim() || null, p_prefix: $('gPre').value.trim() || null });
+  if (error || !Array.isArray(data)) { $('gOut').innerHTML = NOTREADY; return; }
+  const txt = data.join('\n');
+  $('gOut').innerHTML = '<div class="codes" id="gCodes">' + esc(txt) + '</div><p class="note">' + PLAN[plan] + ' ' + days + '일 · ' + data.length + '개 · 받는 곳: hitdeck.sinabroad.com/code <button class="btn mini" id="gCopy">모두 복사</button> <button class="btn mini" id="gCopyL">링크로 복사</button></p>';
+  $('gCopy').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast('복사함'); } catch (er) { } };
+  $('gCopyL').onclick = async () => { try { await navigator.clipboard.writeText(data.map(c => 'https://hitdeck.sinabroad.com/code?c=' + c).join('\n')); toast('링크 복사함'); } catch (er) { } };
+  GL = null; renderGift();
+};
+async function renderGift() {
+  if (!GL) {
+    $('gList').innerHTML = '<tbody><tr><td class="empty">불러오는 중…</td></tr></tbody>';
+    const { data, error } = await sb.rpc('hd_admin_gifts');
+    if (error || !data) { $('gList').innerHTML = '<tbody><tr><td class="empty">이 기능은 서버 업데이트(관리자 v2) 적용 뒤에 켜짐</td></tr></tbody>'; return; }
+    GL = data;
+  }
+  drawGift();
+}
+function giftState(g) { if (!g.active || (g.expires_at && new Date(g.expires_at) < new Date())) return 'off'; if (g.uses >= g.max_uses) return 'used'; return 'live'; }
+function drawGift() {
+  if (!GL) return;
+  const q = $('gq').value.trim().toLowerCase();
+  const r = GL.filter(g => (!GF || giftState(g) === GF) && (!q || (g.code + ' ' + (g.note || '') + ' ' + (g.who || []).map(w => w.email).join(' ')).toLowerCase().includes(q)));
+  $('cGift').textContent = GL.filter(g => giftState(g) === 'live').length || '';
+  $('gList').innerHTML = '<thead><tr><th>만든 날</th><th>코드</th><th>등급·기간</th><th class="r">사용</th><th>마감</th><th>메모</th><th>쓴 사람</th><th>상태</th><th></th></tr></thead><tbody>'
+    + (r.length ? r.map(g => { const s = giftState(g); return '<tr><td class="num">' + day(g.created_at) + '</td><td class="num"><b>' + esc(g.code) + '</b></td><td><span class="tag ' + g.plan + '">' + PLAN[g.plan] + '</span> ' + num(g.days) + '일</td><td class="r num">' + num(g.uses) + ' / ' + num(g.max_uses) + '</td><td class="num">' + (g.expires_at ? day(g.expires_at) : '<span class="mute">없음</span>') + '</td><td>' + (esc(g.note) || '<span class="mute">없음</span>') + '</td><td>' + ((g.who || []).map(w => esc(w.email || '(없음)') + (w.applied ? '' : ' <span class="tag warn">결제 끝나면 적용</span>')).join('<br>') || '<span class="mute">없음</span>') + '</td><td>' + (s === 'live' ? '<span class="tag on">쓸 수 있음</span>' : s === 'used' ? '<span class="tag">다 씀</span>' : '<span class="tag off">끔·만료</span>') + '</td><td>' + (g.active ? '<button class="btn mini" data-off="' + esc(g.code) + '">끄기</button>' : '<button class="btn mini" data-on="' + esc(g.code) + '">켜기</button>') + '</td></tr>'; }).join('')
+      : '<tr><td class="empty" colspan="9">' + (GL.length ? '조건에 맞는 코드 없음' : '아직 만든 코드 없음') + '</td></tr>') + '</tbody>';
+}
+$('gList').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const code = b.dataset.off || b.dataset.on; if (!code) return;
+  const { data, error } = await sb.rpc('hd_admin_gift_toggle', { p_code: code, p_active: !!b.dataset.on });
+  toast(error || !data ? '바꾸기 실패' : (b.dataset.on ? '켬' : '끔')); GL = null; renderGift();
+});
+
+/* ── 설정·기록 ── */
+const SETS = [['fee_play', '구글 플레이 수수료 (%)'], ['fee_apple', '앱스토어 수수료 (%)'], ['fee_web', '홈페이지 카드(토스) 수수료 (%)'],
+  ['vat_play', '플레이 부가세 우리가 냄 (1=예, 0=아니오)'], ['vat_apple', '앱스토어 부가세 우리가 냄 (1=예, 0=아니오)'], ['vat_web', '홈페이지 부가세 우리가 냄 (1=예, 0=아니오)'], ['fx_usd', '달러 환율 (해외 결제 원화 환산)']];
+async function renderSet() {
+  let data = null; try { data = (await sb.rpc('hd_admin_revenue', { p_from: ymd(new Date()), p_to: ymd(new Date()) })).data; } catch (e) { }
+  const st = (data && data.settings) || null;
+  $('setKv').innerHTML = st ? SETS.map(([k, n]) => '<tr><td>' + n + '</td><td><input id="set_' + k + '" value="' + esc(st[k] ?? '') + '" style="width:90px"> <button class="btn mini" data-set="' + k + '">저장</button></td></tr>').join('')
+    : '<tr><td class="mute">서버 업데이트(관리자 v2) 적용 뒤에 켜짐</td><td></td></tr>';
+  let a = null; try { a = await sb.rpc('hd_admin_audit_list'); } catch (e) { }
+  const rows = (a && a.data) || [];
+  const ACT = { csv: 'CSV 받기', setting: '설정 바꿈', creator_save: '크리에이터 저장', creator_paid: '크리에이터 지급', gift_create: '선물 코드 만듦', gift_toggle: '선물 코드 켜기·끄기' };
+  $('audit').innerHTML = '<thead><tr><th>시각</th><th>누가</th><th>무엇</th><th>내용</th></tr></thead><tbody>' + (rows.length ? rows.map(x => '<tr><td class="num">' + dt(x.at) + '</td><td>' + esc(x.email || x.admin_id || '') + '</td><td>' + (ACT[x.action] || esc(x.action)) + '</td><td style="max-width:420px">' + esc(JSON.stringify(x.detail || {})) + '</td></tr>').join('') : '<tr><td class="empty" colspan="4">기록 없음</td></tr>') + '</tbody>';
+}
+$('setKv').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-set]'); if (!b) return;
+  const k = b.dataset.set, v = $('set_' + k).value.trim();
+  const { data, error } = await sb.rpc('hd_admin_setting', { p_key: k, p_value: v });
+  toast(error || !data ? '저장 실패 (숫자만)' : '저장함 · 매출 계산에 바로 반영'); renderSet();
+});
 function chips(id, opts) {
   $(id).innerHTML = opts.map(o => '<button data-v="' + o[0] + '" class="' + (o[0] === '' ? 'on' : '') + '">' + o[1] + '</button>').join('');
 }
@@ -541,6 +839,14 @@ async function loadCf() {
 
 /* ── CSV ── */
 $('csv').onclick = async () => {
+  if (page === 'rev') {   // 매출 내역 CSV (감사 기록 뒤에만)
+    if (!REV) return;
+    if (!(await audit('csv', { kind: 'revenue', rows: (REV.recent || []).length, from: REV.from, to: REV.to }))) { alert('감사 기록을 남기지 못해 CSV를 받지 않음'); return; }
+    const k = ['paid_at', 'email', 'creator', 'source', 'plan', 'cycle', 'kind', 'gross', 'net', 'currency', 'raw', 'refunded'];
+    const q = (v) => { let s = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const text = '\ufeff' + k.join(',') + '\n' + (REV.recent || []).map(x => k.map(c => q(x[c])).join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = 'hitdeck-revenue-' + REV.from + '_' + REV.to + '.csv'; a.click(); return;
+  }
   const d = DEF[page]; if (!d) return;
   const r0 = rows();
   /* 뮤즈 M-075: 내려받기 전에 감사 기록(누가·언제·무엇·몇 줄). 기록이 안 되면 내려받지 않는다 */
@@ -554,7 +860,7 @@ $('csv').onclick = async () => {
   a.download = 'hitdeck-' + d.kind + '-' + day(new Date()).replace(/\./g, '') + '.csv'; a.click();
 };
 
-page = (location.hash || '').slice(1) || 'ov'; if (!DEF[page]) page = 'ov';
+page = (location.hash || '').slice(1) || 'ov'; if (!DEF[page] && !SPECIAL[page]) page = 'ov';
 load();
 </script>
 </body>

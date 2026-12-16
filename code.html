@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>히트덱 코드 넣기 | HitDeck</title>
+<link rel="icon" href="favicon.ico?v=3">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+body{font-family:Pretendard,-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;color:#111318;background:#F5F6F8;line-height:1.7;margin:0}
+.wrap{max-width:520px;margin:0 auto;padding:48px 22px 70px}
+.logo{height:30px;display:block;margin-bottom:28px}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:#5B6070;font-size:15px;margin:0 0 26px}
+.card{background:#fff;border:1px solid #E3E5EB;border-radius:16px;padding:22px;margin:0 0 14px}
+.step{font-size:12.5px;font-weight:700;color:#4F5BFF;margin:0 0 4px}
+h2{font-size:17px;margin:0 0 12px}
+button,.btn{display:block;width:100%;box-sizing:border-box;font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:13px 16px;margin:8px 0 0;cursor:pointer;text-align:center;text-decoration:none}
+.kakao{background:#FEE500;color:#191919}.google{background:#fff;color:#111318;border:1px solid #D9DCE3}.ms{background:#2F2F2F;color:#fff}.apple{background:#000;color:#fff}
+.primary{background:#4F5BFF;color:#fff}.ghost{background:#EEF0F6;color:#111318}
+.who{font-weight:700}.msg{font-size:14px;color:#5B6070;margin-top:10px}.ok{color:#1F8A5B;font-weight:700}.err{color:#C2264D;font-weight:700}
+.dim{opacity:.45;pointer-events:none}
+.fine{font-size:12.5px;color:#8A8F9C;margin-top:8px}
+.langpick{margin-top:18px;font-size:13px;color:#8A8F9C}.langpick a{color:#8A8F9C;text-decoration:none;margin:0 6px;padding:4px 2px}.langpick a[aria-current]{color:#1B1D26;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<img class="logo" src="logo.svg?v=3" alt="HITDECK">
+<h1 id="h1">히트덱 코드 넣기</h1>
+<p class="lead" id="lead">선물 코드나 크리에이터 코드를 넣으면 바로 내 계정에 적용</p>
+<div class="card" id="c1">
+  <p class="step" id="s1">1단계</p>
+  <h2 id="h2a">로그인</h2>
+  <div id="out">
+    <button class="kakao" id="kakaoBtn">카카오로 로그인</button>
+    <button class="google" id="googleBtn">구글로 로그인</button>
+    <button class="apple" id="appleBtn">Apple로 로그인</button>
+    <button class="ms" id="msBtn">Microsoft로 로그인</button>
+  </div>
+  <div id="in" style="display:none">
+    <p class="msg"><span id="tIn">로그인한 계정:</span> <span class="who" id="who"></span></p>
+    <button class="ghost" id="outBtn">다른 계정으로 로그인</button>
+  </div>
+</div>
+<div class="card" id="c2">
+  <p class="step" id="s2">2단계</p>
+  <h2 id="h2b">코드 넣기</h2>
+  <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="예: GIFT-AB12CD34" style="width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:700;letter-spacing:.04em;border:1px solid #D9DCE3;border-radius:12px;padding:13px 14px;text-transform:uppercase">
+  <button class="primary" id="goBtn">적용하기</button>
+  <p class="msg" id="joinMsg">PC·스마트폰 히트덱에 로그인하는 계정과 같은 계정으로 로그인 필요</p>
+</div>
+<div class="card dim" id="c3">
+  <p class="step" id="s3">3단계</p>
+  <h2 id="h2c">히트덱에서 확인</h2>
+  <p class="fine" id="fine1">PC 히트덱을 껐다 켜거나 스마트폰 앱을 다시 열면 바뀐 요금제가 보임</p>
+  <a class="btn ghost" id="homeBtn" href="./">히트덱 홈페이지</a>
+</div>
+<p class="langpick" id="langpick" aria-label="Language"><a href="?lang=ko" data-l="ko" lang="ko">한국어</a>·<a href="?lang=en" data-l="en" lang="en">English</a>·<a href="?lang=ja" data-l="ja" lang="ja">日本語</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="hdauth.js?v=1"></script>
+<script>
+(function(){
+const SB_URL='https://oahaxkyxdwudkqyojzty.supabase.co', SB_KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
+const $=id=>document.getElementById(id);
+const qs=new URLSearchParams(location.search);
+/* 코드는 주소의 ?c= 로도 받고(크리에이터 링크), 로그인하러 다녀오는 동안 잃지 않게 잠깐 보관 */
+let code=(qs.get('c')||'').trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,40);
+try{if(code)sessionStorage.setItem('hd_code',code);else code=sessionStorage.getItem('hd_code')||'';}catch(e){}
+$('code').value=code;
+const lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'||q==='ja')return q;var k=localStorage.getItem('hd_lang_pick')||localStorage.getItem('hd_lang');if(k==='ko'||k==='en'||k==='ja')return k;}catch(e){}var n=(navigator.language||'ko').toLowerCase();return n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':'en';})();
+const D={
+ ko:{wait:'적용하는 중…',need:'코드 입력 필요',login:'먼저 1단계에서 로그인 필요',fail:'적용 실패, 잠시 뒤 다시 시도',
+   gift:(p,d,a)=>a?p+' '+d+'일 적용 완료':p+' '+d+'일 등록 완료, 지금 결제 중인 요금제가 끝나면 자동 적용',creator:n=>n+' 크리에이터 코드 등록 완료',referral:d=>'친구 초대 코드 등록 완료'+(d?', 초대한 친구에게 프로 '+d+'일':''),
+   why:{unknown:'없는 코드',used:'이미 이 계정에서 쓴 코드',limit:'사용 횟수가 다 찬 코드',expired:'기한이 지났거나 꺼진 코드',old:'가입한 지 오래된 계정은 이 코드를 넣을 수 없음',self:'내 코드는 넣을 수 없음',off:'지금은 쓸 수 없는 코드',login:'먼저 로그인 필요',same_pc:'같은 PC에서 만든 계정끼리는 초대 불가',pc_used:'이 PC로는 이미 초대받음'},
+   pro:'프로',standard:'스탠다드'},
+ en:{h1:'Enter a HitDeck code',lead:'Gift codes and creator codes apply to your account right away',s1:'Step 1',h2a:'Sign in',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',appleBtn:'Sign in with Apple',msBtn:'Sign in with Microsoft',tIn:'Signed in as:',outBtn:'Use another account',s2:'Step 2',h2b:'Enter code',goBtn:'Apply',joinMsg:'Sign in with the same account you use in HitDeck on your PC and smartphone',s3:'Step 3',h2c:'Check in HitDeck',fine1:'Restart HitDeck on your PC or reopen the smartphone app to see your new plan',homeBtn:'HitDeck website',
+   wait:'Applying…',need:'Enter a code',login:'Sign in first in step 1',fail:'Couldn’t apply, try again shortly',
+   gift:(p,d,a)=>a?p+' for '+d+' days applied':p+' for '+d+' days saved, starts automatically after your current paid plan ends',creator:n=>n+' creator code registered',referral:d=>'Friend invite code registered'+(d?', your friend gets '+d+' days of Pro':''),
+   why:{unknown:'Unknown code',used:'Already used on this account',limit:'This code has reached its limit',expired:'Expired or disabled code',old:'This account is too old to use this code',self:'You can’t use your own code',off:'This code can’t be used right now',login:'Sign in first',same_pc:'Accounts made on the same PC can’t invite each other',pc_used:'This PC has already been invited'},
+   pro:'Pro',standard:'Standard'},
+ ja:{h1:'HitDeck コード入力',lead:'ギフトコード・クリエイターコードを入力するとすぐにアカウントに反映',s1:'ステップ1',h2a:'ログイン',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',appleBtn:'Appleでログイン',msBtn:'Microsoftでログイン',tIn:'ログイン中のアカウント:',outBtn:'別のアカウントでログイン',s2:'ステップ2',h2b:'コード入力',goBtn:'適用',joinMsg:'PC・スマートフォンのHitDeckと同じアカウントでログインが必要',s3:'ステップ3',h2c:'HitDeckで確認',fine1:'PCのHitDeckを再起動するか、スマートフォンアプリを開き直すと新しいプランが表示',homeBtn:'HitDeckサイト',
+   wait:'適用中…',need:'コードの入力が必要',login:'先にステップ1でログインが必要',fail:'適用できなかった、しばらくしてから再試行',
+   gift:(p,d,a)=>a?p+' '+d+'日 適用完了':p+' '+d+'日 登録完了、現在の有料プラン終了後に自動適用',creator:n=>n+' のクリエイターコード登録完了',referral:d=>'友だち招待コード登録完了'+(d?'、招待した友だちにプロ'+d+'日':''),
+   why:{unknown:'存在しないコード',used:'このアカウントで使用済みのコード',limit:'使用回数の上限に達したコード',expired:'期限切れまたは無効なコード',old:'登録から時間が経ったアカウントはこのコードを使えない',self:'自分のコードは使えない',off:'現在使えないコード',login:'先にログインが必要',same_pc:'同じPCで作ったアカウント同士は招待不可',pc_used:'このPCはすでに招待済み'},
+   pro:'プロ',standard:'スタンダード'}
+};
+const T=Object.assign({},D.ko,D[lang]||{});
+if(lang!=='ko'){document.documentElement.lang=lang;for(const k of ['h1','lead','s1','h2a','kakaoBtn','googleBtn','appleBtn','msBtn','tIn','outBtn','s2','h2b','goBtn','joinMsg','s3','h2c','fine1','homeBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];}
+function say(t,cls){const m=$('joinMsg');m.textContent=t;m.className='msg'+(cls?' '+cls:'');}
+if(!window.supabase||!window.HDAuth){say(T.fail,'err');return;}
+const APP=HDAuth.app;
+const sb=HDAuth.client(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
+async function getSess(){if(APP)return HDAuth.session(false);const {data:{session}}=await sb.auth.getSession();return session;}
+const SELF=()=>new URL('code',location.href).href.split(/[?#]/)[0]+($('code').value?'?c='+encodeURIComponent($('code').value.trim().toUpperCase()):'');
+let busy=false, auto=!!code;
+async function render(){
+  const s=await getSess();
+  if(!s){$('in').style.display='none';$('out').style.display='block';return;}
+  const m=s.user.user_metadata||{};
+  $('who').textContent=s.user.email||m.name||m.full_name||s.user.id.slice(0,8);
+  $('in').style.display='block';$('out').style.display='none';
+  if(auto){auto=false;apply();}   // 링크로 들어와 로그인하고 돌아오면 바로 적용
+}
+async function apply(){
+  if(busy)return;
+  const c=$('code').value.trim().toUpperCase().replace(/\s/g,'');
+  if(!c){say(T.need,'err');return;}
+  const s=await getSess(); if(!s){say(T.login,'err');try{sessionStorage.setItem('hd_code',c);}catch(e){}return;}
+  busy=true;say(T.wait);
+  try{
+    const {data,error}=await sb.rpc('redeem_code',{p_code:c});
+    if(error){say(T.fail+' ('+(error.message||'')+')','err');}
+    else if(data&&data.ok){
+      const msg=data.kind==='gift'?T.gift(T[data.plan]||data.plan,data.days,data.applied!==false):data.kind==='creator'?T.creator(data.name||c):T.referral(data.days||0);
+      say(msg,'ok');$('c3').classList.remove('dim');try{sessionStorage.removeItem('hd_code');}catch(e){}
+    } else say((T.why&&T.why[data&&data.why])||T.fail,'err');
+  }catch(e){say(T.fail,'err');}
+  busy=false;
+}
+$('goBtn').addEventListener('click',apply);
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')apply();});
+$('kakaoBtn').addEventListener('click',()=>APP?HitDeckApp.login('kakao'):sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:SELF()}}));
+$('googleBtn').addEventListener('click',()=>APP?HitDeckApp.login('google'):sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:SELF(),queryParams:{prompt:'select_account'}}}));
+function canApple(){var A=window.HitDeckApp;if(!A)return true;try{if(typeof A.platform==='function'&&A.platform()==='ios')return true;if(typeof A.hasApple==='function'&&A.hasApple())return true;}catch(e){}return false;}
+if(!canApple())$('appleBtn').style.display='none';
+$('appleBtn').addEventListener('click',()=>APP?HitDeckApp.login('apple'):sb.auth.signInWithOAuth({provider:'apple',options:{scopes:'name email',redirectTo:SELF()}}));
+$('msBtn').addEventListener('click',()=>APP?HitDeckApp.login('azure'):sb.auth.signInWithOAuth({provider:'azure',options:{scopes:'email',redirectTo:SELF()}}));
+$('outBtn').addEventListener('click',async()=>{if(APP){try{HitDeckApp.logout();}catch(e){}return;}try{await sb.auth.signOut({scope:'local'});}catch(e){}render();});
+if(!APP)sb.auth.onAuthStateChange(()=>render());
+render();
+})();
+</script>
+<script>
+/* 언어 고르기 (루피 12/16 비상 장치): 고른 언어를 기억하고 그 언어로 다시 연다 */
+(function(){var p=document.getElementById('langpick');if(!p)return;p.querySelectorAll('a').forEach(function(a){var l=a.getAttribute('data-l');if(l===(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q)return q;var k=localStorage.getItem('hd_lang_pick')||localStorage.getItem('hd_lang');if(k)return k;}catch(e){}var n=(navigator.language||'ko').slice(0,2).toLowerCase();return n==='ko'?'ko':(n==='ja'?'ja':'en');})())a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('hd_lang_pick',l);localStorage.setItem('hd_lang',l);}catch(x){}var q=new URLSearchParams(location.search);q.set('lang',l);location.replace(location.pathname+'?'+q.toString());});});})();
+</script>
+</body>
+</html>
