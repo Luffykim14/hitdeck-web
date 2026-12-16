@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>히트덱 패드 둘러보기</title>
+<link rel="icon" href="icon-192.png?v=3">
+<style>
+html,body{margin:0;height:100%;background:#111318;font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif}
+#bar{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:#2430C4;color:#fff;font-size:13px;line-height:1.35}
+#bar b{font-weight:700}
+#bar .t{flex:1;min-width:0}
+#bar button{flex:none;border:0;border-radius:10px;background:#fff;color:#2430C4;font:inherit;font-weight:700;padding:8px 12px;cursor:pointer}
+#bar .lg{flex:none;display:flex;gap:6px}
+#bar .lg a{color:#C9CDFF;text-decoration:none;font-size:12px}
+#bar .lg a[aria-current]{color:#fff;font-weight:700}
+#pad{position:fixed;left:0;right:0;bottom:0;border:0;width:100%;background:#111318}
+#hint{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;transition:opacity .2s,transform .2s;z-index:6;max-width:86vw;background:#fff;color:#1B1D26;box-shadow:0 8px 30px rgba(0,0,0,.35);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.45;text-align:center;pointer-events:none}
+#hint.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){#hint{transition:none}}
+</style>
+</head>
+<body>
+<div id="bar" role="note">
+  <div class="t"><b id="tTitle">둘러보기</b> · <span id="tSub">PC 없이 예시 버튼 체험</span></div>
+  <div class="lg" id="langpick" aria-label="Language"><a href="?lang=ko" data-l="ko" lang="ko">한</a><a href="?lang=en" data-l="en" lang="en">EN</a><a href="?lang=ja" data-l="ja" lang="ja">日</a></div>
+  <button type="button" id="goConnect">PC 연결하기</button>
+</div>
+<iframe id="pad" title="HitDeck Pad" allow="fullscreen 'none'"></iframe>
+<div id="hint" role="status" aria-live="polite"></div>
+<script>
+/* 시트 117 (루피 12/16): 심사·첫 사용자용 '둘러보기' — PC 없이 실제 패드 화면을 예시 버튼으로 보여 준다.
+   패드 화면은 PC 프로그램과 같은 것(demo/pad-<언어>.html, tools/make_demo_pad.py로 PC 코드에서 그대로 꺼냄)이고,
+   PC에 묻는 대신 이 페이지가 예시 답을 준다 (window.HD_RELAY, remote.html과 같은 통로). 실제로 실행되는 것은 없음 */
+(function(){
+const LANG=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'||q==='ja')return q;var k=localStorage.getItem('hd_lang_pick');if(k==='ko'||k==='en'||k==='ja')return k;var A=window.HitDeckApp;if(A){var g=A.getLang&&A.getLang();if(g==='ko'||g==='en'||g==='ja')return g;var u=A.uiLang&&A.uiLang();if(u==='ko'||u==='en'||u==='ja')return u;}k=localStorage.getItem('hd_lang');if(k==='ko'||k==='en'||k==='ja')return k;}catch(e){}var l=(navigator.language||'ko').slice(0,2).toLowerCase();return l==='ko'?'ko':(l==='ja'?'ja':'en');})();
+const TX={
+ ko:{shop:'요금제와 결제는 둘러보기에 없음, PC와 연결한 뒤 확인',title:'히트덱 패드 둘러보기',t:'둘러보기',s:'PC 없이 예시 버튼 체험',go:'PC 연결하기',
+     hint:'둘러보기라 실제로 실행되지 않음, PC에 히트덱을 켜고 연결하면 이 버튼이 PC에서 바로 실행',fail:'화면을 불러오지 못함, 잠시 뒤 다시 열기',
+     p1:'회의·발표',p2:'방송·영상',p3:'자주 쓰는 사이트',
+     b:{mic:'마이크 끄기',cam:'카메라 끄기',next:'다음 슬라이드',prev:'이전 슬라이드',shot:'화면 캡처',hello:'인사말',volu:'소리 크게',vold:'소리 작게',vol:'소리',folder:'자주 쓰는 사이트',mail:'메일',cal:'캘린더',rec:'녹화 시작',scene:'장면 바꾸기',music:'음악 재생',copy:'복사',lock:'PC 잠그기',bell:'알림 보내기'},
+     hello:'안녕하세요, 회의 시작하겠습니다'},
+ en:{shop:'Plans and payment aren’t part of the preview, check them after connecting a PC',title:'HitDeck Pad | Look around',t:'Look around',s:'Try sample buttons without a PC',go:'Connect a PC',
+     hint:'This is a preview, nothing runs. Turn on HitDeck on your PC and connect, and this button runs right on your PC',fail:'Could not load the preview, try again in a moment',
+     p1:'Meetings',p2:'Streaming',p3:'Favorite sites',
+     b:{mic:'Mute mic',cam:'Camera off',next:'Next slide',prev:'Previous slide',shot:'Screenshot',hello:'Greeting',volu:'Volume up',vold:'Volume down',vol:'Volume',folder:'Favorite sites',mail:'Mail',cal:'Calendar',rec:'Start recording',scene:'Switch scene',music:'Play music',copy:'Copy',lock:'Lock PC',bell:'Send alert'},
+     hello:'Hello everyone, let’s get started'},
+ ja:{shop:'料金プランとお支払いは体験モードにはありません、PCと接続してから確認',title:'HitDeck Pad 体験',t:'体験モード',s:'PCなしでサンプルボタンを体験',go:'PCと接続',
+     hint:'体験モードなので実際には実行されません、PCでHitDeckを起動して接続すると、このボタンがPCですぐに実行',fail:'画面を読み込めません、しばらくしてからもう一度',
+     p1:'会議・プレゼン',p2:'配信・動画',p3:'よく使うサイト',
+     b:{mic:'マイクオフ',cam:'カメラオフ',next:'次のスライド',prev:'前のスライド',shot:'画面キャプチャ',hello:'あいさつ',volu:'音量アップ',vold:'音量ダウン',vol:'音量',folder:'よく使うサイト',mail:'メール',cal:'カレンダー',rec:'録画開始',scene:'シーン切替',music:'音楽再生',copy:'コピー',lock:'PCをロック',bell:'通知を送る'},
+     hello:'こんにちは、会議を始めます'}
+}[LANG];
+document.documentElement.lang=LANG; document.title=TX.title;
+document.getElementById('tTitle').textContent=TX.t; document.getElementById('tSub').textContent=TX.s; document.getElementById('goConnect').textContent=TX.go;
+
+/* 언어 고르기 (연결 페이지와 같은 방식) */
+document.querySelectorAll('#langpick a').forEach(function(a){var l=a.getAttribute('data-l');if(l===LANG)a.setAttribute('aria-current','true');
+  a.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('hd_lang_pick',l);localStorage.setItem('hd_lang',l);}catch(x){}var q=new URLSearchParams(location.search);q.set('lang',l);location.replace(location.pathname+'?'+q.toString());});});
+
+/* PC 연결하기: 아이폰 앱은 앱의 첫 화면으로, 그 밖에는 연결 페이지로 */
+document.getElementById('goConnect').addEventListener('click',function(){
+  try{if(window.HitDeckApp&&typeof HitDeckApp.home==='function'){HitDeckApp.home();return;}}catch(e){}
+  location.href='connect.html';
+});
+
+/* ── 예시 버튼 (PC가 주는 /state와 같은 모양) ── */
+const B=TX.b;
+let n=0;
+function btn(key,glyph,color,extra){return Object.assign({id:'demo'+(++n),title:B[key],name:B[key],hotkey:'',color:color,img:'',glyph:glyph,dbl:false,hold:false,glyphv:'white',ff:'',fb:false,fs:1,w:1,h:1,kind:'',target:'',val:0,live:false,fav:false,kids:null},extra||{});}
+const BLUE='#4F5BFF',INK='#2B2F3A',GREEN='#1E9E6A',RED='#E5484D',ORANGE='#F08C1A',PURPLE='#7B5CF0';
+const profiles=[
+  {id:'demo-p1',name:TX.p1,active:true,wg:false,buttons:[
+    btn('mic','mic-off',RED,{hotkey:'Ctrl+D'}),btn('cam','video',RED,{hotkey:'Ctrl+E'}),
+    btn('prev','prev',INK,{hotkey:'←'}),btn('next','next',BLUE,{hotkey:'→'}),
+    btn('hello','',GREEN),btn('shot','screenshot',PURPLE,{hotkey:'Win+Shift+S'}),
+    btn('vol','volume-up',INK,{kind:'slider',target:'master',val:40,name:B.vol}),
+    btn('folder','folder',ORANGE,{kind:'folder',kids:[btn('mail','',BLUE),btn('cal','calendar',BLUE)]})
+  ]},
+  {id:'demo-p2',name:TX.p2,active:false,wg:false,buttons:[
+    btn('rec','video',RED,{hotkey:'Ctrl+Shift+R'}),btn('scene','next',PURPLE),btn('music','play',GREEN),
+    btn('volu','volume-up',INK),btn('vold','volume-down',INK),btn('mic','mic-off',RED),btn('copy','copy',INK,{hotkey:'Ctrl+C'}),btn('lock','lock',INK,{hotkey:'Win+L'})
+  ]}
+];
+const STATE={app:'HitDeck',ver:'demo',upd:'',updm:false,acct:'',pro:false,std:false,plan:'free',paid:false,mons:[],th:null,themes:[],fast:false,rly:false,vid:false,vida:false,aud:false,pv:false,tls:false,e2ek:'',demo:true,profiles:profiles};
+
+function resp(status,type,body){return {ok:status>=200&&status<300,status:status,text:async()=>body,json:async()=>JSON.parse(body),dataUrl:async()=>'data:'+type+';base64,'+btoa(unescape(encodeURIComponent(body)))};}
+let hintT=0;
+window.hdDemoHint=function(k){const h=document.getElementById('hint');h.textContent=k==='shop'?TX.shop:TX.hint;h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),2600);};
+function hint(){const h=document.getElementById('hint');h.textContent=TX.hint;h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),2600);}
+function demoFetch(path){
+  const p=String(path).split('?')[0];
+  if(p==='/state')return Promise.resolve(resp(200,'application/json',JSON.stringify(STATE)));
+  if(p==='/press'){hint();return Promise.resolve(resp(200,'application/json','{"ok":true}'));}
+  if(p==='/slide'){const m=String(path).match(/[?&]id=([^&]+).*?[?&]v=(\d+)/);if(m){profiles.forEach(pr=>pr.buttons.forEach(b=>{if(b.id===decodeURIComponent(m[1]))b.val=+m[2];}));}return Promise.resolve(resp(200,'application/json','{"ok":true}'));}
+  if(p==='/layout'||p==='/planrefresh')return Promise.resolve(resp(200,'application/json','{"ok":true}'));
+  return Promise.resolve(resp(404,'text/plain','not in demo'));
+}
+const BASE=location.origin+location.pathname.replace(/[^/]*$/,'');
+window.HD_RELAY={fetch:demoFetch,base:BASE,demo:true};
+/* 패드 화면 안에서 언어를 바꾸면 그 언어로 이 페이지를 다시 연다 */
+window.hdPadReload=function(w){var q=new URLSearchParams(location.search);if(w==='ko'||w==='en'||w==='ja')q.set('lang',w);location.replace(location.pathname+'?'+q.toString());};
+
+/* 패드 화면을 아래쪽에 맞추기 (위 안내 띠 높이만큼 비움) */
+function fit(){const h=document.getElementById('bar').offsetHeight;const f=document.getElementById('pad');f.style.top=h+'px';f.style.height='calc(100% - '+h+'px)';}
+window.addEventListener('resize',fit); fit();
+
+fetch('demo/pad-'+LANG+'.html?v=1',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text();}).then(html=>{
+  html=html.replace('<script>','<script>window.HD_RELAY=parent.HD_RELAY;<\/script><script>');
+  html=html.split('/logo/dark-s.png').join('/logo/dark.png').split('/logo/light-s.png').join('/logo/light.png');   /* 홈페이지에 있는 로고로 */
+  /* 뮤즈 F-1: 둘러보기에선 요금제·결제·계정 메뉴를 숨기고, 상점을 여는 길은 둘러보기 안내로 바꾼다 ('곧 시작·판매 준비 중'이 보이던 것) */
+  html=html.replace('</body>','<style>#mpro,#msubs,#mlogout,#mdelacct,#mreport,#mbadge{display:none!important}</style><script>window.openShop=function(){try{parent.hdDemoHint(\'shop\')}catch(e){}};<\/script></body>');
+  document.getElementById('pad').srcdoc=html; fit();
+}).catch(()=>{const h=document.getElementById('hint');h.textContent=TX.fail;h.classList.add('on');});
+})();
+</script>
+</body>
+</html>
