@@ -106,13 +106,13 @@ const D={
  ja:{tSubs:'Google Playで支払い中の定期購入は、アカウントを削除しても自動では解約されない、先にPlayストア › お支払いと定期購入で解約する、ウェブサイトで購入した定期購入は、アカウントの削除とともに解約される',subsLink:'定期購入を管理',confirm:'このアカウントを完全に削除する？元に戻せない',nowH:'今すぐ削除する',tWho:'ログイン中のアカウント',tShared:'ギャラリーに共有したデッキも削除（オフにすると作成者名なしで残る）',delBtn:'アカウント削除',outBtn:'別のアカウントで',tLogin:'削除したいアカウントでログインすると、すぐに削除できる',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',appleBtn:'Appleでサインイン',msBtn:'Microsoftでログイン',arm:'もう一度押すと完全に削除される',busy:'削除中…',done:'アカウントを削除した、ご利用ありがとう',fail:'削除できなかった、もう一度試すか、メールでご連絡',nosb:'ログイン機能を読み込めなかった、下のメールでご依頼'},
  ko:{confirm:'이 계정을 완전히 삭제? 삭제하면 되돌리기 불가',arm:'한 번 더 누르면 완전히 삭제',busy:'삭제하는 중…',done:'계정 삭제 완료, 그동안 히트덱을 이용해 주셔서 감사',fail:'삭제 실패, 다시 시도하거나 메일로 문의',nosb:'로그인 도구 불러오기 실패, 아래 메일로 요청'}};
 const T=D[lang]||D.ko;
-/* 12/16 뮤즈 1-F: 아이폰(앱·사파리)에서는 App Store 구독 안내로 */
+if(lang!=='ko') for(const k of ['nowH','tWho','tShared','tSubs','subsLink','delBtn','outBtn','tLogin','kakaoBtn','googleBtn','appleBtn','msBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];
+/* 12/16 뮤즈 1-F: 아이폰(앱·사파리)에서는 App Store 구독 안내로 (언어 적용 뒤에 얹어야 en·ja에서도 안 덮임, 뮤즈 F-1) */
 const IOS=(function(){try{var A=window.HitDeckApp;if(A&&typeof A.platform==='function'&&A.platform()==='ios')return true;}catch(e){}return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);})();
 if(IOS){const S={ko:'App Store에서 결제 중인 구독은 계정을 지워도 계속 결제되므로, 먼저 설정 › Apple 계정 › 구독에서 해지 필요, 홈페이지에서 결제한 구독은 계정을 지우면 함께 해지',
  en:'Subscriptions you pay for in the App Store keep renewing after you delete your account, cancel them first in Settings › Apple Account › Subscriptions, subscriptions bought on the website are canceled together with your account',
  ja:'App Storeで支払い中のサブスクリプションは、アカウントを削除しても請求が続く、先に設定 › Appleアカウント › サブスクリプションで解約する、ウェブサイトで購入した定期購入は、アカウントの削除とともに解約される'};
  if($('tSubs'))$('tSubs').textContent=S[lang]||S.ko; if($('subsLink'))$('subsLink').href='https://apps.apple.com/account/subscriptions';}
-if(lang!=='ko') for(const k of ['nowH','tWho','tShared','tSubs','subsLink','delBtn','outBtn','tLogin','kakaoBtn','googleBtn','appleBtn','msBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];
 if(!window.supabase||!window.HDAuth){$('nowMsg').textContent=T.nosb||D.ko.nosb;return;}
 /* C-001: 앱(c36 이상) 안에서는 로그인 세션을 앱에서 받는다 */
 const APP=HDAuth.app;
