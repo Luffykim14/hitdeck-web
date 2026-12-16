@@ -56,7 +56,11 @@ const SB_URL = 'https://oahaxkyxdwudkqyojzty.supabase.co';
 const SB_KEY = 'sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
 const qs = new URLSearchParams(location.search);
 const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);   // 개발 시험 전용 (실제 주소에서는 무시)
-const LINK = (LOCAL && qs.get('link')) || 'wss://hitdeck-relay.luffykim14.workers.dev/v1/link?role=phone';
+/* r33 중계 주소: 우리 도메인 입구(/relay, workers.dev를 막는 망 대비)를 먼저, 안 되면 workers.dev로 번갈아 시도 */
+const RELAY_OWN = /(^|\.)hitdeck\.sinabroad\.com$|\.hitdeck-web\.pages\.dev$/.test(location.hostname) ? 'wss://' + location.host + '/relay/v1/link?role=phone' : '';
+const LINKS = (LOCAL && qs.get('link')) ? [qs.get('link')] : [RELAY_OWN, 'wss://hitdeck-relay.luffykim14.workers.dev/v1/link?role=phone'].filter(Boolean);
+let linkI = 0;
+const linkUrl = () => LINKS[linkI % LINKS.length];
 const RT = (LOCAL && qs.get('rt')) || SB_URL.replace('https://', 'wss://') + '/realtime/v1/websocket?apikey=' + SB_KEY + '&vsn=1.0.0';
 
 const LANG = (navigator.language || 'ko').slice(0, 2);
@@ -260,12 +264,12 @@ function linkConnect() {
     if (a.uid !== link.uid) { link.uid = a.uid || ''; link.acct = undefined; }
     acctLoad(a.token);   // v0.32.0 계정 연결 정보의 PC 장기 공개키 (중계와 따로 받는다)
     let w;
-    try { w = new WebSocket(LINK, ['hd1', a.token]); } catch (e) { reject(new Error('ws')); return; }
+    try { w = new WebSocket(linkUrl(), ['hd1', a.token]); } catch (e) { reject(new Error('ws')); return; }
     iceLoad(a.token);   // v0.31.0 TURN 인증값 (못 받으면 STUN만)
     w.binaryType = 'arraybuffer';
     link.ws = w;
     let done = false;
-    const fail = setTimeout(() => { if (!done) { done = true; reject(new Error('timeout')); try { w.close(); } catch (e) {} } }, 9000);
+    const fail = setTimeout(() => { if (!done) { done = true; reject(new Error('timeout')); try { w.close(); } catch (e) {} } }, 9000);   /* 닫히면 _lost가 다음 주소로 넘김 */
     w.onmessage = (e) => {
       if (link.ws === w) link.rxAt = Date.now();   // 무엇이든 오면 살아 있는 길
       if (typeof e.data !== 'string') { if (link.ws === w) onBin(e.data); return; }
@@ -288,7 +292,8 @@ function linkConnect() {
     /* 망이 바뀌어 죽은 길은 닫힘 알림이 한참 늦게 온다 → linkDrop이 이걸 바로 불러 끊긴 것으로 처리한다 */
     w._lost = (ev) => {
       if (link.ws !== w) return;
-      if (ev.code === 4003 || (!w._opened && ev.code === 1006)) link.fresh = true;   // 로그아웃으로 닫혔거나 접속 거절(401 등) → 다음엔 토큰을 새로
+      if (ev.code === 4003 || (!w._opened && ev.code === 1006)) link.fresh = true;
+      if (!w._opened) linkI++;   // r33 열리기 전에 끊김 → 다음엔 다른 중계 주소로   // 로그아웃으로 닫혔거나 접속 거절(401 등) → 다음엔 토큰을 새로
       link.ws = null; link.open = false; link.pc = false; p2pStop(); e2eReset();
       link.pending.forEach(p => { clearTimeout(p.t); p.no(new Error('closed')); }); link.pending.clear();
       if (link.ctl) { const c = link.ctl; link.ctl = null; c.readyState = 3; if (c.onclose) try { c.onclose({}); } catch (x) {} }
@@ -380,7 +385,7 @@ const p2p = { pc: null, dc: null, tries: 0, timer: 0, parts: new Map(), ice: nul
 function iceLoad(token) {
   if (p2p.ice && Date.now() - p2p.iceAt < 50 * 60000) return;   // 뮤즈 MZ-005: 중계가 주는 TURN 인증값보다 먼저 버리게 50분
   try {
-    const u = new URL(LINK.replace(/^ws/, 'http')); u.pathname = '/v1/ice'; u.search = '';
+    const u = new URL(linkUrl().replace(/^ws/, 'http')); u.pathname = u.pathname.replace(/\/v1\/link$/, '/v1/ice'); u.search = '';
     fetch(u.toString(), { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
       .then(r => r.ok ? r.json() : null)
       .then(j => { if (j && Array.isArray(j.iceServers) && j.iceServers.length) { p2p.ice = j.iceServers; p2p.iceAt = Date.now(); } })

@@ -178,7 +178,7 @@ $('refreshBtn').onclick=check;
 $('refreshBtn2').onclick=()=>{clearTimeout(autoTimer);check();};
 $('refreshBtn3').onclick=check;
 /* 뮤즈검수 M-019: 로그아웃할 때 이 계정의 인터넷 중계 연결도 모두 닫는다 (실패해도 로그아웃은 한다) */
-async function kickRelay(){try{const session=await getSess();if(session)await fetch('https://hitdeck-relay.luffykim14.workers.dev/v1/kick',{method:'POST',headers:{Authorization:'Bearer '+session.access_token}});}catch(e){}}
+async function kickRelay(){try{const session=await getSess();if(session)await (async()=>{for(const u of (/(^|\.)hitdeck\.sinabroad\.com$/.test(location.hostname)?['/relay/v1/kick']:[]).concat(['https://hitdeck-relay.luffykim14.workers.dev/v1/kick'])){try{const r=await fetch(u,{method:'POST',headers:{Authorization:'Bearer '+session.access_token}});if(r.ok)break;}catch(e){}}})();}catch(e){}}
 $('logoutLink').onclick=async(e)=>{e.preventDefault();
   if(HDAuth.app){try{HitDeckApp.logout();}catch(err){}return;}   /* 앱이 중계 끊기·서버 로그아웃·토큰 지우기를 한다 */
   await kickRelay();try{const s=await getSess();if(s)await HDLink.release(s.access_token);}catch(err){}await sb.auth.signOut({scope:'local'});check();};
