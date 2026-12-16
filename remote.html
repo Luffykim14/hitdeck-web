@@ -59,7 +59,7 @@ const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);   // 개발 
 const LINK = (LOCAL && qs.get('link')) || 'wss://hitdeck-relay.luffykim14.workers.dev/v1/link?role=phone';
 const RT = (LOCAL && qs.get('rt')) || SB_URL.replace('https://', 'wss://') + '/realtime/v1/websocket?apikey=' + SB_KEY + '&vsn=1.0.0';
 
-const LANG = (navigator.language || 'ko').slice(0, 2);
+const LANG = (function(){ try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'ko' || q === 'en' || q === 'ja') return q; const k = localStorage.getItem('hd_lang_pick') || localStorage.getItem('hd_lang'); if (k === 'ko' || k === 'en' || k === 'ja') return k; } catch (e) { } return (navigator.language || 'ko').slice(0, 2); })();   // 12/16: 고른 언어 먼저
 const TR = {
   ko: { conn: ['PC에 연결하는 중…', '인터넷 중계로 내 PC를 찾는 중'],
         net: ['히트덱 서버 접속 불가', '이 폰의 인터넷이 히트덱 서버까지 닿지 않는 상태, 아래 항목 확인'],

@@ -23,6 +23,7 @@ button,.btn{display:block;width:100%;box-sizing:border-box;font:inherit;font-wei
 .who{font-weight:700}.msg{font-size:14px;color:#5B6070;margin-top:10px}.ok{color:#1F8A5B;font-weight:700}.err{color:#C2264D;font-weight:700}
 .dim{opacity:.45;pointer-events:none}
 .fine{font-size:12.5px;color:#8A8F9C;margin-top:8px}
+.langpick{margin-top:18px;font-size:13px;color:#8A8F9C}.langpick a{color:#8A8F9C;text-decoration:none;margin:0 6px;padding:4px 2px}.langpick a[aria-current]{color:#1B1D26;font-weight:700}
 </style>
 </head>
 <body>
@@ -59,6 +60,7 @@ button,.btn{display:block;width:100%;box-sizing:border-box;font:inherit;font-wei
   <p class="fine" id="fine1">설치 뒤 PC 히트덱 오른쪽 위 [로그인]에서 같은 계정으로 로그인, 처음 실행 때 'Windows의 PC 보호' 창이 뜨면 [추가 정보] → [실행]</p>
   <p class="fine" id="fine2">안드로이드 앱 테스트는 구글 계정 이메일을 ad.sinabro@gmail.com 으로 보내면 초대</p>
 </div>
+<p class="langpick" id="langpick" aria-label="Language"><a href="?lang=ko" data-l="ko" lang="ko">한국어</a>·<a href="?lang=en" data-l="en" lang="en">English</a>·<a href="?lang=ja" data-l="ja" lang="ja">日本語</a></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -71,7 +73,7 @@ const qs=new URLSearchParams(location.search);
 /* 초대 코드는 주소의 ?c= 로 받고, 로그인하러 다녀오는 동안 잃지 않게 잠깐 보관 */
 let code=(qs.get('c')||'').trim().toUpperCase();
 try{if(code)sessionStorage.setItem('hd_tester_code',code);else code=sessionStorage.getItem('hd_tester_code')||'';}catch(e){}
-const lang=(function(){var l=(navigator.language||'ko').slice(0,2).toLowerCase();return l==='ko'?'ko':(l==='ja'?'ja':'en');})();
+const lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'||q==='ja')return q;var k=localStorage.getItem('hd_lang_pick')||localStorage.getItem('hd_lang');if(k==='ko'||k==='en'||k==='ja')return k;}catch(e){}var l=(navigator.language||'ko').slice(0,2).toLowerCase();return l==='ko'?'ko':(l==='ja'?'ja':'en');})();
 const D={
  ko:{wait:'등록하는 중…',ok:'테스터 등록 완료, 이제 PC 프로그램에서 이 계정으로 로그인',already:'이미 등록된 계정, 이 계정으로 PC 프로그램에 로그인',bad:'초대 코드가 맞지 않거나 마감됨, 받은 링크를 다시 확인',nocode:'초대 코드가 없는 주소, 받은 초대 링크를 그대로 열기',fail:'등록 실패, 잠시 후 다시 시도',nosb:'로그인 기능을 불러오지 못함, 새로고침 필요'},
  en:{h1:'Join the HitDeck test',lead:'Pre-launch test period. Only accounts that join through this invite link can use HitDeck.',s1:'Step 1',h2a:'Sign in',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',appleBtn:'Sign in with Apple',msBtn:'Sign in with Microsoft',tIn:'Signed in as:',outBtn:'Sign in with another account',s2:'Step 2',h2b:'Tester registration',joinMsg:'Registers automatically after you sign in.',s3:'Step 3',h2c:'Install the PC app',dlBtn:'Download for Windows PC',fine1:"After installing, sign in with the same account from [Sign in] at the top right of HitDeck on your PC. If 'Windows protected your PC' appears the first time, choose [More info] → [Run anyway].",fine2:'To test the Android app, send your Google account email to ad.sinabro@gmail.com for an invite.',wait:'Registering…',ok:'You are registered as a tester. Now sign in with this account in the PC app.',already:'This account is already registered. Sign in with it in the PC app.',bad:'The invite code is wrong or no longer available. Check your invite link.',nocode:'This address has no invite code. Open the invite link exactly as you received it.',fail:'Registration failed. Try again shortly.',nosb:'Could not load sign-in. Please refresh.'},
@@ -114,6 +116,10 @@ $('outBtn').addEventListener('click',async()=>{if(APP){try{HitDeckApp.logout();}
 if(!APP)sb.auth.onAuthStateChange(()=>render());
 render();
 })();
+</script>
+<script>
+/* 언어 고르기 (루피 12/16 비상 장치): 고른 언어를 기억하고 그 언어로 다시 연다 */
+(function(){var p=document.getElementById('langpick');if(!p)return;p.querySelectorAll('a').forEach(function(a){var l=a.getAttribute('data-l');if(l===(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q)return q;var k=localStorage.getItem('hd_lang_pick')||localStorage.getItem('hd_lang');if(k)return k;}catch(e){}var n=(navigator.language||'ko').slice(0,2).toLowerCase();return n==='ko'?'ko':(n==='ja'?'ja':'en');})())a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('hd_lang_pick',l);localStorage.setItem('hd_lang',l);}catch(x){}var q=new URLSearchParams(location.search);q.set('lang',l);location.replace(location.pathname+'?'+q.toString());});});})();
 </script>
 </body>
 </html>
