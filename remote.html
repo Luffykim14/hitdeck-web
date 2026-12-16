@@ -459,7 +459,11 @@ function p2pSignal(j) {
   if (m.t === 'answer') {
     const go = () => pc.setRemoteDescription({ type: 'answer', sdp: m.sdp }).then(() => {
       const q = p2p.cq || []; p2p.cq = null; q.forEach(c => pc.addIceCandidate(c).catch(() => {}));
-    }).catch(() => p2pStop());
+    }).catch(() => {
+      /* 12/16 (2a): 옛 PC는 영상 줄을 받으면 answer가 깨진다(시험 CI 49783737164) → 영상 줄 없이 바로 다시 (기다리지 않고, 시도 횟수도 안 셈) */
+      if (p2p.pc === pc && p2p.vidTried && !p2p.noVideo) { p2p.noVideo = true; p2pStop(); p2p.tries = Math.max(0, p2p.tries - 1); setTimeout(p2pStart, 50); return; }
+      p2pStop();
+    });
     const s = link.e2e;
     if (!s) { if (link.e2eSt === 'plain') go(); else p2pStop(); return; }
     /* v0.32.0 직접 연결 열쇠 확인: PC 장기 키로 서명된 DTLS 지문(폰·PC 둘 다)일 때만 직접 연결을 쓴다. 아니면 암호화된 중계로 계속 */
