@@ -4,11 +4,11 @@
   "sha256": "c3334b01ec1bb7301da74cf6051846983e1ac53486617a7ce8d0f37254794174",
   "notes": "홈페이지 주소가 hitdeck.sinabroad.com 으로 바뀌었어요. 업데이트 파일은 더 빠르고 안정적인 곳에서 받아요.",
   "android": {
-    "versionCode": 46,
+    "versionCode": 47,
     "apk": "https://hitdeck.sinabroad.com/download/HitDeckPad.apk",
-    "notes": "새 버전 (1.0.0 c46): 로그인 필수, 위젯 글자 크기 버튼, PC 링크 보내기 개선, 앞으로는 구글 플레이 버전 권장",
-    "notes_en": "New version (1.0.0 c46): sign-in required, widget text size button, better PC link sharing. Google Play version recommended from now on.",
-    "notes_ja": "新しいバージョン (1.0.0 c46): ログイン必須、ウィジェットの文字サイズボタン、PCリンク送信の改善。今後はGoogle Play版をおすすめします。",
-    "sha256": "82f5dcfd6410e5ca3250742914dc10ab6d4c7088084da38aa378de443702afb1"
+    "notes": "새 버전 (1.0.0 c47): Apple로 로그인, PC 화면 보기 안내, 밖에서 연결 안정화, 리뷰 남기기 창",
+    "notes_en": "New version (1.0.0 c47): Sign in with Apple, clearer PC screen view messages, steadier connection from outside, review prompt",
+    "notes_ja": "新しいバージョン (1.0.0 c47): Appleでサインイン、PC画面表示の案内、外からの接続の安定化、レビューのお願い画面",
+    "sha256": "cb0f7c8b37d8a4ceb1bc8c5879cc0fb1e284ec10877503915bc8d11a72915ca9"
   }
 }
