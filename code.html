@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>히트덱 코드 넣기 | HitDeck</title>
+<title>받은 코드 넣기 | HitDeck</title>
 <link rel="icon" href="favicon.ico?v=3">
+<!-- 12/17 피클 B-7: 카카오톡·디스코드에 링크를 붙일 때 미리보기 -->
+<meta property="og:title" content="히트덱 코드 넣기">
+<meta property="og:description" content="유튜버나 선물로 받은 코드를 넣으면 히트덱 요금제가 붙음">
+<meta property="og:image" content="https://hitdeck.sinabroad.com/og-image.png">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
@@ -22,42 +27,55 @@ button,.btn{display:block;width:100%;box-sizing:border-box;font:inherit;font-wei
 .primary{background:#4F5BFF;color:#fff}.ghost{background:#EEF0F6;color:#111318}
 .who{font-weight:700}.msg{font-size:14px;color:#5B6070;margin-top:10px}.ok{color:#1F8A5B;font-weight:700}.err{color:#C2264D;font-weight:700}
 .dim{opacity:.45;pointer-events:none}
+.more{margin-top:10px;font-size:14px;color:#5B6070}.more summary{cursor:pointer;font-weight:700;padding:6px 0}
+.result{border-color:#1F8A5B;background:#F1FBF6}.result h2{color:#1F8A5B;font-size:20px}
+.home{display:block;text-align:center;margin-top:18px;font-size:14px;color:#5B6070}
+label.lab{display:block;font-size:13px;font-weight:700;color:#5B6070;margin-bottom:6px}
+.inst a{display:inline-block;margin:6px 10px 0 0;font-weight:700;color:#4F5BFF;text-decoration:none}
 .fine{font-size:12.5px;color:#8A8F9C;margin-top:8px}
 .langpick{margin-top:18px;font-size:13px;color:#8A8F9C}.langpick a{color:#8A8F9C;text-decoration:none;margin:0 6px;padding:4px 2px}.langpick a[aria-current]{color:#1B1D26;font-weight:700}
 </style>
 </head>
 <body>
 <div class="wrap">
-<img class="logo" src="logo.svg?v=3" alt="HITDECK">
-<h1 id="h1">히트덱 코드 넣기</h1>
-<p class="lead" id="lead">선물 코드나 크리에이터 코드를 넣으면 바로 내 계정에 적용</p>
+<a href="./" aria-label="히트덱 홈"><img class="logo" src="logo.svg?v=3" alt="HITDECK"></a>
+<h1 id="h1">받은 코드 넣기</h1>
+<p class="lead" id="lead">유튜버나 선물로 받은 코드를 넣으면 지금 쓰는 계정에 요금제가 붙음, 결제 중이면 그 기간이 끝난 뒤 이어짐</p>
+<!-- 12/17 피클 B-1: 코드 → (히트덱이 없으면 설치) → 로그인하고 적용 → 결과 -->
+<div class="card" id="c2">
+  <label class="lab" for="code" id="h2b">받은 코드</label>
+  <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="예: GIFT-AB12CD34" style="width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:700;letter-spacing:.04em;border:1px solid #D9DCE3;border-radius:12px;padding:12px 14px">
+  <details class="more inst" id="inst"><summary id="instT">아직 히트덱이 없다면</summary>
+    <p class="fine" id="instD" style="margin:4px 0 0">PC 버튼을 스마트폰으로 누르는 프로그램, 먼저 받아서 같은 계정으로 로그인</p>
+    <a href="pc" id="instPc">PC 프로그램 받기</a><a href="https://play.google.com/store/apps/details?id=com.hitlabs.hitdeckpad" id="instPlay" rel="noopener">구글 플레이에서 받기</a>
+  </details>
+</div>
 <div class="card" id="c1">
-  <p class="step" id="s1">1단계</p>
-  <h2 id="h2a">로그인</h2>
+  <h2 id="h2a">코드를 받을 계정으로 로그인</h2>
   <div id="out">
     <button class="kakao" id="kakaoBtn">카카오로 로그인</button>
     <button class="google" id="googleBtn">구글로 로그인</button>
-    <button class="apple" id="appleBtn">Apple로 로그인</button>
-    <button class="ms" id="msBtn">Microsoft로 로그인</button>
+    <details class="more" id="otherLogin"><summary id="otherT">다른 방법으로 로그인</summary>
+      <button class="apple" id="appleBtn">Apple로 로그인</button>
+      <button class="ms" id="msBtn">Microsoft로 로그인</button>
+    </details>
+    <p class="msg err" id="outMsg" style="display:none"></p>
+    <p class="fine" id="newAcct">처음이면 이 로그인으로 바로 가입됨, PC나 스마트폰 히트덱과 같은 방법으로 로그인</p>
+    <p class="fine" id="inApp">유튜브·카카오톡 앱 안에서 로그인이 안 되면 오른쪽 위 메뉴의 [다른 브라우저로 열기]</p>
   </div>
   <div id="in" style="display:none">
     <p class="msg"><span id="tIn">로그인한 계정:</span> <span class="who" id="who"></span></p>
+    <p class="msg" id="checkMsg" style="display:none"></p>
+    <button class="primary" id="goBtn">이 계정으로 적용</button>
+    <p class="msg" id="joinMsg">PC나 스마트폰 히트덱과 같은 계정으로 로그인</p>
     <button class="ghost" id="outBtn">다른 계정으로 로그인</button>
   </div>
 </div>
-<div class="card" id="c2">
-  <p class="step" id="s2">2단계</p>
-  <h2 id="h2b">코드 넣기</h2>
-  <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="예: GIFT-AB12CD34" style="width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:700;letter-spacing:.04em;border:1px solid #D9DCE3;border-radius:12px;padding:13px 14px;text-transform:uppercase">
-  <button class="primary" id="goBtn">적용하기</button>
-  <p class="msg" id="joinMsg">PC·스마트폰 히트덱에 로그인하는 계정과 같은 계정으로 로그인 필요</p>
+<div class="card result" id="c3" style="display:none">
+  <h2 id="resT"></h2>
+  <p class="fine" id="fine1">PC 히트덱을 껐다 켜거나 스마트폰 앱을 다시 열면 새 요금제가 보임</p>
 </div>
-<div class="card dim" id="c3">
-  <p class="step" id="s3">3단계</p>
-  <h2 id="h2c">히트덱에서 확인</h2>
-  <p class="fine" id="fine1">PC 히트덱을 껐다 켜거나 스마트폰 앱을 다시 열면 바뀐 요금제가 보임</p>
-  <a class="btn ghost" id="homeBtn" href="./">히트덱 홈페이지</a>
-</div>
+<a class="home" id="homeBtn" href="./">히트덱 홈으로</a>
 <p class="langpick" id="langpick" aria-label="Language"><a href="?lang=ko" data-l="ko" lang="ko">한국어</a>·<a href="?lang=en" data-l="en" lang="en">English</a>·<a href="?lang=ja" data-l="ja" lang="ja">日本語</a></p>
 </div>
 
@@ -74,23 +92,23 @@ try{if(code)sessionStorage.setItem('hd_code',code);else code=sessionStorage.getI
 $('code').value=code;
 const lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'||q==='ja')return q;var k=localStorage.getItem('hd_lang_pick')||localStorage.getItem('hd_lang');if(k==='ko'||k==='en'||k==='ja')return k;}catch(e){}var n=(navigator.language||'ko').toLowerCase();return n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':'en';})();
 const D={
- ko:{check:'로그인한 계정이 맞는지 확인하고 [적용하기]',wait:'적용하는 중…',need:'코드 입력 필요',login:'먼저 1단계에서 로그인 필요',fail:'적용 실패, 잠시 뒤 다시 시도',
+ ko:{check:'로그인한 계정이 맞는지 확인한 뒤 아래 [이 계정으로 적용]',wait:'적용하는 중…',need:'코드를 먼저 넣기',login:'먼저 로그인 필요',fail:'지금은 넣을 수 없음, 잠시 뒤 다시 시도',kakaoName:'카카오 계정',googleName:'구글 계정',appleName:'Apple 계정',azureName:'Microsoft 계정',
    gift:(p,d,a)=>a?p+' '+d+'일 적용 완료':p+' '+d+'일 등록 완료, 지금 결제 중인 요금제가 끝나면 자동 적용',creator:n=>n+' 크리에이터 코드 등록 완료',referral:d=>'친구 초대 코드 등록 완료'+(d?', 초대한 친구에게 프로 '+d+'일':''),
-   why:{unknown:'없는 코드',used:'이미 이 계정에서 쓴 코드',limit:'사용 횟수가 다 찬 코드',expired:'기한이 지났거나 꺼진 코드',old:'가입한 지 오래된 계정은 이 코드를 넣을 수 없음',self:'내 코드는 넣을 수 없음',off:'지금은 쓸 수 없는 코드',login:'먼저 로그인 필요',same_pc:'같은 PC에서 만든 계정끼리는 초대 불가',pc_used:'이 PC로는 이미 초대받음'},
+   why:{unknown:'그런 코드가 없음, 글자를 다시 확인',used:'이 계정에서 이미 쓴 코드',limit:'먼저 온 사람들이 다 써서 끝난 코드',expired:'기한이 지났거나 꺼진 코드',old:'가입한 지 오래된 계정이라 이 코드를 넣을 수 없음',self:'내 코드는 넣을 수 없음',off:'지금은 쓸 수 없는 코드',login:'먼저 로그인 필요',same_pc:'같은 PC에서 만든 계정끼리는 초대 불가',pc_used:'이 PC로는 이미 초대받음'},
    pro:'프로',standard:'스탠다드'},
- en:{h1:'Enter a HitDeck code',lead:'Gift codes and creator codes apply to your account right away',s1:'Step 1',h2a:'Sign in',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',appleBtn:'Sign in with Apple',msBtn:'Sign in with Microsoft',tIn:'Signed in as:',outBtn:'Use another account',s2:'Step 2',h2b:'Enter code',goBtn:'Apply',joinMsg:'Sign in with the same account you use in HitDeck on your PC and smartphone',s3:'Step 3',h2c:'Check in HitDeck',fine1:'Restart HitDeck on your PC or reopen the smartphone app to see your new plan',homeBtn:'HitDeck website',
-   check:'Check the signed-in account, then tap [Apply]',wait:'Applying…',need:'Enter a code',login:'Sign in first in step 1',fail:'Couldn’t apply, try again shortly',
+ en:{h1:'Enter your code',lead:'A code from a YouTuber or a gift adds a plan to the account you use, if you’re paying now it starts after your current period ends',h2a:'Sign in with the account that gets the code',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',appleBtn:'Sign in with Apple',msBtn:'Sign in with Microsoft',otherT:'Other ways to sign in',newAcct:'New here? Signing in creates your account, use the same method as HitDeck on your PC or smartphone',inApp:'If sign-in doesn’t work inside YouTube or KakaoTalk, use [Open in browser] in the top-right menu',tIn:'Signed in as:',outBtn:'Use another account',h2b:'Your code',instT:'Don’t have HitDeck yet?',instD:'Press PC buttons from your smartphone, get it first and sign in with the same account',instPc:'Get the PC program',instPlay:'Get it on Google Play',goBtn:'Apply to this account',joinMsg:'Use the same account as HitDeck on your PC or smartphone',fine1:'Restart HitDeck on your PC or reopen the smartphone app to see your new plan',homeBtn:'HitDeck home',kakaoName:'Kakao account',googleName:'Google account',appleName:'Apple account',azureName:'Microsoft account',
+   check:'Check the signed-in account, then tap [Apply to this account] below',wait:'Applying…',need:'Enter a code',login:'Sign in first in step 1',fail:'Couldn’t apply, try again shortly',
    gift:(p,d,a)=>a?p+' for '+d+' days applied':p+' for '+d+' days saved, starts automatically after your current paid plan ends',creator:n=>n+' creator code registered',referral:d=>'Friend invite code registered'+(d?', your friend gets '+d+' days of Pro':''),
    why:{unknown:'Unknown code',used:'Already used on this account',limit:'This code has reached its limit',expired:'Expired or disabled code',old:'This account is too old to use this code',self:'You can’t use your own code',off:'This code can’t be used right now',login:'Sign in first',same_pc:'Accounts made on the same PC can’t invite each other',pc_used:'This PC has already been invited'},
    pro:'Pro',standard:'Standard'},
- ja:{h1:'HitDeck コード入力',lead:'ギフトコード・クリエイターコードを入力するとすぐにアカウントに反映',s1:'ステップ1',h2a:'ログイン',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',appleBtn:'Appleでログイン',msBtn:'Microsoftでログイン',tIn:'ログイン中のアカウント:',outBtn:'別のアカウントでログイン',s2:'ステップ2',h2b:'コード入力',goBtn:'適用',joinMsg:'PC・スマートフォンのHitDeckと同じアカウントでログインが必要',s3:'ステップ3',h2c:'HitDeckで確認',fine1:'PCのHitDeckを再起動するか、スマートフォンアプリを開き直すと新しいプランが表示',homeBtn:'HitDeckサイト',
-   check:'ログイン中のアカウントを確認して［適用］',wait:'適用中…',need:'コードの入力が必要',login:'先にステップ1でログインが必要',fail:'適用できなかった、しばらくしてから再試行',
+ ja:{h1:'受け取ったコードを入力',lead:'YouTuberやギフトでもらったコードを入力すると、使っているアカウントにプランが付く、支払い中ならその期間の終了後に続く',h2a:'コードを受け取るアカウントでログイン',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',appleBtn:'Appleでログイン',msBtn:'Microsoftでログイン',otherT:'ほかの方法でログイン',newAcct:'初めてならこのログインでそのまま登録、PCやスマートフォンのHitDeckと同じ方法でログイン',inApp:'YouTube・カカオトークのアプリ内でログインできないときは右上メニューの［ブラウザで開く］',tIn:'ログイン中のアカウント:',outBtn:'別のアカウントでログイン',h2b:'受け取ったコード',instT:'まだHitDeckがない場合',instD:'PCのボタンをスマートフォンで押すプログラム、先にダウンロードして同じアカウントでログイン',instPc:'PCプログラムを入手',instPlay:'Google Playで入手',goBtn:'このアカウントに適用',joinMsg:'PCやスマートフォンのHitDeckと同じアカウントでログイン',fine1:'PCのHitDeckを再起動するか、スマートフォンアプリを開き直すと新しいプランが表示',homeBtn:'HitDeckホームへ',kakaoName:'カカオアカウント',googleName:'Googleアカウント',appleName:'Appleアカウント',azureName:'Microsoftアカウント',
+   check:'ログイン中のアカウントを確認してから下の［このアカウントに適用］',wait:'適用中…',need:'コードの入力が必要',login:'先にステップ1でログインが必要',fail:'適用できなかった、しばらくしてから再試行',
    gift:(p,d,a)=>a?p+' '+d+'日 適用完了':p+' '+d+'日 登録完了、現在の有料プラン終了後に自動適用',creator:n=>n+' のクリエイターコード登録完了',referral:d=>'友だち招待コード登録完了'+(d?'、招待した友だちにプロ'+d+'日':''),
    why:{unknown:'存在しないコード',used:'このアカウントで使用済みのコード',limit:'使用回数の上限に達したコード',expired:'期限切れまたは無効なコード',old:'登録から時間が経ったアカウントはこのコードを使えない',self:'自分のコードは使えない',off:'現在使えないコード',login:'先にログインが必要',same_pc:'同じPCで作ったアカウント同士は招待不可',pc_used:'このPCはすでに招待済み'},
    pro:'プロ',standard:'スタンダード'}
 };
 const T=Object.assign({},D.ko,D[lang]||{});
-if(lang!=='ko'){document.documentElement.lang=lang;for(const k of ['h1','lead','s1','h2a','kakaoBtn','googleBtn','appleBtn','msBtn','tIn','outBtn','s2','h2b','goBtn','joinMsg','s3','h2c','fine1','homeBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];}
+if(lang!=='ko'){document.documentElement.lang=lang;for(const k of ['h1','lead','h2a','kakaoBtn','googleBtn','appleBtn','msBtn','otherT','newAcct','inApp','tIn','outBtn','h2b','instT','instD','instPc','instPlay','goBtn','joinMsg','fine1','homeBtn']) if(T[k]&&$(k)) $(k).textContent=T[k];}
 function say(t,cls){const m=$('joinMsg');m.textContent=t;m.className='msg'+(cls?' '+cls:'');}
 if(!window.supabase||!window.HDAuth){say(T.fail,'err');return;}
 const APP=HDAuth.app;
@@ -102,23 +120,24 @@ async function render(){
   const s=await getSess();
   if(!s){$('in').style.display='none';$('out').style.display='block';return;}
   const m=s.user.user_metadata||{};
-  $('who').textContent=s.user.email||m.name||m.full_name||s.user.id.slice(0,8);
+  const pv=(s.user.app_metadata||{}).provider||'';
+  $('who').textContent=s.user.email||m.name||m.full_name||T[pv+'Name']||T.kakaoName;   /* 12/17 피클 B-6: 이상한 8글자 대신 로그인 방식 이름 */
   $('in').style.display='block';$('out').style.display='none';
   // 뮤즈 9번 낮음 1: 자동으로 넣지 않음 — 어떤 계정으로 로그인했는지 보고 [적용하기]를 직접 누르게 (선물이 엉뚱한 계정에 쓰이지 않게)
-  if($('code').value){say(T.check||D.ko.check);try{$('goBtn').focus({preventScroll:false});}catch(e){}}
+  if($('code').value){const c=$('checkMsg');c.textContent=T.check||D.ko.check;c.style.display='';try{$('goBtn').focus({preventScroll:false});}catch(e){}}
 }
 async function apply(){
   if(busy)return;
   const c=$('code').value.trim().toUpperCase().replace(/\s/g,'');
   if(!c){say(T.need,'err');return;}
-  const s=await getSess(); if(!s){say(T.login,'err');try{sessionStorage.setItem('hd_code',c);}catch(e){}return;}
+  const s=await getSess(); if(!s){const o=$('outMsg');o.textContent=T.login;o.style.display='';try{$('c1').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}try{sessionStorage.setItem('hd_code',c);}catch(e){}return;}
   busy=true;say(T.wait);
   try{
     const {data,error}=await sb.rpc('redeem_code',{p_code:c});
     if(error){say(T.fail+' ('+(error.message||'')+')','err');}
     else if(data&&data.ok){
       const msg=data.kind==='gift'?T.gift(T[data.plan]||data.plan,data.days,data.applied!==false):data.kind==='creator'?T.creator(data.name||c):T.referral(data.days||0);
-      say(msg,'ok');$('c3').classList.remove('dim');try{sessionStorage.removeItem('hd_code');}catch(e){}
+      say('');$('checkMsg').style.display='none';$('resT').textContent=msg;$('c3').style.display='';try{$('c3').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}try{sessionStorage.removeItem('hd_code');}catch(e){}   /* 12/17 피클 B-8: 결과 카드로 크게 */
     } else {say((T.why&&T.why[data&&data.why])||T.fail,'err');try{sessionStorage.removeItem('hd_code');}catch(e){}}   // 실패한 코드는 보관하지 않음
   }catch(e){say(T.fail,'err');}
   busy=false;

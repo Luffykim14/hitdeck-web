@@ -32,16 +32,17 @@ button{cursor:pointer;border:0;background:none}
 .mark{width:40px;height:40px;border-radius:11px;display:inline-block;vertical-align:middle}
 
 /* 틀 */
-.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
 .side{background:var(--side);color:var(--sidefg);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
 .brand .mark{width:30px;height:30px;border-radius:8px}
 .brand small{display:block;font-weight:600;font-size:11px;color:#8D8D99}
-.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:var(--sidefg);text-decoration:none;font-weight:600;cursor:pointer}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:var(--sidefg);text-decoration:none;font-weight:600;cursor:pointer;font-size:15px}
+.nav .grp{font-size:11.5px;color:#6F6F7B;font-weight:700;padding:14px 12px 4px}
 .nav a:hover{background:var(--side2);color:#fff}
 .nav a.on{background:#2F2E39;color:#fff}
-.nav a .c{margin-left:auto;font-size:11.5px;color:#8D8D99;font-weight:700}
-.nav svg{width:18px;height:18px;flex:none}
+.nav a .c{margin-left:auto;font-size:12.5px;color:#8D8D99;font-weight:700}
+.nav svg{width:20px;height:20px;flex:none}
 .side .foot{margin-top:auto;padding:12px 8px 0;border-top:1px solid #2F2E39;font-size:12px;color:#8D8D99}
 .side .foot b{display:block;color:#fff;font-weight:600;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis}
 .side .foot button{color:var(--sidefg);text-decoration:underline;text-underline-offset:3px}
@@ -58,12 +59,16 @@ main{padding:24px 28px 60px;min-width:0}
 /* 숫자 카드 */
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
-.kpi .k{font-size:12.5px;color:var(--sub);font-weight:600}
+.kpi .k{font-size:13px;color:var(--sub);font-weight:600}
 .kpi .v{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
-.kpi .s{font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{font-size:12px;color:var(--sub);margin-top:2px;line-height:1.45}   /* 12/17 피클 A-2: 잘리지 않게 줄바꿈 */
+.kpis.big .v{font-size:36px}.kpis.big .kpi{padding:16px 18px}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+.kpis.mini4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}.kpis.mini4 .v{font-size:20px}
+.sumline{margin-top:12px;padding:12px 16px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);font-size:14.5px;font-weight:600}
 .kpi .s b{color:var(--mint);font-weight:700}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:0}
-.panel h2{font-size:14px;font-weight:700;display:flex;align-items:baseline;gap:8px}
+.panel h2{font-size:16px;font-weight:700;display:flex;align-items:baseline;gap:8px;border-left:3px solid var(--blue);padding-left:9px;margin-left:-12px}
 .panel h2 small{font-weight:500;color:var(--sub);font-size:12px}
 .row{display:grid;gap:12px;margin-top:12px}
 .r2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
@@ -155,7 +160,8 @@ table.list td.r,table.list th.r{text-align:right}
 .pos{color:var(--mint);font-weight:700}.neg{color:var(--coral);font-weight:700}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .pending{padding:16px;border:1px dashed var(--line);border-radius:10px;color:var(--sub);font-size:13.5px;margin-top:10px}
-@media(max-width:1200px){.kpis.k8{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1200px){.kpis.k8,.kpis.k4,.kpis.mini4{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:repeat(2,minmax(0,1fr))}.r3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.r3{grid-template-columns:1fr}}
 
 @media(max-width:860px){
   .app{grid-template-columns:1fr}
@@ -186,13 +192,17 @@ table.list td.r,table.list th.r{text-align:right}
     <div class="brand"><img class="mark" src="icon-192.png?v=3" alt=""><div>히트덱 관리자<small>Sinabro Labs</small></div></div>
     <nav class="nav" id="nav">
       <a data-p="ov" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>대시보드</a>
-      <a data-p="rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>매출·순수익</a>
-      <a data-p="cr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>크리에이터<span class="c" id="cCr"></span></a>
+      <div class="grp">돈</div>
+      <a data-p="rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>매출</a>
+      <a data-p="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>요금제별 회원<span class="c" id="cPay"></span></a>
+      <a data-p="cr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>크리에이터(유튜버)<span class="c" id="cCr"></span></a>
       <a data-p="gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 4.5 9 8 12 8zm0 0s1.5-5 4.5-3.5S15 8 12 8z"/></svg>선물 코드<span class="c" id="cGift"></span></a>
+      <div class="grp">사람</div>
       <a data-p="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-1.8-5.6-4.5-6.6"/></svg>회원<span class="c" id="cUsers"></span></a>
-      <a data-p="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>구독 상태<span class="c" id="cPay"></span></a>
-      <a data-p="err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>오류 신고<span class="c" id="cErr"></span></a>
+      <div class="grp">제품</div>
       <a data-p="decks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>공유 덱<span class="c" id="cDecks"></span></a>
+      <a data-p="err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>오류 신고<span class="c" id="cErr"></span></a>
+      <div class="grp">관리</div>
       <a data-p="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정·기록</a>
     </nav>
     <div class="foot"><b id="me"></b><button id="logout">로그아웃</button></div>
@@ -209,28 +219,38 @@ table.list td.r,table.list th.r{text-align:right}
 
     <!-- 대시보드 (관리자 v2: 한눈에) -->
     <section id="p-ov">
-      <div class="kpis k8">
+      <!-- 12/17 피클 A-1: 1줄 돈(크게) → 2줄 회원(보통) → 한 줄 요약 → 3줄 나머지(작게) -->
+      <div class="kpis k4 big" style="margin-top:0">
+        <div class="kpi hl"><div class="k">오늘 매출</div><div class="v num" id="kToday">-</div><div class="s" id="kTodayS"></div></div>
+        <div class="kpi"><div class="k">오늘 순수익 <span class="mute">(부가세·수수료 뺀 돈)</span></div><div class="v num" id="kTodayN">-</div><div class="s" id="kTodayNS"></div></div>
+        <div class="kpi"><div class="k">이번 달 매출</div><div class="v num" id="kMonthG">-</div><div class="s" id="kMonthGS"></div></div>
         <div class="kpi hl"><div class="k">이번 달 순수익</div><div class="v num" id="kMonth">-</div><div class="s" id="kMonthS"></div></div>
-        <div class="kpi"><div class="k">오늘 결제</div><div class="v num" id="kToday">-</div><div class="s" id="kTodayS"></div></div>
-        <div class="kpi"><div class="k">유료 회원</div><div class="v num" id="kPaid">-</div><div class="s" id="kPaidS"></div></div>
-        <div class="kpi"><div class="k">크리에이터 몫 (이번 달)</div><div class="v num" id="kCr">-</div><div class="s" id="kCrS"></div></div>
+      </div>
+      <div class="kpis k4">
+        <div class="kpi"><div class="k">결제 중 회원</div><div class="v num" id="kPaid">-</div><div class="s" id="kPaidS"></div></div>
+        <div class="kpi"><div class="k">최근 30일 새 유료</div><div class="v num" id="kNew">-</div><div class="s" id="kNewS"></div></div>
+        <div class="kpi"><div class="k">최근 30일 해지·만료</div><div class="v num" id="kGone">-</div><div class="s" id="kGoneS"></div></div>
+        <div class="kpi"><div class="k">7일 안에 갱신</div><div class="v num" id="kRenew">-</div><div class="s">결제 실패에 대비</div></div>
+      </div>
+      <div class="sumline" id="sumLine"></div>
+      <div class="kpis mini4">
         <div class="kpi"><div class="k">전체 회원</div><div class="v num" id="kTotal"></div><div class="s" id="kTotalS"></div></div>
         <div class="kpi"><div class="k">최근 7일 활동</div><div class="v num" id="kAct"></div><div class="s" id="kActS"></div></div>
-        <div class="kpi"><div class="k">지금 켜진 PC</div><div class="v num" id="kLive"></div><div class="s" id="kLiveS"></div></div>
+        <div class="kpi"><div class="k">지금 켜져 있는 PC</div><div class="v num" id="kLive"></div><div class="s" id="kLiveS"></div></div>
         <div class="kpi"><div class="k">최근 7일 오류</div><div class="v num" id="kErr"></div><div class="s" id="kErrS"></div></div>
       </div>
       <div class="row r2">
         <div class="panel"><h2>일별 순수익 <small>최근 30일, 부가세·수수료 뺀 값</small></h2><div class="chart" id="chRev"></div><div class="axis"><span id="ra0"></span><span id="ra1"></span></div></div>
-        <div class="panel"><h2>확인할 것</h2><div class="alerts" id="alerts"></div></div>
+        <div class="panel"><h2>오늘 할 일</h2><div class="alerts" id="alerts"></div></div>
       </div>
       <div class="row r3">
-        <div class="panel"><h2>요금제 분포</h2>
+        <div class="panel"><h2>요금제 분포 <small>선물로 이용 중 포함</small></h2>
           <div class="stack" id="planStack"></div><div class="legend" id="planLeg"></div>
           <table class="kv" id="planKv"></table>
         </div>
-        <div class="panel"><h2>결제 경로 <small>지금 유료</small></h2><div id="srcBars"></div>
-          <h2 style="margin-top:18px">요금제·주기 <small>지금 유료</small></h2><div id="cycBars"></div></div>
-        <div class="panel"><h2>크리에이터 순위 <small>이번 달 몫</small></h2><table class="kv" id="crTop"></table>
+        <div class="panel"><h2>결제 경로 <small>지금 결제 중</small></h2><div id="srcBars"></div>
+          <h2 style="margin-top:18px">요금제·주기 <small>지금 결제 중</small></h2><div id="cycBars"></div></div>
+        <div class="panel"><h2>크리에이터 순위 <small>이번 달 줄 돈</small></h2><table class="kv" id="crTop"></table>
           <p class="note"><a class="go" data-go="cr" style="color:var(--blue);cursor:pointer;font-weight:700">크리에이터 전체 보기</a></p></div>
       </div>
       <div class="row r2">
@@ -238,14 +258,14 @@ table.list td.r,table.list th.r{text-align:right}
         <div class="panel"><h2>일별 활동 회원 <small>최근 14일</small></h2><div class="chart" id="chAct"></div><div class="axis"><span id="aa0"></span><span id="aa1"></span></div></div>
       </div>
       <div class="row r2">
-        <div class="panel"><h2>최근 결제 <small>상세는 [매출·순수익]</small></h2><div class="tbl" style="max-height:none;border:0;margin-top:6px"><table class="list" id="recentPay"></table></div></div>
+        <div class="panel"><h2>최근 결제 <small>줄을 누르면 그 회원</small></h2><div class="tbl" style="max-height:none;border:0;margin-top:6px"><table class="list" id="recentPay"></table></div></div>
         <div class="panel"><h2>최근 가입 <small>상세는 [회원]</small></h2><div class="tbl" style="max-height:none;border:0;margin-top:6px"><table class="list" id="recent"></table></div></div>
       </div>
       <div class="row r3">
         <div class="panel"><h2>로그인 방식</h2><div id="provBars"></div></div>
-        <div class="panel"><h2>쓰임새</h2><table class="kv" id="useKv"></table></div>
-        <div class="panel"><h2>Cloudflare 사용량 <small id="cfWhen">이번 달</small></h2><table class="kv" id="cfKv"><tr><td class="mute">불러오는 중</td><td></td></tr></table>
-          <p class="mute" style="font-size:12px;margin-top:8px">Workers 유료 요금: 요청 월 1,000만(중계와 홈페이지 함수 합계), Durable Objects 요청 월 100만까지 포함</p></div>
+        <div class="panel"><h2>사용 현황</h2><table class="kv" id="useKv"></table></div>
+        <div class="panel"><h2>이번 달 돈 정리</h2><table class="kv" id="moneyKv"><tr><td class="mute">불러오는 중</td><td></td></tr></table>
+          <p class="note"><a class="go" data-go="cr" style="color:var(--blue);cursor:pointer;font-weight:700">크리에이터 정산</a> · <a class="go" data-go="rev" style="color:var(--blue);cursor:pointer;font-weight:700">매출 자세히</a></p></div>
       </div>
     </section>
 
@@ -286,7 +306,11 @@ table.list td.r,table.list th.r{text-align:right}
 
     <!-- 설정·기록 -->
     <section id="p-set" class="hide">
-      <div class="row" style="margin-top:0;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)">
+      <div class="row" style="margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="panel" style="grid-column:1/-1"><h2>Cloudflare 사용량 <small id="cfWhen">이번 달</small></h2><table class="kv" id="cfKv"><tr><td class="mute">불러오는 중</td><td></td></tr></table>
+          <p class="mute" style="font-size:12px;margin-top:8px">Workers 유료 요금: 요청 월 1,000만(중계와 홈페이지 함수 합계), Durable Objects 요청 월 100만까지 포함</p></div>
+      </div>
+      <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)">
         <div class="panel"><h2>순수익 계산 기준 <small>첫 정산금이 들어오면 실제 값으로 맞추기</small></h2>
           <table class="kv" id="setKv"></table>
           <p class="note">순수익 = 결제 금액 − 부가세(국내 결제분 1/11, '우리가 냄'일 때) − 수수료(부가세 뺀 금액 × %). 크리에이터 몫도 이 순수익 기준</p>
@@ -388,27 +412,33 @@ function renderOv() {
   $('kLive').textContent = num(d.live); $('kLiveS').textContent = '등록 PC ' + num(d.registered) + ' · 30일 교체 ' + num(d.removals30);
   $('kErr').textContent = num(S.errors7); $('kErrS').textContent = S.errors7 ? '[오류 신고]에서 확인' : '문제 없음';
   $('cUsers').textContent = num(u.total);
+  /* 12/17 피클 A-3: '유료'는 결제 중인 사람만 (선물·무료 지급은 따로 셈) — 카드·분포·전환율이 같은 기준 */
+  $('kNew').textContent = num(p.new30); $('kNewS').textContent = '스탠다드·프로 시작 (선물 포함)';
+  $('kGone').textContent = num(p.expired30); $('kGoneS').textContent = p.expired30 ? '[요금제별 회원]에서 확인' : '없음';
+  $('kRenew').textContent = num(p.expiring7);
   if (O) {
-    const r = O.revenue, py = O.paying, cr = O.creators, g = O.gifts;
-    const diff = r.prev_month_net ? Math.round((r.month_net - r.prev_month_net) / r.prev_month_net * 100) : null;
-    $('kMonth').textContent = won(r.month_net);
-    $('kMonthS').innerHTML = '결제 ' + won(r.month_gross) + ' · ' + num(r.month_count) + '건' + (diff === null ? '' : ' · 지난달 대비 <span class="' + (diff >= 0 ? 'pos' : 'neg') + '">' + (diff >= 0 ? '+' : '') + diff + '%</span>');
-    $('kToday').textContent = won(r.today_gross); $('kTodayS').textContent = '순수익 ' + won(r.today_net);
+    const r = O.revenue, py = O.paying, g = O.gifts;
+    const rd = O.revenue_daily || [], yNet = rd.length > 1 ? rd[rd.length - 2].net : 0;
+    $('kToday').textContent = won(r.today_gross); $('kTodayS').textContent = '부가세·수수료 빼기 전 결제 금액';
+    $('kTodayN').textContent = won(r.today_net); $('kTodayNS').textContent = '어제 ' + won(yNet);
+    $('kMonthG').textContent = won(r.month_gross); $('kMonthGS').textContent = num(r.month_count) + '건';
+    $('kMonth').textContent = won(r.month_net); $('kMonthS').innerHTML = '지난달 같은 기간과 비교하는 중';
     $('kPaid').textContent = num(py.total);
-    $('kPaidS').textContent = Object.entries(py.by_source || {}).map(([k, v]) => (SRC[k] || k) + ' ' + v).join(' · ') + (py.free_grants ? ' · 무료 지급 ' + py.free_grants : '') || '아직 없음';
-    $('kCr').textContent = won(cr.share_month); $('kCrS').textContent = '크리에이터 ' + num(cr.count) + '명 · 이번 달 코드 가입 ' + num(cr.signups_month);
-    const rd = O.revenue_daily || []; chartMoney($('chRev'), rd);
+    $('kPaidS').textContent = (Object.entries(py.by_source || {}).map(([k, v]) => (SRC[k] || k) + ' ' + v).join(' · ') || '아직 없음') + ' · 선물로 이용 중 ' + num(py.free_grants || 0) + '명';
+    chartMoney($('chRev'), rd);
     if (rd.length) { $('ra0').textContent = rd[0].d.slice(5).replace('-', '/'); $('ra1').textContent = '오늘'; }
     hbars($('srcBars'), Object.entries(py.by_source || {}).map(([k, v]) => [SRC[k] || k, v]).sort((x, y) => y[1] - x[1]), { '구글 플레이': '#0F9D6E', '앱스토어': '#17171C', '홈페이지(카드)': '#4F5BFF' });
     hbars($('cycBars'), Object.entries(py.by_plan || {}).map(([k, v]) => { const [pl, cy] = k.split('_'); return [(PLAN[pl] || pl) + ' ' + (CYC[cy] || cy), v]; }).sort((x, y) => y[1] - x[1]));
     $('cGift').textContent = g.active_codes ? num(g.active_codes) : '';
+    $('sumLine').textContent = '이번 달 결제 ' + won(r.month_gross) + ', 순수익 ' + won(r.month_net) + ', 결제 중 ' + num(py.total) + '명';
   } else {
-    ['kMonth', 'kToday', 'kCr'].forEach(id => $(id).textContent = '-');
+    ['kToday', 'kTodayN', 'kMonthG', 'kMonth'].forEach(id => $(id).textContent = '-');
     $('kMonthS').textContent = '결제 장부(서버 업데이트) 적용 전';
-    $('kPaid').textContent = num(paid); $('kPaidS').textContent = '스탠다드 ' + num(p.standard) + ' · 프로 ' + num(p.pro);
+    $('kPaid').textContent = num(paid); $('kPaidS').textContent = '스탠다드 ' + num(p.standard) + ' · 프로 ' + num(p.pro) + ' (선물 포함, 결제 장부 적용 전)';
     $('chRev').innerHTML = '<div class="pending">결제 장부가 서버에 적용되면 여기에 일별 순수익이 나옴</div>';
     hbars($('srcBars'), Object.entries(p.by_source || {}).map(([k, v]) => [SRC[k] || (k === '?' ? '직접 지급' : k), v]));
     $('cycBars').innerHTML = '<div class="mute" style="margin-top:10px">적용 전</div>';
+    $('sumLine').textContent = '결제 장부가 서버에 적용되면 이번 달 결제·순수익 요약이 여기에 나옴';
   }
   chart($('chSign'), S.signups_daily || [], '명');
   chart($('chAct'), S.active_daily || [], '명');
@@ -418,7 +448,8 @@ function renderOv() {
   const free = Math.max(0, u.total - paid), seg = [['무료', free, '#C9CAD1'], ['스탠다드', p.standard || 0, '#4F5BFF'], ['프로', p.pro || 0, '#17171C']];
   $('planStack').innerHTML = seg.map(s => '<i style="width:' + (u.total ? s[1] / u.total * 100 : 0) + '%;background:' + s[2] + '"></i>').join('');
   $('planLeg').innerHTML = seg.map(s => '<span style="--c:' + s[2] + '">' + s[0] + ' ' + num(s[1]) + '명</span>').join('');
-  $('planKv').innerHTML = [['유료 전환율', u.total ? (paid / u.total * 100).toFixed(1) + '%' : '-'], ['최근 30일 새로 유료', num(p.new30) + '명'], ['최근 30일 해지·만료', num(p.expired30) + '명'], ['7일 안에 갱신', num(p.expiring7) + '명']]
+  const payN = O ? O.paying.total : paid;
+  $('planKv').innerHTML = [['결제 전환율 (결제 중 ÷ 전체)', u.total ? (payN / u.total * 100).toFixed(1) + '%' : '-'], ['선물로 이용 중', O ? num(O.paying.free_grants || 0) + '명' : '-'], ['최근 30일 새로 유료', num(p.new30) + '명'], ['최근 30일 해지·만료', num(p.expired30) + '명'], ['7일 안에 갱신', num(p.expiring7) + '명']]
     .map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('');
   const pv = Object.entries(prov).sort((x, y) => y[1] - x[1]).map(([k, v]) => [PROV[k] || k, v]);
   hbars($('provBars'), pv, { '카카오': '#E6C700', '구글': '#4F5BFF', 'Apple': '#17171C', 'MS': '#0F9D6E' });
@@ -433,11 +464,26 @@ function renderOv() {
 async function loadOvExtra() {
   if (!O) { $('recentPay').innerHTML = '<tbody><tr><td class="empty">결제 장부 적용 전</td></tr></tbody>'; $('crTop').innerHTML = '<tr><td class="mute">적용 전</td><td></td></tr>'; return; }
   try {
-    const [rv, cr] = await Promise.all([sb.rpc('hd_admin_revenue', { p_from: null, p_to: null }), sb.rpc('hd_admin_creators', { p_month: null })]);
+    /* 12/17 피클 A-4: 이번 달 1일~오늘과 지난달 1일~같은 날짜를 비교 (지난달 전체와 비교하면 늘 나빠 보였음) */
+    const n = new Date(), m0 = ymd(new Date(n.getFullYear(), n.getMonth(), 1)), t = ymd(n);
+    const pLast = new Date(n.getFullYear(), n.getMonth(), 0), pm0 = ymd(new Date(n.getFullYear(), n.getMonth() - 1, 1));
+    const pSame = ymd(new Date(n.getFullYear(), n.getMonth() - 1, Math.min(n.getDate(), pLast.getDate())));
+    const [rv, rp, cr] = await Promise.all([sb.rpc('hd_admin_revenue', { p_from: m0, p_to: t }), sb.rpc('hd_admin_revenue', { p_from: pm0, p_to: pSame }), sb.rpc('hd_admin_creators', { p_month: null })]);
     R0 = rv.data; C0 = cr.data;
+    const RM = R0 && R0.total, RP = rp.data && rp.data.total;
+    if (RM && RP) {
+      const diff = RP.net ? Math.round((RM.net - RP.net) / RP.net * 100) : null;
+      $('kMonthS').innerHTML = diff === null ? '지난달 같은 기간(1~' + n.getDate() + '일) 결제 없음' : '지난달 같은 기간(1~' + n.getDate() + '일) 대비 <span class="' + (diff >= 0 ? 'pos' : 'neg') + '">' + (diff >= 0 ? '+' : '') + diff + '%</span>';
+      if (O) $('sumLine').textContent = '이번 달 결제 ' + won(O.revenue.month_gross) + ', 순수익 ' + won(O.revenue.month_net) + ', 결제 중 ' + num(O.paying.total) + '명' + (diff === null ? '' : ', 지난달 같은 기간보다 ' + (diff >= 0 ? '+' : '') + diff + '%');
+    }
+    /* 12/17 피클 A-5: 대시보드에 없던 돈 숫자 — 크리에이터에게 줄 돈·아직 안 준 돈·환불·선물 코드 사용 */
+    const CRR = (C0 && C0.rows) || [], crTot = CRR.reduce((a, x) => a + (x.share_krw || 0), 0), crUnpaid = CRR.filter(x => x.share_krw > 0 && !x.paid).reduce((a, x) => a + x.share_krw, 0);
+    $('moneyKv').innerHTML = [['순수익 − 크리에이터에게 줄 돈 (남는 돈)', RM ? won(RM.net - (R0.creator_share || 0)) : '-'], ['크리에이터에게 줄 돈', won(crTot)], ['그중 아직 안 준 돈', crUnpaid ? '<span class="neg">' + won(crUnpaid) + '</span>' : '없음'],
+      ['환불', RM ? num(RM.refunds) + '건 · ' + won(RM.refund_krw) : '-'], ['선물 코드 사용', O ? num(O.gifts.redeemed_month) + '번 · 남은 코드 ' + num(O.gifts.active_codes) + '개' : '-']]
+      .map(r => '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td></tr>').join('');
     const rec = (R0 && R0.recent || []).slice(0, 8);
     $('recentPay').innerHTML = '<thead><tr><th>시각</th><th>계정</th><th>경로</th><th>요금제</th><th class="r">결제</th><th class="r">순수익</th></tr></thead><tbody>'
-      + (rec.length ? rec.map(x => '<tr><td class="num">' + dt(x.paid_at) + '</td><td>' + esc(x.email || '(없음)') + (x.creator ? ' <span class="tag warn">' + esc(x.creator) + '</span>' : '') + '</td><td>' + (SRC[x.source] || x.source) + '</td><td>' + (PLAN[x.plan] || esc(x.plan)) + ' ' + (CYC[x.cycle] || '') + (x.refunded ? ' <span class="tag off">환불</span>' : '') + '</td><td class="r num">' + won(x.gross) + '</td><td class="r num">' + won(x.net) + '</td></tr>').join('')
+      + (rec.length ? rec.map(x => '<tr class="click" data-em="' + esc(x.email || '') + '"><td class="num">' + dt(x.paid_at) + '</td><td>' + esc(x.email || '(없음)') + (x.creator ? ' <span class="tag warn">' + esc(x.creator) + '</span>' : '') + '</td><td>' + (SRC[x.source] || x.source) + '</td><td>' + (PLAN[x.plan] || esc(x.plan)) + ' ' + (CYC[x.cycle] || '') + (x.refunded ? ' <span class="tag off">환불</span>' : '') + '</td><td class="r num">' + won(x.gross) + '</td><td class="r num">' + won(x.net) + '</td></tr>').join('')
         : '<tr><td class="empty" colspan="6">아직 결제 없음</td></tr>') + '</tbody>';
     const top = (C0 && C0.rows || []).slice(0, 5);
     $('crTop').innerHTML = top.length ? top.map(x => '<tr><td>' + esc(x.name) + ' <span class="mute">' + esc(x.code) + '</span><br><span class="mute" style="font-size:12px">가입 ' + num(x.signups) + ' · 유료 ' + num(x.paying_now) + '</span></td><td class="num">' + won(x.share_krw) + '</td></tr>').join('')
@@ -445,16 +491,22 @@ async function loadOvExtra() {
     $('cCr').textContent = (C0 && C0.rows || []).length || '';
   } catch (e) { }
 }
+/* 12/17 피클 A-6: 최근 결제 줄을 누르면 그 회원 자세히 (회원 목록에서 이메일로 찾음) */
+document.addEventListener('click', async (e) => {
+  const tr = e.target.closest('#recentPay tr[data-em]'); if (!tr || !tr.dataset.em) return;
+  if (!L.users) { const { data } = await sb.rpc('hd_admin_list', { kind: 'users' }); if (data) L.users = data; }
+  const x = (L.users || []).find(r => r.email === tr.dataset.em); if (x) openUser(x); else toast('회원 목록에서 찾지 못함');
+});
 function alerts() {
   const out = [], p = S.plans;
   if (!O) out.push(['w', '<b>서버 업데이트 적용 전</b> · 결제 장부·크리에이터·선물 코드 기능이 아직 꺼져 있음', '']);
   if (S.errors7) out.push(['e', '<b>오류 신고 ' + num(S.errors7) + '건</b> (최근 7일)', 'err']);
   if (p.expiring7) out.push(['', '<b>7일 안에 갱신 ' + num(p.expiring7) + '명</b> · 결제 실패에 대비', 'pay']);
   if (p.expired30) out.push(['', '<b>최근 30일 해지·만료 ' + num(p.expired30) + '명</b>', 'pay']);
-  if (O && O.creators.share_month) out.push(['', '<b>이번 달 크리에이터 몫 ' + won(O.creators.share_month) + '</b> · 월말 정산', 'cr']);
+  if (O && O.creators.share_month) out.push(['', '<b>이번 달 크리에이터에게 줄 돈 ' + won(O.creators.share_month) + '</b> · 월말 정산', 'cr']);
   if (O && O.fx_missing && Object.keys(O.fx_missing).length) out.push(['w', '<b>환율 없는 해외 결제 ' + Object.entries(O.fx_missing).map(([c, n]) => esc(c) + ' ' + num(n) + '건').join(' · ') + '</b> · 환율을 넣으면 매출·크리에이터 몫에 다시 들어감', 'set']);
   if (O && !O.revenue.all_net) out.push(['g', '아직 실제 결제 없음 · 첫 정산금이 들어오면 [설정·기록]에서 수수료를 실제 값으로', 'set']);
-  if (!out.length) out.push(['g', '확인할 것 없음', '']);
+  if (!out.length) out.push(['g', '오늘 할 일 없음', '']);
   $('alerts').innerHTML = out.map(x => '<div class="alert ' + x[0] + '"><span>' + x[1] + '</span>' + (x[2] ? '<span class="go" data-go="' + x[2] + '">보기 ›</span>' : '') + '</div>').join('');
 }
 document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
@@ -538,7 +590,8 @@ const DEF = {
 
 /* ── 화면 바꾸기 ── */
 $('nav').addEventListener('click', (e) => { const a = e.target.closest('a[data-p]'); if (a) show(a.dataset.p); });
-const SPECIAL = { ov: '대시보드', rev: '매출·순수익', cr: '크리에이터', gift: '선물 코드', set: '설정·기록' };
+const SPECIAL = { ov: '대시보드', rev: '매출', cr: '크리에이터(유튜버)', gift: '선물 코드', set: '설정·기록' };
+window.addEventListener('hashchange', () => { const h = (location.hash || '').slice(1) || 'ov'; if (h !== page && (DEF[h] || SPECIAL[h])) show(h); });   // 12/17 피클 A-6: 브라우저 뒤로가기
 async function show(p) {
   page = p; location.hash = p === 'ov' ? '' : p;
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.p === p));
@@ -593,7 +646,7 @@ async function renderRev() {
   const planRows = Object.entries(bp).sort((a, b) => b[1].net - a[1].net).map(([k, v]) => { const [pl, cy] = k.split('_'); return '<tr><td>' + (PLAN[pl] || esc(pl)) + ' ' + (CYC[cy] || esc(cy)) + '</td><td class="r num">' + num(v.count) + '</td><td class="r num">' + won(v.gross) + '</td><td class="r num"><b>' + won(v.net) + '</b></td></tr>'; }).join('') || '<tr><td class="mute" colspan="4">없음</td></tr>';
   $('revBody').innerHTML =
     '<div class="kpis k8">' + kpi('결제 금액', won(T.gross), num(T.count) + '건') + kpi('부가세·수수료', (fees ? '−' : '') + won(fees), '설정값으로 계산') + kpi('순수익', won(T.net), '결제 − 부가세 − 수수료', true)
-    + kpi('크리에이터 몫', (data.creator_share ? '−' : '') + won(data.creator_share), '순수익 × 각 비율') + kpi('남는 돈', won(kept), '순수익 − 크리에이터 몫', true) + kpi('환불', won(T.refund_krw), num(T.refunds) + '건')
+    + kpi('크리에이터에게 줄 돈', (data.creator_share ? '−' : '') + won(data.creator_share), '순수익 × 각 비율') + kpi('남는 돈', won(kept), '순수익 − 크리에이터에게 줄 돈', true) + kpi('환불', won(T.refund_krw), num(T.refunds) + '건')
     + kpi('건당 순수익', won(T.count ? T.net / T.count : 0), '') + kpi('기간', esc(String(data.from)).replace(/-/g, '.'), '~ ' + esc(String(data.to)).replace(/-/g, '.')) + '</div>'
     + '<div class="row r2"><div class="panel"><h2>일별 순수익</h2><div class="chart" id="chRev2"></div><div class="axis"><span>' + esc(String(data.from)).slice(5).replace('-', '/') + '</span><span>' + esc(String(data.to)).slice(5).replace('-', '/') + '</span></div></div>'
     + '<div class="panel"><h2>요금제별</h2><div class="tbl" style="border:0;max-height:none"><table class="list"><thead><tr><th>요금제</th><th class="r">건</th><th class="r">결제</th><th class="r">순수익</th></tr></thead><tbody>' + planRows + '</tbody></table></div></div></div>'
