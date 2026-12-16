@@ -215,7 +215,7 @@ table.list td.r,table.list th.r{text-align:right}
       </div>
       <div class="row r2">
         <div class="panel"><h2>Cloudflare 사용량 <small id="cfWhen">이번 달</small></h2><table class="kv" id="cfKv"><tr><td class="mute">불러오는 중</td><td></td></tr></table>
-          <p class="mute" style="font-size:12px;margin-top:8px">Workers 유료 요금: 요청 월 1,000만, Durable Objects 요청 월 100만까지 포함 (넘으면 추가 요금)</p></div>
+          <p class="mute" style="font-size:12px;margin-top:8px">Workers 유료 요금: 요청 월 1,000만(중계와 홈페이지 함수 합계), Durable Objects 요청 월 100만까지 포함 (넘으면 추가 요금)</p></div>
       </div>
     </section>
 
@@ -526,9 +526,11 @@ async function loadCf() {
     const wM = tot(data.workers.month, 'requests'), wD = tot(data.workers.day, 'requests'), wE = tot(data.workers.month, 'errors');
     const dM = tot(data.durable.month, 'requests');
     const pM = tot(data.pages.month, 'requests'), pD = tot(data.pages.day, 'requests');
-    $('cfWhen').textContent = data.month + ' · ' + dt(data.at) + ' 기준';
+    $('cfWhen').textContent = data.month + ' (한국 시간) · ' + dt(data.at) + ' 기준' + (data.capped ? ' · 한 달 조회 한도로 월초 몇 시간 빠짐' : '');
     kv.innerHTML =
-      '<tr><td>중계 요청 (이번 달)</td><td class="num">' + num(wM) + pct(wM, 10000000) + '</td></tr>' +
+      /* 뮤즈 ② (다): 요청 1,000만 포함량은 중계와 홈페이지 함수가 같이 쓰므로 %는 합계로 */
+      '<tr><td>요청 합계: 중계 + 홈페이지 함수 (이번 달)</td><td class="num">' + num(wM + pM) + pct(wM + pM, 10000000) + '</td></tr>' +
+      '<tr><td>중계 요청 (이번 달)</td><td class="num">' + num(wM) + '</td></tr>' +
       '<tr><td>중계 요청 (최근 24시간)</td><td class="num">' + num(wD) + '</td></tr>' +
       '<tr><td>중계 오류 (이번 달)</td><td class="num">' + num(wE) + '</td></tr>' +
       '<tr><td>중계 방 요청 DO (이번 달)</td><td class="num">' + num(dM) + pct(dM, 1000000) + '</td></tr>' +
