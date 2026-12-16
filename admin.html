@@ -213,6 +213,10 @@ table.list td.r,table.list th.r{text-align:right}
           </table>
         </div>
       </div>
+      <div class="row r2">
+        <div class="panel"><h2>Cloudflare 사용량 <small id="cfWhen">이번 달</small></h2><table class="kv" id="cfKv"><tr><td class="mute">불러오는 중</td><td></td></tr></table>
+          <p class="mute" style="font-size:12px;margin-top:8px">Workers 유료 요금: 요청 월 1,000만(중계와 홈페이지 함수 합계), Durable Objects 요청 월 100만까지 포함 (넘으면 추가 요금)</p></div>
+      </div>
     </section>
 
     <!-- 목록 화면 (회원·결제·오류·덱이 같이 쓴다) -->
@@ -277,6 +281,7 @@ async function load() {
   $('gate').classList.add('hide'); $('app').classList.remove('hide');
   $('when').textContent = dt(S.now) + ' 기준';
   renderOv();
+  loadCf();
   if (page !== 'ov') show(page);
 }
 
@@ -510,10 +515,40 @@ function closeUser() { $('drawer').classList.add('hide'); $('dbg').classList.add
 $('dbg').onclick = closeUser;
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeUser(); });
 
+/* ── Cloudflare 사용량 (시트 45, 서버 함수 cf-usage: 관리자만, 읽기 전용 토큰) ── */
+async function loadCf() {
+  const kv = $('cfKv');
+  try {
+    const { data, error } = await sb.functions.invoke('cf-usage', { body: {} });
+    if (error || !data || data.error) { kv.innerHTML = '<tr><td class="mute">불러오기 실패</td><td class="mute">' + esc(error ? error.message : (data && data.error) || '') + '</td></tr>'; return; }
+    const tot = (rows, k) => (rows || []).reduce((a, x) => a + (x[k] || 0), 0);
+    const pct = (n, max) => max ? ' <span class="mute">(' + (n / max * 100).toFixed(1) + '%)</span>' : '';
+    const wM = tot(data.workers.month, 'requests'), wD = tot(data.workers.day, 'requests'), wE = tot(data.workers.month, 'errors');
+    const dM = tot(data.durable.month, 'requests');
+    const pM = tot(data.pages.month, 'requests'), pD = tot(data.pages.day, 'requests');
+    $('cfWhen').textContent = data.month + ' (한국 시간) · ' + dt(data.at) + ' 기준' + (data.capped ? ' · 한 달 조회 한도로 월초 몇 시간 빠짐' : '');
+    kv.innerHTML =
+      /* 뮤즈 ② (다): 요청 1,000만 포함량은 중계와 홈페이지 함수가 같이 쓰므로 %는 합계로 */
+      '<tr><td>요청 합계: 중계 + 홈페이지 함수 (이번 달)</td><td class="num">' + num(wM + pM) + pct(wM + pM, 10000000) + '</td></tr>' +
+      '<tr><td>중계 요청 (이번 달)</td><td class="num">' + num(wM) + '</td></tr>' +
+      '<tr><td>중계 요청 (최근 24시간)</td><td class="num">' + num(wD) + '</td></tr>' +
+      '<tr><td>중계 오류 (이번 달)</td><td class="num">' + num(wE) + '</td></tr>' +
+      '<tr><td>중계 방 요청 DO (이번 달)</td><td class="num">' + num(dM) + pct(dM, 1000000) + '</td></tr>' +
+      '<tr><td>홈페이지 함수 (이번 달 / 24시간)</td><td class="num">' + num(pM) + ' / ' + num(pD) + '</td></tr>' +
+      ['workers', 'durable', 'pages'].filter(k => data[k].error).map(k => '<tr><td class="mute">' + k + ' 읽기 오류</td><td class="mute">' + esc(data[k].error) + '</td></tr>').join('');
+  } catch (e) { kv.innerHTML = '<tr><td class="mute">불러오기 실패</td><td></td></tr>'; }
+}
+
 /* ── CSV ── */
-$('csv').onclick = () => {
+$('csv').onclick = async () => {
   const d = DEF[page]; if (!d) return;
-  const r = rows(), q = (v) => { let s = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;   /* 뮤즈 P-007: 엑셀 수식 주입 막기 */ return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const r0 = rows();
+  /* 뮤즈 M-075: 내려받기 전에 감사 기록(누가·언제·무엇·몇 줄). 기록이 안 되면 내려받지 않는다 */
+  try {
+    const { data: ok, error } = await sb.rpc('hd_admin_audit', { act: 'csv', info: { kind: d.kind, rows: r0.length, search: ($('q') && $('q').value || '').slice(0, 60) } });
+    if (error || ok !== true) { alert('감사 기록을 남기지 못해 CSV를 받지 않음 (' + (error ? error.message : '권한 없음') + ')'); return; }
+  } catch (e) { alert('감사 기록을 남기지 못해 CSV를 받지 않음'); return; }
+  const r = r0, q = (v) => { let s = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;   /* 뮤즈 P-007: 엑셀 수식 주입 막기 */ return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const text = '﻿' + d.csv.join(',') + '\n' + r.map(x => d.csv.map(k => q(x[k])).join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
   a.download = 'hitdeck-' + d.kind + '-' + day(new Date()).replace(/\./g, '') + '.csv'; a.click();
