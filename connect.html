@@ -91,6 +91,7 @@ document.addEventListener('DOMContentLoaded',function(){if(HD_LANG==='ko')return
       <button class="btn btn-go" id="goBtn2">그래도 연결해 보기</button>
       <button class="btn btn-go" id="wolBtn" style="display:none">PC 켜기</button>
       <p class="foot" id="wolMsg" style="display:none"></p>
+      <div class="foot" id="wolHelp" style="display:none;text-align:left;line-height:1.6"></div>
       <button class="btn btn-ghost" id="refreshBtn3">다시 확인</button>
     </div>
   </div>
@@ -205,12 +206,17 @@ $('refreshBtn3').onclick=check;
             en:['Turning on your PC · ',' s · connects automatically','Sent the wake signal on this Wi-Fi but the PC did not start · check the PC’s Wake-on-LAN setting and that you are on the same Wi-Fi','Works on the same Wi-Fi only'],
             ja:['PCを起動中 · ','秒 · 起動したら自動で接続','このWi-Fiで信号を送ったがPCが起動しない · PCのWake-on-LAN設定と同じWi-Fiかを確認','同じWi-Fiでのみ起動可能']}[L]||null;
   const T=TX||{0:0};
+  /* 안 켜졌을 때 PC 쪽 준비 안내 (설정 이름은 윈도우 화면에 보이는 그대로) */
+  const HELP={ko:['PC 쪽 준비 (한 번만)','PC를 공유기에 랜선으로 연결 (와이파이로 연결된 PC는 꺼진 상태에서 잘 안 켜짐)','윈도우 [장치 관리자] → [네트워크 어댑터] → 쓰는 어댑터 → [전원 관리] → [이 장치가 컴퓨터의 대기 모드를 해제할 수 있음] 켜기','같은 창 [고급] → [Wake on Magic Packet] 사용','완전히 끈 상태에서도 켜려면 PC 바이오스(UEFI)에서 Wake on LAN(또는 Power On By PCI-E) 켜기'],
+            en:['Set up on the PC (once)','Connect the PC to the router with a cable (PCs on Wi-Fi often cannot be woken when off)','Windows [Device Manager] → [Network adapters] → your adapter → [Power Management] → turn on [Allow this device to wake the computer]','Same window [Advanced] → [Wake on Magic Packet] Enabled','To turn on a fully shut down PC, enable Wake on LAN (or Power On By PCI-E) in the PC BIOS (UEFI)'],
+            ja:['PC側の準備（一度だけ）','PCをルーターに有線LANで接続（Wi-Fi接続のPCは電源オフから起動しにくい）','Windows［デバイス マネージャー］→［ネットワーク アダプター］→ 使用中のアダプター →［電源の管理］→［このデバイスで、コンピューターのスタンバイ状態を解除できるようにする］をオン','同じ画面［詳細設定］→［Wake on Magic Packet］を有効','完全にシャットダウンしたPCも起動するにはBIOS（UEFI）でWake on LAN（またはPower On By PCI-E）を有効']}[L]||null;
+  function showHelp(){ if(!HELP) return; const h=$('wolHelp'); h.innerHTML=''; const b=document.createElement('b'); b.textContent=HELP[0]; h.appendChild(b); const ol=document.createElement('ol'); ol.style.margin='6px 0 0 18px'; ol.style.padding='0'; HELP.slice(1).forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ol.appendChild(li); }); h.appendChild(ol); h.style.display=''; }
   let timer=0;
   btn.onclick=()=>{
     let ok=false; try{ ok=A.wakePc(); }catch(e){}
     msg.style.display=''; if(!ok){ msg.textContent=(TX||[])[3]||''; return; }
     clearInterval(timer); let left=90; btn.disabled=true;
-    const tick=()=>{ msg.textContent=TX[0]+left+TX[1]; if(left%5===0) check(); if(--left<0){ clearInterval(timer); btn.disabled=false; msg.textContent=TX[2]; } };
+    const tick=()=>{ msg.textContent=TX[0]+left+TX[1]; if(left%5===0) check(); if(--left<0){ clearInterval(timer); btn.disabled=false; msg.textContent=TX[2]; showHelp(); } };
     tick(); timer=setInterval(()=>{ if(!$('s-stale').classList.contains('on')){ clearInterval(timer); return; } tick(); },1000);
     setTimeout(()=>{ try{ A.wakePc(); }catch(e){} },15000);   // 한 번 더 (어댑터가 늦게 깨는 경우)
   };
