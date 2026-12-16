@@ -1,15 +1,15 @@
 {
  "히트덱이 이미 실행 중이에요!\n화면 오른쪽 아래 트레이 아이콘을 확인해 주세요.": {
-  "en": "HitDeck is already running!\nLook for the tray icon at the bottom right of your screen.",
-  "ja": "HitDeckはすでに起動しています！\n画面右下のトレイアイコンを確認してください。"
+  "en": "HitDeck is already running!\nLook for the tray icon at the bottom right of your screen",
+  "ja": "HitDeckはすでに起動している！\n画面右下のトレイアイコンを確認する"
  },
  "히트덱": {
   "en": "HitDeck",
   "ja": "HitDeck"
  },
  "문제가 하나 발생했지만 히트덱은 계속 실행돼요.\n자세한 내용은 %AppData%\\HitDeck\\crash.log 에 남겼어요.": {
-  "en": "Something went wrong, but HitDeck is still running.\nDetails were saved to %AppData%\\HitDeck\\crash.log.",
-  "ja": "問題が発生しましたが、HitDeckは引き続き動作しています。\n詳細は %AppData%\\HitDeck\\crash.log に記録しました。"
+  "en": "Something went wrong, but HitDeck is still running\nDetails were saved to %AppData%\\HitDeck\\crash.log",
+  "ja": "問題が発生したが、HitDeckは引き続き動作している\n詳細は %AppData%\\HitDeck\\crash.log に記録した"
  },
  "프로그램에 연결": {
   "en": "Link to an app",
@@ -17,19 +17,19 @@
  },
  "어떤 프로그램이 앞에 오면 이 프리셋으로 바꿀까요?": {
   "en": "Which app should switch to this preset when it comes to the front?",
-  "ja": "どのアプリが前面に来たら、このプリセットに切り替えますか？"
+  "ja": "どのアプリが前面に来たら、このプリセットに切り替える？"
  },
  "지금 켜져 있는 프로그램이에요. 목록에 없으면 그 프로그램을 먼저 켜고 다시 열어 주세요.": {
-  "en": "These apps are running now. If yours isn’t listed, open it first and try again.",
-  "ja": "現在起動中のアプリです。一覧にない場合は、そのアプリを起動してからもう一度開いてください。"
+  "en": "These apps are running now, if yours isn’t listed, open it first and try again",
+  "ja": "現在起動中のアプリ、一覧にない場合は、そのアプリを起動してからもう一度開く"
  },
  "취소": {
   "en": "Cancel",
   "ja": "キャンセル"
  },
  "켜져 있는 프로그램을 찾지 못했어요.": {
-  "en": "Couldn’t find any running apps.",
-  "ja": "起動中のアプリが見つかりませんでした。"
+  "en": "Couldn’t find any running apps",
+  "ja": "起動中のアプリが見つからなかった"
  },
  "제거": {
   "en": "Remove",
@@ -41,7 +41,7 @@
  },
  "목록에서 프로그램을 골라 주세요!": {
   "en": "Pick an app from the list!",
-  "ja": "一覧からアプリを選んでください！"
+  "ja": "一覧からアプリを選ぶ！"
  },
  "추가 동작": {
   "en": "Extra action",
@@ -88,20 +88,20 @@
   "ja": "画像|*.png;*.jpg;*.jpeg;*.bmp;*.gif|すべてのファイル|*.*"
  },
  "이미지를 불러오지 못했어요. 다른 파일로 시도해 주세요!": {
-  "en": "Couldn’t load that image. Try a different file!",
-  "ja": "画像を読み込めませんでした。別のファイルでお試しください！"
+  "en": "Couldn’t load that image, try a different file!",
+  "ja": "画像を読み込めなかった、別のファイルで試す必要あり！"
  },
  "아이콘 '{0}' — 버튼 색에 맞춰 글리프 색이 자동으로 바뀌어요": {
   "en": "Icon ’{0}’ — its color adapts to the button color automatically",
-  "ja": "アイコン「{0}」— ボタンの色に合わせて自動で色が変わります"
+  "ja": "アイコン「{0}」— ボタンの色に合わせて自動で色が変わる"
  },
  "비워 두면 제목 글자가 버튼에 표시돼요": {
   "en": "Leave empty to show the title text on the button",
-  "ja": "空欄にするとボタンにタイトルの文字が表示されます"
+  "ja": "空欄にするとボタンにタイトルの文字が表示される"
  },
  "타일이 이 이미지로 채워져요 (폰 패드에도 반영)": {
-  "en": "This image fills the tile (phone pad too)",
-  "ja": "この画像でタイルを埋めます（スマホパッドにも反映）"
+  "en": "This image fills the tile (smartphone pad too)",
+  "ja": "この画像でタイルを埋める（スマートフォンパッドにも反映）"
  },
  "열 파일 선택 (폴더는 경로를 직접 입력)": {
   "en": "Choose a file to open (type a folder path directly)",
@@ -120,44 +120,44 @@
   "ja": "プログラム|*.exe;*.bat;*.cmd;*.lnk|すべてのファイル|*.*"
  },
  "Ctrl, Alt, Win 중 하나는 꼭 포함해 주세요!": {
-  "en": "Please include Ctrl, Alt, or Win!",
-  "ja": "Ctrl・Alt・Winのいずれかを必ず含めてください！"
+  "en": "Include Ctrl, Alt, or Win!",
+  "ja": "Ctrl・Alt・Winのいずれかを必ず含める！"
  },
  "제목을 입력해 주세요!": {
-  "en": "Please enter a title!",
-  "ja": "タイトルを入力してください！"
+  "en": "Enter a title!",
+  "ja": "タイトルを入力する！"
  },
  "입력될 텍스트를 적어 주세요!": {
-  "en": "Please enter the text to type!",
-  "ja": "入力するテキストを書いてください！"
+  "en": "Enter the text to type!",
+  "ja": "入力するテキストを書く！"
  },
  "실행할 프로그램 경로를 지정해 주세요!": {
-  "en": "Please choose the program to run!",
-  "ja": "起動するアプリのパスを指定してください！"
+  "en": "Choose the program to run!",
+  "ja": "起動するアプリのパスを指定する！"
  },
  "웹사이트 주소를 입력해 주세요!": {
-  "en": "Please enter a website address!",
-  "ja": "WebサイトのURLを入力してください！"
+  "en": "Enter a website address!",
+  "ja": "WebサイトのURLを入力する！"
  },
  "보낼 단축키를 입력해 주세요! (칸을 클릭하고 키 조합 누르기)": {
-  "en": "Please set the shortcut to send! (click the box and press the keys)",
-  "ja": "送信するショートカットを設定してください！（欄をクリックしてキーを押す）"
+  "en": "Set the shortcut to send! (click the box and press the keys)",
+  "ja": "送信するショートカットを設定する！（欄をクリックしてキーを押す）"
  },
  "미디어 동작을 선택해 주세요!": {
-  "en": "Please choose a media action!",
-  "ja": "メディア操作を選んでください！"
+  "en": "Choose a media action!",
+  "ja": "メディア操作を選ぶ！"
  },
  "열 파일 또는 폴더 경로를 지정해 주세요!": {
-  "en": "Please set the file or folder to open!",
-  "ja": "開くファイルまたはフォルダーのパスを指定してください！"
+  "en": "Set the file or folder to open!",
+  "ja": "開くファイルまたはフォルダーのパスを指定する！"
  },
  "이동할 프리셋을 선택해 주세요!": {
-  "en": "Please choose the preset to switch to!",
-  "ja": "切り替え先のプリセットを選んでください！"
+  "en": "Choose the preset to switch to!",
+  "ja": "切り替え先のプリセットを選ぶ！"
  },
  "실행할 동작을 한 줄 이상 적어 주세요!": {
-  "en": "Please write at least one action line!",
-  "ja": "実行する動作を1行以上書いてください！"
+  "en": "Write at least one action line!",
+  "ja": "実行する動作を1行以上書く！"
  },
  "(설명 없음)": {
   "en": "(No description)",
@@ -172,16 +172,16 @@
   "ja": "読み込み中…"
  },
  "목록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.": {
-  "en": "Couldn’t load the list. Please check your internet connection.",
-  "ja": "一覧を読み込めませんでした。インターネット接続を確認してください。"
+  "en": "Couldn’t load the list, check your internet connection",
+  "ja": "一覧を読み込めなかった、インターネット接続を確認する"
  },
  "아직 공유된 덱이 없어요. 첫 번째로 올려 보세요!": {
-  "en": "No shared decks yet. Be the first to share one!",
-  "ja": "まだ共有されたデッキはありません。最初に投稿してみましょう！"
+  "en": "No shared decks yet, be the first to share one!",
+  "ja": "まだ共有されたデッキはない、最初に投稿してむ！"
  },
  "목록에서 덱을 골라 주세요!": {
   "en": "Pick a deck from the list!",
-  "ja": "一覧からデッキを選んでください！"
+  "ja": "一覧からデッキを選ぶ！"
  },
  "받는 중…": {
   "en": "Downloading…",
@@ -192,8 +192,8 @@
   "ja": "取り込む"
  },
  "덱을 받지 못했어요. 잠시 후 다시 시도해 주세요.": {
-  "en": "Couldn’t get the deck. Please try again in a moment.",
-  "ja": "デッキを取得できませんでした。しばらくしてからもう一度お試しください。"
+  "en": "Couldn’t get the deck, try again in a moment",
+  "ja": "デッキを取得できなかった、しばらくしてからもう一度試す必要あり"
  },
  "전체": {
   "en": "All",
@@ -204,8 +204,8 @@
   "ja": "個"
  },
  "트레이에서 계속 실행 중이에요. 단축키는 그대로 작동해요!": {
-  "en": "HitDeck keeps running in the tray. Your shortcuts still work!",
-  "ja": "HitDeckはトレイで動作中です。ショートカットはそのまま使えます！"
+  "en": "HitDeck keeps running in the tray, your shortcuts still work!",
+  "ja": "HitDeckはトレイで動作中、ショートカットはそのまま使える！"
  },
  "히트덱 v": {
   "en": "HitDeck v",
@@ -249,31 +249,31 @@
  },
  "지금이 최신 버전이에요! (v{0})": {
   "en": "You’re on the latest version! (v{0})",
-  "ja": "最新バージョンです！（v{0}）"
+  "ja": "最新バージョン！（v{0}）"
  },
  "\n\n새로워진 점: {0}": {
   "en": "\n\nWhat’s new: {0}",
   "ja": "\n\n新機能: {0}"
  },
  "새 버전 v{0}가 나왔어요! (현재 v{1}){2}\n\n지금 업데이트할까요? 내려받은 뒤 자동으로 다시 시작되고, 설정은 그대로 유지돼요.": {
-  "en": "Version v{0} is out! (you have v{1}){2}\n\nUpdate now? HitDeck restarts automatically after downloading, and your settings stay the same.",
-  "ja": "新しいバージョン v{0} が公開されました！（現在 v{1}）{2}\n\n今すぐアップデートしますか？ダウンロード後に自動で再起動し、設定はそのまま残ります。"
+  "en": "Version v{0} is out! (you have v{1}){2}\n\nUpdate now? HitDeck restarts automatically after downloading, and your settings stay the same",
+  "ja": "新しいバージョン v{0} が公開された！（現在 v{1}）{2}\n\n今すぐアップデートする？ダウンロード後に自動で再起動し、設定はそのまま残る"
  },
  "히트덱 업데이트": {
   "en": "HitDeck update",
   "ja": "HitDeckのアップデート"
  },
  "이 위치에서는 자동 교체가 어려워요. 다운로드 페이지를 열어드릴게요!": {
-  "en": "HitDeck can’t replace itself in this folder. We’ll open the download page for you!",
-  "ja": "この場所では自動で置き換えできません。ダウンロードページを開きます！"
+  "en": "HitDeck can’t replace itself in this folder, we’ll open the download page for you!",
+  "ja": "この場所では自動で置き換えできない、ダウンロードページを開く！"
  },
  "폰 연결 켜짐": {
-  "en": "Phone linked",
-  "ja": "スマホ連携中"
+  "en": "Smartphone linked",
+  "ja": "スマートフォン連携中"
  },
  "폰 연결": {
-  "en": "Phone link",
-  "ja": "スマホ連携"
+  "en": "Smartphone link",
+  "ja": "スマートフォン連携"
  },
  "설정": {
   "en": "Settings",
@@ -300,12 +300,12 @@
   "ja": "HitDeckプリセット (*.hitdeck)|*.hitdeck"
  },
  "'{0}' 프리셋을 내보냈어요!\n이 파일을 공유하면 다른 PC에서 '가져오기'로 그대로 쓸 수 있어요.": {
-  "en": "Exported ’{0}’!\nShare this file and use ’Import’ on another PC to get the same preset.",
-  "ja": "「{0}」を書き出しました！\nこのファイルを共有すれば、別のPCで「読み込み」からそのまま使えます。"
+  "en": "Exported ’{0}’!\nShare this file and use ’Import’ on another PC to get the same preset",
+  "ja": "「{0}」を書き出した！\nこのファイルを共有すれば、別のPCで「読み込み」からそのまま使える"
  },
  "파일 저장에 실패했어요. 다른 위치에 저장해 보세요.": {
-  "en": "Couldn’t save the file. Try another location.",
-  "ja": "ファイルを保存できませんでした。別の場所に保存してみてください。"
+  "en": "Couldn’t save the file, try another location",
+  "ja": "ファイルを保存できなかった、別の場所に保存してみる"
  },
  "프리셋 가져오기": {
   "en": "Import preset",
@@ -320,32 +320,32 @@
   "ja": "プリセット{0}個"
  },
  "프리셋 파일을 읽지 못했어요. 올바른 .hitdeck 파일인지 확인해 주세요.": {
-  "en": "Couldn’t read that preset file. Make sure it’s a valid .hitdeck file.",
-  "ja": "プリセットファイルを読み込めませんでした。正しい .hitdeck ファイルか確認してください。"
+  "en": "Couldn’t read that preset file, make sure it’s a valid .hitdeck file",
+  "ja": "プリセットファイルを読み込めなかった、正しい .hitdeck ファイルか確認する"
  },
  "덱을 공유하려면 먼저 로그인해 주세요. (오른쪽 위 [로그인])": {
-  "en": "Sign in first to share a deck. ([Sign in] at the top right)",
-  "ja": "デッキを共有するには先にログインしてください。（右上の［ログイン］）"
+  "en": "Sign in first to share a deck, ([Sign in] at the top right)",
+  "ja": "デッキを共有するには先にログインする（右上の［ログイン］）"
  },
  "버튼이 하나도 없는 프리셋은 공유할 수 없어요.": {
-  "en": "A preset with no buttons can’t be shared.",
-  "ja": "ボタンが1つもないプリセットは共有できません。"
+  "en": "A preset with no buttons can’t be shared",
+  "ja": "ボタンが1つもないプリセットは共有できない"
  },
  "'{0}' 덱을 공유했어요!\n히트덱 홈페이지의 덱 갤러리와 앱의 [덱 갤러리]에서 바로 볼 수 있어요.": {
-  "en": "Shared ’{0}’!\nIt now appears in the Deck gallery on the HitDeck website and in the app’s [Deck gallery].",
-  "ja": "「{0}」デッキを共有しました！\nHitDeckサイトのデッキギャラリーと、アプリの［デッキギャラリー］ですぐに見られます。"
+  "en": "Shared ’{0}’!\nIt now appears in the Deck gallery on the HitDeck website and in the app’s [Deck gallery]",
+  "ja": "「{0}」デッキを共有した！\nHitDeckサイトのデッキギャラリーと、アプリの［デッキギャラリー］ぐに見られる"
  },
  "공유하지 못했어요: ": {
   "en": "Couldn’t share: ",
-  "ja": "共有できませんでした: "
+  "ja": "共有できなかった: "
  },
  "프리셋당 버튼 {0}개": {
   "en": "{0} buttons per preset",
   "ja": "プリセットあたりボタン{0}個"
  },
  "무료 버전은 프리셋이 1개예요.\n가져온 덱의 버튼을 지금 프리셋 뒤에 추가할까요? (최대 {0}개)": {
-  "en": "The free plan has 1 preset.\nAdd the imported deck’s buttons to the end of your current preset? (up to {0})",
-  "ja": "無料版のプリセットは1つです。\n取り込んだデッキのボタンを今のプリセットの後ろに追加しますか？（最大{0}個）"
+  "en": "The free plan has 1 preset\nAdd the imported deck’s buttons to the end of your current preset? (up to {0})",
+  "ja": "無料版のプリセットは1つ\n取り込んだデッキのボタンを今のプリセットの後ろに追加する？（最大{0}個）"
  },
  "💬  카카오로 로그인": {
   "en": "💬  Continue with Kakao",
@@ -360,28 +360,28 @@
   "ja": "ブラウザでログイン中…"
  },
  "로그인 수신 포트({0})를 다른 프로그램이 쓰고 있어요.\n잠시 후 다시 시도해 주세요.": {
-  "en": "Another program is using the sign-in port ({0}).\nPlease try again in a moment.",
-  "ja": "ログイン受信ポート（{0}）を別のアプリが使用しています。\nしばらくしてからもう一度お試しください。"
+  "en": "Another program is using the sign-in port ({0})\nTry again in a moment",
+  "ja": "ログイン受信ポート（{0}）を別のアプリが使用している\nしばらくしてからもう一度試す必要あり"
  },
  "로그인이 완료되지 않았어요. 다시 시도해 주세요!": {
-  "en": "Sign-in didn’t finish. Please try again!",
-  "ja": "ログインが完了しませんでした。もう一度お試しください！"
+  "en": "Sign-in didn’t finish, try again!",
+  "ja": "ログインが完了しなかった、もう一度試す必要あり！"
  },
  "님 환영해요! 프리셋이 계정에 자동 백업돼요.": {
-  "en": ", welcome! Your presets are backed up to your account automatically.",
-  "ja": "さん、ようこそ！プリセットはアカウントに自動でバックアップされます。"
+  "en": ", welcome! Your presets are backed up to your account automatically",
+  "ja": "さん、ようこそ！プリセットはアカウントに自動でバックアップされる"
  },
  "로그인이 만료됐어요. 오른쪽 위 [로그인]을 다시 눌러 주세요 (폰 자동연결·프리셋 백업에 필요해요).": {
-  "en": "Your sign-in expired. Click [Sign in] at the top right again (needed for phone auto-connect and preset backup).",
-  "ja": "ログインの有効期限が切れました。右上の［ログイン］をもう一度押してください（スマホ自動接続・プリセットのバックアップに必要です）。"
+  "en": "Your sign-in expired, click [Sign in] at the top right again (needed for smartphone auto-connect and preset backup)",
+  "ja": "ログインの有効期限が切れた、右上の［ログイン］をもう一度押す（スマートフォン自動接続・プリセットのバックアップに必要）"
  },
  "기본 프리셋": {
   "en": "My preset",
   "ja": "基本プリセット"
  },
  "무료 버전은 {0}까지 쓸 수 있어요.\n(이미 만들어 둔 것은 그대로 유지돼요!)\n\nPro(무제한 · 월 4,200원)는 곧 출시돼요 — 소식은 홈페이지에서 알려드릴게요.": {
-  "en": "The free plan includes up to {0}.\n(Everything you’ve already made stays!)\n\nPro (unlimited · ₩4,200/month) is coming soon — we’ll announce it on our website.",
-  "ja": "無料版は{0}まで使えます。\n（すでに作ったものはそのまま残ります！）\n\nPro（無制限・月額4,200ウォン）はまもなく登場します — 最新情報はWebサイトでお知らせします。"
+  "en": "The free plan includes up to {0}\n(Everything you’ve already made stays!)\n\nPro (unlimited · ₩4,200/month) is coming soon — we’ll announce it on our website",
+  "ja": "無料版は{0}まで使える\n（すでに作ったものはそのまま残る！）\n\nPro（無制限・月額4,200ウォン）はまもなく登場する — 最新情報はWebサイトでお知らせする"
  },
  "오버레이 끄기": {
   "en": "Turn off overlay",
@@ -397,11 +397,11 @@
  },
  "마지막 프리셋은 삭제할 수 없어요!": {
   "en": "You can’t delete the last preset!",
-  "ja": "最後のプリセットは削除できません！"
+  "ja": "最後のプリセットは削除できない！"
  },
  "'{0}' 프리셋을 삭제할까요?\n(안의 버튼이 모두 사라져요)": {
   "en": "Delete the ’{0}’ preset?\n(All of its buttons will be removed)",
-  "ja": "「{0}」プリセットを削除しますか？\n（中のボタンもすべて消えます）"
+  "ja": "「{0}」プリセットを削除する？\n（中のボタンもすべて消える）"
  },
  "이름 바꾸기": {
   "en": "Rename",
@@ -432,8 +432,8 @@
   "ja": "新しい名前"
  },
  "여기까지 폰 한 화면 · 아래 칸은 폰에서 스크롤해서 보여요": {
-  "en": "One phone screen ends here · slots below scroll on the phone",
-  "ja": "ここまでがスマホの1画面 · 下のマスはスマホでスクロールして表示"
+  "en": "One smartphone screen ends here · slots below scroll on the smartphone",
+  "ja": "ここまでがスマートフォンの1画面 · 下のマスはスマートフォンでスクロールして表示"
  },
  "버튼 {0}개": {
   "en": "{0} buttons",
@@ -448,20 +448,20 @@
   "ja": "📱 {0}の画面に合わせ済み · {1}列 × {2}行"
  },
  "📱 폰을 연결하면 폰 화면 크기에 맞춰 칸이 정리돼요": {
-  "en": "📱 Link your phone and the slots will match its screen",
-  "ja": "📱 スマホを連携すると、画面サイズに合わせてマスが並びます"
+  "en": "📱 Link your smartphone and the slots will match its screen",
+  "ja": "📱 スマートフォンを連携すると、画面サイズに合わせてマスが並ぶ"
  },
  "다른 프로그램이 이미 쓰고 있어서 등록 못 한 단축키가 있어요:\n\n": {
   "en": "Some shortcuts couldn’t be registered because another program already uses them:\n\n",
-  "ja": "別のアプリがすでに使用しているため、登録できなかったショートカットがあります:\n\n"
+  "ja": "別のアプリがすでに使用しているため、登録できなかったショートカットがある:\n\n"
  },
  "\n\n해당 버튼의 단축키를 다른 조합으로 바꿔 주세요.": {
-  "en": "\n\nPlease change those buttons to a different key combination.",
-  "ja": "\n\n該当するボタンのショートカットを別の組み合わせに変更してください。"
+  "en": "\n\nChange those buttons to a different key combination",
+  "ja": "\n\n該当するボタンのショートカットを別の組み合わせに変更する"
  },
  "'{0}' 버튼을 삭제할까요?": {
   "en": "Delete the ’{0}’ button?",
-  "ja": "「{0}」ボタンを削除しますか？"
+  "ja": "「{0}」ボタンを削除する？"
  },
  "내 PC 프로그램": {
   "en": "My PC apps",
@@ -477,11 +477,11 @@
  },
  "이 컴퓨터에 설치된 프로그램이에요": {
   "en": "Apps installed on this computer",
-  "ja": "このPCにインストールされているアプリです"
+  "ja": "このPCにインストールされているアプリ"
  },
  "찾는 항목이 없어요.\n아래 [✏ 빈 버튼 직접 만들기]로 만들 수 있어요.": {
-  "en": "Nothing found.\nUse [✏ Create a blank button] below to make one.",
-  "ja": "見つかりませんでした。\n下の［✏ 空のボタンを作る］で作成できます。"
+  "en": "Nothing found\nUse [✏ Create a blank button] below to make one",
+  "ja": "見つからなかった\n下の［✏ 空のボタンを作る］で作成できる"
  },
  "누르면 맨 뒤에 추가 · 끌어서 원하는 칸에 놓기": {
   "en": "Click to add at the end · drag to drop into any slot",
@@ -489,27 +489,27 @@
  },
  "✓ '{0}' 추가됨": {
   "en": "✓ Added ’{0}’",
-  "ja": "✓「{0}」を追加しました"
+  "ja": "✓「{0}」を追加した"
  },
  "순서를 바꿨어요": {
   "en": "Order changed",
-  "ja": "順番を入れ替えました"
+  "ja": "順番を入れ替えた"
  },
  "'{0}' 복제됨": {
   "en": "Duplicated ’{0}’",
-  "ja": "「{0}」を複製しました"
+  "ja": "「{0}」を複製した"
  },
  "📱 폰 화면({0}열 × {1}줄)에 맞췄어요": {
-  "en": "📱 Fitted to your phone screen ({0} columns × {1} rows)",
-  "ja": "📱 スマホの画面（{0}列 × {1}行）に合わせました"
+  "en": "📱 Fitted to your smartphone screen ({0} columns × {1} rows)",
+  "ja": "📱 スマートフォンの画面（{0}列 × {1}行）に合わせた"
  },
  "자동 전환을 해제했어요": {
   "en": "Auto-switch turned off",
-  "ja": "自動切り替えを解除しました"
+  "ja": "自動切り替えを解除した"
  },
  "{0} 창이 앞에 오면 '{1}'로 바뀌어요": {
   "en": "When {0} comes to the front, it switches to ’{1}’",
-  "ja": "{0}が前面に来ると「{1}」に切り替わります"
+  "ja": "{0}が前面に来ると「{1}」に切り替わる"
  },
  "① 여기서 누르거나, 원하는 칸으로 끌어다 놓기": {
   "en": "① Click here, or drag to any slot",
@@ -528,8 +528,8 @@
   "ja": "④ ··· メニュー: 名前 · 共有 · アプリ連携"
  },
  "⑤ 내 폰을 버튼패드로": {
-  "en": "⑤ Turn your phone into a button pad",
-  "ja": "⑤ スマホをボタンパッドに"
+  "en": "⑤ Turn your smartphone into a button pad",
+  "ja": "⑤ スマートフォンをボタンパッドに"
  },
  "⑥ 설정 · 사용법": {
   "en": "⑥ Settings · how to use",
@@ -609,19 +609,19 @@
  },
  "지금은 PC가 로그인되어 있지 않아요 — 오른쪽 위에서 로그인하면 이 방법을 쓸 수 있어요": {
   "en": "This PC isn’t signed in right now — sign in at the top right to use this method",
-  "ja": "今はPCがログインしていません — 右上でログインするとこの方法が使えます"
+  "ja": "今はPCがログインしていない — 右上でログインするとこの方法が使える"
  },
  "연결 준비 중…": {
   "en": "Getting ready…",
   "ja": "接続の準備中…"
  },
  "네트워크를 열 수 없어요. 잠시 후 다시 시도하거나 PC를 재시작해 주세요.": {
-  "en": "Couldn’t open the network. Try again shortly or restart your PC.",
-  "ja": "ネットワークを開けませんでした。しばらくしてから再試行するか、PCを再起動してください。"
+  "en": "Couldn’t open the network, try again shortly or restart your PC",
+  "ja": "ネットワークを開けなかった、しばらくしてから再試行するか、PCを再起動する"
  },
  "네트워크 연결을 찾지 못했어요. 와이파이/랜 연결을 확인해 주세요.": {
-  "en": "No network connection found. Please check your Wi-Fi/LAN.",
-  "ja": "ネットワーク接続が見つかりません。Wi-Fi/LANの接続を確認してください。"
+  "en": "No network connection found, check your Wi-Fi/LAN",
+  "ja": "ネットワーク接続が見つからない、Wi-Fi/LANの接続を確認する"
  },
  "● 켜져 있어요": {
   "en": "● On",
@@ -1321,83 +1321,83 @@
  },
  "안녕하세요, 히트랩스입니다!": {
   "en": "Hello, this is HitLabs!",
-  "ja": "こんにちは、HitLabsです！"
+  "ja": "こんにちは、HitLabs！"
  },
  "<h2 style='font-family:sans-serif'>✅ 로그인 완료!</h2><p style='font-family:sans-serif'>이 창을 닫고 히트덱으로 돌아가세요.</p>": {
   "en": "<h2 style=’font-family:sans-serif’>✅ Signed in!</h2><p style=’font-family:sans-serif’>You can close this window and go back to HitDeck.</p>",
-  "ja": "<h2 style=’font-family:sans-serif’>✅ ログイン完了！</h2><p style=’font-family:sans-serif’>このウィンドウを閉じてHitDeckに戻ってください。</p>"
+  "ja": "<h2 style=’font-family:sans-serif’>✅ ログイン完了！</h2><p style=’font-family:sans-serif’>このウィンドウを閉じてHitDeckに戻る、</p>"
  },
  "<h2 style='font-family:sans-serif'>❌ 로그인에 실패했어요</h2><p style='font-family:sans-serif'>": {
   "en": "<h2 style=’font-family:sans-serif’>❌ Sign-in failed</h2><p style=’font-family:sans-serif’>",
-  "ja": "<h2 style=’font-family:sans-serif’>❌ ログインに失敗しました</h2><p style=’font-family:sans-serif’>"
+  "ja": "<h2 style=’font-family:sans-serif’>❌ ログインに失敗した</h2><p style=’font-family:sans-serif’>"
  },
  "카카오 계정": {
   "en": "Kakao account",
   "ja": "Kakaoアカウント"
  },
  "로그인이 필요해요 — 로그인하면 폰 앱이 자동으로 연결돼요": {
-  "en": "Sign-in required — once signed in, the phone app connects automatically",
-  "ja": "ログインが必要です — ログインするとスマホアプリが自動で接続されます"
+  "en": "Sign-in required — once signed in, the smartphone app connects automatically",
+  "ja": "ログインが必要 — ログインするとスマートフォンアプリが自動で接続される"
  },
  "✓ 폰 앱 자동연결 준비됨 ({0:HH:mm} 등록)": {
-  "en": "✓ Phone app auto-connect ready (registered {0:HH:mm})",
-  "ja": "✓ スマホアプリの自動接続の準備完了（{0:HH:mm} 登録）"
+  "en": "✓ Smartphone app auto-connect ready (registered {0:HH:mm})",
+  "ja": "✓ スマートフォンアプリの自動接続の準備完了（{0:HH:mm} 登録）"
  },
  "자동연결 등록 실패 ({0}) {1}": {
   "en": "Auto-connect registration failed ({0}) {1}",
-  "ja": "自動接続の登録に失敗しました（{0}）{1}"
+  "ja": "自動接続の登録に失敗した（{0}）{1}"
  },
  "자동연결 등록 실패 — 인터넷 연결을 확인해 주세요 (": {
-  "en": "Auto-connect registration failed — please check your internet connection (",
-  "ja": "自動接続の登録に失敗しました — インターネット接続を確認してください（"
+  "en": "Auto-connect registration failed — check your internet connection (",
+  "ja": "自動接続の登録に失敗した — インターネット接続を確認する（"
  },
  "로그인이 필요해요": {
   "en": "Sign-in required",
-  "ja": "ログインが必要です"
+  "ja": "ログインが必要"
  },
  "덱 용량이 너무 커요. 버튼 이미지를 줄여 주세요.": {
-  "en": "This deck is too large. Please make the button images smaller.",
-  "ja": "デッキの容量が大きすぎます。ボタン画像を小さくしてください。"
+  "en": "This deck is too large, make the button images smaller",
+  "ja": "デッキの容量が大きすぐ、ボタン画像を小さくする"
  },
  "서버 오류 {0} {1}": {
   "en": "Server error {0} {1}",
   "ja": "サーバーエラー {0} {1}"
  },
  "인터넷 연결을 확인해 주세요 (": {
-  "en": "Please check your internet connection (",
-  "ja": "インターネット接続を確認してください（"
+  "en": "Check your internet connection (",
+  "ja": "インターネット接続を確認する（"
  },
  "연결 키를 새로 만들면 지금 연결된 폰은 모두 끊겨요.\n폰 앱에서 다시 로그인하거나 QR을 찍으면 돼요. 계속할까요?": {
-  "en": "Creating a new link key disconnects every phone linked now.\nYou can sign in again in the phone app or scan the QR code. Continue?",
-  "ja": "連携キーを新しく作ると、今つながっているスマホはすべて切断されます。\nスマホアプリで再ログインするか、QRコードを読み取れば再接続できます。続けますか？"
+  "en": "Creating a new link key disconnects every smartphone linked now\nYou can sign in again in the smartphone app or scan the QR code, continue?",
+  "ja": "連携キーを新しく作ると、今つながっているスマートフォンはすべて切断される\nスマートフォンアプリで再ログインするか、QRコードを読み取れば再接続できる、続ける？"
  },
  "연결 키를 새로 만들었어요. 폰에서 다시 연결해 주세요.": {
-  "en": "A new link key was created. Please reconnect from your phone.",
-  "ja": "連携キーを新しく作成しました。スマホから再接続してください。"
+  "en": "A new link key was created, reconnect from your smartphone",
+  "ja": "連携キーを新しく作成した、スマートフォンから再接続する"
  },
  "자동 실행 설정을 변경하지 못했어요. (권한 문제일 수 있어요)": {
-  "en": "Couldn’t change the start-up setting. (It may be a permissions issue)",
-  "ja": "自動起動の設定を変更できませんでした。（権限の問題の可能性があります）"
+  "en": "Couldn’t change the start-up setting, (It may be a permissions issue)",
+  "ja": "自動起動の設定を変更できなかった（権限の問題の可能性がある）"
  },
  "버튼 {0}개가 그대로 올라가요.": {
-  "en": "All {0} buttons are uploaded as they are.",
-  "ja": "ボタン{0}個がそのままアップロードされます。"
+  "en": "All {0} buttons are uploaded as they are",
+  "ja": "ボタン{0}個がそのままアップロードされる"
  },
  "⚠ '텍스트 자동 입력' 버튼 {0}개의 내용(주소·계좌번호 등)도 함께 공개돼요. 개인 정보가 있으면 먼저 지워 주세요.": {
-  "en": "⚠ The contents of {0} ’Type text’ buttons (addresses, account numbers, etc.) will be public too. Remove any personal info first.",
-  "ja": "⚠「テキスト自動入力」ボタン{0}個の内容（住所・口座番号など）も公開されます。個人情報があれば先に消してください。"
+  "en": "⚠ The contents of {0} ’Type text’ buttons (addresses, account numbers, etc.) will be public too, remove any personal info first",
+  "ja": "⚠「テキスト自動入力」ボタン{0}個の内容（住所・口座番号など）も公開される、個人情報があれば先に消す"
  },
  "버튼 이미지 {0}개도 포함돼요.": {
-  "en": "{0} button images are included too.",
-  "ja": "ボタン画像{0}個も含まれます。"
+  "en": "{0} button images are included too",
+  "ja": "ボタン画像{0}個も含まれる"
  },
  "올린 덱은 홈페이지 덱 갤러리에 공개되고, 누구나 가져갈 수 있어요.": {
-  "en": "Shared decks are public in the website’s Deck gallery, and anyone can use them.",
-  "ja": "共有したデッキはWebサイトのデッキギャラリーで公開され、誰でも取り込めます。"
+  "en": "Shared decks are public in the website’s Deck gallery, and anyone can use them",
+  "ja": "共有したデッキはWebサイトのデッキギャラリーで公開され、誰でも取り込める"
  },
  "덱 이름을 입력해 주세요!": {
-  "en": "Please enter a deck name!",
-  "ja": "デッキ名を入力してください！"
+  "en": "Enter a deck name!",
+  "ja": "デッキ名を入力する！"
  },
  "히트덱 사용자": {
   "en": "HitDeck user",
@@ -1409,11 +1409,11 @@
  },
  "내려받기 완료 — 다시 시작할게요!": {
   "en": "Download complete — restarting!",
-  "ja": "ダウンロード完了 — 再起動します！"
+  "ja": "ダウンロード完了 — 再起動する！"
  },
  "업데이트 파일을 내려받지 못했어요. 인터넷 연결을 확인하고 잠시 후 다시 시도해 주세요.": {
-  "en": "Couldn’t download the update. Check your internet connection and try again shortly.",
-  "ja": "アップデートをダウンロードできませんでした。インターネット接続を確認して、しばらくしてからもう一度お試しください。"
+  "en": "Couldn’t download the update, check your internet connection and try again shortly",
+  "ja": "アップデートをダウンロードできなかった、インターネット接続を確認して、しばらくしてからもう一度試す必要あり"
  },
  "설치된 프로그램": {
   "en": "Installed apps",
@@ -1424,8 +1424,8 @@
   "ja": "⊞ インストール済みアプリから選ぶ"
  },
  "시작 메뉴에 등록된 프로그램 목록이에요. 이름으로 검색해 보세요.": {
-  "en": "Apps registered in the Start menu. Search by name.",
-  "ja": "スタートメニューに登録されているアプリの一覧です。名前で検索できます。"
+  "en": "Apps registered in the Start menu, search by name",
+  "ja": "スタートメニューに登録されているアプリの一覧、名前で検索できる"
  },
  "선택": {
   "en": "Select",
@@ -1496,8 +1496,8 @@
   "ja": "⊞ インストール済みアプリ"
  },
  "경로를 몰라도 돼요 — [⊞ 설치된 프로그램]에서 이름으로 고르면 자동으로 채워져요.": {
-  "en": "No need to know the path — pick it by name from [⊞ Installed apps] and it fills in automatically.",
-  "ja": "パスがわからなくても大丈夫 —［⊞ インストール済みアプリ］から名前で選ぶと自動で入力されます。"
+  "en": "No need to know the path — pick it by name from [⊞ Installed apps] and it fills in automatically",
+  "ja": "パスがわからなくても大丈夫 —［⊞ インストール済みアプリ］から名前で選ぶと自動で入力される"
  },
  "실행 인수 (선택사항)": {
   "en": "Launch arguments (optional)",
@@ -1516,8 +1516,8 @@
   "ja": "クリア"
  },
  "버튼을 누르면 이 키 조합이 지금 활성화된 프로그램으로 전송돼요. (예: OBS 녹화 Ctrl+F9, 복사 Ctrl+C)": {
-  "en": "Pressing the button sends this key combination to the active app. (e.g. OBS record Ctrl+F9, copy Ctrl+C)",
-  "ja": "ボタンを押すと、このキーの組み合わせがアクティブなアプリに送信されます。（例: OBS録画 Ctrl+F9、コピー Ctrl+C）"
+  "en": "Pressing the button sends this key combination to the active app, (e.g. OBS record Ctrl+F9, copy Ctrl+C)",
+  "ja": "ボタンを押すと、このキーの組み合わせがアクティブなアプリに送信される（例: OBS録画 Ctrl+F9、コピー Ctrl+C）"
  },
  "자주 쓰는 단축키 (화면 캡처처럼 직접 누를 수 없는 조합은 여기서 선택)": {
   "en": "Common shortcuts (pick combinations you can’t press directly, like screen capture)",
@@ -1525,7 +1525,7 @@
  },
  "— 선택하면 바로 입력돼요 —": {
   "en": "— picks are entered right away —",
-  "ja": "— 選ぶとすぐに入力されます —"
+  "ja": "— 選ぶとすぐに入力される —"
  },
  "화면 캡처 (Win+Shift+S)": {
   "en": "Screen capture (Win+Shift+S)",
@@ -1552,7 +1552,7 @@
   "ja": "クリップボード履歴を開く (Win+V)"
  },
  "이모지 입력창 (Win+.)": {
-  "en": "Emoji panel (Win+.)",
+  "en": "Emoji panel (Win+)",
   "ja": "絵文字パネル (Win+.)"
  },
  "바탕화면 보기 (Win+D)": {
@@ -1584,28 +1584,28 @@
   "ja": "メディア操作"
  },
  "유튜브·스포티파이·멜론 등 지금 재생 중인 미디어를 제어해요.": {
-  "en": "Controls whatever is playing now — YouTube, Spotify, and more.",
-  "ja": "YouTube・Spotifyなど、今再生中のメディアを操作します。"
+  "en": "Controls whatever is playing now — YouTube, Spotify, and more",
+  "ja": "YouTube・Spotifyなど、今再生中のメディアを操作する"
  },
  "열 파일 또는 폴더": {
   "en": "File or folder to open",
   "ja": "開くファイルまたはフォルダー"
  },
  "폴더 경로를 넣으면 탐색기로 열려요. (예: C:\\Users\\내이름\\Downloads)": {
-  "en": "Enter a folder path to open it in Explorer. (e.g. C:\\Users\\YourName\\Downloads)",
-  "ja": "フォルダーのパスを入れるとエクスプローラーで開きます。（例: C:\\Users\\名前\\Downloads）"
+  "en": "Enter a folder path to open it in Explorer, (e.g. C:\\Users\\YourName\\Downloads)",
+  "ja": "フォルダーのパスを入れるとエクスプローラーで開く（例: C:\\Users\\名前\\Downloads）"
  },
  "버튼을 누르면 지금 활성화된 창이 닫혀요 (Alt+F4와 같아요).": {
-  "en": "Pressing the button closes the active window (same as Alt+F4).",
-  "ja": "ボタンを押すとアクティブなウィンドウが閉じます（Alt+F4と同じ）。"
+  "en": "Pressing the button closes the active window (same as Alt+F4)",
+  "ja": "ボタンを押すとアクティブなウィンドウが閉じる（Alt+F4と同じ）"
  },
  "이동할 프리셋": {
   "en": "Preset to switch to",
   "ja": "切り替え先のプリセット"
  },
  "버튼 하나로 다른 프리셋으로 바로 전환해요. 폰 패드도 함께 바뀌어요.": {
-  "en": "Switch to another preset with one button. The phone pad switches too.",
-  "ja": "ボタン1つで別のプリセットに切り替えます。スマホパッドも一緒に切り替わります。"
+  "en": "Switch to another preset with one button, the smartphone pad switches too",
+  "ja": "ボタン1つで別のプリセットに切り替える、スマートフォンパッドも一緒に切り替わる"
  },
  "실행할 동작 목록 (한 줄에 하나씩, 위에서부터 차례대로 실행)": {
   "en": "Actions to run (one per line, run from top to bottom)",
@@ -1613,7 +1613,7 @@
  },
  "쓸 수 있는 줄:\n앱: C:\\...\\프로그램.exe        주소: naver.com\n키: Ctrl+Shift+T                텍스트: 안녕하세요\n지연: 500   (0.5초 기다리기)   미디어: playpause\n파일: C:\\...\\폴더              창닫기\n\n예) 앱을 켜고 1초 뒤 인사말을 입력:\n앱: C:\\...\\kakaotalk.exe\n지연: 1000\n텍스트: 좋은 아침입니다!": {
   "en": "Lines you can use:\napp: C:\\...\\program.exe        url: google.com\nkeys: Ctrl+Shift+T              text: Hello\ndelay: 500   (wait 0.5 s)       media: playpause\nfile: C:\\...\\folder             close\n\nExample) open an app and type a greeting 1 second later:\napp: C:\\...\\slack.exe\ndelay: 1000\ntext: Good morning!",
-  "ja": "使える行:\napp: C:\\...\\program.exe        url: google.com\nkeys: Ctrl+Shift+T              text: こんにちは\ndelay: 500   （0.5秒待つ）      media: playpause\nfile: C:\\...\\folder             close\n\n例）アプリを起動して1秒後にあいさつを入力:\napp: C:\\...\\LINE.exe\ndelay: 1000\ntext: おはようございます！"
+  "ja": "使える行:\napp: C:\\...\\program.exe        url: google.com\nkeys: Ctrl+Shift+T              text: こんにちは\ndelay: 500   （0.5秒待つ）      media: playpause\nfile: C:\\...\\folder             close\n\n例）アプリを起動して1秒後にあいさつを入力:\napp: C:\\...\\LINE.exe\ndelay: 1000\ntext: おはようございる！"
  },
  "버튼 색상": {
   "en": "Button color",
@@ -1648,12 +1648,12 @@
   "ja": "2回押し · 長押し（任意）"
  },
  "Pro 기능이에요. 한 버튼에 동작 3개(한 번·두 번·길게)를 넣을 수 있어요.": {
-  "en": "This is a Pro feature. Put 3 actions on one button (press · double press · long press).",
-  "ja": "Pro機能です。1つのボタンに3つの動作（1回・2回・長押し）を設定できます。"
+  "en": "This is a Pro feature, put 3 actions on one button (press · double press · long press)",
+  "ja": "Pro機能、1つのボタンに3つの動作（1回・2回・長押し）を設定できる"
  },
  "예) 한 번 = 재생/정지 · 두 번 = 다음 곡 · 길게 = 이전 곡. 두 번 누르기를 정하면 한 번 누르기가 0.3초 늦게 실행돼요.": {
-  "en": "e.g. press = play/pause · double = next track · long = previous track. With a double press set, a single press runs 0.3 s later.",
-  "ja": "例）1回 = 再生/停止 · 2回 = 次の曲 · 長押し = 前の曲。2回押しを設定すると、1回押しは0.3秒遅れて実行されます。"
+  "en": "e.g. press = play/pause · double = next track · long = previous track, with a double press set, a single press runs 0.3 s later",
+  "ja": "例）1回 = 再生/停止 · 2回 = 次の曲 · 長押し = 前の曲、2回押しを設定すると、1回押しは0.3秒遅れて実行される"
  },
  "덱 갤러리": {
   "en": "Deck gallery",
@@ -1668,8 +1668,8 @@
   "ja": "🗂 デッキギャラリー"
  },
  "다른 사람들이 공유한 덱이에요. 고르고 [가져오기]를 누르면 내 프리셋에 추가돼요.": {
-  "en": "Decks shared by other people. Pick one and press [Import] to add it to your presets.",
-  "ja": "ほかの人が共有したデッキです。選んで［取り込む］を押すと、自分のプリセットに追加されます。"
+  "en": "Decks shared by other people, pick one and press [Import] to add it to your presets",
+  "ja": "ほかの人が共有したデッキ、選んで［取り込む］を押すと、自分のプリセットに追加される"
  },
  "이름·설명·올린 사람으로 찾기": {
   "en": "Search by name, description, or author",
@@ -1701,7 +1701,7 @@
  },
  "② 빈 칸(+)을 누르면 동작·색·아이콘을 직접 골라 만들 수 있어요": {
   "en": "② Click an empty slot (+) to choose an action, color, and icon yourself",
-  "ja": "② 空きマス（+）をクリックすると、動作・色・アイコンを自分で選んで作れます"
+  "ja": "② 空きマス（+）をクリックすると、動作・色・アイコンを自分で選んで作れる"
  },
  "③ 버튼을 누르면 바로 실행 · 끌어서 순서 바꾸기 · 우클릭으로 수정/복제/삭제": {
   "en": "③ Click a button to run it · drag to reorder · right-click to edit/duplicate/delete",
@@ -1712,68 +1712,68 @@
   "ja": "⚡ ボタンに設定できる9つの動作"
  },
  "• 텍스트 자동 입력 — 인사말·주소·계좌번호 등 자주 쓰는 문구를 한 번에 입력해요. 긴 글은 ‘붙여넣기 방식’을 켜면 더 빨라요.": {
-  "en": "• Type text — types frequently used phrases (greetings, addresses, account numbers) in one go. Turn on ’paste mode’ for long text.",
-  "ja": "• テキスト自動入力 — あいさつ・住所・口座番号など、よく使う文を一度に入力。長文は「貼り付け方式」をオンにすると速くなります。"
+  "en": "• Type text — types frequently used phrases (greetings, addresses, account numbers) in one go, turn on ’paste mode’ for long text",
+  "ja": "• テキスト自動入力 — あいさつ・住所・口座番号など、よく使う文を一度に入力、長文は「貼り付け方式」をオンにすると速くなる"
  },
  "• 프로그램 실행 — 오른쪽 목록의 [내 PC 프로그램]에서 고르면 경로를 몰라도 돼요.": {
-  "en": "• Launch app — pick from [My PC apps] in the right list; no need to know the path.",
-  "ja": "• アプリ起動 — 右の一覧の［このPCのアプリ］から選べばパスは不要です。"
+  "en": "• Launch app — pick from [My PC apps] in the right list; no need to know the path",
+  "ja": "• アプリ起動 — 右の一覧の［このPCのアプリ］から選べばパスは不要"
  },
  "• 웹사이트 열기 — 자주 가는 사이트를 버튼 하나로.": {
-  "en": "• Open website — your favorite sites, one button each.",
-  "ja": "• Webサイトを開く — よく行くサイトをボタン1つで。"
+  "en": "• Open website — your favorite sites, one button each",
+  "ja": "• Webサイトを開く — よく行くサイトをボタン1つで"
  },
  "• 단축키 보내기 — 입력 칸을 클릭하고 원하는 키 조합(예: Ctrl+F9)을 직접 누르면 등록돼요. 버튼을 누르면 그 조합이 지금 쓰는 프로그램으로 전송돼요. OBS 녹화, 복사·붙여넣기 등에 활용!": {
-  "en": "• Send shortcut — click the input box and press a key combination (e.g. Ctrl+F9) to register it. Pressing the button sends that combination to the app you’re using. Great for OBS recording, copy/paste, and more!",
-  "ja": "• ショートカット送信 — 入力欄をクリックしてキーの組み合わせ（例: Ctrl+F9）を押すと登録されます。ボタンを押すと、その組み合わせが使用中のアプリに送られます。OBSの録画やコピー＆ペーストなどに！"
+  "en": "• Send shortcut — click the input box and press a key combination (e.g. Ctrl+F9) to register it, pressing the button sends that combination to the app you’re using, great for OBS recording, copy/paste, and more!",
+  "ja": "• ショートカット送信 — 入力欄をクリックしてキーの組み合わせ（例: Ctrl+F9）を押すと登録される、ボタンを押すと、その組み合わせが使用中のアプリに送られる、OBSの録画やコピー＆ペーストなどに！"
  },
  "• 미디어 제어 — 재생/일시정지·다음 곡·볼륨·음소거. 유튜브·스포티파이·멜론 다 돼요.": {
-  "en": "• Media control — play/pause, next track, volume, mute. Works with YouTube, Spotify, and more.",
-  "ja": "• メディア操作 — 再生/一時停止・次の曲・音量・ミュート。YouTubeやSpotifyなどで使えます。"
+  "en": "• Media control — play/pause, next track, volume, mute, works with YouTube, Spotify, and more",
+  "ja": "• メディア操作 — 再生/一時停止・次の曲・音量・ミュート、YouTubeやSpotifyなどで使える"
  },
  "• 파일/폴더 열기 — 다운로드 폴더, 정산 엑셀을 바로.": {
-  "en": "• Open file/folder — jump straight to your Downloads folder or a spreadsheet.",
-  "ja": "• ファイル/フォルダーを開く — ダウンロードフォルダーや表計算ファイルをすぐに。"
+  "en": "• Open file/folder — jump straight to your Downloads folder or a spreadsheet",
+  "ja": "• ファイル/フォルダーを開く — ダウンロードフォルダーや表計算ファイルをすぐに"
  },
  "• 활성 창 닫기 — 지금 보고 있는 창을 바로 닫아요 (Alt+F4).": {
-  "en": "• Close active window — closes the window you’re looking at (Alt+F4).",
-  "ja": "• アクティブウィンドウを閉じる — 今見ているウィンドウをすぐに閉じます（Alt+F4）。"
+  "en": "• Close active window — closes the window you’re looking at (Alt+F4)",
+  "ja": "• アクティブウィンドウを閉じる — 今見ているウィンドウをすぐに閉じる（Alt+F4）"
  },
  "• 프리셋 이동 — 버튼으로 다른 프리셋으로 전환. 폰 패드도 함께 바뀌어요.": {
-  "en": "• Switch preset — switch to another preset with a button. The phone pad switches too.",
-  "ja": "• プリセット切り替え — ボタンで別のプリセットへ。スマホパッドも一緒に切り替わります。"
+  "en": "• Switch preset — switch to another preset with a button, the smartphone pad switches too",
+  "ja": "• プリセット切り替え — ボタンで別のプリセットへ、スマートフォンパッドも一緒に切り替わる"
  },
  "• 다중 동작(매크로) — 여러 동작을 한 버튼에! 한 줄에 하나씩 적으면 위에서부터 차례로 실행돼요. 입력 칸 아래 예시를 참고하세요.": {
-  "en": "• Multi-action (macro) — several actions on one button! Write one per line and they run from top to bottom. See the example under the input box.",
-  "ja": "• マルチアクション（マクロ）— 複数の動作を1つのボタンに！1行に1つずつ書くと上から順に実行されます。入力欄の下の例を参考にしてください。"
+  "en": "• Multi-action (macro) — several actions on one button! Write one per line and they run from top to bottom, see the example under the input box",
+  "ja": "• マルチアクション（マクロ）— 複数の動作を1つのボタンに！1行に1つずつ書くと上から順に実行される、入力欄の下の例を参考にする"
  },
  "📱 내 폰을 버튼패드로": {
-  "en": "📱 Turn your phone into a button pad",
-  "ja": "📱 スマホをボタンパッドに"
+  "en": "📱 Turn your smartphone into a button pad",
+  "ja": "📱 スマートフォンをボタンパッドに"
  },
  "① 위쪽 [폰 연결]을 누르고 [폰 연동 켜기]": {
-  "en": "① Click [Phone link] at the top, then [Turn on phone link]",
-  "ja": "① 上の［スマホ連携］を押して［スマホ連携をオン］"
+  "en": "① Click [Smartphone link] at the top, then [Turn on smartphone link]",
+  "ja": "① 上の［スマートフォン連携］を押して［スマートフォン連携をオン］"
  },
  "② 히트덱 패드 앱에서 같은 계정으로 로그인하거나 QR을 찍어요 (같은 와이파이)": {
   "en": "② Sign in with the same account in the HitDeck Pad app, or scan the QR code (same Wi-Fi)",
-  "ja": "② HitDeck Padアプリで同じアカウントでログインするか、QRコードを読み取ります（同じWi-Fi）"
+  "ja": "② HitDeck Padアプリで同じアカウントでログインするか、QRコードを読み取る（同じWi-Fi）"
  },
  "③ 폰 화면의 버튼을 누르면 PC에서 실행!": {
-  "en": "③ Tap a button on your phone and it runs on your PC!",
-  "ja": "③ スマホの画面のボタンを押すと、PCで実行！"
+  "en": "③ Tap a button on your smartphone and it runs on your PC!",
+  "ja": "③ スマートフォンの画面のボタンを押すと、PCで実行！"
  },
  "💡 전체화면으로 쓰려면: 브라우저 메뉴에서 [홈 화면에 추가]를 하면 앱처럼 전체화면으로 열려요. 안드로이드 전용 앱도 홈페이지에서 받을 수 있어요.": {
-  "en": "💡 For full screen: use [Add to Home screen] in your browser menu and it opens full screen like an app. The Android app is also available on our website.",
-  "ja": "💡 全画面で使うには: ブラウザのメニューから［ホーム画面に追加］すると、アプリのように全画面で開きます。Android専用アプリもWebサイトから入手できます。"
+  "en": "💡 For full screen: use [Add to Home screen] in your browser menu and it opens full screen like an app, the Android app is also available on our website",
+  "ja": "💡 全画面で使うには: ブラウザのメニューから［ホーム画面に追加］すると、アプリのように全画面で開く、Android専用アプリもWebサイトから入手できる"
  },
  "• 사용 중에는 폰 화면이 자동으로 꺼지지 않아요": {
-  "en": "• Your phone screen stays on while you use it",
-  "ja": "• 使用中はスマホの画面が自動で消えません"
+  "en": "• Your smartphone screen stays on while you use it",
+  "ja": "• 使用中はスマートフォンの画面が自動で消えない"
  },
  "• 버튼 크기(작게/보통/크게)와 주간/야간은 폰 화면 위쪽 버튼으로 바꿔요": {
-  "en": "• Change button size (small/medium/large) and day/night with the buttons at the top of the phone screen",
-  "ja": "• ボタンサイズ（小/中/大）と昼/夜モードは、スマホ画面上部のボタンで切り替えます"
+  "en": "• Change button size (small/medium/large) and day/night with the buttons at the top of the smartphone screen",
+  "ja": "• ボタンサイズ（小/中/大）と昼/夜モードは、スマートフォン画面上部のボタンで切り替える"
  },
  "🎨 버튼 꾸미기": {
   "en": "🎨 Customize buttons",
@@ -1781,27 +1781,27 @@
  },
  "• 버튼 수정 창에서 색상을 고르면 타일 색이 바뀌어요 — 글자색은 배경에 맞춰 자동으로 또렷하게!": {
   "en": "• Pick a color in the button editor to change the tile color — text color adjusts automatically to stay readable!",
-  "ja": "• ボタン編集で色を選ぶとタイルの色が変わります — 文字色は背景に合わせて自動で見やすく！"
+  "ja": "• ボタン編集で色を選ぶとタイルの色が変わる — 文字色は背景に合わせて自動で見やすく！"
  },
  "• [아이콘 고르기]로 102가지 아이콘을, [이미지 선택]으로 사진·로고를 넣을 수 있어요": {
   "en": "• Add one of 102 icons with [Pick an icon], or a photo/logo with [Choose image]",
-  "ja": "•［アイコンを選ぶ］で102種類のアイコンを、［画像を選択］で写真やロゴを設定できます"
+  "ja": "•［アイコンを選ぶ］で102種類のアイコンを、［画像を選択］で写真やロゴを設定できる"
  },
  "• 버튼마다 전역 단축키를 정해두면 키보드만으로도 실행돼요": {
   "en": "• Give each button a global shortcut to run it from the keyboard alone",
-  "ja": "• ボタンごとにグローバルショートカットを決めておけば、キーボードだけでも実行できます"
+  "ja": "• ボタンごとにグローバルショートカットを決めておけば、キーボードだけでも実行できる"
  },
  "• (Pro) 버튼 설정의 [두 번 누르기·길게 누르기]로 한 버튼에 동작 3개를 넣을 수 있어요 (버튼 모서리에 노란 점)": {
   "en": "• (Pro) Use [Double press · Long press] in button settings to put 3 actions on one button (yellow dot on the corner)",
-  "ja": "•（Pro）ボタン設定の［2回押し・長押し］で、1つのボタンに3つの動作を設定できます（角に黄色い点）"
+  "ja": "•（Pro）ボタン設定の［2回押し・長押し］で、1つのボタンに3つの動作を設定できる（角に黄色い点）"
  },
  "• 프리셋 ··· → [프로그램에 연결]: 그 프로그램 창이 앞에 오면 프리셋이 자동으로 바뀌어요 (폰 패드도 같이)": {
-  "en": "• Preset ··· → [Link to an app]: when that app’s window comes to the front, the preset switches automatically (the phone pad too)",
-  "ja": "• プリセット ··· →［アプリに連携］: そのアプリのウィンドウが前面に来ると、プリセットが自動で切り替わります（スマホパッドも）"
+  "en": "• Preset ··· → [Link to an app]: when that app’s window comes to the front, the preset switches automatically (the smartphone pad too)",
+  "ja": "• プリセット ··· →［アプリに連携］: そのアプリのウィンドウが前面に来ると、プリセットが自動で切り替わる（スマートフォンパッドも）"
  },
  "• 폰을 연결하면 PC 칸 배치가 폰 화면(열·줄)에 맞춰져요 — PC에서 놓은 자리 그대로 폰에 보여요": {
-  "en": "• Link your phone and the PC slots match your phone screen (columns and rows) — buttons appear on the phone exactly where you placed them",
-  "ja": "• スマホを連携すると、PCのマス配置がスマホの画面（列・行）に合わせられます — PCで置いた位置のままスマホに表示されます"
+  "en": "• Link your smartphone and the PC slots match your smartphone screen (columns and rows) — buttons appear on the smartphone exactly where you placed them",
+  "ja": "• スマートフォンを連携すると、PCのマス配置がスマートフォンの画面（列・行）に合わせられる — PCで置いた位置のままスマートフォンに表示される"
  },
  "☁ 계정과 백업": {
   "en": "☁ Account and backup",
@@ -1809,7 +1809,7 @@
  },
  "• 카카오·구글로 로그인하면 프리셋이 내 계정에 자동 백업돼요": {
   "en": "• Sign in with Kakao or Google and your presets are backed up to your account automatically",
-  "ja": "• KakaoまたはGoogleでログインすると、プリセットがアカウントに自動でバックアップされます"
+  "ja": "• KakaoまたはGoogleでログインすると、プリセットがアカウントに自動でバックアップされる"
  },
  "• PC를 바꾸거나 다시 설치해도 로그인만 하면 그대로 복원!": {
   "en": "• New PC or reinstall? Just sign in and everything comes back!",
@@ -1824,12 +1824,12 @@
   "ja": "⚙ 設定とアップデート"
  },
  "• ⚙ 설정에서: 윈도우 시작 시 자동 실행 · 주간/야간 화면 모드 · 자동 업데이트 · 오버레이 색·투명도 · 폰 연결 키": {
-  "en": "• In ⚙ Settings: start with Windows · day/night mode · auto update · overlay color/opacity · phone link key",
-  "ja": "• ⚙ 設定で: Windows起動時に自動起動 · 昼/夜の画面モード · 自動アップデート · オーバーレイの色/透明度 · スマホ連携キー"
+  "en": "• In ⚙ Settings: start with Windows · day/night mode · auto update · overlay color/opacity · smartphone link key",
+  "ja": "• ⚙ 設定で: Windows起動時に自動起動 · 昼/夜の画面モード · 自動アップデート · オーバーレイの色/透明度 · スマートフォン連携キー"
  },
  "• 새 버전은 자동으로 설치돼요. 위쪽에 주황 버튼이 보이면 업데이트가 준비된 거예요": {
-  "en": "• New versions install automatically. An orange button at the top means an update is ready",
-  "ja": "• 新しいバージョンは自動でインストールされます。上部にオレンジのボタンが見えたらアップデートの準備完了です"
+  "en": "• New versions install automatically, an orange button at the top means an update is ready",
+  "ja": "• 新しいバージョンは自動でインストールされる、上部にオレンジのボタンが見えたらアップデートの準備完了"
  },
  "• 빠른 실행 팔레트: Ctrl+Shift+Space를 누르면 어디서든 버튼 검색·실행": {
   "en": "• Quick launcher: press Ctrl+Shift+Space anywhere to search and run buttons",
@@ -1840,20 +1840,20 @@
   "ja": "🔧 困ったときは"
  },
  "• 폰이 연결 안 돼요 → PC와 폰이 같은 와이파이인지 확인하세요": {
-  "en": "• Phone won’t connect → make sure your PC and phone are on the same Wi-Fi",
-  "ja": "• スマホがつながらない → PCとスマホが同じWi-Fiか確認してください"
+  "en": "• Smartphone won’t connect → make sure your PC and smartphone are on the same Wi-Fi",
+  "ja": "• スマートフォンがつながらない → PCとスマートフォンが同じWi-Fiか確認する"
  },
  "• 다운로드할 때 Windows 경고 → [추가 정보] → [실행]을 누르면 돼요. 업데이트는 경고 없이 진행돼요": {
-  "en": "• Windows warning when downloading → click [More info] → [Run anyway]. Updates install without the warning",
-  "ja": "• ダウンロード時にWindowsの警告 →［詳細情報］→［実行］を押してください。アップデートは警告なしで進みます"
+  "en": "• Windows warning when downloading → click [More info] → [Run anyway], updates install without the warning",
+  "ja": "• ダウンロード時にWindowsの警告 →［詳細情報］→［実行］を押す、アップデートは警告なしで進む"
  },
  "• 단축키가 안 먹어요 → 관리자 권한으로 실행된 프로그램에는 입력이 제한될 수 있어요": {
   "en": "• Shortcuts don’t work → input may be blocked for apps running as administrator",
-  "ja": "• ショートカットが効かない → 管理者権限で実行中のアプリには入力が制限されることがあります"
+  "ja": "• ショートカットが効かない → 管理者権限で実行中のアプリには入力が制限されることがある"
  },
  "• 더 궁금한 건 홈페이지 FAQ에서 확인하세요!": {
   "en": "• More questions? Check the FAQ on our website!",
-  "ja": "• その他の疑問はWebサイトのFAQをご覧ください！"
+  "ja": "• その他の疑問はWebサイトのFAQをご覧！"
  },
  "홈페이지 열기": {
   "en": "Open website",
@@ -1865,7 +1865,7 @@
  },
  "  버튼 색에 맞춰 자동으로 흰색/진한색 글리프가 들어가요": {
   "en": "  White or dark glyphs are applied automatically to match the button color",
-  "ja": "  ボタンの色に合わせて、白/濃い色のグリフが自動で入ります"
+  "ja": "  ボタンの色に合わせて、白/濃い色のグリフが自動で入る"
  },
  "이름이나 용도로 찾기 (예: 복사, 캡처, 회의)": {
   "en": "Search by name or use (e.g. copy, capture, meeting)",
@@ -1892,8 +1892,8 @@
   "ja": "新しいバージョンをインストール"
  },
  "폰을 버튼패드로 연결": {
-  "en": "Link your phone as a button pad",
-  "ja": "スマホをボタンパッドとして連携"
+  "en": "Link your smartphone as a button pad",
+  "ja": "スマートフォンをボタンパッドとして連携"
  },
  "화면 위에 단축키 목록 띄우기": {
   "en": "Show a shortcut list on top of your screen",
@@ -1937,7 +1937,7 @@
  },
  "Pro에서 쓸 수 있는 칸이에요": {
   "en": "This slot is available with Pro",
-  "ja": "Proで使えるマスです"
+  "ja": "Proで使えるマス"
  },
  "누르면 실행 · 끌어서 순서 바꾸기 · 우클릭으로 수정/삭제": {
   "en": "Click to run · drag to reorder · right-click to edit/delete",
@@ -1953,7 +1953,7 @@
  },
  "두 번·길게 누르기 동작이 있어요": {
   "en": "This button has double/long press actions",
-  "ja": "2回押し・長押しの動作があります"
+  "ja": "2回押し・長押しの動作がある"
  },
  "목록 닫기": {
   "en": "Close list",
@@ -1988,8 +1988,8 @@
   "ja": "HitDeckのガイド"
  },
  "주황 딱지만 보면 바로 쓸 수 있어요. 다시 보려면 ⚙ → 처음 안내 다시 보기.": {
-  "en": "Just follow the orange tags and you’re ready. To see this again: ⚙ → Show the tour again.",
-  "ja": "オレンジのラベルを見ればすぐに使えます。もう一度見るには ⚙ →「はじめのガイドをもう一度」。"
+  "en": "Just follow the orange tags and you’re ready, to see this again: ⚙ → Show the tour again",
+  "ja": "オレンジのラベルを見ればすぐに使える、もう一度見るには ⚙ →「はじめのガイドをもう一度」"
  },
  "시작하기": {
   "en": "Get started",
@@ -2060,48 +2060,48 @@
   "ja": "オーバーレイを隠す"
  },
  "폰 버튼패드 연결": {
-  "en": "Link phone button pad",
-  "ja": "スマホのボタンパッドを連携"
+  "en": "Link smartphone button pad",
+  "ja": "スマートフォンのボタンパッドを連携"
  },
  "폰 버튼패드": {
-  "en": "Phone button pad",
-  "ja": "スマホのボタンパッド"
+  "en": "Smartphone button pad",
+  "ja": "スマートフォンのボタンパッド"
  },
  "남는 폰·태블릿이 내 PC의 버튼패드가 돼요": {
-  "en": "Turn a spare phone or tablet into a button pad for your PC",
-  "ja": "余っているスマホやタブレットが、PCのボタンパッドになります"
+  "en": "Turn a spare smartphone or tablet into a button pad for your PC",
+  "ja": "余っているスマートフォンやタブレットが、PCのボタンパッドになる"
  },
  "폰 연동 켜기": {
-  "en": "Turn on phone link",
-  "ja": "スマホ連携をオン"
+  "en": "Turn on smartphone link",
+  "ja": "スマートフォン連携をオン"
  },
  "방법 1 · 폰 앱에서 로그인": {
-  "en": "Option 1 · Sign in on the phone app",
-  "ja": "方法1 · スマホアプリでログイン"
+  "en": "Option 1 · Sign in on the smartphone app",
+  "ja": "方法1 · スマートフォンアプリでログイン"
  },
  "히트덱 패드 앱에서 이 PC와 같은 계정(카카오·구글)으로 로그인하면 자동으로 연결돼요.": {
-  "en": "Sign in to the HitDeck Pad app with the same account as this PC (Kakao or Google) and it connects automatically.",
-  "ja": "HitDeck Padアプリで、このPCと同じアカウント（Kakao・Google）でログインすると自動で接続されます。"
+  "en": "Sign in to the HitDeck Pad app with the same account as this PC (Kakao or Google) and it connects automatically",
+  "ja": "HitDeck Padアプリで、このPCと同じアカウント（Kakao・Google）でログインすると自動で接続される"
  },
  "방법 2 · QR 찍기": {
   "en": "Option 2 · Scan the QR code",
   "ja": "方法2 · QRコードを読み取る"
  },
  "폰 앱의 [QR 찍어서 연결]로 아래 QR을 찍어요. 로그인은 필요 없어요.": {
-  "en": "Use [Scan QR to connect] in the phone app to scan the QR code below. No sign-in needed.",
-  "ja": "スマホアプリの［QRを読み取って接続］で下のQRコードを読み取ります。ログインは不要です。"
+  "en": "Use [Scan QR to connect] in the smartphone app to scan the QR code below, no sign-in needed",
+  "ja": "スマートフォンアプリの［QRを読み取って接続］で下のQRコードを読み取る、ログインは不要"
  },
  "연결이 안 될 때": {
   "en": "If it won’t connect",
   "ja": "つながらないときは"
  },
  "· 폰과 PC가 같은 와이파이(공유기)에 있어야 해요\n· 처음 켤 때 Windows 방화벽 창이 뜨면 '액세스 허용'을 눌러 주세요\n· Windows 네트워크가 '공용'이면 '개인'으로 바꿔 주세요\n· 공유기의 'AP 격리'(손님 와이파이)가 켜져 있으면 연결되지 않아요": {
-  "en": "· Your phone and PC must be on the same Wi-Fi (router)\n· If a Windows Firewall window appears the first time, click ’Allow access’\n· If your Windows network is ’Public’, change it to ’Private’\n· It won’t connect if the router’s ’AP isolation’ (guest Wi-Fi) is on",
-  "ja": "· スマホとPCが同じWi-Fi（ルーター）につながっている必要があります\n· 初回にWindowsファイアウォールの画面が出たら「アクセスを許可する」を押してください\n· Windowsのネットワークが「パブリック」なら「プライベート」に変更してください\n· ルーターの「APアイソレーション」（ゲストWi-Fi）がオンだと接続できません"
+  "en": "· Your smartphone and PC must be on the same Wi-Fi (router)\n· If a Windows Firewall window appears the first time, click ’Allow access’\n· If your Windows network is ’Public’, change it to ’Private’\n· It won’t connect if the router’s ’AP isolation’ (guest Wi-Fi) is on",
+  "ja": "· スマートフォンとPCが同じWi-Fi（ルーター）につながっている必要がある\n· 初回にWindowsファイアウォールの画面が出たら「アクセスを許可する」を押す\n· Windowsのネットワークが「パブリック」なら「プライベート」に変更する\n· ルーターの「APアイソレーション」（ゲストWi-Fi）がオンだと接続できない"
  },
  "폰 연동 끄기": {
-  "en": "Turn off phone link",
-  "ja": "スマホ連携をオフ"
+  "en": "Turn off smartphone link",
+  "ja": "スマートフォン連携をオフ"
  },
  "빠른 실행": {
   "en": "Quick launch",
@@ -2144,8 +2144,8 @@
   "ja": "昼（ライト）"
  },
  "버튼 글자 (PC 버튼 · 폰 패드 · 오버레이 공통 기본값)": {
-  "en": "Button text (default for PC buttons · phone pad · overlay)",
-  "ja": "ボタンの文字（PCのボタン・スマホパッド・オーバーレイ共通の既定）"
+  "en": "Button text (default for PC buttons · smartphone pad · overlay)",
+  "ja": "ボタンの文字（PCのボタン・スマートフォンパッド・オーバーレイ共通の既定）"
  },
  "오버레이 (단축키 치트시트)": {
   "en": "Overlay (shortcut cheat sheet)",
@@ -2156,20 +2156,20 @@
   "ja": "選んだ色"
  },
  "오버레이 위에서 우클릭해도 같은 설정을 바꿀 수 있어요.": {
-  "en": "You can also change these by right-clicking the overlay.",
-  "ja": "オーバーレイを右クリックしても同じ設定を変更できます。"
+  "en": "You can also change these by right-clicking the overlay",
+  "ja": "オーバーレイを右クリックしても同じ設定を変更できる"
  },
  "폰 연동": {
-  "en": "Phone link",
-  "ja": "スマホ連携"
+  "en": "Smartphone link",
+  "ja": "スマートフォン連携"
  },
  "폰 앱은 같은 계정으로 로그인하거나 PC 화면의 QR을 찍어야만 연결돼요. 주소만 아는 다른 사람은 내 덱을 볼 수 없어요.": {
-  "en": "The phone app connects only when signed in with the same account or after scanning the QR on your PC. Someone who only knows the address can’t see your deck.",
-  "ja": "スマホアプリは、同じアカウントでログインするか、PC画面のQRを読み取った場合にのみ接続されます。アドレスを知っているだけの人はあなたのデッキを見られません。"
+  "en": "The smartphone app connects only when signed in with the same account or after scanning the QR on your PC, someone who only knows the address can’t see your deck",
+  "ja": "スマートフォンアプリは、同じアカウントでログインするか、PC画面のQRを読み取った場合にのみ接続される、アドレスを知っているだけの人はあなたのデッキを見られない"
  },
  "연결 키 재발급 (연결된 폰 전부 끊기)": {
-  "en": "Reissue link key (disconnects all linked phones)",
-  "ja": "連携キーを再発行（接続中のスマホをすべて切断）"
+  "en": "Reissue link key (disconnects all linked smartphones)",
+  "ja": "連携キーを再発行（接続中のスマートフォンをすべて切断）"
  },
  "덱 공유하기": {
   "en": "Share deck",
@@ -2180,8 +2180,8 @@
   "ja": "🌐 デッキを共有"
  },
  "현재 프리셋을 히트덱 덱 갤러리에 올려요. 다른 사람이 [덱 갤러리]나 홈페이지에서 가져갈 수 있어요.": {
-  "en": "Upload the current preset to the HitDeck Deck gallery. Others can import it from [Deck gallery] or the website.",
-  "ja": "今のプリセットをHitDeckのデッキギャラリーに投稿します。ほかの人が［デッキギャラリー］やWebサイトから取り込めます。"
+  "en": "Upload the current preset to the HitDeck Deck gallery, others can import it from [Deck gallery] or the website",
+  "ja": "今のプリセットをHitDeckのデッキギャラリーに投稿する、ほかの人が［デッキギャラリー］やWebサイトから取り込める"
  },
  "덱 이름": {
   "en": "Deck name",
@@ -2204,8 +2204,8 @@
   "ja": "新しいバージョンをダウンロード中…"
  },
  "다 받으면 자동으로 다시 시작돼요. 설정과 버튼은 그대로 유지!": {
-  "en": "HitDeck restarts automatically when it’s done. Your settings and buttons stay the same!",
-  "ja": "ダウンロードが終わると自動で再起動します。設定とボタンはそのまま！"
+  "en": "HitDeck restarts automatically when it’s done, your settings and buttons stay the same!",
+  "ja": "ダウンロードが終わると自動で再起動する、設定とボタンはそのまま！"
  },
  "길게 누르기!": {
   "en": "Long press!",
@@ -2221,7 +2221,7 @@
  },
  "PC와 연결이 끊겼어요 · 다시 연결하는 중…": {
   "en": "Lost connection to the PC · reconnecting…",
-  "ja": "PCとの接続が切れました · 再接続中…"
+  "ja": "PCとの接続が切れた · 再接続中…"
  },
  "주간 모드": {
   "en": "Day mode",
@@ -2249,7 +2249,7 @@
  },
  "아이폰은 공유 버튼 → \"홈 화면에 추가\"로 열면 전체화면이 돼요": {
   "en": "On iPhone, open it with Share → \"Add to Home Screen\" for full screen",
-  "ja": "iPhoneは共有ボタン →「ホーム画面に追加」で開くと全画面になります"
+  "ja": "iPhoneは共有ボタン →「ホーム画面に追加」で開くと全画面になる"
  },
  "두 번 누르기!": {
   "en": "Double press!",
@@ -2268,40 +2268,40 @@
   "ja": "タブレット"
  },
  "실행 못 했어요 — PC 연결을 확인해 주세요": {
-  "en": "Couldn’t run it — please check the PC connection",
-  "ja": "実行できませんでした — PCとの接続を確認してください"
+  "en": "Couldn’t run it — check the PC connection",
+  "ja": "実行できなかった — PCとの接続を確認する"
  },
  "히트덱 — 연결 필요": {
   "en": "HitDeck — connection needed",
-  "ja": "HitDeck — 接続が必要です"
+  "ja": "HitDeck — 接続が必要"
  },
  "히트덱 패드 앱에서 <b>같은 계정으로 로그인</b>하거나<br>PC 화면의 <b>QR을 찍어서</b> 연결해 주세요.": {
-  "en": "In the HitDeck Pad app, <b>sign in with the same account</b><br>or <b>scan the QR code</b> on your PC screen to connect.",
-  "ja": "HitDeck Padアプリで<b>同じアカウントでログイン</b>するか、<br>PC画面の<b>QRコードを読み取って</b>接続してください。"
+  "en": "In the HitDeck Pad app, <b>sign in with the same account</b><br>or <b>scan the QR code</b> on your PC screen to connect",
+  "ja": "HitDeck Padアプリで<b>同じアカウントでログイン</b>するか、<br>PC画面の<b>QRコードを読み取って</b>接続する"
  },
  "이 PC의 히트덱은 주인만 쓸 수 있어요.": {
-  "en": "Only the owner can use HitDeck on this PC.",
-  "ja": "このPCのHitDeckは持ち主だけが使えます。"
+  "en": "Only the owner can use HitDeck on this PC",
+  "ja": "このPCのHitDeckは持ち主だけが使える"
  },
  "연결 확인이 필요해요": {
   "en": "Connection check needed",
-  "ja": "接続の確認が必要です"
+  "ja": "接続の確認が必要"
  },
  "주간/야간": {
   "en": "Day/night",
   "ja": "昼/夜"
  },
  "폰": {
-  "en": "Phone",
-  "ja": "スマホ"
+  "en": "Smartphone",
+  "ja": "スマートフォン"
  },
  "버튼이 없어요.": {
-  "en": "No buttons yet.",
-  "ja": "ボタンがありません。"
+  "en": "No buttons yet",
+  "ja": "ボタンがない"
  },
  "PC의 히트덱에서 버튼을 추가해 주세요!": {
   "en": "Add buttons in HitDeck on your PC!",
-  "ja": "PCのHitDeckでボタンを追加してください！"
+  "ja": "PCのHitDeckでボタンを追加する！"
  },
  "전체화면": {
   "en": "Full screen",
@@ -2464,7 +2464,7 @@
   "ja": "通知"
  },
  "전화": {
-  "en": "Phone",
+  "en": "Smartphone",
   "ja": "電話"
  },
  "인터넷": {
@@ -2661,7 +2661,7 @@
  },
  "해당 프로그램 창이 앞에 떠 있을 때 눌러야 해요": {
   "en": "Press it while that app’s window is in front",
-  "ja": "そのアプリのウィンドウが前面にあるときに押してください"
+  "ja": "そのアプリのウィンドウが前面にあるときに押す"
  },
  "기본 (Pretendard)": {
   "en": "Default (Pretendard)",
@@ -2680,12 +2680,12 @@
   "ja": "管理者として実行"
  },
  "게임·관리자 프로그램 안에서 버튼이 안 먹을 때 켜세요. 켜면 히트덱이 다시 시작돼요.": {
-  "en": "Turn this on if buttons don’t work inside games or admin apps. HitDeck will restart.",
-  "ja": "ゲームや管理者権限のアプリでボタンが効かないときにオンにしてください。HitDeckが再起動します。"
+  "en": "Turn this on if buttons don’t work inside games or admin apps, HitDeck will restart",
+  "ja": "ゲームや管理者権限のアプリでボタンが効かないときにオンにする、HitDeckが再起動する"
  },
  "지금 창은 관리자 권한이라 윈도우가 입력을 막고 있어요. ⚙ 설정 → '관리자 권한으로 실행'을 켜 주세요.": {
-  "en": "This window runs as administrator, so Windows is blocking input. Turn on ⚙ Settings → “Run as administrator”.",
-  "ja": "このウィンドウは管理者権限のため、Windowsが入力をブロックしています。⚙ 設定 →「管理者として実行」をオンにしてください。"
+  "en": "This window runs as administrator, so Windows is blocking input, turn on ⚙ Settings → “Run as administrator”",
+  "ja": "このウィンドウは管理者権限のため、Windowsが入力をブロックしている、⚙ 設定 →「管理者として実行」をオンにする"
  },
  "되돌리기": {
   "en": "Undo",
@@ -2696,24 +2696,24 @@
   "ja": "やり直す"
  },
  "관리자 권한 확인을 취소해서 지금은 일반 권한으로 실행 중이에요. 다음에 히트덱을 켤 때 다시 물어볼게요.": {
-  "en": "You cancelled the administrator prompt, so HitDeck is running normally for now. It will ask again next time it starts.",
-  "ja": "管理者の確認がキャンセルされたため、今は通常の権限で動いています。次回起動時にもう一度確認します。"
+  "en": "You cancelled the administrator prompt, so HitDeck is running normally for now, it will ask again next time it starts",
+  "ja": "管理者の確認がキャンセルされたため、今は通常の権限で動いている、次回起動時にもう一度確認する"
  },
  "다시 할 작업이 없어요": {
   "en": "Nothing to redo",
-  "ja": "やり直す操作がありません"
+  "ja": "やり直す操作がない"
  },
  "되돌릴 작업이 없어요": {
   "en": "Nothing to undo",
-  "ja": "元に戻す操作がありません"
+  "ja": "元に戻す操作がない"
  },
  "↪ 다시 했어요 (Ctrl+Z로 되돌리기)": {
   "en": "↪ Redone (Ctrl+Z to undo)",
-  "ja": "↪ やり直しました（Ctrl+Zで元に戻す）"
+  "ja": "↪ やり直した（Ctrl+Zで元に戻す）"
  },
  "↩ 되돌렸어요 (Ctrl+Y로 다시 하기)": {
   "en": "↩ Undone (Ctrl+Y to redo)",
-  "ja": "↩ 元に戻しました（Ctrl+Yでやり直す）"
+  "ja": "↩ 元に戻した（Ctrl+Yでやり直す）"
  },
  "메뉴": {
   "en": "Menu",
@@ -2757,7 +2757,7 @@
  },
  "PC와 같은 계정이에요": {
   "en": "Same account as your PC",
-  "ja": "PCと同じアカウントです"
+  "ja": "PCと同じアカウント"
  },
  "로그인 안 됨": {
   "en": "Not signed in",
@@ -2765,7 +2765,7 @@
  },
  "PC에서 로그인하면 계정과 Pro 상태가 여기 보여요": {
   "en": "Sign in on your PC to see your account and Pro status here",
-  "ja": "PCでログインすると、アカウントとPro状態がここに表示されます"
+  "ja": "PCでログインすると、アカウントとPro状態がここに表示される"
  },
  "⭐ Pro 사용 중": {
   "en": "⭐ Pro active",
@@ -2773,23 +2773,23 @@
  },
  "감사해요! 모든 기능이 열려 있어요": {
   "en": "Thank you! Every feature is unlocked",
-  "ja": "ありがとうございます！すべての機能が使えます"
+  "ja": "ありがとう！すべての機能が使える"
  },
  "곧 출시돼요! 안드로이드 앱에서 바로 결제할 수 있게 준비 중이에요": {
   "en": "Coming soon! In-app payment is on its way to the Android app",
-  "ja": "まもなく登場！Androidアプリ内で購入できるよう準備中です"
+  "ja": "まもなく登場！Androidアプリ内で購入できるよう準備中"
  },
  "히트덱 PC 프로그램 받기: ": {
   "en": "Get the HitDeck PC program: ",
   "ja": "HitDeck PCプログラムはこちら: "
  },
  "링크를 복사했어요. 카톡이나 메일에 붙여 넣어 보내세요": {
-  "en": "Link copied. Paste it into a message or email",
-  "ja": "リンクをコピーしました。メッセージやメールに貼り付けて送ってください"
+  "en": "Link copied, paste it into a message or email",
+  "ja": "リンクをコピーした、メッセージやメールに貼り付けて送る"
  },
  "🚪 이 폰에서 로그아웃": {
-  "en": "🚪 Sign out on this phone",
-  "ja": "🚪 このスマホからログアウト"
+  "en": "🚪 Sign out on this smartphone",
+  "ja": "🚪 このスマートフォンからログアウト"
  },
  "한 번 더 누르면 로그아웃돼요 (PC는 그대로)": {
   "en": "Tap again to sign out (your PC stays signed in)",
@@ -2812,16 +2812,16 @@
   "ja": "{0}行"
  },
  "경로를 몰라도 돼요. [설치된 프로그램]에서 이름으로 고르면 자동으로 채워져요.": {
-  "en": "No need to know the path. Pick it by name from [Installed programs].",
-  "ja": "パスが分からなくても大丈夫。［インストール済みのプログラム］から名前で選べます。"
+  "en": "No need to know the path, pick it by name from [Installed programs]",
+  "ja": "パスが分からなくても大丈夫、［インストール済みのプログラム］から名前で選べる"
  },
  "글자": {
   "en": "Text",
   "ja": "文字"
  },
  "기본 브라우저에서 새 탭으로 열려요.": {
-  "en": "Opens in a new tab of your default browser.",
-  "ja": "既定のブラウザーの新しいタブで開きます。"
+  "en": "Opens in a new tab of your default browser",
+  "ja": "既定のブラウザーの新しいタブで開く"
  },
  "길게": {
   "en": "Hold",
@@ -2860,20 +2860,20 @@
   "ja": "ボタンを編集"
  },
  "버튼 하나로 다른 프리셋으로 바로 바꿔요. 폰 패드도 함께 바뀌어요.": {
-  "en": "Switch to another preset with one button. The phone pad switches too.",
-  "ja": "ボタンひとつで別のプリセットに切り替えます。スマホパッドも一緒に切り替わります。"
+  "en": "Switch to another preset with one button, the smartphone pad switches too",
+  "ja": "ボタンひとつで別のプリセットに切り替える、スマートフォンパッドも一緒に切り替わる"
  },
  "버튼을 누르면": {
   "en": "When pressed",
   "ja": "押したとき"
  },
  "버튼을 누르면 지금 앞에 있는 창이 닫혀요 (Alt+F4와 같아요).": {
-  "en": "Closes the window in front (same as Alt+F4).",
-  "ja": "前面のウィンドウを閉じます（Alt+F4と同じ）。"
+  "en": "Closes the window in front (same as Alt+F4)",
+  "ja": "前面のウィンドウを閉じる（Alt+F4と同じ）"
  },
  "버튼이 이 이미지로 채워져요 (폰 패드에도 반영)": {
-  "en": "The button is filled with this image (phone pad too)",
-  "ja": "ボタンがこの画像で埋まります（スマホパッドにも反映）"
+  "en": "The button is filled with this image (smartphone pad too)",
+  "ja": "ボタンがこの画像で埋まる（スマートフォンパッドにも反映）"
  },
  "변경": {
   "en": "Change",
@@ -2884,20 +2884,20 @@
   "ja": "送るショートカット"
  },
  "비워 두면 ⚙ 설정의 기본 글꼴·크기를 따라요.": {
-  "en": "Leave empty to use the default font and size from ⚙ Settings.",
-  "ja": "空欄なら⚙設定の既定フォント・サイズになります。"
+  "en": "Leave empty to use the default font and size from ⚙ Settings",
+  "ja": "空欄なら⚙設定の既定フォント・サイズになる"
  },
  "비워 두면 이름 글자가 버튼에 표시돼요": {
   "en": "Leave empty to show the name on the button",
-  "ja": "空欄ならボタンに名前が表示されます"
+  "ja": "空欄ならボタンに名前が表示される"
  },
  "비워 두면 이름만 크게 보여요": {
   "en": "Leave empty to show just the name",
   "ja": "空欄なら名前だけ大きく表示"
  },
  "비워 두면 클릭(폰 패드 포함)으로만 실행돼요.": {
-  "en": "Leave empty to run it by click (or phone pad) only.",
-  "ja": "空欄ならクリック（スマホパッド含む）でのみ実行されます。"
+  "en": "Leave empty to run it by click (or smartphone pad) only",
+  "ja": "空欄ならクリック（スマートフォンパッド含む）でのみ実行される"
  },
  "사용 중 · 바꾸기": {
   "en": "In use · Change",
@@ -2921,7 +2921,7 @@
  },
  "실제 버튼과 똑같이 보여요": {
   "en": "Looks exactly like the real button",
-  "ja": "実際のボタンと同じ見た目です"
+  "ja": "実際のボタンと同じ見た目"
  },
  "실행 인수 (선택)": {
   "en": "Arguments (optional)",
@@ -2937,7 +2937,7 @@
  },
  "아이콘 색은 버튼 색에 맞춰 자동으로 바뀌어요": {
   "en": "The icon color adapts to the button color",
-  "ja": "アイコンの色はボタンの色に合わせて自動で変わります"
+  "ja": "アイコンの色はボタンの色に合わせて自動で変わる"
  },
  "아이콘·이미지 빼기": {
   "en": "Remove icon/image",
@@ -2945,11 +2945,11 @@
  },
  "여기를 누르고 보낼 키 조합을 누르세요": {
   "en": "Click here, then press the keys to send",
-  "ja": "ここをクリックして、送るキーを押してください"
+  "ja": "ここをクリックして、送るキーを押す"
  },
  "여기를 누르고 키 조합을 누르세요 (Ctrl·Alt·Win 중 하나 포함)": {
   "en": "Click here, then press a key combo (with Ctrl, Alt or Win)",
-  "ja": "ここをクリックしてキーを押してください（Ctrl・Alt・Winのいずれかを含む）"
+  "ja": "ここをクリックしてキーを押す（Ctrl・Alt・Winのいずれかを含む）"
  },
  "여러 동작": {
   "en": "Multiple actions",
@@ -2957,7 +2957,7 @@
  },
  "이 동작의 이름이에요": {
   "en": "The name of this action",
-  "ja": "この動作の名前です"
+  "ja": "この動作の名前"
  },
  "이름": {
   "en": "Name",
@@ -2968,8 +2968,8 @@
   "ja": "名前なし"
  },
  "이름을 입력해 주세요!": {
-  "en": "Please enter a name!",
-  "ja": "名前を入力してください！"
+  "en": "Enter a name!",
+  "ja": "名前を入力する！"
  },
  "자주 쓰는 단축키 (화면 캡처처럼 직접 누를 수 없는 조합)": {
   "en": "Common shortcuts (for combos you can’t press directly, like screen capture)",
@@ -2988,16 +2988,16 @@
   "ja": "ジェスチャー・ショートカット"
  },
  "지금 앞에 있는 프로그램으로 이 키 조합을 보내요. (예: OBS 녹화 Ctrl+F9, 복사 Ctrl+C)": {
-  "en": "Sends this key combo to the app in front. (e.g. OBS record Ctrl+F9, copy Ctrl+C)",
-  "ja": "前面のアプリにこのキーを送ります。（例：OBS録画 Ctrl+F9、コピー Ctrl+C）"
+  "en": "Sends this key combo to the app in front, (e.g. OBS record Ctrl+F9, copy Ctrl+C)",
+  "ja": "前面のアプリにこのキーを送る（例：OBS録画 Ctrl+F9、コピー Ctrl+C）"
  },
  "키 조합을 누르세요…": {
   "en": "Press a key combo…",
-  "ja": "キーを押してください…"
+  "ja": "キーを押す…"
  },
  "키보드로도 이 버튼을 눌러요": {
   "en": "Press this button from your keyboard too",
-  "ja": "キーボードからもこのボタンを押せます"
+  "ja": "キーボードからもこのボタンを押せる"
  },
  "텍스트 입력": {
   "en": "Type text",
