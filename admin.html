@@ -148,7 +148,7 @@ table.list td.r,table.list th.r{text-align:right}
   <div class="box">
     <img class="mark" src="icon-192.png?v=3" alt="">
     <h1>히트덱 관리자</h1>
-    <p id="gateMsg">관리자 계정으로 로그인해 주세요.</p>
+    <p id="gateMsg">관리자 계정으로 로그인 필요</p>
     <button id="kakao" style="background:#FEE500;color:#191919">카카오로 로그인</button>
     <button id="google" style="background:#fff;border:1px solid var(--line)">구글로 로그인</button>
   </div>
@@ -268,10 +268,10 @@ function gate(msg) { $('app').classList.add('hide'); $('gate').classList.remove(
 
 async function load() {
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) { gate('관리자 계정으로 로그인해 주세요.'); return; }
+  if (!session) { gate('관리자 계정으로 로그인 필요'); return; }
   const { data, error } = await sb.rpc('hd_admin_stats');
-  if (error) { gate('불러오지 못했어요: ' + (error.message || '') + '. 잠시 뒤 새로고침해 주세요.'); return; }
-  if (!data) { gate('이 계정은 관리자가 아니에요. 관리자 계정으로 다시 로그인해 주세요.'); await sb.auth.signOut({ scope: 'local' }); return; }
+  if (error) { gate('불러오기 실패: ' + (error.message || '') + ', 잠시 뒤 새로고침 필요'); return; }
+  if (!data) { gate('관리자 계정 아님, 관리자 계정으로 다시 로그인 필요'); await sb.auth.signOut({ scope: 'local' }); return; }
   S = data;
   $('me').textContent = session.user.email || '관리자';
   $('gate').classList.add('hide'); $('app').classList.remove('hide');
@@ -293,7 +293,7 @@ function renderOv() {
   $('kAct').textContent = num(a.d7); $('kActS').textContent = '오늘 ' + num(a.d1) + ' · 30일 ' + num(a.d30) + (u.total ? ' · 7일 활동률 ' + Math.round(a.d7 / u.total * 100) + '%' : '');
   $('kPaid').textContent = num(paid); $('kPaidS').textContent = '스탠다드 ' + num(p.standard) + ' · 프로 ' + num(p.pro) + (u.total ? ' · 전환 ' + (paid / u.total * 100).toFixed(1) + '%' : '');
   $('kLive').textContent = num(d.live); $('kLiveS').textContent = '등록 PC ' + num(d.registered) + ' · 30일 교체 ' + num(d.removals30);
-  $('kErr').textContent = num(S.errors7); $('kErrS').textContent = S.errors7 ? '[오류 신고]에서 확인' : '문제 없어요';
+  $('kErr').textContent = num(S.errors7); $('kErrS').textContent = S.errors7 ? '[오류 신고]에서 확인' : '문제 없음';
   $('cUsers').textContent = num(u.total);
   chart($('chSign'), S.signups_daily || [], '명');
   chart($('chAct'), S.active_daily || [], '명');
@@ -472,7 +472,7 @@ function draw() {
   const part = r.slice(V.pg * V.per, V.pg * V.per + V.per);
   const head = '<thead><tr>' + d.cols.map(c => '<th class="s ' + (c[3] || '') + '" data-k="' + c[0] + '">' + c[1] + '<span class="ar">' + (V.sort === c[0] ? (V.dir < 0 ? '↓' : '↑') : '') + '</span></th>').join('') + '</tr></thead>';
   const body = part.length ? part.map((x, i) => '<tr class="' + (d.detail || d.expand ? 'click' : '') + '" data-i="' + (V.pg * V.per + i) + '">' + d.cols.map(c => '<td class="' + (c[3] || '') + '">' + c[2](x) + '</td>').join('') + '</tr>').join('')
-    : '<tr><td class="empty" colspan="' + d.cols.length + '">' + ((L[d.kind] || []).length ? '조건에 맞는 항목이 없어요' : '아직 없어요') + '</td></tr>';
+    : '<tr><td class="empty" colspan="' + d.cols.length + '">' + ((L[d.kind] || []).length ? '조건에 맞는 항목 없음' : '아직 없음') + '</td></tr>';
   $('list').innerHTML = head + '<tbody>' + body + '</tbody>';
   $('pinfo').textContent = r.length ? num(V.pg * V.per + 1) + '–' + num(Math.min(r.length, (V.pg + 1) * V.per)) + ' / ' + num(r.length) + '개' : '0개';
   $('prev').disabled = V.pg <= 0; $('next').disabled = V.pg >= pages - 1;
