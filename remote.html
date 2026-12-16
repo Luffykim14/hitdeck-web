@@ -645,6 +645,7 @@ function showPad(html) {
 /* v0.30.2 언어: 폰 앱에서 고른 언어(없으면 폰 언어)로 패드 화면을 받는다. 패드에서 언어를 바꾸면 이 창을 다시 연다 */
 function padLang() {
   let v = '';
+  try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'ko' || q === 'en' || q === 'ja') return q; const k = localStorage.getItem('hd_lang_pick'); if (k === 'ko' || k === 'en' || k === 'ja') return k; } catch (e) { }   // 뮤즈 E-1: 고른 언어 먼저 (연결 페이지와 같은 순서)
   try { v = (window.HitDeckApp && HitDeckApp.getLang) ? (HitDeckApp.getLang() || '') : (localStorage.getItem('hd_lang') || ''); } catch (e) { }
   if (v !== 'ko' && v !== 'en' && v !== 'ja') { try { const u = window.HitDeckApp && HitDeckApp.uiLang && HitDeckApp.uiLang(); if (u === 'ko' || u === 'en' || u === 'ja') return u; } catch (e) { } const n = String(navigator.language || '').slice(0, 2).toLowerCase(); v = n === 'ko' ? 'ko' : n === 'ja' ? 'ja' : 'en'; }
   return v;
