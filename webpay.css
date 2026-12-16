@@ -58,3 +58,7 @@ dl.biz dt,dl.biz dd{font-size:13px;margin:0}
 .tbd{color:#C2426E}
 [hidden]{display:none!important}
 @media (max-width:520px){.plans{grid-template-columns:1fr}h1{font-size:24px}}
+
+/* 12/17 리뷰 체크 156: 해지 부담 → 요금 바로 아래에 크게 */
+.anyc{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:color-mix(in srgb,#22A06B 12%,transparent);font-size:14px;line-height:1.5}
+.anyc b{color:#1B8A5A;font-weight:800;margin-right:4px}
