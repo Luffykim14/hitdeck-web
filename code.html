@@ -74,17 +74,17 @@ try{if(code)sessionStorage.setItem('hd_code',code);else code=sessionStorage.getI
 $('code').value=code;
 const lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'||q==='ja')return q;var k=localStorage.getItem('hd_lang_pick')||localStorage.getItem('hd_lang');if(k==='ko'||k==='en'||k==='ja')return k;}catch(e){}var n=(navigator.language||'ko').toLowerCase();return n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':'en';})();
 const D={
- ko:{wait:'적용하는 중…',need:'코드 입력 필요',login:'먼저 1단계에서 로그인 필요',fail:'적용 실패, 잠시 뒤 다시 시도',
+ ko:{check:'로그인한 계정이 맞는지 확인하고 [적용하기]',wait:'적용하는 중…',need:'코드 입력 필요',login:'먼저 1단계에서 로그인 필요',fail:'적용 실패, 잠시 뒤 다시 시도',
    gift:(p,d,a)=>a?p+' '+d+'일 적용 완료':p+' '+d+'일 등록 완료, 지금 결제 중인 요금제가 끝나면 자동 적용',creator:n=>n+' 크리에이터 코드 등록 완료',referral:d=>'친구 초대 코드 등록 완료'+(d?', 초대한 친구에게 프로 '+d+'일':''),
    why:{unknown:'없는 코드',used:'이미 이 계정에서 쓴 코드',limit:'사용 횟수가 다 찬 코드',expired:'기한이 지났거나 꺼진 코드',old:'가입한 지 오래된 계정은 이 코드를 넣을 수 없음',self:'내 코드는 넣을 수 없음',off:'지금은 쓸 수 없는 코드',login:'먼저 로그인 필요',same_pc:'같은 PC에서 만든 계정끼리는 초대 불가',pc_used:'이 PC로는 이미 초대받음'},
    pro:'프로',standard:'스탠다드'},
  en:{h1:'Enter a HitDeck code',lead:'Gift codes and creator codes apply to your account right away',s1:'Step 1',h2a:'Sign in',kakaoBtn:'Sign in with Kakao',googleBtn:'Sign in with Google',appleBtn:'Sign in with Apple',msBtn:'Sign in with Microsoft',tIn:'Signed in as:',outBtn:'Use another account',s2:'Step 2',h2b:'Enter code',goBtn:'Apply',joinMsg:'Sign in with the same account you use in HitDeck on your PC and smartphone',s3:'Step 3',h2c:'Check in HitDeck',fine1:'Restart HitDeck on your PC or reopen the smartphone app to see your new plan',homeBtn:'HitDeck website',
-   wait:'Applying…',need:'Enter a code',login:'Sign in first in step 1',fail:'Couldn’t apply, try again shortly',
+   check:'Check the signed-in account, then tap [Apply]',wait:'Applying…',need:'Enter a code',login:'Sign in first in step 1',fail:'Couldn’t apply, try again shortly',
    gift:(p,d,a)=>a?p+' for '+d+' days applied':p+' for '+d+' days saved, starts automatically after your current paid plan ends',creator:n=>n+' creator code registered',referral:d=>'Friend invite code registered'+(d?', your friend gets '+d+' days of Pro':''),
    why:{unknown:'Unknown code',used:'Already used on this account',limit:'This code has reached its limit',expired:'Expired or disabled code',old:'This account is too old to use this code',self:'You can’t use your own code',off:'This code can’t be used right now',login:'Sign in first',same_pc:'Accounts made on the same PC can’t invite each other',pc_used:'This PC has already been invited'},
    pro:'Pro',standard:'Standard'},
  ja:{h1:'HitDeck コード入力',lead:'ギフトコード・クリエイターコードを入力するとすぐにアカウントに反映',s1:'ステップ1',h2a:'ログイン',kakaoBtn:'カカオでログイン',googleBtn:'Googleでログイン',appleBtn:'Appleでログイン',msBtn:'Microsoftでログイン',tIn:'ログイン中のアカウント:',outBtn:'別のアカウントでログイン',s2:'ステップ2',h2b:'コード入力',goBtn:'適用',joinMsg:'PC・スマートフォンのHitDeckと同じアカウントでログインが必要',s3:'ステップ3',h2c:'HitDeckで確認',fine1:'PCのHitDeckを再起動するか、スマートフォンアプリを開き直すと新しいプランが表示',homeBtn:'HitDeckサイト',
-   wait:'適用中…',need:'コードの入力が必要',login:'先にステップ1でログインが必要',fail:'適用できなかった、しばらくしてから再試行',
+   check:'ログイン中のアカウントを確認して［適用］',wait:'適用中…',need:'コードの入力が必要',login:'先にステップ1でログインが必要',fail:'適用できなかった、しばらくしてから再試行',
    gift:(p,d,a)=>a?p+' '+d+'日 適用完了':p+' '+d+'日 登録完了、現在の有料プラン終了後に自動適用',creator:n=>n+' のクリエイターコード登録完了',referral:d=>'友だち招待コード登録完了'+(d?'、招待した友だちにプロ'+d+'日':''),
    why:{unknown:'存在しないコード',used:'このアカウントで使用済みのコード',limit:'使用回数の上限に達したコード',expired:'期限切れまたは無効なコード',old:'登録から時間が経ったアカウントはこのコードを使えない',self:'自分のコードは使えない',off:'現在使えないコード',login:'先にログインが必要',same_pc:'同じPCで作ったアカウント同士は招待不可',pc_used:'このPCはすでに招待済み'},
    pro:'プロ',standard:'スタンダード'}
@@ -97,14 +97,15 @@ const APP=HDAuth.app;
 const sb=HDAuth.client(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
 async function getSess(){if(APP)return HDAuth.session(false);const {data:{session}}=await sb.auth.getSession();return session;}
 const SELF=()=>new URL('code',location.href).href.split(/[?#]/)[0]+($('code').value?'?c='+encodeURIComponent($('code').value.trim().toUpperCase()):'');
-let busy=false, auto=!!code;
+let busy=false;
 async function render(){
   const s=await getSess();
   if(!s){$('in').style.display='none';$('out').style.display='block';return;}
   const m=s.user.user_metadata||{};
   $('who').textContent=s.user.email||m.name||m.full_name||s.user.id.slice(0,8);
   $('in').style.display='block';$('out').style.display='none';
-  if(auto){auto=false;apply();}   // 링크로 들어와 로그인하고 돌아오면 바로 적용
+  // 뮤즈 9번 낮음 1: 자동으로 넣지 않음 — 어떤 계정으로 로그인했는지 보고 [적용하기]를 직접 누르게 (선물이 엉뚱한 계정에 쓰이지 않게)
+  if($('code').value){say(T.check||D.ko.check);try{$('goBtn').focus({preventScroll:false});}catch(e){}}
 }
 async function apply(){
   if(busy)return;
@@ -118,7 +119,7 @@ async function apply(){
     else if(data&&data.ok){
       const msg=data.kind==='gift'?T.gift(T[data.plan]||data.plan,data.days,data.applied!==false):data.kind==='creator'?T.creator(data.name||c):T.referral(data.days||0);
       say(msg,'ok');$('c3').classList.remove('dim');try{sessionStorage.removeItem('hd_code');}catch(e){}
-    } else say((T.why&&T.why[data&&data.why])||T.fail,'err');
+    } else {say((T.why&&T.why[data&&data.why])||T.fail,'err');try{sessionStorage.removeItem('hd_code');}catch(e){}}   // 실패한 코드는 보관하지 않음
   }catch(e){say(T.fail,'err');}
   busy=false;
 }
@@ -130,7 +131,7 @@ function canApple(){var A=window.HitDeckApp;if(!A)return true;try{if(typeof A.pl
 if(!canApple())$('appleBtn').style.display='none';
 $('appleBtn').addEventListener('click',()=>APP?HitDeckApp.login('apple'):sb.auth.signInWithOAuth({provider:'apple',options:{scopes:'name email',redirectTo:SELF()}}));
 $('msBtn').addEventListener('click',()=>APP?HitDeckApp.login('azure'):sb.auth.signInWithOAuth({provider:'azure',options:{scopes:'email',redirectTo:SELF()}}));
-$('outBtn').addEventListener('click',async()=>{if(APP){try{HitDeckApp.logout();}catch(e){}return;}try{await sb.auth.signOut({scope:'local'});}catch(e){}render();});
+$('outBtn').addEventListener('click',async()=>{try{sessionStorage.removeItem('hd_code');}catch(e){}if(APP){try{HitDeckApp.logout();}catch(e){}return;}try{await sb.auth.signOut({scope:'local'});}catch(e){}render();});
 if(!APP)sb.auth.onAuthStateChange(()=>render());
 render();
 })();

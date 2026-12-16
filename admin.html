@@ -452,6 +452,7 @@ function alerts() {
   if (p.expiring7) out.push(['', '<b>7일 안에 갱신 ' + num(p.expiring7) + '명</b> · 결제 실패에 대비', 'pay']);
   if (p.expired30) out.push(['', '<b>최근 30일 해지·만료 ' + num(p.expired30) + '명</b>', 'pay']);
   if (O && O.creators.share_month) out.push(['', '<b>이번 달 크리에이터 몫 ' + won(O.creators.share_month) + '</b> · 월말 정산', 'cr']);
+  if (O && O.fx_missing && Object.keys(O.fx_missing).length) out.push(['w', '<b>환율 없는 해외 결제 ' + Object.entries(O.fx_missing).map(([c, n]) => esc(c) + ' ' + num(n) + '건').join(' · ') + '</b> · 환율을 넣으면 매출·크리에이터 몫에 다시 들어감', 'set']);
   if (O && !O.revenue.all_net) out.push(['g', '아직 실제 결제 없음 · 첫 정산금이 들어오면 [설정·기록]에서 수수료를 실제 값으로', 'set']);
   if (!out.length) out.push(['g', '확인할 것 없음', '']);
   $('alerts').innerHTML = out.map(x => '<div class="alert ' + x[0] + '"><span>' + x[1] + '</span>' + (x[2] ? '<span class="go" data-go="' + x[2] + '">보기 ›</span>' : '') + '</div>').join('');
@@ -709,11 +710,15 @@ $('gList').addEventListener('click', async (e) => {
 
 /* ── 설정·기록 ── */
 const SETS = [['fee_play', '구글 플레이 수수료 (%)'], ['fee_apple', '앱스토어 수수료 (%)'], ['fee_web', '홈페이지 카드(토스) 수수료 (%)'],
-  ['vat_play', '플레이 부가세 우리가 냄 (1=예, 0=아니오)'], ['vat_apple', '앱스토어 부가세 우리가 냄 (1=예, 0=아니오)'], ['vat_web', '홈페이지 부가세 우리가 냄 (1=예, 0=아니오)'], ['fx_usd', '달러 환율 (해외 결제 원화 환산)']];
+  ['vat_play', '플레이 부가세 우리가 냄 (1=예, 0=아니오)'], ['vat_apple', '앱스토어 부가세 우리가 냄 (1=예, 0=아니오)'], ['vat_web', '홈페이지 부가세 우리가 냄 (1=예, 0=아니오)'], ['fx_usd', '달러(USD) 환율 · 1달러 = 원'], ['fx_jpy', '엔(JPY) 환율 · 1엔 = 원'], ['fx_eur', '유로(EUR) 환율 · 1유로 = 원']];
+/* 뮤즈 중요 3: 환율을 넣으면 그 통화로 0원 들어간 결제가 다시 계산됨. 목록에 없는 통화는 장부에 생기면 아래에 자동으로 붙음 */
 async function renderSet() {
   let data = null; try { data = (await sb.rpc('hd_admin_revenue', { p_from: ymd(new Date()), p_to: ymd(new Date()) })).data; } catch (e) { }
   const st = (data && data.settings) || null;
-  $('setKv').innerHTML = st ? SETS.map(([k, n]) => '<tr><td>' + n + '</td><td><input id="set_' + k + '" value="' + esc(st[k] ?? '') + '" style="width:90px"> <button class="btn mini" data-set="' + k + '">저장</button></td></tr>').join('')
+  const extra = st ? Object.keys(st).filter(k => /^fx_[a-z]{3}$/.test(k) && !SETS.some(x => x[0] === k)).map(k => [k, k.slice(3).toUpperCase() + ' 환율 · 1 = 원']) : [];
+  const fxm = (O && O.fx_missing) || {};
+  Object.keys(fxm).forEach(c => { const k = 'fx_' + c.toLowerCase(); if (!SETS.some(x => x[0] === k) && !extra.some(x => x[0] === k)) extra.push([k, c + ' 환율 · 1 = 원 (환율 없어 0원인 결제 ' + fxm[c] + '건)']); });
+  $('setKv').innerHTML = st ? SETS.concat(extra).map(([k, n]) => '<tr><td>' + n + '</td><td><input id="set_' + k + '" value="' + esc(st[k] ?? '') + '" style="width:90px"> <button class="btn mini" data-set="' + k + '">저장</button></td></tr>').join('')
     : '<tr><td class="mute">서버 업데이트(관리자 v2) 적용 뒤에 켜짐</td><td></td></tr>';
   let a = null; try { a = await sb.rpc('hd_admin_audit_list'); } catch (e) { }
   const rows = (a && a.data) || [];
