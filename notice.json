@@ -1,21 +1,21 @@
 {
  "notices": [
   {
-   "id": "2026-12-21-terms",
+   "id": "2026-12-18-terms-operator",
    "apps": [
     "pc",
     "android"
    ],
-   "until": "2026-12-21T00:00:00+09:00",
+   "until": "2026-12-25T00:00:00+09:00",
    "title": {
     "ko": "이용약관 변경 (2026년 12월 21일부터)",
     "en": "Our Terms of Service are changing (from December 21, 2026)",
     "ja": "利用規約が変わります（2026年12月21日から）"
    },
    "body": {
-    "ko": "12월 21일부터 새 이용약관 적용\n연간 구독·무료 체험 3일·친구 초대 보상 추가, 테마 낱개 판매 종료, 운영 사업자 히트랩스로 변경\n자세한 내용은 [자세히]에서 확인\n바뀐 약관에 동의하지 않으면 그 전에 계정 삭제 가능",
-    "en": "New Terms of Service apply from December 21. Yearly subscriptions, a 3-day free trial and invite rewards are added, individual themes are no longer sold, and the operator changes to HitLabs. See [Details] for more. If you don't agree to the new terms, you can delete your account before then.",
-    "ja": "12月21日から新しい利用規約が適用されます。年間サブスクリプション、3日間の無料体験、友だち招待特典が加わり、テーマの個別販売は終了し、運営事業者はHitLabsに変わります。詳しくは[詳しく]をご覧ください。新しい規約に同意しない場合は、それまでにアカウントを削除できます。"
+    "ko": "12월 21일부터 새 이용약관 적용\n연간 구독·무료 체험 3일·친구 초대 보상 추가, 테마 낱개 판매 종료\n운영 사업자 히트랩스로 변경은 12월 25일부터\n자세한 내용은 [자세히]에서 확인\n바뀐 약관에 동의하지 않으면 그 전에 계정 삭제 가능",
+    "en": "New Terms of Service apply from December 21. Yearly subscriptions, a 3-day free trial and invite rewards are added, and individual themes are no longer sold. The operator changes to HitLabs from December 25. See [Details] for more. If you don't agree to the new terms, you can delete your account before then.",
+    "ja": "12月21日から新しい利用規約が適用されます。年間サブスクリプション、3日間の無料体験、友だち招待特典が加わり、テーマの個別販売は終了します。運営事業者は12月25日からHitLabsに変わります。詳しくは[詳しく]をご覧ください。新しい規約に同意しない場合は、それまでにアカウントを削除できます。"
    },
    "link": "https://hitdeck.sinabroad.com/terms.html"
   }
