@@ -249,8 +249,8 @@
   }
 
   function bizHtml() {
-    var rows = [['biz_name', '시나브로마케팅 (Sinabro Labs)'], ['biz_ceo', '김수현'], ['biz_no', '711-18-02350'],
-      ['biz_mail', null], ['biz_addr', null], ['biz_tel', null], ['biz_email', 'ad.sinabro@gmail.com']];
+    var rows = [['biz_name', '히트랩스 (HitLabs)'], ['biz_ceo', '김수현'], ['biz_no', '843-14-03395'],
+      ['biz_mail', '제2026-인천검단-0744호'], ['biz_addr', '인천광역시 검단구 학나래1로 7, 7102동 1404호 (마전동, e편한세상 검단에코비스타)'], ['biz_tel', null], ['biz_email', 'ad.sinabro@gmail.com']];
     var h = '<h3>' + T('biz_h') + '</h3><dl class="biz">';
     rows.forEach(function (r) { h += '<dt>' + T(r[0]) + '</dt><dd>' + (r[1] ? r[1].replace(/</g, '&lt;') : '<span class="tbd">' + T('tbd') + '</span>') + '</dd>'; });
     h += '</dl><p class="links"><a href="terms.html#ko">' + T('terms') + '</a> · <a href="terms.html#refund">' + T('refund') + '</a> · <a href="' + (LANG === 'ko' ? '' : LANG + '/') + 'privacy.html">' + T('privacy') + '</a></p>';
