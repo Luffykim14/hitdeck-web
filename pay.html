@@ -91,7 +91,7 @@
   W.applyText();
   document.title = T('t_pay');
   $('biz').innerHTML = W.bizHtml();
-  var PRICES = { standard: { month: 6200, year: 59520 }, pro: { month: 12300, year: 118080 } };
+  var PRICES = { standard: { month: 4800, year: 46080 }, pro: { month: 8800, year: 84480 } };
   var q = new URLSearchParams(location.search);
   var sel = { plan: q.get('plan') === 'standard' ? 'standard' : 'pro', cycle: q.get('cycle') === 'year' ? 'year' : 'month' };
   var conf = null, sess = null, status = null, busy = false;
