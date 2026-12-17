@@ -47,13 +47,13 @@ def launch_ads(android_public):
     for it in ads.get("pc", {}).get("items", []):
         if "준비 중" in it.get("title", "") or "테스트 기간" in it.get("text", ""):
             it["title"] = "스탠다드 · 프로 요금제"
-            it["text"] = "버튼 무제한, 폰으로 PC 화면 보기. 폰 앱에서 시작해요"
+            it["text"] = "스탠다드 버튼 160개, 프로 무제한·스마트폰으로 PC 화면 보기, 스마트폰 앱에서 시작"
     for it in ads.get("web", {}).get("slots", {}).get("gallery", []):
         if "테스트 기간" in it.get("text", ""):
             it["label"] = "요금"
             it["text"] = "스탠다드 월 4,800원, 프로 월 8,800원, 연간 결제 20% 할인"
-            it["label_en"], it["text_en"] = "Plans", "Standard ₩4,800/month, Pro ₩8,800/month. 20% off with yearly billing."
-            it["label_ja"], it["text_ja"] = "料金", "スタンダード月4,800ウォン、プロ月8,800ウォン。年額なら20%割引。"
+            it["label_en"], it["text_en"] = "Plans", "Standard ₩4,800/month, Pro ₩8,800/month, 20% off with yearly billing"
+            it["label_ja"], it["text_ja"] = "料金", "スタンダード月4,800ウォン、プロ月8,800ウォン、年額20%割引"
             it["title_en"], it["title_ja"] = "HitDeck Standard · Pro", "HitDeck スタンダード・プロ"
     if android_public:
         ads.setdefault("android", {})["test_mode"] = False
