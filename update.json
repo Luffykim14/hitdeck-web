@@ -1,7 +1,7 @@
 {
-  "version": "0.32.7",
-  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.32.7/HitDeck.exe",
-  "sha256": "5eed6c8b686d8e7e44065f795e58888c4f00b5c2b4bcbb5d60510a6178a0af1b",
-  "notes": "Apple로 로그인, PC 화면 보기 안내, 밖에서 연결 안정화, 리뷰 남기기 창",
-  "sig": "s0gsCx7LtUhhgdoav1IW56VbAjywZtZHine8/YyXNCZfniKNup2aaOcgzuIcKm0YEZwth8bXX+Et8FT4QGbM4w=="
+  "version": "0.33.0",
+  "url": "https://github.com/Luffykim14/hitdeck-web/releases/download/v0.33.0/HitDeck.exe",
+  "sha256": "3bd7483820ce6741974cbbfa67b8f96ae711e79a1beb680b97cd9414671f7602",
+  "notes": "PC에서 스마트폰 화면 보기·조작(안드로이드), 한글 바로 입력, 보기 창 새 디자인, 가상 모니터 세로 맞추기",
+  "sig": "iPB6et5ojLwjaug7GcuhyajUFUZXNfWpoYvUgIEoippgAjTdPxpPdI2ubchDSmwGek9tP+j8LL+iYkj89vTCIA=="
 }

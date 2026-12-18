@@ -58,3 +58,9 @@ dl.biz dt,dl.biz dd{font-size:13px;margin:0}
 .tbd{color:#C2426E}
 [hidden]{display:none!important}
 @media (max-width:520px){.plans{grid-template-columns:1fr}h1{font-size:24px}}
+
+/* 12/17 리뷰 체크 156: 해지 부담 → 요금 바로 아래에 크게 */
+.anyc{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:#E7F6EE;background:color-mix(in srgb,#22A06B 12%,transparent);font-size:14px;line-height:1.5}   /* 피클: color-mix 못 쓰는 옛 브라우저 대체색 */
+.anyc b{color:#11734A;font-weight:800;margin-right:4px}   /* 피클: 글자 대비 4.5:1 이상 (#11734A on #E7F6EE ≈ 5.6) */
+.anyc a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (prefers-color-scheme:dark){.anyc{background:#123526}.anyc b{color:#5FD69B}}

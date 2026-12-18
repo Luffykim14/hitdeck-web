@@ -4,11 +4,11 @@
   "sha256": "c3334b01ec1bb7301da74cf6051846983e1ac53486617a7ce8d0f37254794174",
   "notes": "홈페이지 주소가 hitdeck.sinabroad.com 으로 바뀌었어요. 업데이트 파일은 더 빠르고 안정적인 곳에서 받아요.",
   "android": {
-    "versionCode": 47,
+    "versionCode": 48,
     "apk": "https://hitdeck.sinabroad.com/download/HitDeckPad.apk",
-    "notes": "새 버전 (1.0.0 c47): Apple로 로그인, PC 화면 보기 안내, 밖에서 연결 안정화, 리뷰 남기기 창",
-    "notes_en": "New version (1.0.0 c47): Sign in with Apple, clearer PC screen view messages, steadier connection from outside, review prompt",
-    "notes_ja": "新しいバージョン (1.0.0 c47): Appleでサインイン、PC画面表示の案内、外からの接続の安定化、レビューのお願い画面",
-    "sha256": "cb0f7c8b37d8a4ceb1bc8c5879cc0fb1e284ec10877503915bc8d11a72915ca9"
+    "notes": "새 버전 (1.0.0 c48): PC에서 이 스마트폰 화면 보기·조작, 한글 바로 입력, 화면 설정 바로 닫힘 고침",
+    "notes_en": "New version (1.0.0 c48): view and control this smartphone from your PC, instant Korean input, settings sheet no longer closes right away",
+    "notes_ja": "新しいバージョン (1.0.0 c48): PCからこのスマートフォンの画面を見る・操作、韓国語の即時入力、画面設定がすぐ閉じる問題を修正",
+    "sha256": "90e94c6c2f9b61c7b6a72ff77360231d1e4cbbc1349e5d79237bf36926a7ee89"
   }
 }

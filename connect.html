@@ -27,13 +27,14 @@ p{font-size:14px;color:var(--sub);line-height:1.6}
 .addr{margin-top:14px;font-size:13px;color:var(--ink);background:var(--cream);border-radius:10px;padding:10px;word-break:break-all;font-weight:600}
 .warn{color:var(--coral);font-weight:700;font-size:13px}
 .foot{margin-top:20px;font-size:12px;color:var(--sub)}
+.more{margin-top:18px;font-size:12px;color:var(--sub);text-align:center}.more summary{cursor:pointer;list-style:none;padding:6px}.more summary::-webkit-details-marker{display:none}.more summary::after{content:' ▾'}.more[open] summary::after{content:' ▴'}.more .foot{margin-top:8px}
 .foot a{color:var(--sub)}
 .foot2{font-size:13px;word-break:keep-all}
 #state>div{display:none}#state>div.on{display:block}
 </style>
 <script>/* v0.13.0 다국어: ?lang= → 저장된 선택 → 폰 언어 */
 const HD_LANG=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'||q==='ja')return q;var k=localStorage.getItem('hd_lang_pick');if(k==='ko'||k==='en'||k==='ja')return k;var A=window.HitDeckApp;if(A){var g=A.getLang&&A.getLang();if(g)return g;var u=A.uiLang&&A.uiLang();if(u)return u;}var s=localStorage.getItem('hd_lang');if(s)return s;}catch(e){}var l=(navigator.language||'ko').slice(0,2).toLowerCase();return l==='ko'?'ko':(l==='ja'?'ja':'en');})();
-const HD_TR={"en": {"히트덱 패드 연결": "HitDeck Pad | Connect", "히트덱 패드": "HitDeck Pad", "확인 중…": "Checking…", "로그인하면 QR·주소 입력 없이<br>내 PC를 자동으로 찾아 연결": "Sign in and we'll find your PC and connect<br>automatically. No QR or address needed.", "카카오로 로그인": "Continue with Kakao", "구글로 로그인": "Continue with Google", "Apple로 로그인": "Continue with Apple", "PC 없이 먼저 둘러보기": "Look around first without a PC", "이미 쓰던 계정이 있으면 그 방법으로 로그인, Apple의 '나의 이메일 가리기'를 고르면 새 계정이 됨": "If you already have an account, sign in the same way, choosing Apple’s Hide My Email creates a new account", "Microsoft로 로그인": "Continue with Microsoft", "패드 열기 →": "Open pad →", "잠시 후 자동 연결…": "Connecting automatically in a moment…", "주소 다시 확인": "Check address again", "<b id=\"noneName\"></b>님, 아직 PC 주소가 없는 상태": "<b id=\"noneName\"></b>, we don't have your PC's address yet.", "PC 히트덱에서 <b>이 폰과 같은 계정</b>으로 로그인한 뒤<br>위쪽 <b>[스마트폰 연결]</b>을 눌러 켜기": "In HitDeck on your PC, sign in with <b>the same account as this phone</b>,<br>then click <b>[Phone link]</b> at the top to turn it on.", "다시 확인": "Check again", "5초마다 자동으로 다시 확인 중…": "Checking again automatically every 5 seconds…", "다른 계정으로 로그인": "Sign in with another account", "<b id=\"staleName\"></b>님, 저장된 주소는 있지만<br><span class=\"warn\">PC가 꺼져 있는 것으로 보임</span>": "<b id=\"staleName\"></b>, we have a saved address, but<br><span class=\"warn\">your PC seems to be off.</span>", "그래도 연결해 보기": "Try connecting anyway", "히트덱 사용자": "HitDeck user", "서버 응답 오류: ": "Server error: ", ". 5초 후 다시 확인": ". Checking again in 5 seconds", "초 후 자동 연결…": " s until it connects automatically…", "내 이메일로 링크 받기": "Email the link to me", "히트덱 PC 프로그램 무료 다운로드: ": "Get the HitDeck PC program free here: ", "히트덱 PC 프로그램": "HitDeck PC program", "링크 복사 완료": "Link copied", "직접 연결하려면 히트덱 패드 앱에서 [다른 연결 방법] 열기 · <a href=\"https://hitdeck.sinabroad.com/\">히트덱 홈</a>": "To connect by address, open [Other ways to connect] in the HitDeck Pad app · <a href=\"https://hitdeck.sinabroad.com/\">HitDeck home</a>", "PC 히트덱과 <b>같은 방법(카카오·구글·Apple·Microsoft)</b>으로 로그인해야 PC 찾기 가능": "Sign in <b>the same way (Kakao, Google, Apple or Microsoft)</b> as HitDeck on your PC so we can find it", "<b id=\"foundName\"></b>님, PC 발견": "<b id=\"foundName\"></b>, we found your PC.", "<b>PC에 아직 히트덱이 없다면</b><br>PC에서 아래 주소로 들어가 받기": "<b>No HitDeck on your PC yet?</b><br>Open the address below on your PC to get it.", "PC 링크 보내기": "Send PC link", "다른 와이파이·LTE에서 연결하기 (프로)": "Connect from another Wi-Fi or mobile data (Pro)", "<b>앱 업데이트 필요</b><br>앱을 최신 버전으로 업데이트한 뒤 다시 로그인": "<b>Please update the app</b><br>Update the app to the latest version, then sign in again.", "<b>이 폰 연결 끊김</b><br>다른 폰에서 같은 계정으로 로그인해 이 폰 연결이 끊긴 상태<br>이 폰을 다시 쓰려면 다시 로그인": "<b>This phone was disconnected</b><br>Someone signed in with the same account on another phone, so this phone was disconnected.<br>To use this phone again, please sign in again.", "다시 로그인": "Sign in again", "지금 쓰는 폰: ": "Phone in use now: "}, "ja": {"히트덱 패드 연결": "HitDeck Pad 接続", "히트덱 패드": "HitDeck Pad", "확인 중…": "確認中…", "로그인하면 QR·주소 입력 없이<br>내 PC를 자동으로 찾아 연결": "ログインすると、QRやアドレス入力なしで<br>あなたのPCを自動で見つけて接続します。", "카카오로 로그인": "Kakaoでログイン", "구글로 로그인": "Googleでログイン", "Apple로 로그인": "Appleでサインイン", "PC 없이 먼저 둘러보기": "PCなしでまず体験", "이미 쓰던 계정이 있으면 그 방법으로 로그인, Apple의 '나의 이메일 가리기'를 고르면 새 계정이 됨": "すでにアカウントがある場合は同じ方法でログイン、Appleの「メールを非公開」を選ぶと新しいアカウントになります", "Microsoft로 로그인": "Microsoftでログイン", "패드 열기 →": "パッドを開く →", "잠시 후 자동 연결…": "まもなく自動で接続します…", "주소 다시 확인": "アドレスを再確認", "<b id=\"noneName\"></b>님, 아직 PC 주소가 없는 상태": "<b id=\"noneName\"></b>さん、まだPCのアドレスがありません。", "PC 히트덱에서 <b>이 폰과 같은 계정</b>으로 로그인한 뒤<br>위쪽 <b>[스마트폰 연결]</b>을 눌러 켜기": "PCのHitDeckで<b>このスマホと同じアカウント</b>でログインしてから<br>上の<b>［スマホ連携］</b>を押してオンにしてください。", "다시 확인": "再確認", "5초마다 자동으로 다시 확인 중…": "5秒ごとに自動で再確認しています…", "다른 계정으로 로그인": "別のアカウントでログイン", "<b id=\"staleName\"></b>님, 저장된 주소는 있지만<br><span class=\"warn\">PC가 꺼져 있는 것으로 보임</span>": "<b id=\"staleName\"></b>さん、保存されたアドレスはありますが、<br><span class=\"warn\">PCの電源が切れているようです。</span>", "그래도 연결해 보기": "それでも接続してみる", "히트덱 사용자": "HitDeckユーザー", "서버 응답 오류: ": "サーバー応答エラー: ", ". 5초 후 다시 확인": "。5秒後にもう一度確認", "초 후 자동 연결…": "秒後に自動で接続します…", "내 이메일로 링크 받기": "自分のメールにリンクを送る", "히트덱 PC 프로그램 무료 다운로드: ": "HitDeckのPCプログラムはここから無料でダウンロードできます: ", "히트덱 PC 프로그램": "HitDeck PCプログラム", "링크 복사 완료": "リンクをコピーしました", "직접 연결하려면 히트덱 패드 앱에서 [다른 연결 방법] 열기 · <a href=\"https://hitdeck.sinabroad.com/\">히트덱 홈</a>": "アドレスで接続するには、HitDeckパッドアプリで［ほかの接続方法］を開いてください · <a href=\"https://hitdeck.sinabroad.com/\">HitDeckホーム</a>", "PC 히트덱과 <b>같은 방법(카카오·구글·Apple·Microsoft)</b>으로 로그인해야 PC 찾기 가능": "PCのHitDeckと<b>同じ方法（Kakao・Google・Apple・Microsoft）</b>でログインするとPCが見つかります", "<b id=\"foundName\"></b>님, PC 발견": "<b id=\"foundName\"></b>さん、PCが見つかりました。", "<b>PC에 아직 히트덱이 없다면</b><br>PC에서 아래 주소로 들어가 받기": "<b>PCにまだHitDeckがありませんか？</b><br>PCで下のアドレスを開いてダウンロードしてください。", "PC 링크 보내기": "PCリンクを送る", "다른 와이파이·LTE에서 연결하기 (프로)": "別のWi-Fi・モバイル回線から接続（プロ）", "<b>앱 업데이트 필요</b><br>앱을 최신 버전으로 업데이트한 뒤 다시 로그인": "<b>アプリをアップデートしてください</b><br>アプリを最新バージョンにアップデートしてから、もう一度ログインしてください。", "<b>이 폰 연결 끊김</b><br>다른 폰에서 같은 계정으로 로그인해 이 폰 연결이 끊긴 상태<br>이 폰을 다시 쓰려면 다시 로그인": "<b>このスマホの接続が切れました</b><br>別のスマホで同じアカウントにログインしたため、このスマホの接続が切れました。<br>このスマホをもう一度使うには、再ログインしてください。", "다시 로그인": "再ログイン", "지금 쓰는 폰: ": "いま使っているスマホ: "}};
+const HD_TR={"en": {"히트덱 패드 연결": "HitDeck Pad | Connect", "히트덱 패드": "HitDeck Pad", "확인 중…": "Checking…", "로그인하면 QR·주소 입력 없이<br>내 PC를 자동으로 찾아 연결": "Sign in and we'll find your PC and connect<br>automatically. No QR or address needed.", "카카오로 로그인": "Continue with Kakao", "구글로 로그인": "Continue with Google", "Apple로 로그인": "Continue with Apple", "PC 없이 먼저 둘러보기": "Look around first without a PC", "이미 쓰던 계정이 있으면 그 방법으로 로그인, Apple의 '나의 이메일 가리기'를 고르면 새 계정이 됨": "If you already have an account, sign in the same way, choosing Apple’s Hide My Email creates a new account", "Microsoft로 로그인": "Continue with Microsoft", "패드 열기 →": "Open pad →", "잠시 후 자동 연결…": "Connecting automatically in a moment…", "주소 다시 확인": "Check address again", "<b id=\"noneName\"></b>님, 아직 PC 주소가 없는 상태": "<b id=\"noneName\"></b>, we don't have your PC's address yet.", "PC 히트덱에서 <b>이 스마트폰과 같은 계정</b>으로 로그인한 뒤<br>위쪽 <b>[스마트폰 연결]</b>을 눌러 켜기": "In HitDeck on your PC, sign in with <b>the same account as this smartphone</b>,<br>then click <b>[Smartphone link]</b> at the top to turn it on.", "다시 확인": "Check again", "5초마다 자동으로 다시 확인 중…": "Checking again automatically every 5 seconds…", "다른 계정으로 로그인": "Sign in with another account", "<b id=\"staleName\"></b>님, 저장된 주소는 있지만<br><span class=\"warn\">PC가 꺼져 있는 것으로 보임</span>": "<b id=\"staleName\"></b>, we have a saved address, but<br><span class=\"warn\">your PC seems to be off.</span>", "그래도 연결해 보기": "Try connecting anyway", "히트덱 사용자": "HitDeck user", "서버 응답 오류: ": "Server error: ", ". 5초 후 다시 확인": ". Checking again in 5 seconds", "초 후 자동 연결…": " s until it connects automatically…", "내 이메일로 링크 받기": "Email the link to me", "히트덱 PC 프로그램 무료 다운로드: ": "Get the HitDeck PC program free here: ", "히트덱 PC 프로그램": "HitDeck PC program", "링크 복사 완료": "Link copied", "직접 연결하려면 히트덱 패드 앱에서 [다른 연결 방법] 열기 · <a href=\"https://hitdeck.sinabroad.com/\">히트덱 홈</a>": "To connect by address, open [Other ways to connect] in the HitDeck Pad app · <a href=\"https://hitdeck.sinabroad.com/\">HitDeck home</a>", "PC 히트덱과 <b>같은 방법(카카오·구글·Apple·Microsoft)</b>으로 로그인해야 PC 찾기 가능": "Sign in <b>the same way (Kakao, Google, Apple or Microsoft)</b> as HitDeck on your PC so we can find it", "<b id=\"foundName\"></b>님, PC 발견": "<b id=\"foundName\"></b>, we found your PC.", "<b>PC에 아직 히트덱이 없다면</b><br>PC에서 아래 주소로 들어가 받기": "<b>No HitDeck on your PC yet?</b><br>Open the address below on your PC to get it.", "PC 링크 보내기": "Send PC link", "다른 와이파이·LTE에서 연결하기 (프로)": "Connect from another Wi-Fi or mobile data (Pro)", "<b>앱 업데이트 필요</b><br>앱을 최신 버전으로 업데이트한 뒤 다시 로그인": "<b>Please update the app</b><br>Update the app to the latest version, then sign in again.", "<b>이 스마트폰 연결 끊김</b><br>다른 스마트폰에서 같은 계정으로 로그인해 이 스마트폰 연결이 끊긴 상태<br>이 스마트폰을 다시 쓰려면 다시 로그인": "<b>This smartphone was disconnected</b><br>Someone signed in with the same account on another smartphone, so this smartphone was disconnected.<br>To use this smartphone again, please sign in again.", "다시 로그인": "Sign in again", "지금 쓰는 스마트폰: ": "Smartphone in use now: ", "PC 켜기": "Turn on PC", "다른 연결 방법": "Other ways to connect", "그만 기다리기": "Stop waiting", "PC가 켜짐 · ": "PC is on · ", "연결이 느림, 와이파이·데이터 확인": "Slow connection, check your Wi-Fi or mobile data", "다시 시도": "Try again"}, "ja": {"히트덱 패드 연결": "HitDeck Pad 接続", "히트덱 패드": "HitDeck Pad", "확인 중…": "確認中…", "로그인하면 QR·주소 입력 없이<br>내 PC를 자동으로 찾아 연결": "ログインすると、QRやアドレス入力なしで<br>あなたのPCを自動で見つけて接続します。", "카카오로 로그인": "Kakaoでログイン", "구글로 로그인": "Googleでログイン", "Apple로 로그인": "Appleでサインイン", "PC 없이 먼저 둘러보기": "PCなしでまず体験", "이미 쓰던 계정이 있으면 그 방법으로 로그인, Apple의 '나의 이메일 가리기'를 고르면 새 계정이 됨": "すでにアカウントがある場合は同じ方法でログイン、Appleの「メールを非公開」を選ぶと新しいアカウントになります", "Microsoft로 로그인": "Microsoftでログイン", "패드 열기 →": "パッドを開く →", "잠시 후 자동 연결…": "まもなく自動で接続します…", "주소 다시 확인": "アドレスを再確認", "<b id=\"noneName\"></b>님, 아직 PC 주소가 없는 상태": "<b id=\"noneName\"></b>さん、まだPCのアドレスがありません。", "PC 히트덱에서 <b>이 스마트폰과 같은 계정</b>으로 로그인한 뒤<br>위쪽 <b>[스마트폰 연결]</b>을 눌러 켜기": "PCのHitDeckで<b>このスマートフォンと同じアカウント</b>でログインしてから<br>上の<b>［スマートフォン連携］</b>を押してオンにしてください。", "다시 확인": "再確認", "5초마다 자동으로 다시 확인 중…": "5秒ごとに自動で再確認しています…", "다른 계정으로 로그인": "別のアカウントでログイン", "<b id=\"staleName\"></b>님, 저장된 주소는 있지만<br><span class=\"warn\">PC가 꺼져 있는 것으로 보임</span>": "<b id=\"staleName\"></b>さん、保存されたアドレスはありますが、<br><span class=\"warn\">PCの電源が切れているようです。</span>", "그래도 연결해 보기": "それでも接続してみる", "히트덱 사용자": "HitDeckユーザー", "서버 응답 오류: ": "サーバー応答エラー: ", ". 5초 후 다시 확인": "。5秒後にもう一度確認", "초 후 자동 연결…": "秒後に自動で接続します…", "내 이메일로 링크 받기": "自分のメールにリンクを送る", "히트덱 PC 프로그램 무료 다운로드: ": "HitDeckのPCプログラムはここから無料でダウンロードできます: ", "히트덱 PC 프로그램": "HitDeck PCプログラム", "링크 복사 완료": "リンクをコピーしました", "직접 연결하려면 히트덱 패드 앱에서 [다른 연결 방법] 열기 · <a href=\"https://hitdeck.sinabroad.com/\">히트덱 홈</a>": "アドレスで接続するには、HitDeckパッドアプリで［ほかの接続方法］を開いてください · <a href=\"https://hitdeck.sinabroad.com/\">HitDeckホーム</a>", "PC 히트덱과 <b>같은 방법(카카오·구글·Apple·Microsoft)</b>으로 로그인해야 PC 찾기 가능": "PCのHitDeckと<b>同じ方法（Kakao・Google・Apple・Microsoft）</b>でログインするとPCが見つかります", "<b id=\"foundName\"></b>님, PC 발견": "<b id=\"foundName\"></b>さん、PCが見つかりました。", "<b>PC에 아직 히트덱이 없다면</b><br>PC에서 아래 주소로 들어가 받기": "<b>PCにまだHitDeckがありませんか？</b><br>PCで下のアドレスを開いてダウンロードしてください。", "PC 링크 보내기": "PCリンクを送る", "다른 와이파이·LTE에서 연결하기 (프로)": "別のWi-Fi・モバイル回線から接続（プロ）", "<b>앱 업데이트 필요</b><br>앱을 최신 버전으로 업데이트한 뒤 다시 로그인": "<b>アプリをアップデートしてください</b><br>アプリを最新バージョンにアップデートしてから、もう一度ログインしてください。", "<b>이 스마트폰 연결 끊김</b><br>다른 스마트폰에서 같은 계정으로 로그인해 이 스마트폰 연결이 끊긴 상태<br>이 스마트폰을 다시 쓰려면 다시 로그인": "<b>このスマートフォンの接続が切れました</b><br>別のスマートフォンで同じアカウントにログインしたため、このスマートフォンの接続が切れました。<br>このスマートフォンをもう一度使うには、再ログインしてください。", "다시 로그인": "再ログイン", "지금 쓰는 스마트폰: ": "いま使っているスマートフォン: ", "PC 켜기": "PCを起動", "다른 연결 방법": "ほかの接続方法", "그만 기다리기": "待機をやめる", "PC가 켜짐 · ": "PCが起動 · ", "연결이 느림, 와이파이·데이터 확인": "接続が遅い、Wi-Fi・モバイルデータを確認", "다시 시도": "再試行"}};
 function T(s){var t=HD_TR[HD_LANG];return (t&&t[s])||s;}
 document.addEventListener('DOMContentLoaded',function(){if(HD_LANG==='ko')return;var t=HD_TR[HD_LANG];if(!t)return;document.documentElement.lang=HD_LANG;document.title=T(document.title);document.querySelectorAll('h1,p,button,a').forEach(function(el){var h=el.innerHTML.trim();if(t[h])el.innerHTML=t[h];});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){var v=n.nodeValue.trim();if(v&&t[v])n.nodeValue=n.nodeValue.replace(v,t[v]);}});</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
@@ -43,7 +44,7 @@ document.addEventListener('DOMContentLoaded',function(){if(HD_LANG==='ko')return
   <img class="mark" src="icon-192.png?v=3" width="64" height="64" alt="" aria-hidden="true">
   <h1>히트덱 패드</h1>
   <div id="state">
-    <div id="s-loading" class="on"><p>확인 중…</p><div class="spin"></div></div>
+    <div id="s-loading" class="on"><p>확인 중…</p><div class="spin"></div><p class="foot" id="slowMsg" style="display:none">연결이 느림, 와이파이·데이터 확인</p><button class="btn btn-ghost" id="slowRetry" style="display:none">다시 시도</button></div>
     <div id="s-login">
       <p>로그인하면 QR·주소 입력 없이<br>내 PC를 자동으로 찾아 연결</p>
       <button class="btn btn-kakao" id="kakaoBtn">카카오로 로그인</button>
@@ -67,7 +68,7 @@ document.addEventListener('DOMContentLoaded',function(){if(HD_LANG==='ko')return
     </div>
     <div id="s-none">
       <p><b id="noneName"></b>님, 아직 PC 주소가 없는 상태</p>
-      <p style="margin-top:10px">PC 히트덱에서 <b>이 폰과 같은 계정</b>으로 로그인한 뒤<br>위쪽 <b>[스마트폰 연결]</b>을 눌러 켜기</p>
+      <p style="margin-top:10px">PC 히트덱에서 <b>이 스마트폰과 같은 계정</b>으로 로그인한 뒤<br>위쪽 <b>[스마트폰 연결]</b>을 눌러 켜기</p>
       <button class="btn btn-go" id="refreshBtn">다시 확인</button>
       <p class="foot" id="pollMsg">5초마다 자동으로 다시 확인 중…</p>
       <!-- v0.30.10 루피 N-2: 폰부터 깔고 로그인했는데 PC가 아직 없으면 PC 프로그램 받는 링크를 준다 -->
@@ -79,21 +80,28 @@ document.addEventListener('DOMContentLoaded',function(){if(HD_LANG==='ko')return
       </div>
       <p class="foot"><a href="#" id="logoutLink">다른 계정으로 로그인</a></p>
     </div>
-    <!-- r33 1PC = 1폰: 다른 폰에서 같은 계정으로 로그인해서 이 폰이 끊겼을 때 -->
+    <!-- r33 1PC = 1폰: 다른 스마트폰에서 같은 계정으로 로그인해서 이 스마트폰이 끊겼을 때 -->
     <div id="s-replaced">
-      <p><b>이 폰 연결 끊김</b><br>다른 폰에서 같은 계정으로 로그인해 이 폰 연결이 끊긴 상태<br>이 폰을 다시 쓰려면 다시 로그인</p>
+      <p><b>이 스마트폰 연결 끊김</b><br>다른 스마트폰에서 같은 계정으로 로그인해 이 스마트폰 연결이 끊긴 상태<br>이 스마트폰을 다시 쓰려면 다시 로그인</p>
       <p class="foot" id="replacedBy"></p>
       <button class="btn btn-go" id="reloginBtn">다시 로그인</button>
     </div>
     <div id="s-stale">
       <p><b id="staleName"></b>님, 저장된 주소는 있지만<br><span class="warn">PC가 꺼져 있는 것으로 보임</span></p>
       <div class="addr" id="staleAddr"></div>
+      <button class="btn btn-go" id="wolBtn" style="display:none">PC 켜기</button>
+      <div id="wolBig" style="display:none;text-align:center;margin-top:18px"><div id="wolSec" style="font-size:56px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent,#5B8CFF)">90</div><button class="btn btn-ghost" id="wolStop" style="margin-top:14px">그만 기다리기</button></div>
+      <p class="foot" id="wolMsg" style="display:none"></p>
+      <div class="foot" id="wolHelp" style="display:none;text-align:left;line-height:1.6"></div>
       <button class="btn btn-go" id="goBtn2">그래도 연결해 보기</button>
       <button class="btn btn-ghost" id="refreshBtn3">다시 확인</button>
     </div>
   </div>
+  <!-- 12/16 처음부터 다시 보기: 아래 안내 링크가 많아 첫 화면이 복잡 → 한 줄로 접어 둠 -->
+  <details class="more"><summary>다른 연결 방법</summary>
   <p class="foot"><a href="remote.html">다른 와이파이·LTE에서 연결하기 (프로)</a></p>
   <p class="foot foot2">직접 연결하려면 히트덱 패드 앱에서 [다른 연결 방법] 열기 · <a href="https://hitdeck.sinabroad.com/">히트덱 홈</a></p>
+  </details>
   <p class="langpick" id="langpick" aria-label="Language"><a href="?lang=ko" data-l="ko" lang="ko">한국어</a>·<a href="?lang=en" data-l="en" lang="en">English</a>·<a href="?lang=ja" data-l="ja" lang="ja">日本語</a></p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -102,11 +110,13 @@ document.addEventListener('DOMContentLoaded',function(){if(HD_LANG==='ko')return
 <script>
 const SB_URL='https://oahaxkyxdwudkqyojzty.supabase.co';
 const SB_KEY='sb_publishable_ajc97SWDGjNJJTI3UwGaUw_zPIsPGOS';
-/* r33 1PC = 1폰: 이 브라우저에서 막 로그인하고 돌아왔으면(주소 # 뒤에 토큰) 이 폰을 계정의 지금 폰으로 만든다. 앱은 앱이 로그인할 때 한다 */
+/* r33 1PC = 1폰: 이 브라우저에서 막 로그인하고 돌아왔으면(주소 # 뒤에 토큰) 이 스마트폰을 계정의 지금 폰으로 만든다. 앱은 앱이 로그인할 때 한다 */
 let LINK_TAKE=/access_token=/.test(location.hash)&&!/HitDeckPad/.test(navigator.userAgent);
 const sb=HDAuth.client(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
 /* C-001: 앱(c36 이상) 안에서는 세션을 앱에서 받는다. 그 밖에서는 supabase-js 세션 */
-async function getSess(){if(HDAuth.app)return HDAuth.session(false);const {data:{session}}=await sb.auth.getSession();return session;}
+/* 12/17 리뷰 체크 153: 세션 읽기가 멈추면(네트워크·토큰 갱신 잠김) 8초 뒤 포기하고 다시 시도 */
+function tmo(p,ms){return Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),ms))]);}
+async function getSess(){if(HDAuth.app)return tmo(HDAuth.session(false),8000);const {data:{session}}=await tmo(sb.auth.getSession(),8000);return session;}
 const IN_APP=/HitDeckPad/.test(navigator.userAgent);
 const Q=new URLSearchParams(location.search);
 const SELF=new URL('connect.html',location.href).href.split(/[?#]/)[0]; /* 주소 끝의 .html이 빠져 보이는 호스팅에서도 로그인 복귀 주소는 항상 connect.html */
@@ -115,9 +125,21 @@ function show(id){document.querySelectorAll('#state>div').forEach(d=>d.classList
 function nameOf(s){try{return s.user.user_metadata.name||s.user.user_metadata.full_name||T('히트덱 사용자');}catch(e){return T('히트덱 사용자');}}
 let autoTimer=null,pollTimer=null;
 function goPad(url){try{localStorage.setItem('padUrl',url);}catch(e){} location.href=url;}
+/* 12/17 리뷰 체크 153 '로그인 무한 로딩': 서버가 답이 없어도 '확인 중'에 멈추지 않게 — 8초마다 안내·다시 시도, 15초 넘으면 한 번 더 자동으로 */
+let slowT=0,checking=false;
+function slowWatch(on){clearTimeout(slowT);$('slowMsg').style.display='none';$('slowRetry').style.display='none';if(!on)return;
+  slowT=setTimeout(()=>{if(!$('s-loading').classList.contains('on'))return;$('slowMsg').style.display='';$('slowRetry').style.display='';
+    slowT=setTimeout(()=>{if($('s-loading').classList.contains('on')){checking=false;check();}},7000);},8000);}
+$('slowRetry').onclick=()=>{checking=false;check();};
 async function check(quiet){
+  if(checking&&!quiet)return; checking=true;
+  try{ await check0(quiet); }
+  catch(e){ if(!quiet){ $('noneName').textContent=''; } pollTimer=setTimeout(()=>check(true),5000); }
+  finally{ checking=false; if(!$('s-loading').classList.contains('on'))slowWatch(false); }
+}
+async function check0(quiet){
   clearTimeout(pollTimer);
-  if(!quiet)show('s-loading');
+  if(!quiet){show('s-loading');slowWatch(true);}
   const session=await getSess();
   if(!session){show('s-login');return;}
   // 예전 앱(1.4.0 전)의 크롬 로그인 복귀(handoff=1): r32 (뮤즈 MZ-008) 토큰을 주소에 실어 앱으로 넘기지 않는다.
@@ -129,17 +151,17 @@ async function check(quiet){
     return;
   }
   const nm=nameOf(session);
-  /* r33: 다른 폰에서 같은 계정으로 로그인했으면 이 폰은 PC로 가지 않고 다시 로그인하라고 알린다 (서버에 기능이 없으면 그냥 지나간다) */
-  const L=await HDLink.claim(session.access_token,(session.user||{}).id||'',LINK_TAKE);
+  /* r33: 다른 스마트폰에서 같은 계정으로 로그인했으면 이 스마트폰은 PC로 가지 않고 다시 로그인하라고 알린다 (서버에 기능이 없으면 그냥 지나간다) */
+  let L=null; try{L=await tmo(HDLink.claim(session.access_token,(session.user||{}).id||'',LINK_TAKE),8000);}catch(e){}   // 12/17: 답이 없으면 기능이 없는 것처럼 지나감
   if(LINK_TAKE&&L)LINK_TAKE=false;
   if(L&&L.active===false){
     if(Q.get('relogin')==='1'){history.replaceState(null,'',SELF);relogin();return;}
-    $('replacedBy').textContent=L.by?T('지금 쓰는 폰: ')+L.by:'';
+    $('replacedBy').textContent=L.by?T('지금 쓰는 스마트폰: ')+L.by:'';
     show('s-replaced');return;
   }
   let row=null;
   let err='';
-  try{const r=await sb.from('pad_endpoints').select('url,updated_at').maybeSingle();row=r.data;if(r.error)err=(r.error.code||'')+' '+(r.error.message||'');}catch(e){err=String(e);}
+  try{const r=await tmo(sb.from('pad_endpoints').select('url,updated_at').maybeSingle(),10000);row=r.data;if(r.error)err=(r.error.code||'')+' '+(r.error.message||'');}catch(e){err=String(e);}
   if(!row||!row.url){$('noneName').textContent=nm;$('pollMsg').textContent=err?(T('서버 응답 오류: ')+err.slice(0,80)+T('. 5초 후 다시 확인')):T('5초마다 자동으로 다시 확인 중…');show('s-none');pollTimer=setTimeout(()=>check(true),5000);return;}
   const ageMin=(Date.now()-new Date(row.updated_at).getTime())/60000;
   if(ageMin>45){ /* PC v0.22.0부터 주소 등록을 30분마다 하므로 기준도 45분으로 */
@@ -151,7 +173,8 @@ async function check(quiet){
   $('foundName').textContent=nm;$('foundAddr').textContent=hostOf(row.url);show('s-found');
   $('goBtn').onclick=()=>{clearTimeout(autoTimer);goPad(row.url);};
   let n=2;
-  const tick=()=>{if(n<=0){goPad(row.url);return;}$('autoMsg').textContent=n+T('초 후 자동 연결…');n--;autoTimer=setTimeout(tick,1000);};
+  const woke=window.__woke&&Date.now()-window.__woke<180000;   /* 12/17 피클: [PC 켜기]로 켜졌으면 한 줄 알림 */
+  const tick=()=>{if(n<=0){goPad(row.url);return;}$('autoMsg').textContent=(woke?T('PC가 켜짐 · '):'')+n+T('초 후 자동 연결…');n--;autoTimer=setTimeout(tick,1000);};
   tick();
 }
 const NATIVE=(typeof window.HitDeckApp!=='undefined'&&window.HitDeckApp.login);
@@ -183,7 +206,7 @@ $('msBtn').onclick=async()=>{   // v0.30.9 마이크로소프트 (앱 안에서�
   if(oldAppLogin())return;
   await sb.auth.signInWithOAuth({provider:'azure',options:{scopes:'email',redirectTo:IN_APP?SELF+'?handoff=1':SELF}});
 };
-/* r33: 다시 로그인 — 앱은 앱의 로그인 버튼으로(로그인하면 앱이 이 폰을 지금 폰으로 만든다), 브라우저는 이 브라우저의 로그인만 지우고 로그인 화면으로 */
+/* r33: 다시 로그인 — 앱은 앱의 로그인 버튼으로(로그인하면 앱이 이 스마트폰을 지금 폰으로 만든다), 브라우저는 이 브라우저의 로그인만 지우고 로그인 화면으로 */
 async function relogin(){
   if(!HDAuth.app){try{await sb.auth.signOut({scope:'local'});}catch(e){}}
   show('s-login');
@@ -192,6 +215,42 @@ $('reloginBtn').onclick=relogin;
 $('refreshBtn').onclick=check;
 $('refreshBtn2').onclick=()=>{clearTimeout(autoTimer);check();};
 $('refreshBtn3').onclick=check;
+/* 12/16 원격 켜기 (StarDesk 따라잡기 126): 같은 와이파이에서 앱이 매직 패킷을 보내 PC를 켬. 앱이 전에 이 PC와 연결해 MAC을 저장한 경우에만 보임 */
+(function(){
+  const A=window.HitDeckApp; let info='';
+  try{ if(A&&A.wolInfo) info=A.wolInfo()||''; }catch(e){}
+  if(!info||!A.wakePc) return;
+  const btn=$('wolBtn'), msg=$('wolMsg'); btn.style.display='';
+  $('goBtn2').className='btn btn-ghost';   // 피클: 파란 주 버튼은 [PC 켜기] 하나만
+  let wired=true; try{ wired=JSON.parse(info).wired!==false; }catch(e){}
+  const L=(typeof HD_LANG==='string'&&HD_LANG)||(document.documentElement.lang||'ko').slice(0,2);   // 12/16: 이 코드는 번역(DOMContentLoaded)보다 먼저 돌아 lang 속성이 아직 ko — HD_LANG을 먼저 본다
+  const TX={ko:['PC 켜는 중 · ','초 · 켜지면 자동 연결','이 와이파이에서 신호를 보냈지만 PC가 안 켜짐 · PC의 Wake on LAN 설정과 같은 와이파이인지 확인','PC와 같은 와이파이에 연결해야 켤 수 있음'],
+            en:['Turning on your PC · ',' s · connects automatically','Sent the wake signal on this Wi-Fi but the PC did not start · check the PC’s Wake on LAN setting and that you are on the same Wi-Fi','Connect to the same Wi-Fi as the PC to turn it on'],
+            ja:['PCを起動中 · ','秒 · 起動したら自動で接続','このWi-Fiで信号を送ったがPCが起動しない · PCのWake on LAN設定と同じWi-Fiかを確認','PCと同じWi-Fiに接続すると起動可能']}[L]||null;
+  const T=TX||{0:0};
+  const STOPT={ko:'기다리기를 멈춤, [PC 켜기]로 다시 시도 가능',en:'Stopped waiting, tap [Turn on PC] to try again',ja:'待機を停止、［PCを起動］で再試行可能'};
+  /* 뮤즈 13번: 무선으로만 연결된 PC는 꺼진 상태에서 잘 안 켜짐 → 버튼 아래 한 줄 */
+  const WL={ko:'이 PC는 와이파이로 연결되어 있어 꺼진 상태에서는 안 켜질 수 있음, 랜선 연결 추천',en:'This PC is on Wi-Fi, so it may not turn on when fully off, a wired connection is recommended',ja:'このPCはWi-Fi接続のため電源オフからは起動しないことがある、有線LAN接続がおすすめ'}[L];
+  if(!wired && WL){ msg.style.display=''; msg.textContent=WL; }
+  /* 안 켜졌을 때 PC 쪽 준비 안내 (설정 이름은 윈도우 화면에 보이는 그대로) */
+  const HELP={ko:['PC 쪽 준비 (한 번만)','PC를 공유기에 랜선으로 연결 (와이파이로 연결된 PC는 꺼진 상태에서 잘 안 켜짐)','윈도우 [장치 관리자] → [네트워크 어댑터] → 쓰는 어댑터 → [전원 관리] → [이 장치가 컴퓨터의 대기 모드를 해제할 수 있음] 켜기','같은 창 [고급] → [Wake on Magic Packet] 사용','완전히 끈 상태에서도 켜려면 PC 바이오스(UEFI)에서 Wake on LAN(또는 Power On By PCI-E) 켜기'],
+            en:['Set up on the PC (once)','Connect the PC to the router with a cable (PCs on Wi-Fi often cannot be woken when off)','Windows [Device Manager] → [Network adapters] → your adapter → [Power Management] → turn on [Allow this device to wake the computer]','Same window [Advanced] → [Wake on Magic Packet] Enabled','To turn on a fully shut down PC, enable Wake on LAN (or Power On By PCI-E) in the PC BIOS (UEFI)'],
+            ja:['PC側の準備（一度だけ）','PCをルーターに有線LANで接続（Wi-Fi接続のPCは電源オフから起動しにくい）','Windows［デバイス マネージャー］→［ネットワーク アダプター］→ 使用中のアダプター →［電源の管理］→［このデバイスで、コンピューターのスタンバイ状態を解除できるようにする］をオン','同じ画面［詳細設定］→［Wake on Magic Packet］を有効','完全にシャットダウンしたPCも起動するにはBIOS（UEFI）でWake on LAN（またはPower On By PCI-E）を有効']}[L]||null;
+  function showHelp(){ if(!HELP) return; const h=$('wolHelp'); h.innerHTML=''; const b=document.createElement('b'); b.textContent=HELP[0]; h.appendChild(b); const ol=document.createElement('ol'); ol.style.margin='6px 0 0 18px'; ol.style.padding='0'; HELP.slice(1).forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ol.appendChild(li); }); h.appendChild(ol); h.style.display=''; }
+  let timer=0, again=0;
+  btn.onclick=()=>{
+    let ok=false; try{ ok=A.wakePc(); }catch(e){}
+    if(ok) window.__woke=Date.now();
+    msg.style.display=''; if(!ok){ msg.textContent=(TX||[])[3]||''; return; }
+    clearInterval(timer); clearTimeout(again); let left=90; btn.disabled=true; btn.style.display='none';
+    const big=$('wolBig'), sec=$('wolSec'); big.style.display='';
+    const done=()=>{ clearInterval(timer); clearTimeout(again); big.style.display='none'; btn.style.display=''; btn.disabled=false; };
+    $('wolStop').onclick=()=>{ done(); msg.style.display=''; msg.style.color=''; msg.textContent=(STOPT[L]||STOPT.ko); };   /* 피클: 멈추면 다시 누를 수 있다는 안내 */   /* 피클: 큰 숫자 + 그만 기다리기 */
+    const tick=()=>{ sec.textContent=String(Math.max(left,0)); msg.textContent=TX[0]+left+TX[1]; msg.style.color=''; if(left%5===0) check(); if(--left<0){ done(); msg.textContent=TX[2]; msg.style.color='#D64545'; showHelp(); } };   /* 피클: 실패는 강조색 */
+    tick(); timer=setInterval(()=>{ if(!$('s-stale').classList.contains('on')){ done(); return; } tick(); },1000);
+    again=setTimeout(()=>{ try{ A.wakePc(); }catch(e){} },15000);   // 한 번 더 (어댑터가 늦게 깨는 경우)
+  };
+})();
 /* 뮤즈검수 M-019: 로그아웃할 때 이 계정의 인터넷 중계 연결도 모두 닫는다 (실패해도 로그아웃은 한다) */
 async function kickRelay(){try{const session=await getSess();if(session)await (async()=>{for(const u of (/(^|\.)hitdeck\.sinabroad\.com$/.test(location.hostname)?['/relay/v1/kick']:[]).concat(['https://hitdeck-relay.luffykim14.workers.dev/v1/kick'])){try{const r=await fetch(u,{method:'POST',headers:{Authorization:'Bearer '+session.access_token}});if(r.ok)break;}catch(e){}}})();}catch(e){}}
 $('logoutLink').onclick=async(e)=>{e.preventDefault();
@@ -218,11 +277,12 @@ $('dlMail').onclick=async()=>{
   if(AT||RT)history.replaceState(null,'',SELF);
   if(!HDAuth.app&&IN_APP&&AT&&RT){try{await sb.auth.setSession({access_token:AT,refresh_token:RT});}catch(e){}}
   /* 뮤즈검수 M-069: 로그인 복귀 때 주소 # 뒤에 붙어 온 토큰을 주소창·기록에서 지운다 */
-  if(!HDAuth.app){try{await sb.auth.getSession();if(/access_token=|refresh_token=/.test(location.hash))history.replaceState(null,'',SELF);}catch(e){}}
+  slowWatch(true);   // 12/17: 첫 확인 전부터 지켜봄
+  if(!HDAuth.app){try{await tmo(sb.auth.getSession(),8000);if(/access_token=|refresh_token=/.test(location.hash))history.replaceState(null,'',SELF);}catch(e){}}
   // 폰 패드 ⋮ → 로그아웃 (브라우저로 연 경우)
   if(Q.get('logout')==='1'&&!HDAuth.app){
     await kickRelay();
-    try{const s=await getSess();if(s)await HDLink.release(s.access_token);}catch(e){}   // r33: 이 폰의 지금 폰 자리도 내려놓는다
+    try{const s=await getSess();if(s)await HDLink.release(s.access_token);}catch(e){}   // r33: 이 스마트폰의 지금 폰 자리도 내려놓는다
     try{await sb.auth.signOut({scope:'local'});}catch(e){}
     try{localStorage.removeItem('padUrl');}catch(e){}
     history.replaceState(null,'',SELF);
