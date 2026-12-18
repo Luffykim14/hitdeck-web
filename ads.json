@@ -33,18 +33,18 @@
         {
           "title": "히트덱 스탠다드 · 프로",
           "label": "준비 중",
-          "text": "스탠다드 월 4,800원, 프로 월 8,800원, 지금은 테스트 기간이라 모든 기능 무료 체험 가능",
+          "text": "스탠다드 월 4,800원, 프로 월 8,800원, 지금은 테스트 기간이라 모든 기능을 무료로 써 볼 수 있어요",
           "href": "./#pricing",
           "cta": "요금 보기",
           "color": "#4F5BFF",
           "title_en": "HitDeck Standard · Pro",
           "label_en": "Coming soon",
-          "text_en": "Standard ₩4,800/month, Pro ₩8,800/month, every feature free to try during the test period",
+          "text_en": "Standard ₩4,800 / month, Pro ₩8,800 / month. Every feature is free to try during the test period",
           "href_en": "en/#pricing",
           "cta_en": "See pricing",
           "title_ja": "HitDeck スタンダード・プロ",
           "label_ja": "準備中",
-          "text_ja": "スタンダード月4,800ウォン、プロ月8,800ウォン、テスト期間中はすべての機能を無料で利用可能",
+          "text_ja": "スタンダード月額 ₩4,800、プロ月額 ₩8,800。テスト期間中は、すべての機能を無料で試せます",
           "href_ja": "ja/#pricing",
           "cta_ja": "料金を見る"
         }
@@ -57,20 +57,20 @@
     "items": [
       {
         "title": "스탠다드 · 프로 요금제 준비 중",
-        "text": "지금은 테스트 기간, 모든 기능 무료 체험 가능",
+        "text": "지금은 테스트 기간이라 모든 기능을 무료로 써 볼 수 있어요",
         "href": "https://hitdeck.sinabroad.com/#pricing",
         "color": "#4F5BFF"
       },
       {
         "title": "덱 갤러리",
-        "text": "다른 사람이 만든 덱 그대로 가져오기",
+        "text": "다른 사람이 만든 덱을 그대로 가져올 수 있어요",
         "href": "https://hitdeck.sinabroad.com/gallery.html",
         "color": "#2F38C9",
         "title_en": "Deck gallery",
-        "text_en": "Import decks made by other users as they are",
+        "text_en": "Import decks other people made, as they are",
         "href_en": "https://hitdeck.sinabroad.com/en/gallery.html",
         "title_ja": "デッキギャラリー",
-        "text_ja": "ほかの人が作ったデッキをそのまま取り込み",
+        "text_ja": "ほかの人が作ったデッキを、そのまま取り込めます",
         "href_ja": "https://hitdeck.sinabroad.com/ja/gallery.html"
       },
       {
