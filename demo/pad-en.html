@@ -956,7 +956,7 @@ document.getElementById('mpro').addEventListener('click', () => { openMenu(false
 /* r32 (루피 결정 1): 플레이 가격을 못 읽었을 때 보여 줄 값. 여기 한 곳만 고치면 된다 */
 const PRICE = { std_monthly: '₩4,800', pro_monthly: '₩8,800', std_yearly: '₩51,840', pro_yearly: '₩95,040' };
 const FALLBACK = { std: '월 ' + PRICE.std_monthly, pro: '월 ' + PRICE.pro_monthly };
-let shopPer = 'monthly';   // v0.31.0 월간·연간 (연간 20% 할인, 플레이에 yearly Default Plan)
+let shopPer = 'monthly';   // v0.31.0 월간·연간 (연간 10% 할인, 플레이에 yearly Default Plan)
 let prices = null;
 function loadPrices() {
   if (prices || !(window.HitDeckApp && HitDeckApp.prices)) return;
@@ -993,7 +993,7 @@ function openShop() {
   let h = '<div class="shh"><b>HitDeck plans</b><span class="rcx" id="shopx">✕</span></div>';
   const hasYr = !!(prices && (prices.std_yearly || prices.pro_yearly));
   if (!hasYr) shopPer = 'monthly';
-  if (hasYr) h += '<div class="shper"><span data-per="monthly" class="' + (shopPer === 'monthly' ? 'on' : '') + '">월간</span><span data-per="yearly" class="' + (shopPer === 'yearly' ? 'on' : '') + '">연간 <em>20% 할인</em></span></div>';
+  if (hasYr) h += '<div class="shper"><span data-per="monthly" class="' + (shopPer === 'monthly' ? 'on' : '') + '">Monthly</span><span data-per="yearly" class="' + (shopPer === 'yearly' ? 'on' : '') + '">Yearly <em>10% off</em></span></div>';
   h += '<div class="shnow">Current plan <b>' + nowName + '</b>' + (rank < 2 && state && state.pro ? '<br>During the test period, all Pro features are open' : '') + (state && state.acct ? '' : '<br>To pay, first sign in on the PC with Kakao, Google, Apple or Microsoft') + '</div>';   // 피클 PK-007
   tiers.forEach(t => {
     const cur = rank === t[1], hl = t[0] === 'pro' && rank < 2;
@@ -1009,8 +1009,8 @@ function openShop() {
     } else if (cur && t[0] !== 'free' && !unpaid && shopPer !== curPer && prices && prices[key]) {
       // 같은 등급에서 결제 주기만 Change (월간 → 연간은 바로, 연간 → 월간은 다음 결제일부터)
       const toYr = shopPer === 'yearly';
-      h += '<div class="plan' + (toYr ? '' : ' ghost') + '" data-sku="' + key + '">' + (toYr ? '연간으로 Change (20% 할인)' : '월간으로 Change') + '</div><div class="tnote">' + (toYr ? 'Switches right away. Your remaining time carries over as days' : 'Switches on your next billing date') + '</div>';
-    } else if (cur) h += '<div class="plan ghost">Current plan' + (t[0] !== 'free' && !unpaid && subPer ? (curPer === 'yearly' ? ' · 연간' : ' · 월간') : '') + '</div>';
+      h += '<div class="plan' + (toYr ? '' : ' ghost') + '" data-sku="' + key + '">' + (toYr ? 'Switch to yearly (10% off)' : 'Switch to monthly') + '</div><div class="tnote">' + (toYr ? 'Switches right away. Your remaining time carries over as days' : 'Switches on your next billing date') + '</div>';
+    } else if (cur) h += '<div class="plan ghost">Current plan' + (t[0] !== 'free' && !unpaid && subPer ? (curPer === 'yearly' ? ' · Yearly' : ' · Monthly') : '') + '</div>';
     else if (t[0] !== 'free') {
       // v0.28.0: 이미 다른 유료 등급이면 'Change' (올리면 바로·남은 기간은 날짜로 넘김, 내리면 다음 결제일부터)
       const sw = rank > 0 && !unpaid, up = t[1] > rank;
