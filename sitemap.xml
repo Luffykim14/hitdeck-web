@@ -93,4 +93,5 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/pc"/>
   </url>
   <url><loc>https://hitdeck.sinabroad.com/oss</loc><lastmod>2026-12-18</lastmod><priority>0.2</priority></url>
+  <url><loc>https://hitdeck.sinabroad.com/releases</loc><lastmod>2026-12-19</lastmod><priority>0.3</priority></url>
 </urlset>

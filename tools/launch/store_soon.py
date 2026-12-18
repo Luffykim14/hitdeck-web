@@ -105,6 +105,14 @@ if __name__ == '__main__':
         print(p, n)
     if mode in ('--open', '--launch'):
         launch_text()
+        try:   # 12/19: 업데이트 기록 1.0.0 공개 (날짜는 오늘, 내용은 출시 날 실기기 ✅만 남겼는지 먼저 확인)
+            import datetime
+            rj = json.load(open('releases.json', encoding='utf-8'))
+            for it in rj.get('items', []):
+                if it.get('version') == '1.0.0' and not it.get('published'):
+                    it['published'] = True; it['date'] = it.get('date') or datetime.date.today().isoformat()
+            open('releases.json', 'w', encoding='utf-8').write(json.dumps(rj, ensure_ascii=False, indent=2) + '\n'); print('releases.json 1.0.0 공개')
+        except FileNotFoundError: pass
         pj = json.load(open('plans.json', encoding='utf-8')); pj['store_live'] = True
         open('plans.json', 'w', encoding='utf-8').write(json.dumps(pj, ensure_ascii=False, indent=2) + '\n')
     print('total', total)

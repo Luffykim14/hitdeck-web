@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업데이트 기록 | 히트덱</title>
+<meta name="description" content="히트덱 PC 프로그램과 히트덱 패드 앱의 업데이트 기록">
+<link rel="icon" href="favicon.ico?v=3">
+<link rel="canonical" href="https://hitdeck.sinabroad.com/releases">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+body{font-family:Pretendard,-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;color:#2B2B33;background:#F5F6F8;line-height:1.75;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:60px 24px 80px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}
+.langs{font-size:13px;margin-bottom:18px}.langs a,.langs b{margin-right:10px}
+a{color:#4F5BFF}
+.rel{background:#fff;border:1px solid #E3E5EB;border-radius:14px;padding:18px 22px;margin:16px 0}
+.rel h2{font-size:18px;margin:0;color:#2B2B33}.rel .d{color:#8A8A95;font-size:13px;margin-left:8px;font-weight:400}
+.rel li{font-size:14.5px;color:#44444d}
+.empty{color:#6B6878;font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="langs" id="langs"></div>
+<h1 id="h">업데이트 기록</h1>
+<p class="empty" id="lead">히트덱 PC 프로그램과 히트덱 패드 앱에서 바뀐 점이에요</p>
+<div id="list"></div>
+<p style="margin-top:40px;font-size:13px"><a href="./" id="home">히트덱 홈</a></p>
+</div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search).get('lang');var L=(q||(navigator.language||'ko')).slice(0,2);if(['ko','en','ja'].indexOf(L)<0)L='en';
+var T={ko:{h:'업데이트 기록',lead:'히트덱 PC 프로그램과 히트덱 패드 앱에서 바뀐 점이에요',empty:'정식 출시 날부터 이곳에 업데이트 기록을 올려요',home:'히트덱 홈',home_u:'./'},
+en:{h:'Release notes',lead:'What’s new in the HitDeck PC program and the HitDeck Pad app',empty:'Release notes start here on launch day',home:'HitDeck home',home_u:'en/'},
+ja:{h:'アップデート履歴',lead:'HitDeckのPCソフトとHitDeck Padアプリの変更点です',empty:'正式リリースの日から、ここにアップデート履歴を掲載します',home:'HitDeckホーム',home_u:'ja/'}}[L];
+document.documentElement.lang=L;document.title=T.h+(L==='ko'?' | 히트덱':' | HitDeck');
+document.getElementById('h').textContent=T.h;document.getElementById('lead').textContent=T.lead;
+var hm=document.getElementById('home');hm.textContent=T.home;hm.href=T.home_u;
+document.getElementById('langs').innerHTML=['ko','en','ja'].map(function(x){var n={ko:'한국어',en:'English',ja:'日本語'}[x];return x===L?'<b>'+n+'</b>':'<a href="?lang='+x+'">'+n+'</a>'}).join('');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+fetch('releases.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+var it=(j.items||[]).filter(function(x){return x.published===true});var el=document.getElementById('list');
+if(!it.length){el.innerHTML='<p class="empty">'+esc(T.empty)+'</p>';return}
+el.innerHTML=it.map(function(x){return '<div class="rel"><h2>v'+esc(x.version)+(x.date?'<span class="d">'+esc(x.date)+'</span>':'')+'</h2><ul>'+(x[L]||x.ko||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'}).join('')
+}).catch(function(){document.getElementById('list').innerHTML='<p class="empty">'+esc(T.empty)+'</p>'})})();
+</script>
+</body>
+</html>

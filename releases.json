@@ -1,0 +1,13 @@
+{
+  "_설명": "업데이트 기록 (releases.html이 읽음). published=false는 숨김. 1.0.0은 출시 날 실기기 ✅ 항목만 남기고 published=true로 (store_soon.py --launch가 켬). 새 버전마다 맨 위에 추가",
+  "items": [
+    {
+      "version": "1.0.0",
+      "date": "",
+      "published": false,
+      "ko": ["정식 출시: PC 프로그램은 Microsoft 스토어, 스마트폰 앱 히트덱 패드는 구글 플레이에서 받을 수 있어요", "스탠다드·프로 요금제 판매 시작 (출시 기념가 2027년 3월 31일까지), 처음 가입하면 프로 3일 무료", "버튼을 원하는 칸에 자유롭게 놓을 수 있어요 (빈칸 그대로 두기)", "안드로이드 홈 화면 위젯이 최대 48칸까지 커져요", "프로: 스마트폰으로 PC 화면 보기·트랙패드·키보드, 밖에서도 연결 (종단간 암호화)", "안내·오류 문구를 더 읽기 쉽게 다듬었어요"],
+      "en": ["Official launch: get the PC program from Microsoft Store and the HitDeck Pad app from Google Play", "Standard and Pro plans go on sale (launch price until March 31, 2027), and new accounts get 3 days of Pro free", "Place buttons in any cell you like, empty cells stay empty", "The Android home screen widget now grows up to 48 cells", "Pro: see your PC screen on your smartphone with trackpad and keyboard, from anywhere (end-to-end encrypted)", "Clearer messages and guidance throughout"],
+      "ja": ["正式リリース：PCソフトはMicrosoft Store、スマートフォンアプリHitDeck PadはGoogle Playから入手できます", "スタンダード・プロの販売開始（発売記念価格は2027年3月31日まで）、新規登録でプロ3日間無料", "ボタンを好きなマスに自由に置けます（空きマスはそのまま）", "Androidのホーム画面ウィジェットが最大48マスまで大きくなります", "プロ：スマートフォンでPC画面の表示・トラックパッド・キーボード、外出先からも接続（エンドツーエンド暗号化）", "案内やエラーの文章を読みやすくしました"]
+    }
+  ]
+}
