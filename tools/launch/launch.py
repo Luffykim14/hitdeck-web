@@ -11,9 +11,9 @@
   3) ads.json   : 테스트 기간 광고 문구(PC 배너·갤러리 배너)를 출시 문구로 바꾼다 (피클 PK-026)
   4) --android-public : 구글 플레이 정식 공개 날 함께 주면 plans.json android_public=true(홈페이지 안드로이드 버튼 → 플레이),
                         ads.json android.test_mode=false(실제 광고). 플레이 공개 전에는 주지 마세요.
-  5) --store-live : 마이크로소프트 스토어 공개 날 주면 plans.json store_live=true
-                     (홈페이지 Windows 받기 버튼 → 스토어, exe 직접 받기는 버튼 아래 작은 링크).
-                     이것만 따로 켤 때: python3 tools/launch/launch.py --store-live
+  5) 마이크로소프트 스토어 공개 날은 이 파일 대신 python3 tools/launch/store_soon.py --launch
+     (exe 링크 24곳 → 스토어 버튼 + store_live=true까지 한 번에, 12/18 리허설 통과).
+     --store-live는 store_live 값만 켬 — 버튼 글자는 안 바뀌므로 단독으로 쓰지 않음
 그다음 main·gh-pages에 올리면 끝 (올리는 일은 평소 배포 순서 그대로).
 """
 import argparse, json, re, sys, pathlib, datetime
@@ -51,9 +51,9 @@ def launch_ads(android_public):
     for it in ads.get("web", {}).get("slots", {}).get("gallery", []):
         if "테스트 기간" in it.get("text", ""):
             it["label"] = "요금"
-            it["text"] = "스탠다드 월 4,800원, 프로 월 8,800원, 연간 결제 10% 할인"
-            it["label_en"], it["text_en"] = "Plans", "Standard ₩4,800/month, Pro ₩8,800/month, 10% off with yearly billing"
-            it["label_ja"], it["text_ja"] = "料金", "スタンダード月4,800ウォン、プロ月8,800ウォン、年額10%割引"
+            it["text"] = "출시 기념가 스탠다드 월 4,800원 · 프로 월 8,800원 (2027년 3월 31일까지), 연간 10% 할인"
+            it["label_en"], it["text_en"] = "Plans", "Launch price Standard ₩4,800/mo · Pro ₩8,800/mo until Mar 31, 2027, 10% off yearly"
+            it["label_ja"], it["text_ja"] = "料金", "リリース記念価格 スタンダード月4,800ウォン、プロ月8,800ウォン（2027年3月31日まで）、年額10%割引"
             it["title_en"], it["title_ja"] = "HitDeck Standard · Pro", "HitDeck スタンダード・プロ"
     if android_public:
         ads.setdefault("android", {})["test_mode"] = False
