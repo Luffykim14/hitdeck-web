@@ -2,7 +2,7 @@
   "version": "0.15.1",
   "url": "https://luffykim14.github.io/hitdeck-web/download/HitDeck.exe",
   "sha256": "c3334b01ec1bb7301da74cf6051846983e1ac53486617a7ce8d0f37254794174",
-  "notes": "홈페이지 주소 hitdeck.sinabroad.com 으로 변경, 업데이트 파일도 더 빠르고 안정적인 곳에서 받기",
+  "notes": "홈페이지 주소 hitdeck.sinabroad.com 으로 변경, 업데이트 파일 받는 곳도 더 빠르고 안정적인 곳으로 변경",
   "android": {
     "versionCode": 48,
     "apk": "https://hitdeck.sinabroad.com/download/HitDeckPad.apk",
