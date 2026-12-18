@@ -42,7 +42,7 @@ td:first-child{width:38%;font-weight:600;color:#2B2B33}
 <!-- <figure class="ill"><img alt="" loading="lazy" src="media/security-1.png" width="1200" height="675"/></figure> -->
 <h2>2. What is and isn't encrypted</h2>
 <table><tr><th>Connection</th><th>Encrypted</th></tr><tr><td>Same Wi-Fi, Android app</td><td>Yes. The app checks your PC's certificate fingerprint, which it got from the QR code or your account, and won't connect if it doesn't match.</td></tr><tr><td>Same Wi-Fi, phone browser (including iPhone)</td><td><b>No.</b> So this connection can only press buttons. Screen view, trackpad and keyboard are blocked.</td></tr><tr><td>Elsewhere, direct between phone and PC</td><td>Yes. From PC v0.32.0, the PC signs the direct-connection details with its own key, and the phone uses the direct connection only if the signature checks out.</td></tr><tr><td>Elsewhere, through the HitDeck relay server</td><td>Yes (end-to-end encrypted from PC v0.32.0). Each time they connect, the phone and PC make a new key and lock button requests and replies, the trackpad and the PC screen with it. The relay server only passes data on and can't unlock it. The phone checks the signature made with the PC's own key, and won't connect if the key differs from the PC on your account or the PC it connected to before. If the PC runs an older version, only phone to server and server to PC are each encrypted.</td></tr><tr><td>Sign-in and cloud backup</td><td>Yes (HTTPS).</td></tr></table>
-<p>To refuse browser connections on the same Wi-Fi altogether, turn on ‘Accept connections from the phone app only (encrypted)’ in the [Phone link] window on your PC.</p>
+<p>To refuse browser connections on the same Wi-Fi altogether, turn on ‘Accept connections from the smartphone app only (encrypted)’ in the [Smartphone link] window on your PC.</p>
 <!-- 피클 그림 자리 security-2: 앱은 암호화, 브라우저는 버튼만. 그림이 오면 아래 주석을 풀고 media/security-2.png (가로 1200px) 를 넣는다 -->
 <!-- <figure class="ill"><img alt="" loading="lazy" src="media/security-2.png" width="1200" height="675"/></figure> -->
 <h2>3. The relay server only links devices</h2>
@@ -50,6 +50,10 @@ td:first-child{width:38%;font-weight:600;color:#2B2B33}
 <p>The relay checks your sign-in and links only the PC and phones on the same account. It doesn't store what passes through. It keeps only timestamps, such as when your PC last connected. Each account links one PC and one smartphone, and signing in on another smartphone with the same account disconnects the one you used before.</p>
 <p>From PC v0.32.0, data is end-to-end encrypted between phone and PC, so the relay server can't read it either. Once a phone and PC have connected with end-to-end encryption, they no longer connect through the relay without it.</p>
 <p>When you sign out or delete your account, all of that account's relay connections are closed.</p>
+<ul>
+<li><b>What the relay knows</b>: whether your sign-in is valid, whether your account's PC and smartphone are connected right now, and when your PC last connected</li>
+<li><b>What the relay can't see</b> (PC v0.32.0 or later): button requests and replies, trackpad and keyboard input, your PC screen and files you send</li>
+</ul>
 <!-- 피클 그림 자리 security-3: 중계 서버는 전달만. 그림이 오면 아래 주석을 풀고 media/security-3.png (가로 1200px) 를 넣는다 -->
 <!-- <figure class="ill"><img alt="" loading="lazy" src="media/security-3.png" width="1200" height="675"/></figure> -->
 <h2>4. Risky buttons are left out of other people's decks</h2>
@@ -57,7 +61,7 @@ td:first-child{width:38%;font-weight:600;color:#2B2B33}
 <ul><li>Buttons that run commands, run programs or open files</li><li>Buttons that open addresses other than web (http/https) addresses</li><li>Sound files on a network path</li><li>Shortcuts that use the Windows key</li></ul>
 <p>Buttons you make yourself aren't changed.</p>
 <h2>5. What isn't done yet</h2>
-<ul><li><b>If HitDeck on your PC is older than v0.32.0, the relay is not end-to-end encrypted.</b> In that case data is unencrypted inside the server while it passes through. It is not stored. Please update the PC to the latest version.</li><li><b>End-to-end encryption protects what you send.</b> But your sign-in details pass through the relay server so it can check them, so it can't fully protect you if the server itself is attacked.</li><li><b>Phone-browser connections aren't encrypted.</b> That's why they can only press buttons. Where others on the same Wi-Fi could listen, use the Android app or the ‘phone app only’ option above.</li><li><b>The PC program isn't code-signed yet.</b> So Windows may show a warning the first time you run it. Download it only from this site.</li><li>There's no iPhone app yet.</li></ul>
+<ul><li><b>If HitDeck on your PC is older than v0.32.0, the relay is not end-to-end encrypted.</b> In that case data is unencrypted inside the server while it passes through. It is not stored. Please update the PC to the latest version.</li><li><b>End-to-end encryption protects what you send.</b> But your sign-in details pass through the relay server so it can check them, so it can't fully protect you if the server itself is attacked.</li><li><b>Phone-browser connections aren't encrypted.</b> That's why they can only press buttons. Where others on the same Wi-Fi could listen, use the Android app or the ‘smartphone app only’ option above.</li><li><b>The PC program isn't code-signed yet.</b> So Windows may show a warning the first time you run it. Download it only from this site.</li><li>There's no iPhone app yet.</li></ul>
 <h2>6. If the internet drops</h2>
 <p>Same Wi-Fi connections work without internet. A paid plan keeps working offline for up to 3 days after it was last checked. After that it switches to Free until it can check again.</p>
 <h2>7. Deleting</h2>

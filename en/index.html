@@ -374,6 +374,7 @@ a.m-card:hover{transform:translateY(-4px)}
 /* 자주 묻는 질문 */
 .faq-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,5vw,72px);align-items:start}
 .faq-grid h2{position:sticky;top:104px}
+.faq-h{font-size:14px;font-weight:700;color:#6B6878;margin:32px 0 10px;letter-spacing:0}.faq-g:first-child .faq-h{margin-top:0}
 @media(max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}.faq-grid h2{position:static}}
 details{border-bottom:1.5px solid var(--line)}
 details:first-of-type{border-top:1.5px solid var(--line)}
@@ -865,7 +866,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>My phone</span></div><div class="line"><div class="lb">App: encrypted</div></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>My PC</span></div></div>
 </div>
 <div class="lane out">
-<div><h3>Another Wi-Fi or mobile data: over the internet (Pro)</h3><p>Turn on ‘Connect from anywhere’ in the [Phone link] window on your PC, and sign in to the same account on both. Screen and trackpad first look for a direct path between phone and PC, and go through the HitDeck relay server where that path is blocked.</p></div>
+<div><h3>Another Wi-Fi or mobile data: over the internet (Pro)</h3><p>Turn on ‘Connect from outside’ in the [Smartphone link] window on your PC, and sign in to the same account on both. Screen and trackpad first look for a direct path between phone and PC, and go through the HitDeck relay server where that path is blocked.</p></div>
 <div class="wire"><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></picture></i><span>My phone</span></div><div class="line dash"></div><div class="node mid"><i><picture><img alt="" loading="lazy" src="pad-icons/white/globe.png"/></picture></i><span>Direct or relay</span></div><div class="line dash"></div><div class="node"><i><picture><img alt="" loading="lazy" src="pad-icons/white/desktop.png"/></picture></i><span>My PC</span></div></div>
 </div>
 </div>
@@ -879,7 +880,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <ol class="steps">
 <li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-download-simple-bold.png"/></span><h3>Download and run HitDeck on your PC</h3><p>It runs from a single file, no installer. New versions download by themselves. Windows 10/11 (64-bit).</p></li>
-<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-qr-code-bold.png"/></span><h3>Scan the QR code with your phone</h3><p>Scan the QR code in the [Phone link] window on your PC with the phone camera, and the button pad opens in the browser. Nothing to install on the phone. On iPhone, tap Share in Safari, then ‘Add to Home Screen’ to use it like an app.</p></li>
+<li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-qr-code-bold.png"/></span><h3>Scan the QR code with your phone</h3><p>Scan the QR code in the [Smartphone link] window on your PC with the phone camera, and the button pad opens in the browser. Nothing to install on the phone. On iPhone, tap Share in Safari, then ‘Add to Home Screen’ to use it like an app.</p></li>
 <li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></span><h3>For more, use the app and sign in</h3><p>With the Android app (HitDeck Pad, Android 8.0 or later), the connection is encrypted and you can use widgets and remote control. Sign in with Kakao, Google or Microsoft on both, and they connect automatically next time. With Pro, they also connect from elsewhere.</p></li>
 </ol>
 <div class="get">
@@ -979,6 +980,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 </div>
 <p class="trial">After launch, <strong>new accounts get Pro free for 3 days</strong>. No card needed, and when the 3 days end you go back to Free (or the plan you paid for). Once per sign-in account. If you sign up before launch, you get the same 3 days on launch day. Give a friend your invite code, and when they sign in on their own PC you get <strong>3 more days of Pro</strong> (once per PC).</p>
+<p class="price-note">Prices shown include VAT</p>
 <p class="price-note" data-webpay-off="">Paid plans are monthly or yearly subscriptions through Google Play. Yearly is 10% off. Current prices are launch prices, and the regular prices (Standard ₩6,500, Pro ₩11,500 a month) apply from April 1, 2027; current subscribers are told 30 days ahead and asked to agree first. For now you can pay only in the HitDeck Pad Android app; payment for iPhone-only or PC-only users is in preparation. You can cancel any time, and a plan works on the PC and phones of the same account. See the <a href="terms.html#en">Terms and refund policy</a>.</p>
 <p class="price-note" data-webpay="" hidden="">Even with only an iPhone or a PC, you can <a href="pay.html?lang=en">pay on the website</a>. Pay for a monthly or yearly plan by card and cancel any time on <a href="subscription.html?lang=en">My subscription</a>. In the HitDeck Pad Android app you pay through Google Play as before.</p>
 </div>
@@ -1016,62 +1018,74 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="faq-grid">
 <h2>FAQ</h2>
 <div class="faq">
-<details>
-<summary>Is it really free?</summary>
-<p>Yes. One preset and up to 20 buttons are free with no time limit. The free plan may show ads. <span data-beta="">During the test period, Standard and Pro features are open too.</span></p>
-</details>
-<details>
-<summary>Windows shows a warning when I run it</summary>
-<p>The PC program isn't code-signed yet, so Windows may show an ‘unknown publisher’ warning the first time. Click <b>[More info] → [Run anyway]</b> to run it. After that, updates come from inside the program.</p>
-</details>
+<div class="faq-g"><h3 class="faq-h">Getting started</h3>
 <details>
 <summary>My phone won't connect to my PC</summary>
 <p>First check that both are on the <b>same Wi-Fi</b> (same router). If a Windows Firewall window appears the first time, click [Allow access]. If the Windows network is set to ‘Public’, change it to ‘Private’. Guest Wi-Fi that blocks devices from talking to each other won't work.</p>
 </details>
 <details>
 <summary>Can I use it away from home?</summary>
-<p>Yes, with Pro. Turn on ‘Connect from anywhere’ in the [Phone link] window on your PC and sign in to the same account on phone and PC. Then buttons, trackpad, keyboard and screen view work from another Wi-Fi or mobile data.</p>
-</details>
-<details>
-<summary>Are my connection and data safe?</summary>
-<p>The Android app checks your PC's certificate and encrypts the connection. Direct connections from outside, the relay server and cloud backup are encrypted too. A phone-browser connection isn't encrypted, so it can only press buttons. Presets are saved on your PC, and when you sign in they're backed up to your account only. See <a href="en/security.html">Security</a> and the <a href="en/privacy.html">Privacy Policy</a></p>
+<p>Yes, with Pro. Turn on ‘Connect from outside’ in the [Smartphone link] window on your PC and sign in to the same account on phone and PC. Then buttons, trackpad, keyboard and screen view work from another Wi-Fi or mobile data.</p>
 </details>
 <details>
 <summary>Does it work on iPhone?</summary>
-<p>There's no iPhone app yet. Scan the QR code in the [Phone link] window and open it in Safari to use the button pad, and add it to the Home Screen to use it full screen. App-only features such as widgets aren't available.</p>
-</details>
-<details>
-<summary>How do I cancel a subscription?</summary>
-<p>Once paid plans go on sale, you can cancel any time in Play Store → [Payments & subscriptions], or in <a href="subscription.html">My subscription</a> if you paid on our website. Deleting the app or the PC program does not cancel a subscription, so please cancel it separately. You keep your plan until the paid period ends, and your buttons and presets stay.</p>
-</details>
-<details>
-<summary>How do I remove HitDeck from my PC?</summary>
-<p>In the PC program, open [Settings] and click [Remove HitDeck completely] at the bottom. It removes auto-start, the Task Scheduler entry and the program files, and you can choose to keep your buttons and settings. To delete your account and cloud backup too, use [Delete account] in the account menu first. Cancel a subscription separately in the Play Store.</p>
-</details>
-<details>
-<summary>My antivirus blocks HitDeck</summary>
-<p>Because it's a new, unsigned program, some antivirus software may block it. If you downloaded HitDeck.exe from this site, add it to your antivirus allow list or exceptions. If you see an error, send it from [Settings] → [Report a problem] in the PC program, or email ad.sinabro@gmail.com with a screenshot, your Windows version and the antivirus name.</p>
-</details>
-<details>
-<summary>What happens to my decks if I change PCs?</summary>
-<p>If you're signed in, your decks are backed up to your account and come back when you sign in on the new PC. If not, use [···] next to the preset name → [Export to file (.hitdeck)] to save them first.</p>
+<p>There's no iPhone app yet. Scan the QR code in the [Smartphone link] window and open it in Safari to use the button pad, and add it to the Home Screen to use it full screen. App-only features such as widgets aren't available.</p>
 </details>
 <details>
 <summary>Which Android versions are supported?</summary>
 <p>The HitDeck Pad app installs on Android 8.0 or later. On older phones, scan the QR code and use the button pad in Chrome (without widgets or phone volume control).</p>
 </details>
 <details>
+<summary>Which PCs and phones are supported?</summary>
+<p>PC: Windows 10 or 11 (64-bit). Phone: the HitDeck Pad app runs on Android 8.0 or later, and on iPhone you can use the button pad in Safari. Hiding the PC screen and the virtual monitor need Windows 10 2004 or later.</p>
+</details>
+</div>
+<div class="faq-g"><h3 class="faq-h">Plans & payment</h3>
+<details>
+<summary>Is it really free?</summary>
+<p>Yes. One preset and up to 20 buttons are free with no time limit. The free plan may show ads. <span data-beta="">During the test period, Standard and Pro features are open too.</span></p>
+</details>
+<details>
+<summary>How do I cancel a subscription?</summary>
+<p>Once paid plans go on sale, you can cancel any time in Play Store → [Payments & subscriptions], or in <a href="subscription.html">My subscription</a> if you paid on our website. Deleting the app or the PC program does not cancel a subscription, so please cancel it separately. You keep your plan until the paid period ends, and your buttons and presets stay.</p>
+</details>
+<details>
 <summary>How do I get a refund?</summary>
 <p>If it's within 7 days of payment and you haven't used paid features, you get a full refund. If you paid on Google Play, use [Request a refund] in your Google Play order history or email ad.sinabro@gmail.com. If you paid on our website, email ad.sinabro@gmail.com with your account and payment date. See the <a href="terms.html#en">Terms and refund policy</a> for details.</p>
+</details>
+</div>
+<div class="faq-g"><h3 class="faq-h">PC program</h3>
+<details>
+<summary>Windows shows a warning when I run it</summary>
+<p>The PC program isn't code-signed yet, so Windows may show an ‘unknown publisher’ warning the first time. Click <b>[More info] → [Run anyway]</b> to run it. After that, updates come from inside the program.</p>
+</details>
+<details>
+<summary>My antivirus blocks HitDeck</summary>
+<p>Because it's a new, unsigned program, some antivirus software may block it. If you downloaded HitDeck.exe from this site, add it to your antivirus allow list or exceptions. If you see an error, send it from [Settings] → [Report a problem] in the PC program, or email ad.sinabro@gmail.com with a screenshot, your Windows version and the antivirus name.</p>
+</details>
+<details>
+<summary>How do I remove HitDeck from my PC?</summary>
+<p>In the PC program, open [Settings] and click [Remove HitDeck completely] at the bottom. It removes auto-start, the Task Scheduler entry and the program files, and you can choose to keep your buttons and settings. To delete your account and cloud backup too, use [Delete account] in the account menu first. Cancel a subscription separately in the Play Store.</p>
+</details>
+<details>
+<summary>How do I remove the virtual monitor driver?</summary>
+<p>In HitDeck on your PC, open [Smartphone link] → [Virtual monitor] → [Remove virtual monitor]. The Microsoft Store version of HitDeck can't install or remove the virtual monitor, so if you installed it with the website version, remove it there. You can also remove Virtual Display Driver yourself in Windows [Device Manager] → [Display adapters].</p>
+</details>
+</div>
+<div class="faq-g"><h3 class="faq-h">Data & support</h3>
+<details>
+<summary>Are my connection and data safe?</summary>
+<p>The Android app checks your PC's certificate and encrypts the connection. Direct connections from outside, the relay server and cloud backup are encrypted too. A phone-browser connection isn't encrypted, so it can only press buttons. Presets are saved on your PC, and when you sign in they're backed up to your account only. See <a href="en/security.html">Security</a> and the <a href="en/privacy.html">Privacy Policy</a></p>
+</details>
+<details>
+<summary>What happens to my decks if I change PCs?</summary>
+<p>If you're signed in, your decks are backed up to your account and come back when you sign in on the new PC. If not, use [···] next to the preset name → [Export to file (.hitdeck)] to save them first.</p>
 </details>
 <details>
 <summary>How soon do you reply?</summary>
 <p>Usually within 1–2 business days. Email ad.sinabro@gmail.com or use [Report a problem] in the PC app's [Settings].</p>
 </details>
-<details>
-<summary>Which PCs and phones are supported?</summary>
-<p>PC: Windows 10 or 11 (64-bit). Phone: the HitDeck Pad app runs on Android 8.0 or later, and on iPhone you can use the button pad in Safari. Hiding the PC screen and the virtual monitor need Windows 10 2004 or later.</p>
-</details>
+</div>
 </div>
 </div>
 </div>
@@ -1212,7 +1226,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
   })});
 })();
 </script>
-<div aria-live="polite" class="dl-guide" hidden="" id="mac-guide" role="status"><button aria-label="Close" type="button">×</button><h4>The HitDeck PC app is for Windows</h4><p>It doesn’t run on a Mac yet. Open this page on a Windows 10 or 11 PC to download it.</p><p>We’ll decide on a Mac version after launch, based on what users tell us.</p><p><a data-mac-ok="" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">Download anyway</a></p></div><div aria-live="polite" class="dl-guide" hidden="" id="dl-guide" role="status"><button aria-label="Close" type="button">×</button><h4>Your download has started</h4><ol><li>Run the downloaded HitDeck.exe.</li><li>If ‘Windows protected your PC’ appears, press <b>[More info] → [Run anyway]</b>.</li><li>Scan the QR code in HitDeck’s [Phone link] with your phone to connect.</li><li>Next time, open HitDeck.exe from your Downloads folder.</li></ol></div>
+<div aria-live="polite" class="dl-guide" hidden="" id="mac-guide" role="status"><button aria-label="Close" type="button">×</button><h4>The HitDeck PC app is for Windows</h4><p>It doesn’t run on a Mac yet. Open this page on a Windows 10 or 11 PC to download it.</p><p>We’ll decide on a Mac version after launch, based on what users tell us.</p><p><a data-mac-ok="" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">Download anyway</a></p></div><div aria-live="polite" class="dl-guide" hidden="" id="dl-guide" role="status"><button aria-label="Close" type="button">×</button><h4>Your download has started</h4><ol><li>Run the downloaded HitDeck.exe.</li><li>If ‘Windows protected your PC’ appears, press <b>[More info] → [Run anyway]</b>.</li><li>Scan the QR code in HitDeck’s [Smartphone link] with your phone to connect.</li><li>Next time, open HitDeck.exe from your Downloads folder.</li></ol></div>
 <script id="demo-js">(function(){var v=document.querySelector('video[data-demo]');if(!v)return;var L=v.getAttribute('data-lang')||'ko';var N=v.getAttribute('data-name')||'demo';var mq=window.matchMedia?matchMedia('(max-width: 720px)'):null;var V=mq&&mq.matches?'-v':'';var T={ko:['일시정지','재생'],en:['Pause','Play'],ja:['一時停止','再生']}[L];v.poster='media/'+N+'-'+L+V+'.jpg';var b=document.querySelector('.demo-tg');var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var held=false;
 function lab(){if(b){b.textContent=v.paused?T[1]:T[0];b.hidden=false}}
 function load(){if(!v.src){v.src='media/'+N+'-'+L+V+'.mp4'}}
@@ -1241,7 +1255,7 @@ if(mac&&!a.hasAttribute('data-mac-ok')){e.preventDefault();if(m)m.hidden=false;r
 if(m)m.hidden=true;if(g&&!a.hasAttribute('data-store')){g.hidden=false}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(g&&!g.hidden)g.hidden=true;if(m&&!m.hidden)m.hidden=true}});
 })();</script>
-<script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script><dialog class="andr-dlg" id="andr-dlg"><h4>The Android app is in testing</h4><p>Until launch, only invited testers can install it from Google Play. Email us with your Google account address if you would like to test it and we will invite you.</p><p>You can use it right now without the app. Scan the QR code in the PC app’s [Phone link] window and the pad opens in Chrome on Android or Safari on iPhone. On iPhone, tap Share → “Add to Home Screen” to use it like an app.</p><div class="dlg-act"><a class="btn btn-primary" href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20Pad%20tester%20request&amp;body=Google%20account%20email%3A%20%0A%28we%20will%20send%20the%20test%20invite%20to%20this%20address%29"><div class="bt">Email to join the test</div></a><button class="dlg-x" type="button">Close</button></div><p class="dlg-addr">If your mail app does not open, send your Google account email to ad.sinabro@gmail.com. Requires Android 8.0 or later.</p></dialog><script id="v0312-js">(function(){var h=document.querySelector("header"),b=document.querySelector(".nav-burger");if(h&&b){b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});h.querySelectorAll(".nav-menu a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");b.setAttribute("aria-expanded","false")})})}
+<script id="lang-sw-js">document.addEventListener("click",function(e){document.querySelectorAll("details.lang-sw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-sw[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script><dialog class="andr-dlg" id="andr-dlg"><h4>The Android app is in testing</h4><p>Until launch, only invited testers can install it from Google Play. Email us with your Google account address if you would like to test it and we will invite you.</p><p>You can use it right now without the app. Scan the QR code in the PC app’s [Smartphone link] window and the pad opens in Chrome on Android or Safari on iPhone. On iPhone, tap Share → “Add to Home Screen” to use it like an app.</p><div class="dlg-act"><a class="btn btn-primary" href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20Pad%20tester%20request&amp;body=Google%20account%20email%3A%20%0A%28we%20will%20send%20the%20test%20invite%20to%20this%20address%29"><div class="bt">Email to join the test</div></a><button class="dlg-x" type="button">Close</button></div><p class="dlg-addr">If your mail app does not open, send your Google account email to ad.sinabro@gmail.com. Requires Android 8.0 or later.</p></dialog><script id="v0312-js">(function(){var h=document.querySelector("header"),b=document.querySelector(".nav-burger");if(h&&b){b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});h.querySelectorAll(".nav-menu a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");b.setAttribute("aria-expanded","false")})})}
 var d=document.getElementById("andr-dlg");document.querySelectorAll("a[data-andr]").forEach(function(a){a.addEventListener("click",function(e){if(!d||!d.showModal||!a.hasAttribute("data-andr"))return;e.preventDefault();d.showModal()})});if(d){d.querySelector(".dlg-x").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})}})();</script><script id="launch-js">/* CL-011: 출시 날 바꿀 문구를 plans.json 하나로 — pro_open=false면 테스트 기간 문구를 숨기고, android_public=true면 안드로이드 버튼을 구글 플레이로 */
 (function(){fetch('plans.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(p){
 var off=p.pro_open===false||(p.pro_open_until&&Date.now()>=Date.parse(p.pro_open_until));if(off)document.querySelectorAll('[data-beta]').forEach(function(e){e.hidden=true});

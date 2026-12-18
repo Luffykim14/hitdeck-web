@@ -374,6 +374,7 @@ a.m-card:hover{transform:translateY(-4px)}
 /* 자주 묻는 질문 */
 .faq-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,5vw,72px);align-items:start}
 .faq-grid h2{position:sticky;top:104px}
+.faq-h{font-size:14px;font-weight:700;color:#6B6878;margin:32px 0 10px;letter-spacing:0}.faq-g:first-child .faq-h{margin-top:0}
 @media(max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}.faq-grid h2{position:static}}
 details{border-bottom:1.5px solid var(--line)}
 details:first-of-type{border-top:1.5px solid var(--line)}
@@ -979,6 +980,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 </div>
 <p class="trial">正式リリース後、<strong>初めてログインして登録すると、プロを3日間無料</strong>で使えます。カード登録は不要で、3日たつと自動で無料（または支払い中のプラン）に戻ります。ログインアカウントごとに1回です。リリース前に登録した方も、リリース日に同じく3日分を受け取れます。友だちに招待コードを渡し、友だちが自分のPCでログインすると、あなたに<strong>プロ3日</strong>を追加します（PC1台につき1回）</p>
+<p class="price-note">表示価格は付加価値税（VAT）込みです</p>
 <p class="price-note" data-webpay-off="">有料プランは、Google Playで支払う月額または年額の定期購入です。年額は10%割引になります。現在の料金は発売記念価格で、2027年4月1日から通常価格（スタンダード月額 ₩6,500・プロ月額 ₩11,500）が適用されます。ご契約中の方には30日前にお知らせし、同意をいただいてから適用します。現在お支払いはAndroidのHitDeck Padアプリのみで、iPhoneやPCだけを使う方向けのお支払いは準備中です。いつでも解約でき、同じアカウントのPCとスマートフォンで一緒に使えます。詳しくは<a href="terms.html#ja">利用規約と返金ポリシー</a>をご覧ください</p>
 <p class="price-note" data-webpay="" hidden="">iPhoneやPCだけでも<a href="pay.html?lang=ja">ウェブサイトで支払う</a>ことができます。カードで月額・年額プランを支払い、<a href="subscription.html?lang=ja">サブスクリプション管理</a>でいつでも解約できます。AndroidのHitDeck Padアプリでは、これまでどおりGoogle Playで支払います</p>
 </div>
@@ -1016,14 +1018,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div class="faq-grid">
 <h2>よくある質問</h2>
 <div class="faq">
-<details>
-<summary>本当に無料ですか？</summary>
-<p>はい。プリセット1個、ボタン20個までは期間の制限なく無料です。無料プランでは広告が表示されることがあります。<span data-beta="">テスト期間中は、スタンダードとプロの機能も使えます</span></p>
-</details>
-<details>
-<summary>PCで実行するとWindowsの警告が出ます</summary>
-<p>PCソフトにはまだコード署名がないため、初回の実行時にWindowsが「不明な発行元」の警告を出すことがあります。<b>［詳細情報］→［実行］</b>を押すと実行できます。その後は、ソフトの中でアップデートを受け取ります</p>
-</details>
+<div class="faq-g"><h3 class="faq-h">はじめかた・接続</h3>
 <details>
 <summary>スマートフォンがPCにつながりません</summary>
 <p>まずスマートフォンとPCが<b>同じWi-Fi</b>（同じルーター）にあるか確認してください。最初の起動時にWindowsファイアウォールの画面が出たら［アクセスを許可する］を押してください。Windowsのネットワークが「パブリック」なら「プライベート」に変えてください。ゲスト用Wi-Fiのように端末どうしの通信をふさぐ環境ではつながりません</p>
@@ -1033,45 +1028,64 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <p>はい、プロプランで使えます。PCの［スマートフォン連携］画面で「外からも接続」をオンにし、スマートフォンとPCで同じアカウントにログインすると、別のWi-FiやLTEからもボタン、トラックパッド、キーボード、PC画面の表示が使えます</p>
 </details>
 <details>
-<summary>接続とデータは安全ですか？</summary>
-<p>AndroidアプリはPCの証明書を確認してから、接続を暗号化します。外出先からの直接接続、中継サーバー、クラウドバックアップも暗号化します。スマートフォンのブラウザで接続した場合は暗号化されないため、ボタンだけ使えます。プリセットはPCに保存され、ログインすると自分のアカウントにだけバックアップされます。詳しくは<a href="ja/security.html">セキュリティ</a>と<a href="ja/privacy.html">プライバシーポリシー</a>をご覧ください</p>
-</details>
-<details>
 <summary>iPhoneでも使えますか？</summary>
 <p>iPhoneアプリはまだありません。PCの［スマートフォン連携］画面のQRを読み取ってSafariで開くとボタンパッドが使え、「ホーム画面に追加」すると全画面で使えます。ウィジェットなどアプリだけの機能は使えません</p>
-</details>
-<details>
-<summary>解約はどうすればいいですか？</summary>
-<p>有料販売が始まったら、Playストアの［お支払いと定期購入］で、ウェブサイトで支払った場合は<a href="subscription.html">サブスクリプション管理</a>で、いつでも解約できます。アプリやPCプログラムを削除しても定期購入は解約されないため、必ず別に解約してください。支払い済みの期間が終わるまではそのまま使え、作ったボタンとプリセットは消えません</p>
-</details>
-<details>
-<summary>PCからHitDeckを削除するには？</summary>
-<p>PCソフトの［設定］のいちばん下にある［HitDeckを完全に削除］を押すと、自動起動、タスクスケジューラの項目、ソフトのファイルを削除します。ボタンと設定を残すかどうかも選べます。アカウントとクラウドバックアップも消すときは、先にアカウントメニューの［アカウント削除］を行ってください。定期購入はPlayストアで別に解約してください</p>
-</details>
-<details>
-<summary>ウイルス対策ソフトがHitDeckを止めます</summary>
-<p>署名のない新しいソフトのため、一部のウイルス対策ソフトがブロックすることがあります。このサイトから入手したHitDeck.exeなら、ウイルス対策ソフトの［許可］や［除外］に追加してください。エラーが出たら、PCソフトの［設定］→［問題を報告］から送るか、ad.sinabro@gmail.com に画面キャプチャ、Windowsのバージョン、ウイルス対策ソフトの名前をお送りください</p>
-</details>
-<details>
-<summary>PCを変えるとデッキはどうなりますか？</summary>
-<p>ログインしておけばデッキはアカウントにバックアップされ、新しいPCでログインするとそのまま戻ります。ログインしていない場合は、プリセット名の右の［···］→［ファイルに書き出す (.hitdeck)］でファイルを保存しておいてください</p>
 </details>
 <details>
 <summary>Androidは何バージョンから使えますか？</summary>
 <p>HitDeck PadアプリはAndroid 8.0以降にインストールできます。それより古いスマートフォンでは、QRを読み取ってChromeでボタンパッドを使えます（ウィジェットとスマートフォンの音量調整は使えません）</p>
 </details>
 <details>
+<summary>どのPCとスマートフォンで使えますか？</summary>
+<p>PCはWindows 10・11（64ビット）です。スマートフォンはAndroid 8.0以上ならHitDeck Padアプリを使え、iPhoneはSafariでボタンパッドを使えます。PC画面を隠す機能と仮想モニターは、Windows 10 2004以降で使えます</p>
+</details>
+</div>
+<div class="faq-g"><h3 class="faq-h">プラン・お支払い</h3>
+<details>
+<summary>本当に無料ですか？</summary>
+<p>はい。プリセット1個、ボタン20個までは期間の制限なく無料です。無料プランでは広告が表示されることがあります。<span data-beta="">テスト期間中は、スタンダードとプロの機能も使えます</span></p>
+</details>
+<details>
+<summary>解約はどうすればいいですか？</summary>
+<p>有料販売が始まったら、Playストアの［お支払いと定期購入］で、ウェブサイトで支払った場合は<a href="subscription.html">サブスクリプション管理</a>で、いつでも解約できます。アプリやPCプログラムを削除しても定期購入は解約されないため、必ず別に解約してください。支払い済みの期間が終わるまではそのまま使え、作ったボタンとプリセットは消えません</p>
+</details>
+<details>
 <summary>返金はどうすれば受けられますか？</summary>
 <p>決済日から7日以内で有料機能を使っていなければ、全額返金します。Google Playで支払った場合は、Google Playの注文履歴の［払い戻しをリクエスト］か ad.sinabro@gmail.com へ、ウェブサイトで支払った場合は、ログインしたアカウントと決済日を書いて ad.sinabro@gmail.com までお送りください。詳しくは<a href="terms.html#ja">利用規約と返金ポリシー</a>をご覧ください</p>
+</details>
+</div>
+<div class="faq-g"><h3 class="faq-h">PCソフト</h3>
+<details>
+<summary>PCで実行するとWindowsの警告が出ます</summary>
+<p>PCソフトにはまだコード署名がないため、初回の実行時にWindowsが「不明な発行元」の警告を出すことがあります。<b>［詳細情報］→［実行］</b>を押すと実行できます。その後は、ソフトの中でアップデートを受け取ります</p>
+</details>
+<details>
+<summary>ウイルス対策ソフトがHitDeckを止めます</summary>
+<p>署名のない新しいソフトのため、一部のウイルス対策ソフトがブロックすることがあります。このサイトから入手したHitDeck.exeなら、ウイルス対策ソフトの［許可］や［除外］に追加してください。エラーが出たら、PCソフトの［設定］→［問題を報告］から送るか、ad.sinabro@gmail.com に画面キャプチャ、Windowsのバージョン、ウイルス対策ソフトの名前をお送りください</p>
+</details>
+<details>
+<summary>PCからHitDeckを削除するには？</summary>
+<p>PCソフトの［設定］のいちばん下にある［HitDeckを完全に削除］を押すと、自動起動、タスクスケジューラの項目、ソフトのファイルを削除します。ボタンと設定を残すかどうかも選べます。アカウントとクラウドバックアップも消すときは、先にアカウントメニューの［アカウント削除］を行ってください。定期購入はPlayストアで別に解約してください</p>
+</details>
+<details>
+<summary>仮想モニターのドライバーはどう削除しますか？</summary>
+<p>PCのHitDeckで［スマートフォン連携］→［仮想モニター］→［仮想モニターを削除］を押してください。Microsoft Store版のHitDeckでは仮想モニターのインストールも削除もできないため、ウェブサイト版でインストールした場合は、そちらで削除してください。Windowsの［デバイス マネージャー］→［ディスプレイ アダプター］からVirtual Display Driverを直接削除することもできます</p>
+</details>
+</div>
+<div class="faq-g"><h3 class="faq-h">データ・お問い合わせ</h3>
+<details>
+<summary>接続とデータは安全ですか？</summary>
+<p>AndroidアプリはPCの証明書を確認してから、接続を暗号化します。外出先からの直接接続、中継サーバー、クラウドバックアップも暗号化します。スマートフォンのブラウザで接続した場合は暗号化されないため、ボタンだけ使えます。プリセットはPCに保存され、ログインすると自分のアカウントにだけバックアップされます。詳しくは<a href="ja/security.html">セキュリティ</a>と<a href="ja/privacy.html">プライバシーポリシー</a>をご覧ください</p>
+</details>
+<details>
+<summary>PCを変えるとデッキはどうなりますか？</summary>
+<p>ログインしておけばデッキはアカウントにバックアップされ、新しいPCでログインするとそのまま戻ります。ログインしていない場合は、プリセット名の右の［···］→［ファイルに書き出す (.hitdeck)］でファイルを保存しておいてください</p>
 </details>
 <details>
 <summary>問い合わせると、いつ返事が来ますか？</summary>
 <p>通常、平日1～2日以内にお返事します。ad.sinabro@gmail.com へお送りいただくか、PCアプリの［設定］→［問題を報告］をご利用ください</p>
 </details>
-<details>
-<summary>どのPCとスマートフォンで使えますか？</summary>
-<p>PCはWindows 10・11（64ビット）です。スマートフォンはAndroid 8.0以上ならHitDeck Padアプリを使え、iPhoneはSafariでボタンパッドを使えます。PC画面を隠す機能と仮想モニターは、Windows 10 2004以降で使えます</p>
-</details>
+</div>
 </div>
 </div>
 </div>
