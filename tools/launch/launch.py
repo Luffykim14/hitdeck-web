@@ -48,6 +48,10 @@ def launch_ads(android_public):
         if "준비 중" in it.get("title", "") or "테스트 기간" in it.get("text", ""):
             it["title"] = "스탠다드 · 프로 요금제"
             it["text"] = "스탠다드 버튼 160개, 프로 무제한·스마트폰으로 PC 화면 보기, 스마트폰 앱에서 시작"
+            # 12/18: PC v0.34부터 영어·일본어 화면은 _en·_ja를 씀 (없으면 그 언어엔 배너 없음)
+            it["title_en"], it["text_en"] = "Standard · Pro plans", "Standard 160 buttons, Pro unlimited with PC screen on your smartphone, start in the smartphone app"
+            it["title_ja"], it["text_ja"] = "スタンダード・プロ", "スタンダードはボタン160個、プロは無制限・スマートフォンでPC画面表示、スマートフォンアプリから開始"
+            it["href_en"], it["href_ja"] = "https://hitdeck.sinabroad.com/en/#pricing", "https://hitdeck.sinabroad.com/ja/#pricing"
     for it in ads.get("web", {}).get("slots", {}).get("gallery", []):
         if "테스트 기간" in it.get("text", ""):
             it["label"] = "요금"

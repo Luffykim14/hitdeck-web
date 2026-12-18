@@ -65,13 +65,25 @@
         "title": "덱 갤러리",
         "text": "다른 사람이 만든 덱 그대로 가져오기",
         "href": "https://hitdeck.sinabroad.com/gallery.html",
-        "color": "#2F38C9"
+        "color": "#2F38C9",
+        "title_en": "Deck gallery",
+        "text_en": "Import decks made by other users as they are",
+        "href_en": "https://hitdeck.sinabroad.com/en/gallery.html",
+        "title_ja": "デッキギャラリー",
+        "text_ja": "ほかの人が作ったデッキをそのまま取り込み",
+        "href_ja": "https://hitdeck.sinabroad.com/ja/gallery.html"
       },
       {
         "title": "히트랩 브라우저 세팅",
         "text": "아침 크롬 창 자동 배치, 무료",
         "href": "https://hitdeck.sinabroad.com/#browser",
-        "color": "#3A404D"
+        "color": "#3A404D",
+        "title_en": "HitLab Browser Setup",
+        "text_en": "Auto-arrange your morning Chrome windows, free",
+        "href_en": "https://hitdeck.sinabroad.com/en/#browser",
+        "title_ja": "HitLab ブラウザセッティング",
+        "text_ja": "朝のChromeウィンドウを自動配置、無料",
+        "href_ja": "https://hitdeck.sinabroad.com/ja/#browser"
       }
     ]
   },
