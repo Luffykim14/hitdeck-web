@@ -19,7 +19,9 @@
 import argparse, json, re, sys, pathlib, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PLANS, TERMS, ADS = ROOT / "plans.json", ROOT / "terms.html", ROOT / "ads.json"
+PLANS, TERMS, ADS, MKT = ROOT / "plans.json", ROOT / "terms.html", ROOT / "ads.json", ROOT / "marketing.json"
+# 12/18 루피 결정: 홈페이지 광고 측정은 출시 날 켬 (그 전까지 marketing.json은 빈 값)
+MARKETING_IDS = {"meta_pixel": "1638321467981444", "google_ads": "AW-18634720466", "google_ads_pc_label": "KsBdCNSpgc0dENKJ3bVF", "google_ads_play_label": "hHWcCM6pgc0dENKJ3bVF", "google_ads_store_label": "jed2CNGpgc0dENKJ3bVF"}
 PLACEHOLDER = re.compile(r'통신판매업 신고번호: <span style="color:#C2426E">\([^)]*\)</span>')
 TONGSIN_OK = re.compile(r"^(제\s*)?\d{4}-[가-힣A-Za-z0-9]+-\d{3,6}\s*호?$")
 
@@ -35,10 +37,17 @@ def status():
         "terms_bizno": bool(re.search(r"사업자등록번호: \d{3}-\d{2}-\d{5}", terms)),
         "android_public": plans.get("android_public"),
         "store_live": plans.get("store_live"),
+        "marketing_on": bool(json.loads(MKT.read_text(encoding="utf-8")).get("meta_pixel")),
         "ads_test_mode": json.loads(ADS.read_text(encoding="utf-8")).get("android", {}).get("test_mode"),
         "ads_beta_text": any(k in json.dumps({k2: v for k2, v in json.loads(ADS.read_text(encoding="utf-8")).items() if k2 != "_설명"} | {"android": {}}, ensure_ascii=False)
                              for k in ("테스트 기간", "준비 중", "test period", "Coming soon")),
     }
+
+
+def launch_marketing():
+    m = json.loads(MKT.read_text(encoding="utf-8"))
+    m.update(MARKETING_IDS)
+    MKT.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def launch_ads(android_public):
@@ -102,6 +111,7 @@ def main():
         plans["android_public"] = True
     PLANS.write_text(json.dumps(plans, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     launch_ads(a.android_public)
+    launch_marketing()   # 12/18: 홈페이지 광고 측정 켜기
 
     terms = TERMS.read_text(encoding="utf-8")
     if PLACEHOLDER.search(terms):
