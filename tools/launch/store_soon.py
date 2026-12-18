@@ -55,6 +55,41 @@ def open_(s, L):
     s, n = re.subn(r'<a[^>]*data-soon=""[^>]*>.*?</a>', rep, s, flags=re.S)
     return s, n
 
+# 12/19: 출시 날(--launch / --open) exe 시절 문장을 스토어 문장으로 (FAQ 코드서명·백신, 시작하는 방법, 보안 페이지)
+LAUNCH_TEXT = {
+ 'index.html': [
+  ('<summary>PC 프로그램 실행 시 Windows 경고가 뜰 때</summary>\n<p>히트덱 PC 프로그램은 아직 코드서명 전이에요. 처음 실행할 때 Windows ‘알 수 없는 게시자’ 경고가 뜨면 <b>[추가 정보] → [실행]</b>을 눌러 주세요. 그다음부터는 프로그램 안에서 업데이트돼요</p>',
+   '<summary>PC 프로그램은 어디서 받나요?</summary>\n<p>Microsoft 스토어에서 받아 주세요. 설치와 새 버전 업데이트는 스토어가 알아서 해요</p>'),
+  ('서명되지 않은 새 프로그램이라 일부 백신에서 막을 수 있어요. 홈페이지에서 받은 HitDeck.exe라면 백신의 [허용]이나 [예외]에 넣어 주세요.',
+   '새 프로그램이라 일부 백신에서 막을 수 있어요. Microsoft 스토어에서 받은 히트덱이라면 백신의 [허용]이나 [예외]에 넣어 주세요.'),
+  ('설치 과정 없이 파일 하나로 바로 실행하고, 새 버전도 프로그램이 알아서 받아요.', 'Microsoft 스토어에서 설치하고, 새 버전도 스토어가 알아서 받아요.')],
+ 'en/index.html': [
+  ("<summary>Windows shows a warning when I run it</summary>\n<p>The PC program isn't code-signed yet, so Windows may show an ‘unknown publisher’ warning the first time. Click <b>[More info] → [Run anyway]</b> to run it. After that, updates come from inside the program.</p>",
+   '<summary>Where do I get the PC program?</summary>\n<p>Get it from Microsoft Store. The Store installs it and keeps it up to date.</p>'),
+  ("Because it's a new, unsigned program, some antivirus software may block it. If you downloaded HitDeck.exe from this site, add it",
+   "Because it's a new program, some antivirus software may block it. If you installed HitDeck from Microsoft Store, add it"),
+  ('It runs from a single file, no installer. New versions download by themselves.', 'Install it from Microsoft Store, and the Store keeps it up to date.')],
+ 'ja/index.html': [
+  ('<summary>PCで実行するとWindowsの警告が出ます</summary>\n<p>PCソフトにはまだコード署名がないため、初回の実行時にWindowsが「不明な発行元」の警告を出すことがあります。<b>［詳細情報］→［実行］</b>を押すと実行できます。その後は、ソフトの中でアップデートを受け取ります</p>',
+   '<summary>PCソフトはどこで入手できますか？</summary>\n<p>Microsoft Storeから入手してください。インストールとアップデートはStoreが自動で行います</p>'),
+  ('署名のない新しいソフトのため、一部のウイルス対策ソフトがブロックすることがあります。このサイトから入手したHitDeck.exeなら、',
+   '新しいソフトのため、一部のウイルス対策ソフトがブロックすることがあります。Microsoft Storeから入手したHitDeckなら、')],
+ 'security.html': [('<li><b>PC 프로그램은 아직 코드서명 전이에요</b> 그래서 처음 실행할 때 Windows 경고가 뜰 수 있어요. 프로그램은 이 홈페이지에서만 받아 주세요</li>',
+   '<li><b>PC 프로그램은 Microsoft 스토어에서 받아 주세요</b> 다른 곳에서 받은 HitDeck.exe는 우리가 만든 파일인지 확인할 수 없어요</li>')],
+ 'en/security.html': [("<li><b>The PC program isn't code-signed yet.</b> So Windows may show a warning the first time you run it. Download it only from this site.</li>",
+   "<li><b>Get the PC program from Microsoft Store.</b> We can't vouch for a HitDeck.exe you got anywhere else.</li>")],
+ 'ja/security.html': [('<li><b>PCソフトにはまだコード署名がありません。</b>そのため初回の実行時にWindowsが警告を出すことがあります。ソフトはこのサイトからだけ入手してください。</li>',
+   '<li><b>PCソフトはMicrosoft Storeから入手してください</b>ほかの場所で入手したHitDeck.exeは、私たちが作ったものか確認できません</li>')],
+}
+def launch_text():
+    for p, pairs in LAUNCH_TEXT.items():
+        s = open(p, encoding='utf-8').read(); n = 0
+        for a, b in pairs:
+            if a in s: s = s.replace(a, b, 1); n += 1
+            elif b in s: n += 1   # 이미 바뀜
+            else: print(f'  ! {p}: 못 찾음 → {a[:40]}')
+        open(p, 'w', encoding='utf-8').write(s); print(p, '문장', n, '/', len(pairs))
+
 if __name__ == '__main__':
     mode = '--launch' if '--launch' in sys.argv else '--open' if '--open' in sys.argv else 'soon'
     total = 0
@@ -68,6 +103,7 @@ if __name__ == '__main__':
         open(p, 'w', encoding='utf-8').write(s); total += n
         print(p, n)
     if mode in ('--open', '--launch'):
+        launch_text()
         pj = json.load(open('plans.json', encoding='utf-8')); pj['store_live'] = True
         open('plans.json', 'w', encoding='utf-8').write(json.dumps(pj, ensure_ascii=False, indent=2) + '\n')
     print('total', total)
