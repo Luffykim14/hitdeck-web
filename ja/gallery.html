@@ -338,7 +338,7 @@ header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</sty
 <section class="hero">
 <div class="wrap">
 <h1>ほかの人が作った<br/>ボタンのデッキを<br/>取り込む</h1>
-<p>HitDeckユーザーが共有したデッキです。動画編集、事務、音楽のデッキをワンクリックで自分のHitDeckに追加できます。プログラムやコマンドを実行するボタンは、安全のため外して取り込みます。</p>
+<p>HitDeckユーザーが共有したデッキです。動画編集、事務、音楽のデッキをワンクリックで自分のHitDeckに追加できます。プログラムやコマンドを実行するボタンは、安全のため外して取り込みます</p>
 <div class="hero-cta"><a class="btn-big" href="ja/gallery.html#decks">デッキを見る</a><a class="btn-ghost" href="ja/gallery.html#share">自分のデッキを投稿</a></div>
 </div>
 <div aria-hidden="true" class="river" id="river"><div class="river-empty"></div></div>
@@ -361,13 +361,13 @@ header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</sty
 </div></section>
 <section class="share" id="share"><div class="wrap">
 <h2>自分のデッキも投稿できます</h2>
-<p class="lede">HitDeckアプリから公開すると、このページとアプリの［デッキギャラリー］に表示されます。</p>
+<p class="lede">HitDeckアプリから公開すると、このページとアプリの［デッキギャラリー］に表示されます</p>
 <div class="steps">
-<div class="step"><b>1</b><h4>HitDeckにログイン</h4><p>右上の［ログイン］からKakao・Google・Apple・Microsoftで。投稿者名として表示されます。</p></div>
-<div class="step"><b>2</b><h4>［デッキギャラリーに共有］を選ぶ</h4><p>左のプリセット名の右の［···］を押すとあります。そのプリセットがまるごと投稿されます。</p></div>
-<div class="step"><b>3</b><h4>名前と説明を書く</h4><p>どんな作業に使うデッキか、1行で十分です。投稿するとすぐにここに表示されます。</p></div>
+<div class="step"><b>1</b><h4>HitDeckにログイン</h4><p>右上の［ログイン］からKakao・Google・Apple・Microsoftで。投稿者名として表示されます</p></div>
+<div class="step"><b>2</b><h4>［デッキギャラリーに共有］を選ぶ</h4><p>左のプリセット名の右の［···］を押すとあります。そのプリセットがまるごと投稿されます</p></div>
+<div class="step"><b>3</b><h4>名前と説明を書く</h4><p>どんな作業に使うデッキか、1行で十分です。投稿するとすぐにここに表示されます</p></div>
 </div>
-<p class="note"><b>共有する前に確認を。</b> テキストボタンにパスワード・口座番号・住所などの個人情報が入っていたら、消してから投稿してください。投稿したデッキは誰でも見られます。</p>
+<p class="note"><b>共有する前に確認を。</b> テキストボタンにパスワード・口座番号・住所などの個人情報が入っていたら、消してから投稿してください。投稿したデッキは誰でも見られます</p>
 <div class="getapp"><p>まだHitDeckがない方は、まずダウンロードしてください。Windows 10/11、無料</p><a download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">HitDeckをダウンロード</a></div>
 </div></section>
 <div class="wrap"><footer><span>© HitLabs · HitDeck</span><span><a href="ja/#how">使い方</a> <a href="ja/#faq">FAQ</a> <a href="ja/privacy.html">プライバシーポリシー</a> <a href="https://sinabroad.com/" rel="noopener" target="_blank">制作 Sinabro</a></span></footer></div>
@@ -426,7 +426,7 @@ function render(){
   $('all').innerHTML=rest.map(card).join('');
   $('cnt').textContent=rest.length?`${rest.length}件`:'';
   $('decks').style.display=(f.length&&!rest.length)?'none':'';
-  if(!f.length){$('all').innerHTML=`<div class="empty" style="grid-column:1/-1"><b>${q?`「${esc(q)}」に合うデッキはまだありません`:'まだデッキがありません'}</b>最初に投稿してみませんか？下の「自分のデッキも投稿できます」をご覧ください。</div>`}
+  if(!f.length){$('all').innerHTML=`<div class="empty" style="grid-column:1/-1"><b>${q?`「${esc(q)}」に合うデッキはまだありません`:'まだデッキがありません'}</b>最初に投稿してみませんか？下の「自分のデッキも投稿できます」をご覧ください</div>`}
   $('status').textContent='';
   document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=e=>{e.stopPropagation();download(b.dataset.dl)});
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=e=>{e.stopPropagation();open(b.dataset.open)});
@@ -470,7 +470,7 @@ function open(id){
   const list=(d.data?.Buttons||[]).map(b=>`<li><i style="--c:${(c=>HEX(c)?c:'#F5F6F8')(nc(b.ColorHex))}"></i>${esc(b.Title)}<span>${esc(what(b))}</span></li>`).join('');
   $('dlgBody').innerHTML=`<div class="dlg-l">${win(d)}<div class="meta">${meta(d).replace('<div class="meta">','').replace(/<\/div>$/,'')}</div></div>
   <div class="dlg-r"><div class="meta">${d.featured?'<span class="n" style="background:var(--yellow);color:#4a3a00">おすすめ</span>':''}</div><h3>${esc(d.title)}</h3><p class="desc">${esc(d.description)}</p>${typeChips(d)}<ul class="blist">${list}</ul>
-  <div class="acts"><button class="btn" data-dl="${esc(d.id)}">デッキを入手 (.hitdeck)</button></div><p class="hint">HitDeckアプリならもっとかんたん。左の<b>［デッキギャラリー］</b>でこのデッキを選んで［取り込む］。</p></div>`;
+  <div class="acts"><button class="btn" data-dl="${esc(d.id)}">デッキを入手 (.hitdeck)</button></div><p class="hint">HitDeckアプリならもっとかんたん。左の<b>［デッキギャラリー］</b>でこのデッキを選んで［取り込む］</p></div>`;
   $('dlgBody').querySelector('[data-dl]').onclick=()=>download(d.id);
   $('dlg').showModal();
 }

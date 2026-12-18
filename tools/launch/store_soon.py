@@ -79,7 +79,7 @@ LAUNCH_TEXT = {
    '<li><b>PC 프로그램은 Microsoft 스토어에서 받아 주세요</b> 다른 곳에서 받은 HitDeck.exe는 우리가 만든 파일인지 확인할 수 없어요</li>')],
  'en/security.html': [("<li><b>The PC program isn't code-signed yet.</b> So Windows may show a warning the first time you run it. Download it only from this site.</li>",
    "<li><b>Get the PC program from Microsoft Store.</b> We can't vouch for a HitDeck.exe you got anywhere else.</li>")],
- 'ja/security.html': [('<li><b>PCソフトにはまだコード署名がありません。</b>そのため初回の実行時にWindowsが警告を出すことがあります。ソフトはこのサイトからだけ入手してください。</li>',
+ 'ja/security.html': [('<li><b>PCソフトにはまだコード署名がありません。</b>そのため初回の実行時にWindowsが警告を出すことがあります。ソフトはこのサイトからだけ入手してください</li>',
    '<li><b>PCソフトはMicrosoft Storeから入手してください</b>ほかの場所で入手したHitDeck.exeは、私たちが作ったものか確認できません</li>')],
 }
 def launch_text():
