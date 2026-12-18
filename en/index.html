@@ -526,6 +526,9 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 .trial{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 18px;padding:14px 18px;border-radius:16px;background:#EEF0FF;color:var(--ink);font-weight:600;font-size:15px}
 .trial strong{color:var(--indigo)}
 .yr{display:none}.yearly .yr{display:inline}.yearly .mo{display:none}
+.promo{display:inline-block;vertical-align:top;margin:0 0 18px 10px;padding:9px 14px;border-radius:999px;background:#FFE9E3;color:#B4261A;font-weight:700;font-size:13px}
+.amt s.reg{display:block;font-size:15px;font-weight:600;letter-spacing:0;color:var(--sub);margin-bottom:2px}
+.regn{font-size:13px;color:var(--sub);margin:4px 0 0}
 </style>
 <script src="/mkt.js?v=1" defer></script>
 </head>
@@ -893,7 +896,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <h2>Free to start</h2>
 </div>
 <p class="beta" data-beta="">This is the test period. Standard and Pro features are all unlocked for free, and paid plans are not on sale yet.</p>
-<div class="bill" role="group" aria-label="Billing period"><button aria-pressed="true" data-bill="mo" type="button">Monthly</button><button aria-pressed="false" data-bill="yr" type="button">Yearly<b>20% off</b></button></div>
+<div class="bill" role="group" aria-label="Billing period"><button aria-pressed="true" data-bill="mo" type="button">Monthly</button><button aria-pressed="false" data-bill="yr" type="button">Yearly<b>10% off</b></button></div><p class="promo">Launch price · until March 31, 2027</p>
 <div class="plans">
 <div class="plan p-free">
 <h3>Free</h3>
@@ -910,7 +913,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="plan p-std">
 <h3>Standard</h3>
-<div class="amt"><span class="mo">₩4,800 / month</span><span class="yr">₩46,080 / year</span></div><p class="who yr">about ₩3,840 a month</p>
+<div class="amt"><s class="reg" aria-label="Regular price"><span class="mo">₩6,500 / month</span><span class="yr">₩70,200 / year</span></s><span class="mo">₩4,800 / month</span><span class="yr">₩51,840 / year</span></div><p class="who yr">about ₩4,320 a month</p><p class="regn">Regular price from April 1, 2027: <span class="mo">₩6,500 / month</span><span class="yr">₩70,200 / year</span></p>
 <p class="who">For everyday use</p>
 <ul>
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/layers.png"/>3 presets, 160 buttons</li>
@@ -924,7 +927,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="plan p-pro">
 <h3>Pro</h3>
-<div class="amt"><span class="mo">₩8,800 / month</span><span class="yr">₩84,480 / year</span></div><p class="who yr">about ₩7,040 a month</p>
+<div class="amt"><s class="reg" aria-label="Regular price"><span class="mo">₩11,500 / month</span><span class="yr">₩124,200 / year</span></s><span class="mo">₩8,800 / month</span><span class="yr">₩95,040 / year</span></div><p class="who yr">about ₩7,920 a month</p><p class="regn">Regular price from April 1, 2027: <span class="mo">₩11,500 / month</span><span class="yr">₩124,200 / year</span></p>
 <p class="who">For controlling your PC from your phone</p>
 <ul>
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-crown-bold.png"/>Everything in Standard</li>
@@ -976,7 +979,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 </div>
 <p class="trial">After launch, <strong>new accounts get Pro free for 3 days</strong>. No card needed, and when the 3 days end you go back to Free (or the plan you paid for). Once per sign-in account. If you sign up before launch, you get the same 3 days on launch day. Give a friend your invite code, and when they sign in on their own PC you get <strong>3 more days of Pro</strong> (once per PC).</p>
-<p class="price-note" data-webpay-off="">Paid plans are monthly or yearly subscriptions through Google Play. Yearly is 20% off. For now you can pay only in the HitDeck Pad Android app; payment for iPhone-only or PC-only users is in preparation. You can cancel any time, and a plan works on the PC and phones of the same account. See the <a href="terms.html#en">Terms and refund policy</a>.</p>
+<p class="price-note" data-webpay-off="">Paid plans are monthly or yearly subscriptions through Google Play. Yearly is 10% off. Current prices are launch prices, and the regular prices (Standard ₩6,500, Pro ₩11,500 a month) apply from April 1, 2027; current subscribers are told 30 days ahead and asked to agree first. For now you can pay only in the HitDeck Pad Android app; payment for iPhone-only or PC-only users is in preparation. You can cancel any time, and a plan works on the PC and phones of the same account. See the <a href="terms.html#en">Terms and refund policy</a>.</p>
 <p class="price-note" data-webpay="" hidden="">Even with only an iPhone or a PC, you can <a href="pay.html?lang=en">pay on the website</a>. Pay for a monthly or yearly plan by card and cancel any time on <a href="subscription.html?lang=en">My subscription</a>. In the HitDeck Pad Android app you pay through Google Play as before.</p>
 </div>
 </section>
