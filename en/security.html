@@ -39,12 +39,12 @@ td:first-child{width:38%;font-weight:600;color:#2B2B33}
 <p>Screen view, trackpad and keyboard need a second key as well, and open only on an encrypted connection.</p>
 <p>To connect from elsewhere, the phone and PC must be signed in to the same account. Paid features are checked again on the PC.</p>
 <!-- 피클 그림 자리 security-1: 내 폰과 내 PC만 이어지는 모습. 그림이 오면 아래 주석을 풀고 media/security-1.png (가로 1200px) 를 넣는다 -->
-<!-- <figure class="ill"><img alt="" loading="lazy" src="media/security-1.png" width="1200" height="675"/></figure> -->
+<figure class="ill"><img alt="Only your smartphone with the connection key reaches your PC, a device without the key is refused" loading="lazy" src="media/security-1.png" width="1200" height="675"/></figure>
 <h2>2. What is and isn't encrypted</h2>
 <table><tr><th>Connection</th><th>Encrypted</th></tr><tr><td>Same Wi-Fi, Android app</td><td>Yes. The app checks your PC's certificate fingerprint, which it got from the QR code or your account, and won't connect if it doesn't match.</td></tr><tr><td>Same Wi-Fi, phone browser (including iPhone)</td><td><b>No.</b> So this connection can only press buttons. Screen view, trackpad and keyboard are blocked.</td></tr><tr><td>Elsewhere, direct between phone and PC</td><td>Yes. From PC v0.32.0, the PC signs the direct-connection details with its own key, and the phone uses the direct connection only if the signature checks out.</td></tr><tr><td>Elsewhere, through the HitDeck relay server</td><td>Yes (end-to-end encrypted from PC v0.32.0). Each time they connect, the phone and PC make a new key and lock button requests and replies, the trackpad and the PC screen with it. The relay server only passes data on and can't unlock it. The phone checks the signature made with the PC's own key, and won't connect if the key differs from the PC on your account or the PC it connected to before. If the PC runs an older version, only phone to server and server to PC are each encrypted.</td></tr><tr><td>Sign-in and cloud backup</td><td>Yes (HTTPS).</td></tr></table>
 <p>To refuse browser connections on the same Wi-Fi altogether, turn on ‘Accept connections from the smartphone app only (encrypted)’ in the [Smartphone link] window on your PC.</p>
 <!-- 피클 그림 자리 security-2: 앱은 암호화, 브라우저는 버튼만. 그림이 오면 아래 주석을 풀고 media/security-2.png (가로 1200px) 를 넣는다 -->
-<!-- <figure class="ill"><img alt="" loading="lazy" src="media/security-2.png" width="1200" height="675"/></figure> -->
+<figure class="ill"><img alt="The app connection is locked (encrypted), a browser connection can only press buttons" loading="lazy" src="media/security-2.png" width="1200" height="675"/></figure>
 <h2>3. The relay server only links devices</h2>
 <p>When you connect from elsewhere, screen and trackpad first look for a direct path between phone and PC. Only where that is blocked do they go through the HitDeck relay server.</p>
 <p>The relay checks your sign-in and links only the PC and phones on the same account. It doesn't store what passes through. It keeps only timestamps, such as when your PC last connected. Each account links one PC and one smartphone, and signing in on another smartphone with the same account disconnects the one you used before.</p>
@@ -55,7 +55,7 @@ td:first-child{width:38%;font-weight:600;color:#2B2B33}
 <li><b>What the relay can't see</b> (PC v0.32.0 or later): button requests and replies, trackpad and keyboard input, your PC screen and files you send</li>
 </ul>
 <!-- 피클 그림 자리 security-3: 중계 서버는 전달만. 그림이 오면 아래 주석을 풀고 media/security-3.png (가로 1200px) 를 넣는다 -->
-<!-- <figure class="ill"><img alt="" loading="lazy" src="media/security-3.png" width="1200" height="675"/></figure> -->
+<figure class="ill"><img alt="The relay server only passes the locked data along and cannot see it" loading="lazy" src="media/security-3.png" width="1200" height="675"/></figure>
 <h2>4. Risky buttons are left out of other people's decks</h2>
 <p>When you import a deck from the gallery or a .hitdeck file, these buttons are left out automatically:</p>
 <ul><li>Buttons that run commands, run programs or open files</li><li>Buttons that open addresses other than web (http/https) addresses</li><li>Sound files on a network path</li><li>Shortcuts that use the Windows key</li></ul>
