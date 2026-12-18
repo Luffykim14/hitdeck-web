@@ -552,7 +552,7 @@ function secCheck() {
   if (window.HD_RELAY || location.protocol !== 'https:' || Date.now() - secWarnAt < 15000) return;
   secWarnAt = Date.now();
   fetch('/ws?k=' + HDK + secQ(), {cache:'no-store'}).then(r => r.status === 403 ? r.json() : null).then(j => {
-    if (j && j.error === 'key2') showToast('A new connection key is needed for PC control. Please scan the QR in the PC Phone link window once more', 4000, true);
+    if (j && j.error === 'key2') showToast('A new connection key is needed for PC control. Please scan the QR in the PC Smartphone link window once more', 4000, true);
   }).catch(() => {});
 }
 const PAGEV = '0.32.7';

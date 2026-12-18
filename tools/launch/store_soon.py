@@ -62,19 +62,22 @@ LAUNCH_TEXT = {
    '<summary>PC 프로그램은 어디서 받나요?</summary>\n<p>Microsoft 스토어에서 받아 주세요. 설치와 새 버전 업데이트는 스토어가 알아서 해요</p>'),
   ('서명되지 않은 새 프로그램이라 일부 백신에서 막을 수 있어요. 홈페이지에서 받은 HitDeck.exe라면 백신의 [허용]이나 [예외]에 넣어 주세요.',
    '새 프로그램이라 일부 백신에서 막을 수 있어요. Microsoft 스토어에서 받은 히트덱이라면 백신의 [허용]이나 [예외]에 넣어 주세요.'),
-  ('설치 과정 없이 파일 하나로 바로 실행하고, 새 버전도 프로그램이 알아서 받아요.', 'Microsoft 스토어에서 설치하고, 새 버전도 스토어가 알아서 받아요.')],
+  ('설치 과정 없이 파일 하나로 바로 실행하고, 새 버전도 프로그램이 알아서 받아요.', 'Microsoft 스토어에서 설치하고, 새 버전도 스토어가 알아서 받아요.'),
+  ('>그래도 받기</a>', '>Windows PC용 Microsoft 스토어에서 받기</a>')],   # 12/19 대기열 Q23 피클·뮤즈 승인
  'en/index.html': [
   ("<summary>Windows shows a warning when I run it</summary>\n<p>The PC program isn't code-signed yet, so Windows may show an ‘unknown publisher’ warning the first time. Click <b>[More info] → [Run anyway]</b> to run it. After that, updates come from inside the program.</p>",
    '<summary>Where do I get the PC program?</summary>\n<p>Get it from Microsoft Store. The Store installs it and keeps it up to date.</p>'),
   ("Because it's a new, unsigned program, some antivirus software may block it. If you downloaded HitDeck.exe from this site, add it",
    "Because it's a new program, some antivirus software may block it. If you installed HitDeck from Microsoft Store, add it"),
-  ('It runs from a single file, no installer. New versions download by themselves.', 'Install it from Microsoft Store, and the Store keeps it up to date.')],
+  ('It runs from a single file, no installer. New versions download by themselves.', 'Install it from Microsoft Store, and the Store keeps it up to date.'),
+  ('>Download anyway</a>', '>Get it from the Microsoft Store on a Windows PC</a>')],   # 12/19 대기열 Q23
  'ja/index.html': [
   ('<summary>PCで実行するとWindowsの警告が出ます</summary>\n<p>PCソフトにはまだコード署名がないため、初回の実行時にWindowsが「不明な発行元」の警告を出すことがあります。<b>［詳細情報］→［実行］</b>を押すと実行できます。その後は、ソフトの中でアップデートを受け取ります</p>',
    '<summary>PCソフトはどこで入手できますか？</summary>\n<p>Microsoft Storeから入手してください。インストールとアップデートはStoreが自動で行います</p>'),
   ('署名のない新しいソフトのため、一部のウイルス対策ソフトがブロックすることがあります。このサイトから入手したHitDeck.exeなら、',
    '新しいソフトのため、一部のウイルス対策ソフトがブロックすることがあります。Microsoft Storeから入手したHitDeckなら、'),
-  ('インストール作業なしで、ファイルひとつで動きます。新しいバージョンは自動で受け取ります。', 'Microsoft Storeからインストールし、新しいバージョンもStoreが自動で受け取ります。')],
+  ('インストール作業なしで、ファイルひとつで動きます。新しいバージョンは自動で受け取ります。', 'Microsoft Storeからインストールし、新しいバージョンもStoreが自動で受け取ります。'),
+  ('>それでもダウンロード</a>', '>Windows PCのMicrosoft Storeから入手</a>')],   # 12/19 대기열 Q23
  'security.html': [('<li><b>PC 프로그램은 아직 코드서명 전이에요</b> 그래서 처음 실행할 때 Windows 경고가 뜰 수 있어요. 프로그램은 이 홈페이지에서만 받아 주세요</li>',
    '<li><b>PC 프로그램은 Microsoft 스토어에서 받아 주세요</b> 다른 곳에서 받은 HitDeck.exe는 우리가 만든 파일인지 확인할 수 없어요</li>')],
  'en/security.html': [("<li><b>The PC program isn't code-signed yet.</b> So Windows may show a warning the first time you run it. Download it only from this site.</li>",
