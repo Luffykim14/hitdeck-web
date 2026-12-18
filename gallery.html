@@ -338,7 +338,7 @@ header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</sty
 <section class="hero">
 <div class="wrap">
 <h1>다른 사람이 만든<br/>버튼 덱,<br/>그대로 가져오기</h1>
-<p>히트덱 사용자들이 공유한 덱 모음, 영상 편집, 사무, 음악 덱을 클릭 한 번으로 내 히트덱에 담기, 프로그램이나 명령어를 실행하는 버튼은 안전을 위해 빼고 가져오는 방식</p>
+<p>히트덱 사용자들이 공유한 덱 모음이에요. 영상 편집, 사무, 음악 덱을 클릭 한 번으로 내 히트덱에 담을 수 있어요. 프로그램이나 명령어를 실행하는 버튼은 안전을 위해 빼고 가져와요</p>
 <div class="hero-cta"><a class="btn-big" href="#decks">덱 구경하기</a><a class="btn-ghost" href="#share">내 덱 올리기</a></div>
 </div>
 <div aria-hidden="true" class="river" id="river"><div class="river-empty"></div></div>
@@ -361,16 +361,16 @@ header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</sty
 </div></section>
 <section class="share" id="share"><div class="wrap">
 <h2>내 덱도 올려서 공유</h2>
-<p class="lede">히트덱 앱에서 올리면 이 페이지와 앱의 [덱 갤러리]에 표시</p>
+<p class="lede">히트덱 앱에서 올리면 이 페이지와 앱의 [덱 갤러리]에 보여요</p>
 <div class="steps">
-<div class="step"><b>1</b><h4>히트덱에 로그인</h4><p>오른쪽 위 [로그인]에서 카카오·구글·Apple·Microsoft로, 올린 사람 이름으로 표시</p></div>
-<div class="step"><b>2</b><h4>[덱 갤러리에 공유] 고르기</h4><p>왼쪽 프리셋 이름 오른쪽 [···]를 누르면 나오는 메뉴, 그 프리셋을 통째로 업로드</p></div>
-<div class="step"><b>3</b><h4>이름과 설명 쓰기</h4><p>어떤 작업에 쓰는 덱인지 한 줄이면 충분, 올리면 바로 여기에 표시</p></div>
+<div class="step"><b>1</b><h4>히트덱에 로그인</h4><p>오른쪽 위 [로그인]에서 카카오·구글·Apple·Microsoft로 로그인해 주세요. 올린 사람 이름으로 보여요</p></div>
+<div class="step"><b>2</b><h4>[덱 갤러리에 공유] 고르기</h4><p>왼쪽 프리셋 이름 오른쪽 [···]를 누르면 나오는 메뉴예요. 그 프리셋을 통째로 올려요</p></div>
+<div class="step"><b>3</b><h4>이름과 설명 쓰기</h4><p>어떤 작업에 쓰는 덱인지 한 줄이면 충분해요. 올리면 바로 여기에 보여요</p></div>
 </div>
-<p class="note"><b>공유 전 확인</b> 텍스트 버튼에 비밀번호·계좌번호·주소 같은 개인정보가 들어 있으면 지우고 올리기, 올린 덱은 누구나 볼 수 있는 공개 상태</p>
-<div class="getapp"><p>아직 히트덱이 없다면 먼저 다운로드, 윈도우 10/11, 무료</p><a download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">히트덱 다운로드</a></div>
+<p class="note"><b>공유 전 확인</b> 텍스트 버튼에 비밀번호·계좌번호·주소 같은 개인정보가 들어 있으면 지우고 올려 주세요. 올린 덱은 누구나 볼 수 있어요</p>
+<div class="getapp"><p>아직 히트덱이 없다면 먼저 받아 주세요. 윈도우 10/11, 무료</p><a download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">히트덱 다운로드</a></div>
 </div></section>
-<div class="wrap"><footer><span>© HitLabs · 히트덱</span><span><a href="./#how">사용 방법</a>   <a href="./#faq">FAQ</a>   <a href="./privacy.html">개인정보처리방침</a>   <a href="https://sinabroad.com/" rel="noopener" target="_blank">시나브로 랩스</a></span></footer></div>
+<div class="wrap"><footer><span>© HitLabs · 히트덱</span><span><a href="./#how">사용 방법</a>   <a href="./#faq">FAQ</a>   <a href="./privacy.html">개인정보처리방침</a>   <a href="https://sinabroad.com/" rel="noopener" target="_blank">만든 곳 시나브로</a></span></footer></div>
 <dialog id="dlg"><button aria-label="닫기" class="close" id="dlgClose">×</button><div class="dlg" id="dlgBody"></div></dialog>
 <div class="toast" id="toast"></div>
 <script src="hdauth.js?v=1"></script>
@@ -426,7 +426,7 @@ function render(){
   $('all').innerHTML=rest.map(card).join('');
   $('cnt').textContent=rest.length?`${rest.length}개`:'';
   $('decks').style.display=(f.length&&!rest.length)?'none':'';
-  if(!f.length){$('all').innerHTML=`<div class="empty" style="grid-column:1/-1"><b>${q?`'${esc(q)}'에 맞는 덱은 아직 없음`:'아직 올라온 덱 없음'}</b>첫 번째로 올려 보기, 아래 '내 덱도 올려서 공유' 참고</div>`}
+  if(!f.length){$('all').innerHTML=`<div class="empty" style="grid-column:1/-1"><b>${q?`'${esc(q)}'에 맞는 덱은 아직 없음`:'아직 올라온 덱이 없어요'}</b>첫 번째로 올려 보세요. 아래 '내 덱도 올려서 공유'를 참고해 주세요</div>`}
   $('status').textContent='';
   document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=e=>{e.stopPropagation();download(b.dataset.dl)});
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=e=>{e.stopPropagation();open(b.dataset.open)});
@@ -459,7 +459,7 @@ async function download(id){
   const d=decks.find(x=>x.id===id); if(!d) return;
   const blob=new Blob([JSON.stringify(d.data)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(d.title||'deck').replace(/[\\/:*?"<>|]/g,'_')+'.hitdeck'; a.click();
-  toast('다운로드 완료, 히트덱 왼쪽 아래 [덱 파일 가져오기]를 눌러 이 파일 선택');
+  toast('다운로드했어요. 히트덱 왼쪽 아래 [덱 파일 가져오기]를 눌러 이 파일을 골라 주세요');
   /* 뮤즈검수 S-029: 받은 수는 로그인한 사람만, 덱당 한 번 센다(서버가 판단). 로그인 안 했으면 받기만 하고 세지 않는다 */
   const at=hdToken(); if(!at) return;
   try{const r=await fetch(SB+'/rest/v1/rpc/bump_deck_downloads',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({deck_id:id})});
@@ -470,7 +470,7 @@ function open(id){
   const list=(d.data?.Buttons||[]).map(b=>`<li><i style="--c:${(c=>HEX(c)?c:'#F5F6F8')(nc(b.ColorHex))}"></i>${esc(b.Title)}<span>${esc(what(b))}</span></li>`).join('');
   $('dlgBody').innerHTML=`<div class="dlg-l">${win(d)}<div class="meta">${meta(d).replace('<div class="meta">','').replace(/<\/div>$/,'')}</div></div>
   <div class="dlg-r"><div class="meta">${d.featured?'<span class="n" style="background:var(--yellow);color:#4a3a00">추천</span>':''}</div><h3>${esc(d.title)}</h3><p class="desc">${esc(d.description)}</p>${typeChips(d)}<ul class="blist">${list}</ul>
-  <div class="acts"><button class="btn" data-dl="${esc(d.id)}">덱 받기 (.hitdeck)</button></div><p class="hint">히트덱 앱에서는 더 간단, 왼쪽 <b>[덱 갤러리]</b>에서 이 덱을 고르고 [가져오기]</p></div>`;
+  <div class="acts"><button class="btn" data-dl="${esc(d.id)}">덱 받기 (.hitdeck)</button></div><p class="hint">히트덱 앱에서는 더 간단해요. 왼쪽 <b>[덱 갤러리]</b>에서 이 덱을 고르고 [가져오기]를 눌러 주세요</p></div>`;
   $('dlgBody').querySelector('[data-dl]').onclick=()=>download(d.id);
   $('dlg').showModal();
 }
@@ -497,7 +497,7 @@ async function promo(){
     const r=await fetch(SB+'/rest/v1/shared_decks?select=id,title,description,author,button_count,downloads,featured,created_at,data&lang=eq.'+(document.documentElement.lang||'ko')+'&order=featured.desc,downloads.desc,created_at.desc&limit=300',{headers:H});
     decks=await r.json(); if(!Array.isArray(decks)) throw 0;
     river(); chips(); jobs(); render();
-  }catch(e){$('status').innerHTML='덱 목록 불러오기 실패, 인터넷 연결 확인 후 <a href="javascript:location.reload()" style="color:var(--indigo);font-weight:700">새로고침</a>.';}
+  }catch(e){$('status').innerHTML='덱 목록을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 <a href="javascript:location.reload()" style="color:var(--indigo);font-weight:700">새로고침</a>해 주세요';}
   promo();
 })();
 </script>

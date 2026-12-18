@@ -36,8 +36,8 @@ html,body{margin:0;height:100%;background:#111318;font-family:'Pretendard','Noto
 (function(){
 const LANG=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'||q==='ja')return q;var k=localStorage.getItem('hd_lang_pick');if(k==='ko'||k==='en'||k==='ja')return k;var A=window.HitDeckApp;if(A){var g=A.getLang&&A.getLang();if(g==='ko'||g==='en'||g==='ja')return g;var u=A.uiLang&&A.uiLang();if(u==='ko'||u==='en'||u==='ja')return u;}k=localStorage.getItem('hd_lang');if(k==='ko'||k==='en'||k==='ja')return k;}catch(e){}var l=(navigator.language||'ko').slice(0,2).toLowerCase();return l==='ko'?'ko':(l==='ja'?'ja':'en');})();
 const TX={
- ko:{shop:'요금제와 결제는 둘러보기에 없음, PC와 연결한 뒤 확인',title:'히트덱 패드 둘러보기',t:'둘러보기',s:'PC 없이 예시 버튼 체험',go:'PC 연결하기',
-     hint:'둘러보기라 실제로 실행되지 않음, PC에 히트덱을 켜고 연결하면 이 버튼이 PC에서 바로 실행',fail:'화면을 불러오지 못함, 잠시 뒤 다시 열기',
+ ko:{shop:'요금제와 결제는 둘러보기에 없어요. PC와 연결한 뒤 확인해 주세요',title:'히트덱 패드 둘러보기',t:'둘러보기',s:'PC 없이 예시 버튼 체험',go:'PC 연결하기',
+     hint:'둘러보기라 실제로 실행되지 않아요. PC에 히트덱을 켜고 연결하면 이 버튼이 PC에서 바로 실행돼요',fail:'화면을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요',
      p1:'회의·발표',p2:'방송·영상',p3:'자주 쓰는 사이트',
      b:{mic:'마이크 끄기',cam:'카메라 끄기',next:'다음 슬라이드',prev:'이전 슬라이드',shot:'화면 캡처',hello:'인사말',volu:'소리 크게',vold:'소리 작게',vol:'소리',folder:'자주 쓰는 사이트',mail:'메일',cal:'캘린더',rec:'녹화 시작',scene:'장면 바꾸기',music:'음악 재생',copy:'복사',lock:'PC 잠그기',bell:'알림 보내기'},
      hello:'안녕하세요, 회의 시작하겠습니다'},
@@ -46,7 +46,7 @@ const TX={
      p1:'Meetings',p2:'Streaming',p3:'Favorite sites',
      b:{mic:'Mute mic',cam:'Camera off',next:'Next slide',prev:'Previous slide',shot:'Screenshot',hello:'Greeting',volu:'Volume up',vold:'Volume down',vol:'Volume',folder:'Favorite sites',mail:'Mail',cal:'Calendar',rec:'Start recording',scene:'Switch scene',music:'Play music',copy:'Copy',lock:'Lock PC',bell:'Send alert'},
      hello:'Hello everyone, let’s get started'},
- ja:{shop:'料金プランとお支払いは体験モードにはありません、PCと接続してから確認',title:'HitDeck Pad 体験',t:'体験モード',s:'PCなしでサンプルボタンを体験',go:'PCと接続',
+ ja:{shop:'料金プランとお支払いは体験モードにはありません、PCと接続してから確認',title:'HitDeck Pad 体験',t:'体験モード',s:'PCなしでサンプルボタンを体験できます',go:'PCと接続',
      hint:'体験モードなので実際には実行されません、PCでHitDeckを起動して接続すると、このボタンがPCですぐに実行',fail:'画面を読み込めません、しばらくしてからもう一度',
      p1:'会議・プレゼン',p2:'配信・動画',p3:'よく使うサイト',
      b:{mic:'マイクオフ',cam:'カメラオフ',next:'次のスライド',prev:'前のスライド',shot:'画面キャプチャ',hello:'あいさつ',volu:'音量アップ',vold:'音量ダウン',vol:'音量',folder:'よく使うサイト',mail:'メール',cal:'カレンダー',rec:'録画開始',scene:'シーン切替',music:'音楽再生',copy:'コピー',lock:'PCをロック',bell:'通知を送る'},

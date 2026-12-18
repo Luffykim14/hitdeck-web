@@ -65,22 +65,22 @@ const RT = (LOCAL && qs.get('rt')) || SB_URL.replace('https://', 'wss://') + '/r
 
 const LANG = (function(){ try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'ko' || q === 'en' || q === 'ja') return q; const k = localStorage.getItem('hd_lang_pick') || localStorage.getItem('hd_lang'); if (k === 'ko' || k === 'en' || k === 'ja') return k; } catch (e) { } return (navigator.language || 'ko').slice(0, 2); })();   // 12/16: 고른 언어 먼저
 const TR = {
-  ko: { conn: ['PC에 연결하는 중…', '인터넷 중계로 내 PC를 찾는 중'],
-        net: ['히트덱 서버 접속 불가', '이 폰의 인터넷이 히트덱 서버까지 닿지 않는 상태, 아래 항목 확인'],
+  ko: { conn: ['PC에 연결하는 중…', '인터넷 중계로 내 PC를 찾고 있어요'],
+        net: ['히트덱 서버에 접속할 수 없어요', '이 스마트폰의 인터넷이 히트덱 서버까지 닿지 않아요. 아래 항목을 확인해 주세요'],
         offline: ['인터넷 연결 없음', '폰이 와이파이나 LTE에 연결되면 자동으로 다시 시도'],
-        netTips: ['폰의 와이파이나 LTE가 켜져 있는지', '회사·학교·카페 와이파이는 막혀 있을 수도 있으니 LTE로 바꿔 보기', 'VPN이나 광고 차단 앱 잠깐 끄기'],
-        login: ['로그인 필요', 'PC와 같은 계정으로 로그인하면 연결 가능'],
-        nopc: ['PC를 찾을 수 없음', 'PC가 켜지면 자동으로 연결, 아래 항목 확인'],
+        netTips: ['폰의 와이파이나 LTE가 켜져 있는지', '회사·학교·카페 와이파이는 막혀 있을 수 있어요, LTE로 바꿔 보세요', 'VPN이나 광고 차단 앱을 잠깐 꺼 주세요'],
+        login: ['로그인이 필요해요', 'PC와 같은 계정으로 로그인하면 연결할 수 있어요'],
+        nopc: ['PC를 찾을 수 없어요', 'PC가 켜지면 자동으로 연결돼요. 아래 항목을 확인해 주세요'],
         tips: ['PC에서 히트덱이 켜져 있는지', 'PC 히트덱이 v0.24.0 이상인지 (설정 → 업데이트 확인)', '[스마트폰 연결] 창에서 "밖에서도 연결하기"가 켜져 있는지 (프로)', 'PC와 폰이 같은 계정으로 로그인돼 있는지'],
-        who: '이 폰의 로그인: ', denied: ['연결 불가', '로그인 만료, 다시 로그인 필요'],
-        lastAt: (t, ago) => '<b>PC가 ' + ago + ' 전부터 꺼진 상태</b> (마지막 연결 ' + t + ')<br>PC 히트덱 종료, PC 절전·꺼짐, PC 인터넷 끊김 중 하나, PC를 켜고 히트덱을 실행하면 바로 연결',
-        lastNone: (who) => '<b>이 계정' + (who ? '(' + who + ')' : '') + '으로 연결된 PC가 아직 없음</b><br>PC 히트덱 위쪽에 보이는 로그인 계정이 이 폰과 같은지 먼저 확인',
+        who: '이 폰의 로그인: ', denied: ['연결할 수 없어요', '로그인이 만료됐어요. 다시 로그인해 주세요'],
+        lastAt: (t, ago) => '<b>PC가 ' + ago + ' 전부터 꺼진 상태</b> (마지막 연결 ' + t + ')<br>PC 히트덱이 꺼졌거나, PC가 절전·꺼짐 상태이거나, PC 인터넷이 끊겼어요. PC를 켜고 히트덱을 실행하면 바로 연결돼요',
+        lastNone: (who) => '<b>이 계정' + (who ? '(' + who + ')' : '') + '으로 연결된 PC가 아직 없어요</b><br>PC 히트덱 위쪽에 보이는 로그인 계정이 이 스마트폰과 같은지 먼저 확인해 주세요',
         ago: (m) => m < 1 ? '방금' : m < 60 ? m + '분' : m < 1440 ? Math.floor(m / 60) + '시간 ' + (m % 60) + '분' : Math.floor(m / 1440) + '일',
-        sec: ['보안 확인 실패', '연결하려는 PC가 이 계정의 PC인지 확인하지 못해 연결 중단'],
-        secTips: ['다른 PC로 바꿨다면, 그 PC 히트덱에서 같은 계정으로 다시 로그인', 'PC 히트덱을 껐다 켠 뒤 [다시 시도] 누르기', '같은 와이파이에서는 지금처럼 연결 가능'],
-        old: ['PC 히트덱 업데이트 필요', '이 폰은 인터넷 중계에서 암호화 연결만 사용, PC 히트덱을 최신 버전으로 업데이트하면 바로 연결'],
-        lost: 'PC 연결 끊김, 다시 연결하는 중…', retry: '다시 시도', goLogin: '로그인하기', wifi: '같은 와이파이로 연결',
-        replaced: ['이 폰 연결 끊김', '다른 폰에서 같은 계정으로 로그인해 이 폰 연결이 끊긴 상태, 이 폰을 다시 쓰려면 다시 로그인'], relogin: '다시 로그인', nowPhone: '지금 쓰는 폰: ' },
+        sec: ['보안 확인을 하지 못했어요', '연결하려는 PC가 이 계정의 PC인지 확인하지 못해 연결 중단'],
+        secTips: ['다른 PC로 바꿨다면 그 PC 히트덱에서 같은 계정으로 다시 로그인해 주세요', 'PC 히트덱을 껐다 켠 뒤 [다시 시도]를 눌러 주세요', '같은 와이파이에서는 지금처럼 연결할 수 있어요'],
+        old: ['PC 히트덱을 업데이트해 주세요', '이 스마트폰은 인터넷 중계에서 암호화 연결만 써요. PC 히트덱을 최신 버전으로 업데이트하면 바로 연결돼요'],
+        lost: 'PC 연결이 끊겼어요, 다시 연결하는 중…', retry: '다시 시도', goLogin: '로그인하기', wifi: '같은 와이파이로 연결',
+        replaced: ['이 스마트폰의 연결이 끊겼어요', '다른 스마트폰에서 같은 계정으로 로그인해서 이 스마트폰의 연결이 끊겼어요. 이 스마트폰을 다시 쓰려면 다시 로그인해 주세요'], relogin: '다시 로그인', nowPhone: '지금 쓰는 폰: ' },
   en: { conn: ['Connecting to your PC…', 'Looking for your PC through the internet relay.'],
         net: ['Can’t reach the HitDeck server', 'This phone’s internet isn’t getting through to the HitDeck server. Please check:'],
         offline: ['No internet connection', 'It tries again automatically when your phone is back on Wi-Fi or mobile data.'],
@@ -97,22 +97,22 @@ const TR = {
         old: ['Please update HitDeck on your PC', 'This phone only connects to your PC over the internet relay with encryption. Update HitDeck on your PC to the latest version and it connects right away.'],
         lost: 'Lost the PC. Reconnecting…', retry: 'Try again', goLogin: 'Sign in', wifi: 'Connect on the same Wi-Fi',
         replaced: ['This phone was disconnected', 'Someone signed in with the same account on another phone, so this phone was disconnected. To use this phone again, please sign in again.'], relogin: 'Sign in again', nowPhone: 'Phone in use now: ' },
-  ja: { conn: ['PCに接続中…', 'インターネット中継でPCを探しています。'],
-        net: ['HitDeckのサーバーに届きません', 'このスマートフォンのネットがHitDeckのサーバーまで届いていません。次を確認してください。'],
-        offline: ['インターネットに接続されていません', 'Wi-FiやLTEにつながると自動で再試行します。'],
+  ja: { conn: ['PCに接続中…', 'インターネット中継でPCを探しています'],
+        net: ['HitDeckのサーバーに届きません', 'このスマートフォンのネットがHitDeckのサーバーまで届いていません。次を確認してください'],
+        offline: ['インターネットに接続されていません', 'Wi-FiやLTEにつながると自動で再試行します'],
         netTips: ['スマートフォンのWi-FiかLTEがオン', '会社・学校・カフェのWi-Fiはふさがれていることがあります。LTEに切り替えてみてください', 'VPNや広告ブロックアプリを一時的にオフに'],
-        login: ['ログインが必要です', 'PCと同じアカウントでログインすると接続できます。'],
-        nopc: ['PCが見つかりません', 'PCがオンラインになると自動で接続します。次を確認してください。'],
+        login: ['ログインが必要です', 'PCと同じアカウントでログインすると接続できます'],
+        nopc: ['PCが見つかりません', 'PCがオンラインになると自動で接続します。次を確認してください'],
         tips: ['PCでHitDeckが起動している', 'PCのHitDeckがv0.24.0以上（設定 → アップデート確認）', '［スマートフォン連携］画面の「外からも接続」がオン（プロ）', 'PCとスマートフォンが同じアカウントでログインしている'],
-        who: 'このスマートフォンのログイン: ', denied: ['接続できません', 'ログインの有効期限が切れました。もう一度ログインしてください。'],
-        lastAt: (t, ago) => '<b>PCは' + ago + '前からオフラインです</b>（最後の接続 ' + t + '）<br>HitDeckが終了したか、PCがスリープ・電源オフ、またはPCのネット接続が切れています。PCでHitDeckを起動するとすぐつながります。',
-        lastNone: (who) => '<b>このアカウント' + (who ? '（' + who + '）' : '') + 'で接続したPCがまだありません</b><br>PCのHitDeckが、このスマートフォンと同じアカウントでログインしているか確認してください。',
+        who: 'このスマートフォンのログイン: ', denied: ['接続できません', 'ログインの有効期限が切れました。もう一度ログインしてください'],
+        lastAt: (t, ago) => '<b>PCは' + ago + '前からオフラインです</b>（最後の接続 ' + t + '）<br>HitDeckが終了したか、PCがスリープ・電源オフ、またはPCのネット接続が切れています。PCでHitDeckを起動するとすぐつながります',
+        lastNone: (who) => '<b>このアカウント' + (who ? '（' + who + '）' : '') + 'で接続したPCがまだありません</b><br>PCのHitDeckが、このスマートフォンと同じアカウントでログインしているか確認してください',
         ago: (m) => m < 1 ? '少し' : m < 60 ? m + '分' : m < 1440 ? Math.floor(m / 60) + '時間' + (m % 60) + '分' : Math.floor(m / 1440) + '日',
-        sec: ['PCを確認できません', '接続先がこのアカウントのPCか確認できなかったため、接続を止めました。'],
+        sec: ['PCを確認できません', '接続先がこのアカウントのPCか確認できなかったため、接続を止めました'],
         secTips: ['別のPCに替えた場合は、そのPCのHitDeckで同じアカウントにもう一度ログインしてください', 'PCのHitDeckを再起動してから［再試行］を押してください', '同じWi-Fiではこれまでどおり接続できます'],
-        old: ['PCのHitDeckの更新が必要です', 'このスマートフォンはインターネット中継を暗号化した状態でのみPCと接続します。PCのHitDeckを最新版に更新するとすぐにつながります。'],
+        old: ['PCのHitDeckの更新が必要です', 'このスマートフォンはインターネット中継を暗号化した状態でのみPCと接続します。PCのHitDeckを最新版に更新するとすぐにつながります'],
         lost: 'PCとの接続が切れました。再接続中…', retry: '再試行', goLogin: 'ログイン', wifi: '同じWi-Fiで接続',
-        replaced: ['このスマートフォンの接続が切れました', '別のスマートフォンで同じアカウントにログインしたため、このスマートフォンの接続が切れました。このスマートフォンをもう一度使うには、再ログインしてください。'], relogin: '再ログイン', nowPhone: 'いま使っているスマートフォン: ' },
+        replaced: ['このスマートフォンの接続が切れました', '別のスマートフォンで同じアカウントにログインしたため、このスマートフォンの接続が切れました。このスマートフォンをもう一度使うには、再ログインしてください'], relogin: '再ログイン', nowPhone: 'いま使っているスマートフォン: ' },
 };
 const S = TR[LANG] || TR.ko;
 document.documentElement.lang = TR[LANG] ? LANG : 'ko';
@@ -576,7 +576,7 @@ const linkScreen = {
 };
 
 let padShown = false, lostTimer = 0;
-/* v0.31.2 (피클 P-032): 다른 기기가 PC 화면 보기를 가져가면 패드가 알려 준다. 그동안은 '연결 끊김' 띠를 띄우지 않는다 */
+/* v0.31.2 (피클 P-032): 다른 기기가 PC 화면 보기를 가져가면 패드가 알려 준다. 그동안은 '연결이 끊겼어요' 띠를 띄우지 않는다 */
 let scrTaken = false;
 window.hdScrTaken = v => { scrTaken = !!v; if (scrTaken) bar(''); };
 function pcChanged() {
