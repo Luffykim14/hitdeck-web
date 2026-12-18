@@ -526,6 +526,9 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 .trial{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 18px;padding:14px 18px;border-radius:16px;background:#EEF0FF;color:var(--ink);font-weight:600;font-size:15px}
 .trial strong{color:var(--indigo)}
 .yr{display:none}.yearly .yr{display:inline}.yearly .mo{display:none}
+.promo{display:inline-block;vertical-align:top;margin:0 0 18px 10px;padding:9px 14px;border-radius:999px;background:#FFE9E3;color:#B4261A;font-weight:700;font-size:13px}
+.amt .reg{display:block;font-size:15px;font-weight:600;letter-spacing:0;color:var(--sub);margin-bottom:2px}
+.amt .regd{font-size:13px;margin-left:2px;white-space:nowrap}
 </style>
 <script src="/mkt.js?v=1" defer></script>
 </head>
@@ -533,7 +536,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <header>
 <div class="wrap nav">
 <a class="logo" href="en/#">
-<img alt="HitDeck" class="logo-word" height="26" src="logo.svg?v=3" width="112"/> <small>by Sinabro Labs</small>
+<img alt="HitDeck" class="logo-word" height="26" src="logo.svg?v=3" width="112"/> <small>by HitLabs</small>
 </a>
 <nav class="nav-menu"><a href="en/#actions">Features</a>
 <a href="en/#phonepad">Phone pad</a>
@@ -555,7 +558,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <ul class="hero-facts"><li>Same Wi-Fi: connect by QR, nothing to install on the phone</li><li>Connecting from elsewhere: sign in and Pro</li></ul></div>
 <div class="hero-act">
 <div class="cta">
-<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.32.7 · about 96MB</div></a>
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.33.0 · about 96MB</div></a>
 <a class="btn-quiet" href="en/#how">How to connect</a>
 </div>
 <div class="m-only m-pc">
@@ -880,7 +883,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <li><span class="st-ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-device-mobile-bold.png"/></span><h3>For more, use the app and sign in</h3><p>With the Android app (HitDeck Pad, Android 8.0 or later), the connection is encrypted and you can use widgets and remote control. Sign in with Kakao, Google or Microsoft on both, and they connect automatically next time. With Pro, they also connect from elsewhere.</p></li>
 </ol>
 <div class="get">
-<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Get the PC app</div><div class="bs">Windows 10/11 · v0.32.7 · about 96MB</div></a>
+<a class="btn btn-primary" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Get the PC app</div><div class="bs">Windows 10/11 · v0.33.0 · about 96MB</div></a>
 <a class="btn btn-dark" data-andr="1" data-live="<div class=&quot;bt&quot;>Get the Android app</div><div class=&quot;bs&quot;>HitDeck Pad · Google Play</div>" href="#android-test"><div class="bt">Android app (in testing)</div><div class="bs">HitDeck Pad · invited testers only for now</div></a>
 </div>
 <p class="get-note" data-note-live="Get the Android app on Google Play.">Until launch, only invited testers can install the Android app. Tap the button to see how to join the test. After launch anyone can get it on Google Play.</p>
@@ -893,7 +896,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <h2>Free to start</h2>
 </div>
 <p class="beta" data-beta="">This is the test period. Standard and Pro features are all unlocked for free, and paid plans are not on sale yet.</p>
-<div class="bill" role="group" aria-label="Billing period"><button aria-pressed="true" data-bill="mo" type="button">Monthly</button><button aria-pressed="false" data-bill="yr" type="button">Yearly<b>20% off</b></button></div>
+<div class="bill" role="group" aria-label="Billing period"><button aria-pressed="true" data-bill="mo" type="button">Monthly</button><button aria-pressed="false" data-bill="yr" type="button">Yearly<b>10% off</b></button></div><p class="promo">Launch price · until March 31, 2027</p>
 <div class="plans">
 <div class="plan p-free">
 <h3>Free</h3>
@@ -910,7 +913,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="plan p-std">
 <h3>Standard</h3>
-<div class="amt"><span class="mo">₩6,200 / month</span><span class="yr">₩59,520 / year</span></div><p class="who yr">about ₩4,960 a month</p>
+<div class="amt"><span class="reg"><s><span class="mo">₩6,500 / month</span><span class="yr">₩70,200 / year</span></s> <span class="regd">from April 1, 2027</span></span><span class="mo">₩4,800 / month</span><span class="yr">₩51,840 / year</span></div><p class="who yr">about ₩4,320 a month</p>
 <p class="who">For everyday use</p>
 <ul>
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/layers.png"/>3 presets, 160 buttons</li>
@@ -924,7 +927,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="plan p-pro">
 <h3>Pro</h3>
-<div class="amt"><span class="mo">₩12,300 / month</span><span class="yr">₩118,080 / year</span></div><p class="who yr">about ₩9,840 a month</p>
+<div class="amt"><span class="reg"><s><span class="mo">₩11,500 / month</span><span class="yr">₩124,200 / year</span></s> <span class="regd">from April 1, 2027</span></span><span class="mo">₩8,800 / month</span><span class="yr">₩95,040 / year</span></div><p class="who yr">about ₩7,920 a month</p>
 <p class="who">For controlling your PC from your phone</p>
 <ul>
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-crown-bold.png"/>Everything in Standard</li>
@@ -940,7 +943,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <h3 class="cmp-h">Compare plans in detail</h3>
 <div class="cmp-wrap">
 <table>
-<thead><tr><th scope="col"><span class="vh">Feature</span></th><th scope="col">Free<small>₩0</small></th><th scope="col">Standard<small>₩6,200 / month</small></th><th class="pro" scope="col">Pro<small>₩12,300 / month</small></th></tr></thead>
+<thead><tr><th scope="col"><span class="vh">Feature</span></th><th scope="col">Free<small>₩0</small></th><th scope="col">Standard<small>₩4,800 / month</small></th><th class="pro" scope="col">Pro<small>₩8,800 / month</small></th></tr></thead>
 <tbody>
 <tr class="g"><th colspan="4" scope="rowgroup">Deck basics</th></tr>
 <tr><th scope="row">Presets</th><td>1</td><td>3</td><td>Unlimited</td></tr>
@@ -976,7 +979,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 </div>
 <p class="trial">After launch, <strong>new accounts get Pro free for 3 days</strong>. No card needed, and when the 3 days end you go back to Free (or the plan you paid for). Once per sign-in account. If you sign up before launch, you get the same 3 days on launch day. Give a friend your invite code, and when they sign in on their own PC you get <strong>3 more days of Pro</strong> (once per PC).</p>
-<p class="price-note" data-webpay-off="">Paid plans are monthly or yearly subscriptions through Google Play. Yearly is 20% off. For now you can pay only in the HitDeck Pad Android app; payment for iPhone-only or PC-only users is in preparation. You can cancel any time, and a plan works on the PC and phones of the same account. See the <a href="terms.html#en">Terms and refund policy</a>.</p>
+<p class="price-note" data-webpay-off="">Paid plans are monthly or yearly subscriptions through Google Play. Yearly is 10% off. Current prices are launch prices, and the regular prices (Standard ₩6,500, Pro ₩11,500 a month) apply from April 1, 2027; current subscribers are told 30 days ahead and asked to agree first. For now you can pay only in the HitDeck Pad Android app; payment for iPhone-only or PC-only users is in preparation. You can cancel any time, and a plan works on the PC and phones of the same account. See the <a href="terms.html#en">Terms and refund policy</a>.</p>
 <p class="price-note" data-webpay="" hidden="">Even with only an iPhone or a PC, you can <a href="pay.html?lang=en">pay on the website</a>. Pay for a monthly or yearly plan by card and cancel any time on <a href="subscription.html?lang=en">My subscription</a>. In the HitDeck Pad Android app you pay through Google Play as before.</p>
 </div>
 </section>
@@ -1031,7 +1034,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </details>
 <details>
 <summary>Are my connection and data safe?</summary>
-<p>The Android app checks your PC's certificate and encrypts the connection. A phone-browser connection isn't encrypted, so it can only press buttons. Presets are saved on your PC, and when you sign in they're backed up to your account only. See <a href="en/security.html">Security</a> and the <a href="en/privacy.html">Privacy Policy</a>.</p>
+<p>The Android app checks your PC's certificate and encrypts the connection. A phone-browser connection isn't encrypted, so it can only press buttons. Presets are saved on your PC, and when you sign in they're backed up to your account only. See <a href="en/security.html">Security</a> and the <a href="en/privacy.html">Privacy Policy</a><a href="oss.html">Open source</a>.</p>
 </details>
 <details>
 <summary>Does it work on iPhone?</summary>
@@ -1068,7 +1071,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <div>
 <h2>Download on your PC,<br/>scan the QR code, done</h2>
 <p>It's free. Just sign in with Kakao, Google or Microsoft.</p>
-<a class="btn btn-light" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.32.7 · about 96MB</div></a>
+<a class="btn btn-light" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe"><div class="bt">Free download for Windows</div><div class="bs">Windows 10/11 · v0.33.0 · about 96MB</div></a>
 </div>
 <div aria-hidden="true" class="final-keys">
 <div class="key k-indigo"><picture><img alt="" loading="lazy" src="pad-icons/white/chat.png"/></picture></div><div class="key k-sun"><picture><img alt="" loading="lazy" src="pad-icons/ink/camera.png"/></picture></div><div class="key k-mint"><picture><img alt="" loading="lazy" src="pad-icons/ink/play.png"/></picture></div><div class="key k-coral"><picture><img alt="" loading="lazy" src="pad-icons/white/record.png"/></picture></div>
@@ -1081,8 +1084,8 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </main>
 <footer>
 <div class="wrap foot">
-<div>© Sinabro Labs · HitDeck v0.32.7 · Sinabro Labs (Sinabro Marketing) · Business registration no. 711-18-02350</div>
-<nav aria-label="Footer"><a href="terms.html#en">Terms</a><a href="en/privacy.html">Privacy Policy</a><a href="en/security.html">Security</a><a href="en/#faq">FAQ</a><a href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20support">Contact ad.sinabro@gmail.com</a><a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></nav>
+<div>© HitLabs · HitDeck v0.33.0 · HitLabs · Business registration no. 843-14-03395 · Mail-order business no. 2026-Incheon Geomdan-0744 · 1404, Bldg 7102, 7 Hangnarae 1-ro, Geomdan-gu, Incheon, Republic of Korea · Tel +82-70-7106-4090 · ad.sinabro@gmail.com</div>
+<nav aria-label="Footer"><a href="terms.html#en">Terms</a><a href="en/privacy.html">Privacy Policy</a><a href="oss.html">Open source</a><a href="en/security.html">Security</a><a href="en/#faq">FAQ</a><a href="mailto:ad.sinabro@gmail.com?subject=HitDeck%20support">Contact ad.sinabro@gmail.com</a><a href="https://sinabroad.com/" rel="noopener" target="_blank">Sinabro Labs</a></nav>
 </div>
 </footer>
 <script>

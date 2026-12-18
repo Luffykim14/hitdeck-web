@@ -331,7 +331,7 @@ header.open .nav-menu{display:flex;position:absolute;left:0;right:0;top:64px;fle
 header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</style></head>
 <body>
 <header><div class="wrap nav">
-<a class="logo" href="./"><img alt="히트덱 HITDECK" class="logo-word" height="26" src="logo.svg?v=3" width="112"/> <small>by Sinabro Labs</small></a>
+<a class="logo" href="./"><img alt="히트덱 HITDECK" class="logo-word" height="26" src="logo.svg?v=3" width="112"/> <small>by HitLabs</small></a>
 <nav class="nav-menu"><a href="./#actions">기능</a><a href="./#phonepad">스마트폰 패드</a><a href="./#remote">PC 조작</a><a href="./#pricing">요금</a><a class="on" href="gallery.html">덱 갤러리</a><a href="icons.html">아이콘</a></nav><details class="lang-sw"><summary aria-label="언어 선택"><svg aria-hidden="true" class="gl" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="1.8"></circle><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>한국어</span><svg aria-hidden="true" class="cv" viewbox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></summary><div class="lang-menu"><a aria-current="true" class="on" href="./gallery.html" hreflang="ko" lang="ko" onclick="try{localStorage.setItem('hd_lang','ko')}catch(e){}">한국어<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a href="en/gallery.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('hd_lang','en')}catch(e){}">English<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a><a href="ja/gallery.html" hreflang="ja" lang="ja" onclick="try{localStorage.setItem('hd_lang','ja')}catch(e){}">日本語<svg aria-hidden="true" class="ck" viewbox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a></div></details>
 <span style="display:flex;align-items:center"><a class="btn-nav" download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">무료 다운로드</a><button aria-expanded="false" aria-label="메뉴" class="nav-burger" type="button">☰</button></span>
 </div></header>
@@ -370,7 +370,7 @@ header.open .nav-menu a{padding:12px 0;border-bottom:1px solid var(--line)}</sty
 <p class="note"><b>공유 전 확인</b> 텍스트 버튼에 비밀번호·계좌번호·주소 같은 개인정보가 들어 있으면 지우고 올리기, 올린 덱은 누구나 볼 수 있는 공개 상태</p>
 <div class="getapp"><p>아직 히트덱이 없다면 먼저 다운로드, 윈도우 10/11, 무료</p><a download="" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe">히트덱 다운로드</a></div>
 </div></section>
-<div class="wrap"><footer><span>© Sinabro Labs · 히트덱</span><span><a href="./#how">사용 방법</a>   <a href="./#faq">FAQ</a>   <a href="./privacy.html">개인정보처리방침</a>   <a href="https://sinabroad.com/" rel="noopener" target="_blank">시나브로 랩스</a></span></footer></div>
+<div class="wrap"><footer><span>© HitLabs · 히트덱</span><span><a href="./#how">사용 방법</a>   <a href="./#faq">FAQ</a>   <a href="./privacy.html">개인정보처리방침</a>   <a href="https://sinabroad.com/" rel="noopener" target="_blank">시나브로 랩스</a></span></footer></div>
 <dialog id="dlg"><button aria-label="닫기" class="close" id="dlgClose">×</button><div class="dlg" id="dlgBody"></div></dialog>
 <div class="toast" id="toast"></div>
 <script src="hdauth.js?v=1"></script>
@@ -382,7 +382,7 @@ const TYPES={SendKeys:['단축키','#4F5BFF'],RunApp:['프로그램','#ECEEF3'],
 const MEDIA={playpause:'재생/정지',next:'다음 곡',prev:'이전 곡',stop:'정지',mute:'음소거',volup:'볼륨 +',voldown:'볼륨 −'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let decks=[], filterType='', filterJob='', APPV='v0.32.7';
+let decks=[], filterType='', filterJob='', APPV='v0.33.0';
 
 function dark(hex){const h=(hex||'').replace('#','');if(h.length!==6)return true;const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return .299*r+.587*g+.114*b<150}
 function sub(b){ if(b.HotkeyDisplay) return b.HotkeyDisplay; if(b.Type==='SendKeys'){const p=(b.Payload||'').split('|');if(p.length===3&&p[2])return p[2]} if(b.Type==='MediaKey')return MEDIA[b.Payload]||'미디어'; return (TYPES[b.Type]||[''])[0]; }

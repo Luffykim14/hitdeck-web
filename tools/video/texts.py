@@ -4,7 +4,7 @@
 규칙: AI 말투·과장·이모지 없이, '최고'·'완벽' 같은 말 금지, 근거 없는 숫자 금지, 보안·암호화 주장 넣지 않기.
 화면 속 숫자는 실제 앱과 같게:
   - 무료 버튼 20개 / 프리셋 1개      : hitdeck src/HitDeck/MainWindow.xaml.cs  FreeMaxProfiles = 1, FreeMaxButtons = 20
-  - 스탠다드 월 6,200원, 프로 월 12,300원 : hitdeck src/HitDeck/Services/PhonePadServer.cs  PRICE, 홈페이지 index.html 요금 표
+  - 스탠다드 월 4,800원, 프로 월 8,800원 : hitdeck src/HitDeck/Services/PhonePadServer.cs  PRICE, 홈페이지 index.html 요금 표
   - 프로 전용: 폰으로 PC 화면 보기·조작, 트랙패드·키보드, 밖에서도 연결(인터넷 중계), 명령어 실행
                                          : ProGate.cs 안내 문구, 홈페이지 요금 비교 표
   - 같은 계정 로그인 → 자동 연결, PC 1대 = 폰 1대 (다른 PC에서 로그인하면 그 PC로 옮겨감) : 루피 12/14 결정 (RULES.md)
@@ -18,7 +18,7 @@ T = {
         "fine": "화면은 이해를 돕기 위한 연출입니다",
         "start_free": "무료로 시작",
         "win": "Windows 10·11 PC + 폰",
-        "plans": "무료 버튼 20개 · 스탠다드 월 6,200원 · 프로 월 12,300원",
+        "plans": "무료 버튼 20개 · 스탠다드 월 4,800원 · 프로 월 8,800원",
         "pro": "프로",
         # PC 앱 (실제 앱 문구: Assets/lang.json 원문)
         "phone_link": "폰 연결", "overlay": "오버레이", "login": "로그인", "preset": "프리셋",
@@ -86,7 +86,7 @@ T = {
         "fine": "Screens are dramatized for illustration",
         "start_free": "Start free",
         "win": "Windows 10/11 PC + phone",
-        "plans": "Free: 20 buttons · Standard ₩6,200/month · Pro ₩12,300/month",
+        "plans": "Free: 20 buttons · Standard ₩4,800/month · Pro ₩8,800/month",
         "pro": "Pro",
         "phone_link": "Phone link", "overlay": "Overlay", "login": "Sign in", "preset": "Preset",
         "add_buttons": "Add buttons", "lib_hint": "Click, or drag to any slot",
@@ -146,7 +146,7 @@ T = {
         "fine": "画面はイメージです",
         "start_free": "無料ではじめる",
         "win": "Windows 10・11 PC + スマホ",
-        "plans": "無料: ボタン20個 · スタンダード 月額₩6,200 · プロ 月額₩12,300",
+        "plans": "無料: ボタン20個 · スタンダード 月額₩4,800 · プロ 月額₩8,800",
         "pro": "プロ",
         "phone_link": "スマホ連携", "overlay": "オーバーレイ", "login": "ログイン", "preset": "プリセット",
         "add_buttons": "ボタンを追加", "lib_hint": "クリック、または好きなマスへドラッグ",

@@ -31,7 +31,7 @@
   .logo { font-weight:800; font-size:14px; letter-spacing:.5px; white-space:nowrap;
           overflow:hidden; text-overflow:ellipsis; min-width:0; }
   .logo span { color:var(--accent); }
-  .logo .lg { height:24px; display:block; }   /* v0.31.4 19→24 (피클 PK-028) */
+  .logo .lg { height:28px; display:block; }   /* v0.31.4 19→24 (피클 PK-028) */
   html[data-theme=light] .logo .lg-d, html[data-theme=dark] .logo .lg-l { display:none; }
   .dot { flex:none; width:8px; height:8px; border-radius:99px; background:#2E8B57; }
   .dot.off { background:#C2426E; }
@@ -271,7 +271,7 @@
   .padbtns div.on, .padbtns div.press { background:var(--accent); color:#fff; }
   .livekb { position:fixed; left:0; top:0; width:2px; height:2px; opacity:0; border:0; padding:0; margin:0; font-size:16px; background:transparent; color:transparent; }
   .rc.kbup .spad, .rc.kbup .skeys { display:none; }
-  /* v0.31.1 使い方: 一般 · ゲーム(가상 조이스틱·키 ボタン) · AI(スマホ キーボード로 쓴 글을 PC AI 창에) */
+  /* v0.31.1 使い方: 一般 · ゲーム(가상 조이스틱·키 ボタン) · AI(スマートフォン キーボード로 쓴 글을 PC AI 창에) */
   .useg { position:absolute; right:6px; top:6px; z-index:4; display:flex; gap:2px; padding:2px; border-radius:9px; background:rgba(17,19,24,.62); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
   .useg b { padding:4px 9px; border-radius:7px; font-size:11px; font-weight:700; color:#D7DAE2; white-space:nowrap; }
   .useg b.on { background:var(--accent); color:#fff; }
@@ -319,7 +319,7 @@
   .gp2 { display:grid; grid-template-columns:1fr; gap:0 12px; } @media (min-width:600px) { .gp2 { grid-template-columns:3fr 2fr; } }
   .gpgrid { grid-template-columns:repeat(auto-fill, minmax(46px, 1fr)); }
   body.relay.norc #rcbtn { display:none; }   /* v0.24.0: はい전 중계(ボタン만)에서는 トラックパッド·화면 見る를 숨긴다 */
-  /* v0.28.0 スマホ 設定 늘리기 */
+  /* v0.28.0 スマートフォン 設定 늘리기 */
   .mhead { font-size:12px; font-weight:800; color:var(--sub); margin:16px 2px 4px; letter-spacing:.02em; }
   .mtog { display:flex; align-items:center; justify-content:space-between; padding:11px 2px; border-bottom:1px solid var(--bd); font-size:14px; font-weight:600; }
   .mtog .tg, .ssrow .tg { flex:none; width:44px; height:26px; border-radius:13px; background:var(--bg); border:1px solid var(--bd); position:relative; }
@@ -418,7 +418,7 @@
     <div class="mlink" id="mshare">PCのリンクを送る</div>
     <div class="mlink" id="mhelp">使い方</div>
     <div class="mlink" id="mreport" style="display:none">問題を報告</div>
-    <div class="mlink" id="mlogout" style="color:#E0567E">このスマホからログアウト</div>
+    <div class="mlink" id="mlogout" style="color:#E0567E">このスマートフォンからログアウト</div>
     <div class="mlink" id="mdelacct" style="opacity:.7;font-size:12px">アカウント削除</div>
     <div class="mver" id="mver"></div>
   </div>
@@ -463,9 +463,9 @@
       <div class="seg qseg" id="qseg"><b data-v="auto">自動</b><b data-v="max">最高</b><b data-v="sharp">鮮明</b><b data-v="normal">標準</b><b data-v="smooth">なめらか</b><b data-v="saver">節約</b></div>
       <div class="sslab">画面を1本指でドラッグすると</div>
       <div class="seg" id="tmseg"><b data-v="move">カーソルだけ移動</b><b data-v="drag">ドラッグで移動・選択</b></div>
-      <div class="ssrow" id="rowaud"><span>PCの音を聞く<small>PCの音をスマホで</small></span><i class="tg" id="swaud"></i></div>
-      <div class="ssrow" id="rowpv"><span>PC画面を隠す<small>PCのモニターは黒くなり、スマホではそのまま見えます</small></span><i class="tg" id="swpv"></i></div>
-      <div class="ssrow" id="rowakb"><span>入力欄を押したらキーボードを開く<small>PCの入力欄を押すとスマホのキーボードが自動で開きます</small></span><i class="tg" id="swakb"></i></div>
+      <div class="ssrow" id="rowaud"><span>PCの音を聞く<small>PCの音をスマートフォンで</small></span><i class="tg" id="swaud"></i></div>
+      <div class="ssrow" id="rowpv"><span>PC画面を隠す<small>PCのモニターは黒くなり、スマートフォンではそのまま見えます</small></span><i class="tg" id="swpv"></i></div>
+      <div class="ssrow" id="rowakb"><span>入力欄を押したらキーボードを開く<small>PCの入力欄を押すとスマートフォンのキーボードが自動で開きます</small></span><i class="tg" id="swakb"></i></div>
       <div class="ssrow" id="rowkeys"><span>ショートカット列</span><i class="tg" id="swkeys"></i></div>
       <div class="ssrow" id="rowpad"><span>下のトラックパッド</span><i class="tg" id="swpad"></i></div>
       <div class="ssinfo" id="ssinfo"></div>
@@ -508,11 +508,11 @@
     <div class="sshead"><b>PC操作</b><span id="iosx">✕</span></div>
     <p>iPhoneでは、同じWi-Fiのブラウザからはボタンを押すことだけができます。<br>トラックパッド・キーボード・PC画面は［インターネットで接続］の画面で使えます。</p>
     <div class="iosgo" id="iosgo">インターネットで接続する</div>
-    <small id="iosnote">先にPCの[スマホ連携]画面で「外からも接続」をオンにしてください。このスマホでもPCと同じアカウントでログインが必要です。</small>
+    <small id="iosnote">先にPCの[スマートフォン連携]画面で「外からも接続」をオンにしてください。このスマートフォンでもPCと同じアカウントでログインが必要です。</small>
   </div></div>
 
 <script>
-/* v0.30.2 언어: スマホ 앱에서 고른 언어(없으면 スマホ 언어)로 화면을 받는다. 화면 언어가 다르면 1回만 다시 받기 */
+/* v0.30.2 언어: スマートフォン 앱에서 고른 언어(없으면 スマートフォン 언어)로 화면을 받는다. 화면 언어가 다르면 1回만 다시 받기 */
 const HD_LN = { ko: 1, en: 1, ja: 1 };
 function hdLangSet() { let v = ''; try { v = (window.HitDeckApp && HitDeckApp.getLang) ? (HitDeckApp.getLang() || '') : (localStorage.getItem('hd_lang') || ''); } catch (e) { } return HD_LN[v] ? v : ''; }
 function hdLangWant() { const v = hdLangSet(); if (v) return v; try { const u = window.HitDeckApp && HitDeckApp.uiLang && HitDeckApp.uiLang(); if (HD_LN[u]) return u; } catch (e) { } const n = String(navigator.language || '').slice(0, 2).toLowerCase(); return n === 'ko' ? 'ko' : n === 'ja' ? 'ja' : 'en'; }
@@ -534,7 +534,7 @@ if (!window.HD_RELAY && location.protocol === 'https:') document.body.classList.
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
 })();
 /* v0.31.5 보안: トラックパッド·キーボード·화면 見る용 ダブル째 키는 QR·계정 주소의 # 뒤(#s=)로만 온다 (Wi-Fi로 전송되지 않는 부分).
-   暗号化接続(スマホ 앱)에서만 保存해 쓰고, 주소창에서는 바로 지운다 */
+   暗号化接続(スマートフォン 앱)에서만 保存해 쓰고, 주소창에서는 바로 지운다 */
 (function () {
   const m = location.hash.match(/^#s=([A-Za-z0-9]+)(?:&e=[A-Za-z0-9_-]{87})?$/);   /* v0.32.0 W5: &e=PC 장기 공個키도 함께 올 수 있다 */
   if (!m) return;
@@ -552,7 +552,7 @@ function secCheck() {
   if (window.HD_RELAY || location.protocol !== 'https:' || Date.now() - secWarnAt < 15000) return;
   secWarnAt = Date.now();
   fetch('/ws?k=' + HDK + secQ(), {cache:'no-store'}).then(r => r.status === 403 ? r.json() : null).then(j => {
-    if (j && j.error === 'key2') showToast('PC操作の接続キーが必要です。PCの[スマホ連携]ウィンドウのQRをもう一度読み取ってください', 4000, true);
+    if (j && j.error === 'key2') showToast('PC操作の接続キーが必要です。PCの[スマートフォン連携]ウィンドウのQRをもう一度読み取ってください', 4000, true);
   }).catch(() => {});
 }
 const PAGEV = '0.32.7';
@@ -600,17 +600,17 @@ let pin = localStorage.getItem('hd_pin') || '';   // v0.18.0: 이 기기 전용 
 let sliding = false; // スライダー를 끄는 중에는 화면을 다시 그리지 않는다
 let slideAt = 0, lastSig = '';
 
-/* ── 保存된 設定 (スマホ마다 따로 기억) ── */
+/* ── 保存된 設定 (スマートフォン마다 따로 기억) ── */
 const SIZES = ['s','m','l'];
 const SIZE_KO = {s:'小', m:'中', l:'大'};
 let size = localStorage.getItem('hd_size') || 'm';
-/* v0.13.4: スマホ에서 文字サイズ를 1回 더 조절 (PC에서 정한 크기 × 이 배율, スマホ마다 따로 기억) */
+/* v0.13.4: スマートフォン에서 文字サイズ를 1回 더 조절 (PC에서 정한 크기 × 이 배율, スマートフォン마다 따로 기억) */
 const TXT = [0.85, 1, 1.25, 1.5, 1.8];
 const TXT_KO = ['小', '中', '大', '特大', '最大'];
 let txt = parseInt(localStorage.getItem('hd_txt') || '1', 10);
 if (!(txt >= 0 && txt < TXT.length)) txt = 1;
 if (!SIZES.includes(size)) size = 'm';
-/* v0.28.0 スマホ 設定 */
+/* v0.28.0 スマートフォン 設定 */
 function pref(k, d) { const v = localStorage.getItem(k); return v === null ? d : v; }
 /* v0.30.2: 앱(c31부터)은 앱이 직접 진동 — 웹 화면의 진동은 앱에 진동 권한이 없으면 아무 일도 안 일어났다 */
 const _vibrate = (p) => {
@@ -618,7 +618,7 @@ const _vibrate = (p) => {
   try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { }
 };
 function vib(p) { if (_vibrate && pref('hd_vib', '1') === '1') try { _vibrate(p); } catch (e) { } }
-let theme = localStorage.getItem('hd_theme') || 'dark';   // light | dark | auto(スマホ 設定 따라감, v0.14.1)
+let theme = localStorage.getItem('hd_theme') || 'dark';   // light | dark | auto(スマートフォン 設定 따라감, v0.14.1)
 if (!['light','dark','auto','pc'].includes(theme)) theme = 'dark';
 const darkMq = matchMedia('(prefers-color-scheme: dark)');
 function packOf(id) { return state && state.themes ? state.themes.find(t => t.id === id && t.owned && t.vars) : null; }
@@ -679,13 +679,13 @@ function applyCols() {
   const cols = table[size];
   const grid = document.getElementById('grid');
   grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
-  // v0.12.0: 이 スマホ 한 화면에 몇 줄이 보이는지 계산해 PC에 알려준다 (PC 칸 배치를 スマホ과 똑같이)
+  // v0.12.0: 이 スマートフォン 한 화면에 몇 줄이 보이는지 계산해 PC에 알려준다 (PC 칸 배치를 スマートフォン과 똑같이)
   const gap = 11, cellW = (grid.clientWidth - gap * (cols - 1)) / cols;
   const cw = (grid.clientWidth - 10 * (cols - 1)) / cols;   // 실제 칸 너비 (가로 간격 10px)
   const tile = Math.min(cellW, tileMax());
   const top = grid.getBoundingClientRect().top;
   const rows = Math.max(1, Math.floor((window.innerHeight - top - 24 + gap) / (tile + gap)));
-  const dev = (w >= 900 ? 'タブレット' : w >= 520 ? '折りたたみ · 小型タブレット' : 'スマホ') + (window.innerWidth > window.innerHeight ? ' 横' : ' 縦');
+  const dev = (w >= 900 ? 'タブレット' : w >= 520 ? '折りたたみ · 小型タブレット' : 'スマートフォン') + (window.innerWidth > window.innerHeight ? ' 横' : ' 縦');
   reportLayout(cols, rows, dev);
   // v0.17.0: 큰 ボタンサイズ = 칸 크기 × 칸 수 + 사이 간격
   grid.querySelectorAll('.btn.span').forEach(el => {
@@ -699,7 +699,7 @@ function applyCols() {
   syncSliderFont();   // v0.31.4 文字サイズ·見る 設定을 바꿀 때도 (피클 PK-033)
 }
 
-/* v0.12.6: ボタン 文字サイズ = 실제 ボタン 너비 × 배율 (모든 スマホ ブラウザー에서の動作) */
+/* v0.12.6: ボタン 文字サイズ = 실제 ボタン 너비 × 배율 (모든 スマートフォン ブラウザー에서の動作) */
 function sizeFonts() { document.querySelectorAll('#grid .btn').forEach(fitFont); }
 function fitFont(el) {
   {
@@ -709,7 +709,7 @@ function fitFont(el) {
     // v0.20.1: 大きいボタン은 짧은 변 기준 (横2マス이라고 文字가 2배가 되지 않게, 조금만 大)
     if (el.classList.contains('span')) w = Math.min(w, el.clientHeight || w) * 1.15;
     const fs = (parseFloat(el.dataset.fs || '1') || 1) * TXT[txt];
-    // v0.13.3: 標準 文字를 키움 (スマホ ボタン 약 87px → 中 15px, 最大 26px)
+    // v0.13.3: 標準 文字를 키움 (スマートフォン ボタン 약 87px → 中 15px, 最大 26px)
     const k = el.classList.contains('ic') ? 0.14 : (size === 's' ? 0.16 : 0.17);
     const hk = el.querySelector('.hk');
     if (hk) hk.style.fontSize = Math.min(13, Math.max(9, w * 0.105)).toFixed(1) + 'px';
@@ -811,7 +811,7 @@ function renderMenu() {
     if (!sl.children.length) sl.innerHTML = [['', '自動'], ['ko', '\uD55C\uAD6D\uC5B4'], ['en', 'English'], ['ja', '\u65E5\u672C\u8A9E']].map(x => '<b data-v="' + x[0] + '">' + x[1] + '</b>').join('');
     setSeg('seglang', hdLangSet());
   }
-  // v0.18.0: 기기마다 다른 덱 — 이 スマホ(タブレット)은 늘 이 プリセット만
+  // v0.18.0: 기기마다 다른 덱 — 이 スマートフォン(タブレット)은 늘 이 プリセット만
   const ps = document.getElementById('pinsel');
   if (ps && state) {
     ps.innerHTML = '<option value="">PCで選んだプリセットに合わせる</option>'
@@ -832,11 +832,11 @@ function renderMenu() {
   document.getElementById('txtminus').classList.toggle('dis', txt <= 0);
   document.getElementById('txtplus').classList.toggle('dis', txt >= TXT.length - 1);
   const acct = state && state.acct, pro = !!(state && state.pro);
-  /* 피클 PK-010: スマホ 앱은 ログイン했는데 PC는 안 한 경우를 나눠 보여 준다 */
+  /* 피클 PK-010: スマートフォン 앱은 ログイン했는데 PC는 안 한 경우를 나눠 보여 준다 */
   let phoneIn = false; try { phoneIn = !!(window.HitDeckApp && HitDeckApp.loggedIn && HitDeckApp.loggedIn()); } catch (e) { }
   document.getElementById('mwho').innerHTML = acct
     ? esc(acct) + '<small>PCと同じアカウントです</small>'
-    : phoneIn ? 'スマホはログイン済み · PCは未ログイン<small>PCでも同じアカウントでログインしてください。プランとバックアップがPCと共有されます</small>'
+    : phoneIn ? 'スマートフォンはログイン済み · PCは未ログイン<small>PCでも同じアカウントでログインしてください。プランとバックアップがPCと共有されます</small>'
     : '未ログイン<small>PCでログインすると、アカウントとプランがここに表示されます</small>';
   /* v0.22.0 プラン 3단계: 無料 / スタンダード / プロ */
   const bd = document.getElementById('mbadge');
@@ -846,20 +846,20 @@ function renderMenu() {
   document.getElementById('mpro').classList.toggle('on', pro);
   document.getElementById('mprot').textContent = plan === 'pro' ? 'プロ利用中' : plan === 'standard' ? 'スタンダード利用中' : pro ? 'テスト期間・全機能無料' : 'アップグレード';
   document.getElementById('mprop').textContent = '';
-  document.getElementById('mpros').textContent = plan === 'pro' ? 'すべての機能を使えます・テーマを見る' : plan === 'standard' ? 'プロにすると、スマホでPCも操作できます・料金を見る'
+  document.getElementById('mpros').textContent = plan === 'pro' ? 'すべての機能を使えます・テーマを見る' : plan === 'standard' ? 'プロにすると、スマートフォンでPCも操作できます・料金を見る'
     : pro ? '정식 출시 전까지 모든 기능 열려 있음 · 요금 見る' : 'ボタン160個 · ダブル／長押し · 広告なし';
-  /* v0.31.2 (피클 P-034): スマホ 앱 버전과 PC 버전을 나눠 보여 준다 */
+  /* v0.31.2 (피클 P-034): スマートフォン 앱 버전과 PC 버전을 나눠 보여 준다 */
   let av = ''; try { av = (window.HitDeckApp && HitDeckApp.appVer) ? HitDeckApp.appVer() : ''; } catch (e) { }
   document.getElementById('mver').textContent = (av ? 'HitDeckパッド v' + av + ' · ' : '') + '接続中のPC v' + PAGEV;
 }
-/* v0.14.2: このスマホからログアウト — 실수 방지로 ダブル 눌러야 함. PC는 그대로 */
+/* v0.14.2: このスマートフォンからログアウト — 실수 방지로 ダブル 눌러야 함. PC는 그대로 */
 let logoutArm = 0;
 document.getElementById('mlogout').addEventListener('click', (e) => {
   const el = e.currentTarget;
   if (Date.now() - logoutArm > 3000) {
     logoutArm = Date.now();
     el.classList.add('warn'); el.textContent = 'もう一度タップでログアウト（PCはそのまま）';
-    setTimeout(() => { if (Date.now() - logoutArm >= 2900) { el.classList.remove('warn'); el.textContent = 'このスマホからログアウト'; } }, 3000);
+    setTimeout(() => { if (Date.now() - logoutArm >= 2900) { el.classList.remove('warn'); el.textContent = 'このスマートフォンからログアウト'; } }, 3000);
     return;
   }
   if (window.HitDeckApp && HitDeckApp.logout) { try { HitDeckApp.logout(); return; } catch (e) {} }
@@ -874,7 +874,7 @@ document.getElementById('mdelacct').addEventListener('click', () => {
   location.href = HOME + 'delete-account.html';
 });
 
-/* r32: 問題を報告 — スマホ 앱(HitDeck 패드)에서만 보인다. 앱이 직접 보내는 창을 연다 */
+/* r32: 問題を報告 — スマートフォン 앱(HitDeck 패드)에서만 보인다. 앱이 직접 보내는 창을 연다 */
 (function () {
   let can = false; try { can = !!(window.HitDeckApp && HitDeckApp.report); } catch (e) { }
   const el = document.getElementById('mreport');
@@ -940,7 +940,7 @@ function stepTxt(d) {
 }
 document.getElementById('txtminus').addEventListener('click', () => stepTxt(-1));
 document.getElementById('txtplus').addEventListener('click', () => stepTxt(1));
-/* v0.25.0 見る 모드: ボタンサイズ·文字サイズ를 1回에 (スマホ마다 따로 기억, PC와 상관なし). 직접 바꾸면 '직접' */
+/* v0.25.0 見る 모드: ボタンサイズ·文字サイズ를 1回에 (スマートフォン마다 따로 기억, PC와 상관なし). 직접 바꾸면 '직접' */
 const VIEWS = { std: ['m', 1], big: ['l', 2], dense: ['s', 0] };
 function viewNow() { for (const k in VIEWS) if (VIEWS[k][0] === size && VIEWS[k][1] === txt) return k; return 'custom'; }
 document.getElementById('segview').addEventListener('click', (e) => {
@@ -954,9 +954,9 @@ document.getElementById('mpro').addEventListener('click', () => { openMenu(false
 
 /* ── v0.20.0: Pro · テーマ 상점 (결제는 플레이스토어 앱에서) ── */
 /* r32 (루피 결정 1): 플레이 가격을 못 읽었을 때 보여 줄 값. 여기 한 곳만 고치면 된다 */
-const PRICE = { std_monthly: '₩6,200', pro_monthly: '₩12,300', std_yearly: '₩59,520', pro_yearly: '₩118,080' };
+const PRICE = { std_monthly: '₩4,800', pro_monthly: '₩8,800', std_yearly: '₩51,840', pro_yearly: '₩95,040' };
 const FALLBACK = { std: '월 ' + PRICE.std_monthly, pro: '월 ' + PRICE.pro_monthly };
-let shopPer = 'monthly';   // v0.31.0 월간·연간 (연간 20% 할인, 플레이에 yearly 標準 プラン)
+let shopPer = 'monthly';   // v0.31.0 월간·연간 (연간 10% 할인, 플레이에 yearly 標準 プラン)
 let prices = null;
 function loadPrices() {
   if (prices || !(window.HitDeckApp && HitDeckApp.prices)) return;
@@ -970,7 +970,7 @@ function buy(sku) {
   try { HitDeckApp.buy(sku); } catch (e) { showToast('支払い画面を開けませんでした', 2000, true); }
 }
 window.hdPurchased = function (ok, msg) {
-  showToast(ok ? '決済が完了しました。まもなくPCとスマホに反映されます' : (msg || '支払いが完了しませんでした'), 3000, !ok);
+  showToast(ok ? '決済が完了しました。まもなくPCとスマートフォンに反映されます' : (msg || '支払いが完了しませんでした'), 3000, !ok);
   if (ok) api('/planrefresh?k=' + HDK).catch(() => {});   // PC가 プラン를 바로 다시 읽게
   setTimeout(load, 1500); setTimeout(load, 6000);
 };
@@ -980,9 +980,9 @@ function openShop() {
   /* v0.30.2 プラン 화면 새 디자인: 등급마다 カード(가격 · 핵심 기능 3~4個 · ボタン). 플레이에 상품이 있을 때만 살 수 있다. 결제 주기는 月額 하나 */
   const plan = (state && state.plan) || 'free', rank = plan === 'pro' ? 2 : plan === 'standard' ? 1 : 0;
   const tiers = [
-    ['free', 0, '無料', ['プリセット1個 · ボタン20個', 'スマホのボタンパッド']],
+    ['free', 0, '無料', ['プリセット1個 · ボタン20個', 'スマートフォンのボタンパッド']],
     ['std', 1, 'スタンダード', ['プリセット3個 · ボタン160個', 'フォルダ · 大きいボタン · スライダー · リアルタイム表示', 'ダブルタップ・長押し', 'すべてのテーマ · 広告なし']],
-    ['pro', 2, 'プロ', ['プリセット・ボタン無制限', 'スマホでPC操作 (トラックパッド・キーボード・PC画面)', '外出先からも接続 (インターネット中継)', 'コマンド実行']],
+    ['pro', 2, 'プロ', ['プリセット・ボタン無制限', 'スマートフォンでPC操作 (トラックパッド・キーボード・PC画面)', '外出先からも接続 (インターネット中継)', 'コマンド実行']],
   ];
   const nowName = rank === 2 ? 'プロ' : rank === 1 ? 'スタンダード' : '無料版';
   // 뮤즈검수 S-045: 지금 구독의 결제 주기 (monthly | yearly | none=플레이 구독 なし(체험·秒대) | ''=모름 → 월간으로 봄)
@@ -993,7 +993,7 @@ function openShop() {
   let h = '<div class="shh"><b>HitDeckのプラン</b><span class="rcx" id="shopx">✕</span></div>';
   const hasYr = !!(prices && (prices.std_yearly || prices.pro_yearly));
   if (!hasYr) shopPer = 'monthly';
-  if (hasYr) h += '<div class="shper"><span data-per="monthly" class="' + (shopPer === 'monthly' ? 'on' : '') + '">월간</span><span data-per="yearly" class="' + (shopPer === 'yearly' ? 'on' : '') + '">연간 <em>20% 할인</em></span></div>';
+  if (hasYr) h += '<div class="shper"><span data-per="monthly" class="' + (shopPer === 'monthly' ? 'on' : '') + '">月払い</span><span data-per="yearly" class="' + (shopPer === 'yearly' ? 'on' : '') + '">年払い <em>10%割引</em></span></div>';
   h += '<div class="shnow">現在のプラン <b>' + nowName + '</b>' + (rank < 2 && state && state.pro ? '<br>テスト期間中はプロ機能がすべて使えます' : '') + (state && state.acct ? '' : '<br>お支払いの前に、PCでカカオ・Google・Apple・Microsoftでログインしてください') + '</div>';   // 피클 PK-007
   tiers.forEach(t => {
     const cur = rank === t[1], hl = t[0] === 'pro' && rank < 2;
@@ -1009,8 +1009,8 @@ function openShop() {
     } else if (cur && t[0] !== 'free' && !unpaid && shopPer !== curPer && prices && prices[key]) {
       // 같은 등급에서 결제 주기만 変更 (월간 → 연간은 바로, 연간 → 월간은 다음 결제일부터)
       const toYr = shopPer === 'yearly';
-      h += '<div class="plan' + (toYr ? '' : ' ghost') + '" data-sku="' + key + '">' + (toYr ? '연간으로 変更 (20% 할인)' : '월간으로 変更') + '</div><div class="tnote">' + (toYr ? 'すぐに切り替わります。残りの期間は日数として引き継がれます' : '次の請求日から切り替わります') + '</div>';
-    } else if (cur) h += '<div class="plan ghost">利用中' + (t[0] !== 'free' && !unpaid && subPer ? (curPer === 'yearly' ? ' · 연간' : ' · 월간') : '') + '</div>';
+      h += '<div class="plan' + (toYr ? '' : ' ghost') + '" data-sku="' + key + '">' + (toYr ? '年払いに切り替え (10%割引)' : '月払いに切り替え') + '</div><div class="tnote">' + (toYr ? 'すぐに切り替わります。残りの期間は日数として引き継がれます' : '次の請求日から切り替わります') + '</div>';
+    } else if (cur) h += '<div class="plan ghost">利用中' + (t[0] !== 'free' && !unpaid && subPer ? (curPer === 'yearly' ? ' · 年払い' : ' · 月払い') : '') + '</div>';
     else if (t[0] !== 'free') {
       // v0.28.0: 이미 다른 유료 등급이면 '変更' (올리면 바로·남은 기간은 날짜로 넘김, 내리면 다음 결제일부터)
       const sw = rank > 0 && !unpaid, up = t[1] > rank;
@@ -1089,11 +1089,11 @@ async function load() {
     if (res.status === 423) { pcLocked(); return; }  // v0.32.5 PC가 ログイン 전(또는 출시 전 秒대 전) → 안내 화면으로
     if (!res.ok) throw new Error('http ' + res.status);
     state = await res.json();
-    // v0.23.2: 이 PC가 유료 プラン면 スマホ 앱(c21부터)의 광고 띠도 내린다 — 계정 ログイン 없이 QR로만 연결한 スマホ도 PC와 똑같이
+    // v0.23.2: 이 PC가 유료 プラン면 スマートフォン 앱(c21부터)의 광고 띠도 내린다 — 계정 ログイン 없이 QR로만 연결한 スマートフォン도 PC와 똑같이
     if (state.paid && !window._hdPaidTold && window.HitDeckApp && HitDeckApp.paid) { window._hdPaidTold = 1; try { HitDeckApp.paid(true); } catch (e) {} }
     // v0.21.1: PC画面을 보는 중에 モニター를 꽂거나 뽑으면 고르는 칸을 맞추고, 보던 モニター가 사라졌으면 화면을 다시 받는다
     if (rc.classList.contains('on') && rcMode === 'scr' && scrW) { const was = scrMon; monBuild(); if (scrMon !== was) { if (window.scrFit) scrFit(); scrStart(scrW); } }
-    // v0.12.6: PC プロ그램이 업데이트되면 スマホ 화면도 새 버전으로 自動 更新
+    // v0.12.6: PC プロ그램이 업데이트되면 スマートフォン 화면도 새 버전으로 自動 更新
     if (state.ver && PAGEV.indexOf('%') < 0 && state.ver !== PAGEV) {
       // 무한 更新 방지: 30秒에 1回만
       const last = +(sessionStorage.getItem('hd_reload') || 0);
@@ -1109,7 +1109,7 @@ async function load() {
     document.getElementById('dot').className = 'dot';
     failRun = 0;
     setOnline(true);
-    // v0.12.0: PC에서 プリセット이 바뀌면(自動 전환 포함) スマホ도 따라간다
+    // v0.12.0: PC에서 プリセット이 바뀌면(自動 전환 포함) スマートフォン도 따라간다
     // v0.18.0: 이 기기 전용 プリセット을 정해 두었으면 그 プリセット만
     const pinned = pin ? state.profiles.findIndex(p => p.id === pin) : -1;
     const act = pinned >= 0 ? pinned : state.profiles.findIndex(p => p.active);
@@ -1128,7 +1128,7 @@ async function load() {
   }
 }
 
-/* v0.32.x 계정 自動 연결 (1PC = 1スマホ): 別のPC에서 같은 계정으로 ログイン하면 이 PC는 "moved"로 답한다.
+/* v0.32.x 계정 自動 연결 (1PC = 1スマートフォン): 別のPC에서 같은 계정으로 ログイン하면 이 PC는 "moved"로 답한다.
    안내를 띄우고, 계정의 지금 PC를 찾는 연결 화면으로 간다 (앱·ブラウザー 모두, 중계 화면이면 바깥 창을) */
 /* v0.32.5 ログイン 필수: PC가 잠기면 안내 화면(PC가 주는 /)으로 다시 연다 */
 let lockedTold = false;
@@ -1147,7 +1147,7 @@ function pcMoved() {
   setTimeout(() => { const u = HOME + 'connect.html'; try { window.top.location.href = u; } catch (e) { location.href = u; } }, 3000);
 }
 
-/* v0.24.1: 同じWi-Fi로 붙어 있다가 スマホ이 데이터(LTE)로 바뀌면 — PC가 インターネット中継를 켜 두었으면 自動으로 중계로 넘어간다.
+/* v0.24.1: 同じWi-Fi로 붙어 있다가 スマートフォン이 데이터(LTE)로 바뀌면 — PC가 インターネット中継를 켜 두었으면 自動으로 중계로 넘어간다.
    (Wi-Fi 주소는 밖에서 닿지 않으므로 계속 기다려도 붙지 않는다) 네 번 연달아 실패하면 넘어간다. */
 let failRun = 0;
 /* v0.32.0 W5: 同じWi-Fi로 받은 PC 장기 공個키를 インターネット中継 화면에 넘긴다 (중계 화면이 처음 볼 때만 기억, 이미 기억한 키를 바꾸지는 않음) */
@@ -1276,7 +1276,7 @@ function render() {
       if (b.color) { const fg = contrastFg(b.color); if (fg) { el.querySelector('.bt').style.color = fg.main; el.querySelector('.sub').style.color = fg.sub; } }
     } else if (b.glyph) {
       el.classList.add('ic');
-      const gv = b.color === 'transparent' ? cssGv('--bg') : !b.color ? cssGv('--tile') : b.glyphv; // v0.30.2 標準 칸·透明은 スマホ テーマ 바탕에 合わせる (PC는 어둡고 スマホ은 昼이면 흰 アイコン이 안 보였다)
+      const gv = b.color === 'transparent' ? cssGv('--bg') : !b.color ? cssGv('--tile') : b.glyphv; // v0.30.2 標準 칸·透明은 スマートフォン テーマ 바탕에 合わせる (PC는 어둡고 スマートフォン은 昼이면 흰 アイコン이 안 보였다)
       el.innerHTML = '<img class="bglyph" src="' + asset('/icon/' + b.glyph + '.png?v=' + gv) + '" alt="">'
         + '<div class="bt">' + esc(b.title) + '</div>';
       if (b.color) { const fg = contrastFg(b.color); if (fg) el.querySelector('.bt').style.color = fg.main; }
@@ -1304,7 +1304,7 @@ function render() {
   lastSig = makeSig();
 }
 
-/* v0.17.0: スライダー — PC音量·マイク는 PC로, スマホ音量·明るさ는 앱이 직접 */
+/* v0.17.0: スライダー — PC音量·マイク는 PC로, スマートフォン音量·明るさ는 앱이 직접 */
 function buildSlider(el, b) {
   const v = b.h > 1 && (b.w || 1) < 2;
   el.classList.add('slider'); if (v) el.classList.add('v');
@@ -1322,7 +1322,7 @@ function buildSlider(el, b) {
   const send = (x) => {
     if (x === last) return; last = x;
     if (phone) {
-      if (!window.HitDeckApp || !HitDeckApp.setVolume) { showToast('スマホの音量・明るさは最新のHitDeckパッドアプリで変更できます', 2400, true); return; }
+      if (!window.HitDeckApp || !HitDeckApp.setVolume) { showToast('スマートフォンの音量・明るさは最新のHitDeckパッドアプリで変更できます', 2400, true); return; }
       try { b.target === 'phonevol' ? HitDeckApp.setVolume(x) : HitDeckApp.setBrightness(x); } catch (e) {}
       return;
     }
@@ -1375,7 +1375,7 @@ function contrastFg(hex) {
     : { main:'#1B1D26', sub:'rgba(27,29,38,.65)' };
 }
 
-/* v0.30.2: スマホ テーマ 색(--tile, --bg) 위에 잘 보이는 アイコン 색 */
+/* v0.30.2: スマートフォン テーマ 색(--tile, --bg) 위에 잘 보이는 アイコン 색 */
 function cssGv(v) {
   try { const c = getComputedStyle(document.documentElement).getPropertyValue(v).trim(); const fg = contrastFg(c); if (fg) return fg.main === '#FFFFFF' ? 'white' : 'ink'; } catch (e) { }
   return 'white';
@@ -1428,7 +1428,7 @@ function wsSend(m) {
     let wOk = false;
     ws.onopen = () => { wOk = true; const q = wsq, t = Date.now(); wsq = []; q.forEach(x => { if (t - x.t < 3000) ws.send(x.m); }); if (scrW && rcMode === 'scr') ws.send('cur ' + scrMon); };
     ws.onclose = () => { if (!wOk && !RELAY) secCheck(); ws = null; };
-    // v0.21.0: PC가 "방금 누른 곳이 文字 입력 칸"이라고 알려 주면 スマホ キーボード를 연다
+    // v0.21.0: PC가 "방금 누른 곳이 文字 입력 칸"이라고 알려 주면 スマートフォン キーボード를 연다
     ws.onmessage = (e) => {
       if (e.data.charCodeAt(0) === 112 && e.data.charCodeAt(1) === 32) { const a = e.data.split(' '); if (window.scrCursor) scrCursor(+a[1], +a[2]); return; }   // "p x y" = PC 커서 자리
       if (e.data === 'kb 1') { if (rc.classList.contains('on') && rcMode !== 'kb' && document.activeElement !== live && localStorage.getItem('hd_akb') !== '0') liveOpen(true); }   // v0.30.1 켜고 끌 수 있게
@@ -1482,9 +1482,9 @@ document.getElementById('monseg').addEventListener('click', (e) => {
   if (window.scrFit) scrFit();
   if (rcMode === 'scr' && scrW) scrStart(scrW);
 });
-/* v0.22.0: 화면은 1秒에 15장, 커서는 그림에 넣지 않고 PC가 따로 알려 주는 자리에 スマホ이 직접 그린다 (커서가 끊기지 않게) */
+/* v0.22.0: 화면은 1秒에 15장, 커서는 그림에 넣지 않고 PC가 따로 알려 주는 자리에 スマートフォン이 직접 그린다 (커서가 끊기지 않게) */
 /* v0.25.0 PC画面 見る 모드 — 同じWi-Fi·インターネット中継 따로 기억.
-   v0.26.0: PC가 映像(H.264)을 보낼 수 있고 이 スマホ이 영상을 풀 수 있으면 영상으로 (그림을 한 장씩이 아니라 동영상으로 — 더 くっきり하고 なめらか)
+   v0.26.0: PC가 映像(H.264)을 보낼 수 있고 이 スマートフォン이 영상을 풀 수 있으면 영상으로 (그림을 한 장씩이 아니라 동영상으로 — 더 くっきり하고 なめらか)
    k/q/f = はい전 画像(JPEG) 방식: 폭 배율·품질·1秒 장수, vk/vf/vb = 영상: 폭 배율·1秒 장수·最大 비트레이트(kbps) [同じWi-Fi, 중계]
    r32 最高: 同じWi-Fi에서만 영상 横 2560(vw)·1秒 60장·20Mbps. 밖에서(중계)는 くっきり과 같은 값이라 서버 비용이 늘지 않는다
    중계에서는 [最高] 칸을 숨기고, 保存된 값이 max여도 くっきり으로 본다, はい전에 保存한 auto/sharp/normal/smooth/saver는 그대로. */
@@ -1505,7 +1505,7 @@ function qeff() {
   if (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '') || (c.downlink && c.downlink < 2))) return 'saver';
   return 'normal';
 }
-/* ── 영상 풀기 (WebCodecs, スマホ 하드웨어 디코더) ── */
+/* ── 영상 풀기 (WebCodecs, スマートフォン 하드웨어 디코더) ── */
 let VCAP = false;
 (async () => {
   try {
@@ -1539,7 +1539,7 @@ function avcCodec(d) {
 }
 function vErrHit() {
   vReset(); vErr++;
-  if (vErr >= 3) {   // 이 スマホ에서 영상이 잘 안 풀림 → 하루 동안 그림 방식으로
+  if (vErr >= 3) {   // 이 スマートフォン에서 영상이 잘 안 풀림 → 하루 동안 그림 방식으로
     localStorage.setItem(scrMon === 0 ? 'hd_novid_all' : 'hd_novid', String(Date.now())); vErr = 0;
     setTimeout(() => { if (rcMode === 'scr' && scrW) scrStart(scrW); }, 0);
   } else vKey();
@@ -1652,7 +1652,7 @@ function scrFeed(u8) {
   if (t === 83) { audFeed(u8); return; }   // 'S' PC 소리
   if (t === 73) { scrInfo = new TextDecoder().decode(u8.subarray(1)); return; }   // 'I' PC가 알려 주는 인코더 정보
   if (t === 84) { scrTakenSet(true); return; }   // 'T' c38 (피클 P-032): 다른 기기가 화면 見る를 가져감 → '연결 끊김' 띠는 숨긴다
-  if (scrTaken) scrTakenSet(false);   // 그 背面へ 화면이 다시 오면(같은 スマホ이 다시 붙은 경우 등) 바로 풀기
+  if (scrTaken) scrTakenSet(false);   // 그 背面へ 화면이 다시 오면(같은 スマートフォン이 다시 붙은 경우 등) 바로 풀기
   if (t === 74) {   // 'J' 그림 한 장
     const g = scrGen;
     createImageBitmap(new Blob([u8.subarray(1)], { type: 'image/jpeg' })).then(bm => {
@@ -1687,7 +1687,7 @@ function scrFeed(u8) {
     vneedKey = false;
   }
   if (!vdec || vneedKey || vdec.state !== 'configured') return;
-  if (vdec.decodeQueueSize > 6) { vneedKey = true; vKey(); return; }   // スマホ이 못 따라감 → 새로 スタート
+  if (vdec.decodeQueueSize > 6) { vneedKey = true; vKey(); return; }   // スマートフォン이 못 따라감 → 새로 スタート
   try { vdec.decode(new EncodedVideoChunk({ type: key ? 'key' : 'delta', timestamp: (vts += 16667), data })); } catch (e) { vErrHit(); }
 }
 /* c38 (피클 P-032): 다른 기기가 화면을 가져간 건 연결이 끊긴 게 아니다. 끊김 띠(여기와 중계 창)를 숨긴다 */
@@ -1804,7 +1804,7 @@ document.getElementById('rowpad').addEventListener('click', () => { localStorage
 document.querySelectorAll('#skeys b').forEach(el => el.addEventListener('click', () => { flash(el); wsSend('k ' + el.dataset.k); }));
 /* 처음 세 번만 손가락 안내를 보여 준다 */
 /* v0.30.2: 화면 안내는 トラックパッド 안에 늘 小 보인다 (따로 자리를 차지하지 않으니 숨기지 않음) */
-/* PC画面を隠す: 켜 둔 동안 10秒마다 알린다 (スマホ이 사라지면 PC가 25秒 뒤 스스로 푼다) */
+/* PC画面を隠す: 켜 둔 동안 10秒마다 알린다 (スマートフォン이 사라지면 PC가 25秒 뒤 스스로 푼다) */
 function pvSet(on) {
   pvOn = on; clearInterval(pvTimer); pvTimer = 0;
   wsSend(on ? 'pv 1' : 'pv 0');
@@ -1816,7 +1816,7 @@ try { ssPaint(); } catch (e) { }   // 처음 켤 때 ショートカット列·�
 /* ── v0.31.2 使い方: 一般 · ゲーム (루피 12/12: AI 모드는 빼고, ゲーム ボタン은 하나하나 設定) ──
    ゲーム: PC画面 위에 조이스틱(W A S D 또는 矢印キー)과 키 ボタン, [編集]을 누르고 ボタン을 끌면 옮기고, 톡 하면 設定 창:
          名前 · 키(세 個까지 함께) · 操作方法(押し続ける / 1回押す / オン・オフ / 連打) · 크기 · 見た目
-         배치는 이 スマホ에 保存, 연결이 끊기거나 모드·탭을 바꾸면 눌린 키를 모두 뗀다 (PC도 세션이 끝나면 모두 뗌). */
+         배치는 이 スマートフォン에 保存, 연결이 끊기거나 모드·탭을 바꾸면 눌린 키를 모두 뗀다 (PC도 세션이 끝나면 모두 뗌). */
 let umode = SP('hd_umode', 'basic');
 if (umode !== 'game') umode = 'basic';
 const gHeld = new Map();   // 키 → 누르고 있는 수
@@ -2084,10 +2084,10 @@ function uApply(m, quiet) {
   rc.classList.toggle('ugame', m === 'game');
   setSeg('useg', m); setSeg('useg2', m); setSeg('gjseg', SP('hd_gjoy', 'wasd'));
   document.getElementById('gjlab').style.display = document.getElementById('gjseg').style.display = m === 'game' ? '' : 'none';
-  document.getElementById('usinfo').textContent = m === 'game' ? '画面上のスティックやボタンを押すとPCでも押されます。[編集]でボタンの移動・追加・削除ができます。編集中にボタンをタップすると、名前・キー・操作方法・大きさを変えられます。スマホを横向きにすると大きく表示されます' : '';
+  document.getElementById('usinfo').textContent = m === 'game' ? '画面上のスティックやボタンを押すとPCでも押されます。[編集]でボタンの移動・追加・削除ができます。編集中にボタンをタップすると、名前・キー・操作方法・大きさを変えられます。スマートフォンを横向きにすると大きく表示されます' : '';
   if (m === 'game') gBuild();
   if (window.scrApply) setTimeout(scrApply, 50);
-  if (!quiet && m === 'game') showToast(window.innerHeight > window.innerWidth ? 'ゲームモード：スマホを横向きにすると大きく表示されます' : 'ゲーム 모드: [編集]을 누르면 ボタン 이동·設定 変更 가능', 2400);
+  if (!quiet && m === 'game') showToast(window.innerHeight > window.innerWidth ? 'ゲームモード：スマートフォンを横向きにすると大きく表示されます' : 'ゲーム 모드: [編集]을 누르면 ボタン 이동·設定 変更 가능', 2400);
 }
 document.getElementById('useg').addEventListener('pointerdown', (e) => e.stopPropagation());
 document.getElementById('useg').addEventListener('click', (e) => {
@@ -2101,7 +2101,7 @@ document.getElementById('gbar').addEventListener('click', (e) => { e.stopPropaga
 document.getElementById('useg2').addEventListener('click', (e) => { const b = e.target.closest('b'); if (b) uApply(b.dataset.v); });
 document.getElementById('gjseg').addEventListener('click', (e) => { const b = e.target.closest('b'); if (!b) return; gRelease(); localStorage.setItem('hd_gjoy', b.dataset.v); setSeg('gjseg', b.dataset.v); if (umode === 'game') gBuild(); });
 try { uApply(umode, true); } catch (e) { }
-/* 뮤즈검수 S-030: 화면 見る를 켠 채 앱을 나가거나 スマホ 화면을 끄면 PC画面 送信를 멈춘다 (데이터·バッテリー·PC 자원). 돌아오면 다시 */
+/* 뮤즈검수 S-030: 화면 見る를 켠 채 앱을 나가거나 スマートフォン 화면을 끄면 PC画面 送信를 멈춘다 (데이터·バッテリー·PC 자원). 돌아오면 다시 */
 let scrPaused = false;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
@@ -2112,7 +2112,7 @@ document.addEventListener('visibilitychange', () => {
     if (rc.classList.contains('on') && rcMode === 'scr' && scrW) scrStart(scrW);
   }
 });
-/* PC 소리 — AAC를 スマホ에서 풀어 바로 튼다 */
+/* PC 소리 — AAC를 スマートフォン에서 풀어 바로 튼다 */
 let actx = null, adec = null, aCfg = '', aNext = 0, ats = 0;
 function audEnsure() {
   if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); } catch (e) { actx = null; } }
@@ -2162,7 +2162,7 @@ function audFeed(u8) {   // 'S' [채널][샘플레이트 3][個수][길이 2 + A
 }
 
 
-/* ── v0.21.0 リアルタイム 입력: スマホ キーボード로 치는 대로 PC에 들어간다 (한글 조합 중에도 그대로 따라간다) ── */
+/* ── v0.21.0 リアルタイム 입력: スマートフォン キーボード로 치는 대로 PC에 들어간다 (한글 조합 중에도 그대로 따라간다) ── */
 const live = document.getElementById('livekb');
 let livePrev = '', liveAuto = false, kbUp = false;
 function liveOpen(auto) {
@@ -2197,7 +2197,7 @@ if (window.visualViewport) visualViewport.addEventListener('resize', () => {
   rc.classList.toggle('kbup', kbUp);
   rc.style.bottom = kbUp ? 'auto' : ''; rc.style.height = kbUp ? visualViewport.height + 'px' : '';
 });
-/* 누르고 있는 동안 반복 (스크롤 ▲▼) · 1回押す — 눌러도 スマホ キーボード가 닫히지 않게 基本操作은 막는다 */
+/* 누르고 있는 동안 반복 (스크롤 ▲▼) · 1回押す — 눌러도 スマートフォン キーボード가 닫히지 않게 基本操作은 막는다 */
 /* v0.28.0: [左]·[右]은 진짜 マウス ボタン처럼 — 누르는 동안 PC에서도 눌려 있고, 그 상태로 トラックパッド를 밀면 ドラッグ가 된다 */
 const btnHeld = new Set();
 function mouseBtn(id, which) {
@@ -2247,7 +2247,7 @@ function makePad(pad) {
     if (Math.abs(sAcc) >= 20) { wsSend('w ' + Math.round(-sAcc * 3)); sAcc = 0; }
   };
   pad.addEventListener('pointerdown', e => {
-    e.preventDefault();   // トラックパッド를 만져도 スマホ キーボード는 그대로
+    e.preventDefault();   // トラックパッド를 만져도 スマートフォン キーボード는 그대로
     pad.setPointerCapture(e.pointerId);
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pts.size === 1) { moved = 0; t0 = Date.now(); maxPts = 1; } else maxPts = Math.max(maxPts, pts.size);
@@ -2387,7 +2387,7 @@ document.querySelectorAll('#rckb .keys div').forEach(el => el.addEventListener('
     const cw = box.clientWidth, ch = box.clientHeight, bw = img.offsetWidth, bh = img.offsetHeight;
     if (!bw || !bh) return;
     const ox = (cw - bw) / 2, oy = (ch - bh) / 2;
-    /* v0.30.12: 칸 크기가 바뀌면(トラックパッド オン・オフ, スマホ キーボード가 올라왔다 내려감) 바뀌기 전 크기로 "보던 자리"를 구해 그대로 둔다.
+    /* v0.30.12: 칸 크기가 바뀌면(トラックパッド オン・オフ, スマートフォン キーボード가 올라왔다 내려감) 바뀌기 전 크기로 "보던 자리"를 구해 그대로 둔다.
        はい전에는 바뀐 크기로 계산해서 拡大해 보던 자리가 옆으로 밀리거나 全画面으로 돌아갔다 */
     let keep = null;
     if (pg && s > 1.001 && (pg.cw !== cw || pg.ch !== ch || pg.bw !== bw || pg.bh !== bh)) {

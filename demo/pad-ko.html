@@ -31,7 +31,7 @@
   .logo { font-weight:800; font-size:14px; letter-spacing:.5px; white-space:nowrap;
           overflow:hidden; text-overflow:ellipsis; min-width:0; }
   .logo span { color:var(--accent); }
-  .logo .lg { height:24px; display:block; }   /* v0.31.4 19→24 (피클 PK-028) */
+  .logo .lg { height:28px; display:block; }   /* v0.31.4 19→24 (피클 PK-028) */
   html[data-theme=light] .logo .lg-d, html[data-theme=dark] .logo .lg-l { display:none; }
   .dot { flex:none; width:8px; height:8px; border-radius:99px; background:#2E8B57; }
   .dot.off { background:#C2426E; }
@@ -954,9 +954,9 @@ document.getElementById('mpro').addEventListener('click', () => { openMenu(false
 
 /* ── v0.20.0: Pro · 테마 상점 (결제는 플레이스토어 앱에서) ── */
 /* r32 (루피 결정 1): 플레이 가격을 못 읽었을 때 보여 줄 값. 여기 한 곳만 고치면 된다 */
-const PRICE = { std_monthly: '₩6,200', pro_monthly: '₩12,300', std_yearly: '₩59,520', pro_yearly: '₩118,080' };
+const PRICE = { std_monthly: '₩4,800', pro_monthly: '₩8,800', std_yearly: '₩51,840', pro_yearly: '₩95,040' };
 const FALLBACK = { std: '월 ' + PRICE.std_monthly, pro: '월 ' + PRICE.pro_monthly };
-let shopPer = 'monthly';   // v0.31.0 월간·연간 (연간 20% 할인, 플레이에 yearly 기본 요금제)
+let shopPer = 'monthly';   // v0.31.0 월간·연간 (연간 10% 할인, 플레이에 yearly 기본 요금제)
 let prices = null;
 function loadPrices() {
   if (prices || !(window.HitDeckApp && HitDeckApp.prices)) return;
@@ -993,7 +993,7 @@ function openShop() {
   let h = '<div class="shh"><b>히트덱 요금제</b><span class="rcx" id="shopx">✕</span></div>';
   const hasYr = !!(prices && (prices.std_yearly || prices.pro_yearly));
   if (!hasYr) shopPer = 'monthly';
-  if (hasYr) h += '<div class="shper"><span data-per="monthly" class="' + (shopPer === 'monthly' ? 'on' : '') + '">월간</span><span data-per="yearly" class="' + (shopPer === 'yearly' ? 'on' : '') + '">연간 <em>20% 할인</em></span></div>';
+  if (hasYr) h += '<div class="shper"><span data-per="monthly" class="' + (shopPer === 'monthly' ? 'on' : '') + '">월간</span><span data-per="yearly" class="' + (shopPer === 'yearly' ? 'on' : '') + '">연간 <em>10% 할인</em></span></div>';
   h += '<div class="shnow">지금 쓰는 요금제 <b>' + nowName + '</b>' + (rank < 2 && state && state.pro ? '<br>테스트 기간이라 지금은 프로 기능 모두 열려 있음' : '') + (state && state.acct ? '' : '<br>결제하려면 먼저 PC에서 카카오·구글·Apple·Microsoft로 로그인 필요') + '</div>';   // 피클 PK-007
   tiers.forEach(t => {
     const cur = rank === t[1], hl = t[0] === 'pro' && rank < 2;
@@ -1009,7 +1009,7 @@ function openShop() {
     } else if (cur && t[0] !== 'free' && !unpaid && shopPer !== curPer && prices && prices[key]) {
       // 같은 등급에서 결제 주기만 바꾸기 (월간 → 연간은 바로, 연간 → 월간은 다음 결제일부터)
       const toYr = shopPer === 'yearly';
-      h += '<div class="plan' + (toYr ? '' : ' ghost') + '" data-sku="' + key + '">' + (toYr ? '연간으로 바꾸기 (20% 할인)' : '월간으로 바꾸기') + '</div><div class="tnote">' + (toYr ? '바로 바뀜, 남은 기간은 날짜로 이월됨' : '다음 결제일부터 바뀜') + '</div>';
+      h += '<div class="plan' + (toYr ? '' : ' ghost') + '" data-sku="' + key + '">' + (toYr ? '연간으로 바꾸기 (10% 할인)' : '월간으로 바꾸기') + '</div><div class="tnote">' + (toYr ? '바로 바뀜, 남은 기간은 날짜로 이월됨' : '다음 결제일부터 바뀜') + '</div>';
     } else if (cur) h += '<div class="plan ghost">사용 중' + (t[0] !== 'free' && !unpaid && subPer ? (curPer === 'yearly' ? ' · 연간' : ' · 월간') : '') + '</div>';
     else if (t[0] !== 'free') {
       // v0.28.0: 이미 다른 유료 등급이면 '바꾸기' (올리면 바로·남은 기간은 날짜로 넘김, 내리면 다음 결제일부터)
