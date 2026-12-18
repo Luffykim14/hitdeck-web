@@ -93,6 +93,8 @@ def launch_text():
 
 if __name__ == '__main__':
     mode = '--launch' if '--launch' in sys.argv else '--open' if '--open' in sys.argv else 'soon'
+    if mode == '--open' and 'data-soon=""' not in open('index.html', encoding='utf-8').read():
+        sys.exit('--open은 준비 중(soon) 상태 페이지에서만 써요, 지금 저장소처럼 exe 링크가 그대로면 출시 날은 --launch 하나로')
     total = 0
     for p, L in PAGES.items():
         s = open(p, encoding='utf-8').read()
@@ -105,6 +107,7 @@ if __name__ == '__main__':
         print(p, n)
     if mode in ('--open', '--launch'):
         launch_text()
+    if mode == '--launch':   # 뮤즈 덧붙임 1 낮음 3: 1.0.0 글에 '스마트폰 앱은 구글 플레이에서'가 있어 스토어만 여는 --open에서는 공개하지 않음
         try:   # 12/19: 업데이트 기록 1.0.0 공개 (날짜는 오늘, 내용은 출시 날 실기기 ✅만 남겼는지 먼저 확인)
             import datetime
             rj = json.load(open('releases.json', encoding='utf-8'))
@@ -113,6 +116,7 @@ if __name__ == '__main__':
                     it['published'] = True; it['date'] = it.get('date') or datetime.date.today().isoformat()
             open('releases.json', 'w', encoding='utf-8').write(json.dumps(rj, ensure_ascii=False, indent=2) + '\n'); print('releases.json 1.0.0 공개')
         except FileNotFoundError: pass
+    if mode in ('--open', '--launch'):
         pj = json.load(open('plans.json', encoding='utf-8')); pj['store_live'] = True
         open('plans.json', 'w', encoding='utf-8').write(json.dumps(pj, ensure_ascii=False, indent=2) + '\n')
     print('total', total)
