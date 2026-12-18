@@ -2,7 +2,8 @@
 배포하는 날: python3 tools/launch/notice_dates.py 2026-12-20   (날짜 생략 = 오늘, 한국 시간)
 - 공지일 = 배포일
 - 적용일 = 원래 계획한 날(만 14세 12/26, 스마트폰 1대 12/28)과 '배포일 + 7일' 중 늦은 날
-- 바꾸는 곳: terms.html 날짜 줄 ko·en·ja 6줄, notice.json 본문 ko·en·ja
+- 바꾸는 곳: terms.html 날짜 줄 ko·en·ja 6줄 + 2조 본문 '스마트폰 1대' 적용일 ko·en·ja 3곳 (뮤즈 Q4 중요 1), notice.json 본문 ko·en·ja
+- 12/21 뒤에 돌리면 공지 첫 줄 '12월 21일부터 새 이용약관이 적용돼요'를 '적용되고 있어요'로 바꿈 (뮤즈 Q4 낮음 1)
 - 같은 날 두 번 돌려도 결과 같음. 바꾼 뒤 git diff로 확인하고 커밋"""
 import sys, re, json, datetime as dt
 
@@ -24,6 +25,12 @@ rules = [
  (r"(「スマートフォン1台」の条項は)\d{4}年\d+月\d+日(から適用（)\d+月\d+日(告知）。)", lambda m: f"{m[1]}{EFF['phone'].year}年{ja(EFF['phone'])}{m[2]}{ja(D)}{m[3]}"),
  (r"(「14歳未満」「未成年者の支払い」の条項は)\d{4}年\d+月\d+日(から適用（)\d+月\d+日(告知）。)", lambda m: f"{m[1]}{EFF['u14'].year}年{ja(EFF['u14'])}{m[2]}{ja(D)}{m[3]}"),
 ]
+P = EFF['phone']
+rules += [
+ (r"(끊깁니다 \()\d{4}년 \d+월 \d+일(부터 적용\))", lambda m: f"{m[1]}{P.year}년 {ko(P)}{m[2]}"),
+ (r"(\(from )\w+ \d+, \d{4}(\)\.)", lambda m: f"{m[1]}{en(P)}, {P.year}{m[2]}"),
+ (r"(切れます（)\d{4}年\d+月\d+日(から適用）)", lambda m: f"{m[1]}{P.year}年{ja(P)}{m[2]}"),
+]
 for pat, f in rules:
     s, n = re.subn(pat, f, s)
     if n != 1: sys.exit(f'terms.html 못 찾음: {pat[:40]}')
@@ -38,5 +45,10 @@ b['en'], n2 = re.subn(r"The under-14 and payments-by-minors clauses apply from \
 b['ja'], n3 = re.subn(r"14歳未満・未成年者の支払いの条項は\d+月\d+日から、「1アカウントにスマートフォン1台」の条項は\d+月\d+日から",
                       f"14歳未満・未成年者の支払いの条項は{ja(EFF['u14'])}から、「1アカウントにスマートフォン1台」の条項は{ja(EFF['phone'])}から", b['ja'])
 if (n1, n2, n3) != (1, 1, 1): sys.exit(f'notice.json 못 찾음 {n1}{n2}{n3}')
+if D > dt.date(2026, 12, 21):   # 뮤즈 Q4 낮음 1: 이미 지난 날짜를 앞으로의 일처럼 말하지 않게
+    for k, a, c in [('ko', '12월 21일부터 새 이용약관이 적용돼요', '12월 21일부터 새 이용약관이 적용되고 있어요'),
+                    ('en', 'New Terms of Service apply from December 21', 'New Terms of Service have applied since December 21'),
+                    ('ja', '12月21日から新しい利用規約が適用されます', '12月21日から新しい利用規約が適用されています')]:
+        b[k] = b[k].replace(a, c)
 json.dump(nj, open('notice.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); open('notice.json', 'a', encoding='utf-8').write('\n')
 print(f"배포일 {D} → 만 14세 {EFF['u14']} 적용, 스마트폰 1대 {EFF['phone']} 적용 (둘 다 {D} 공지)")
