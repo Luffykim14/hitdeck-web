@@ -526,6 +526,9 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 .trial{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 18px;padding:14px 18px;border-radius:16px;background:#EEF0FF;color:var(--ink);font-weight:600;font-size:15px}
 .trial strong{color:var(--indigo)}
 .yr{display:none}.yearly .yr{display:inline}.yearly .mo{display:none}
+.promo{display:inline-block;vertical-align:top;margin:0 0 18px 10px;padding:9px 14px;border-radius:999px;background:#FFE9E3;color:#B4261A;font-weight:700;font-size:13px}
+.amt s.reg{display:block;font-size:15px;font-weight:600;letter-spacing:0;color:var(--sub);margin-bottom:2px}
+.regn{font-size:13px;color:var(--sub);margin:4px 0 0}
 </style>
 <script src="/mkt.js?v=1" defer></script>
 </head>
@@ -893,7 +896,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 <h2>無料で開始</h2>
 </div>
 <p class="beta" data-beta="">いまはテスト期間、スタンダードとプロの機能まですべて無料で開放中、有料販売は準備中</p>
-<div class="bill" role="group" aria-label="支払い周期"><button aria-pressed="true" data-bill="mo" type="button">月額</button><button aria-pressed="false" data-bill="yr" type="button">年額<b>20%オフ</b></button></div>
+<div class="bill" role="group" aria-label="支払い周期"><button aria-pressed="true" data-bill="mo" type="button">月額</button><button aria-pressed="false" data-bill="yr" type="button">年額<b>10%オフ</b></button></div><p class="promo">発売記念価格 · 2027年3月31日まで</p>
 <div class="plans">
 <div class="plan p-free">
 <h3>無料</h3>
@@ -910,7 +913,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="plan p-std">
 <h3>スタンダード</h3>
-<div class="amt"><span class="mo">月額 ₩4,800</span><span class="yr">年額 ₩46,080</span></div><p class="who yr">月あたり約₩3,840</p>
+<div class="amt"><s class="reg" aria-label="通常価格"><span class="mo">月額 ₩6,500</span><span class="yr">年額 ₩70,200</span></s><span class="mo">月額 ₩4,800</span><span class="yr">年額 ₩51,840</span></div><p class="who yr">月あたり約₩4,320</p><p class="regn">2027年4月1日から通常価格 <span class="mo">月額 ₩6,500</span><span class="yr">年額 ₩70,200</span></p>
 <p class="who">毎日使う方に</p>
 <ul>
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/ink/layers.png"/>プリセット3個、ボタン160個</li>
@@ -924,7 +927,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 <div class="plan p-pro">
 <h3>プロ</h3>
-<div class="amt"><span class="mo">月額 ₩8,800</span><span class="yr">年額 ₩84,480</span></div><p class="who yr">月あたり約₩7,040</p>
+<div class="amt"><s class="reg" aria-label="通常価格"><span class="mo">月額 ₩11,500</span><span class="yr">年額 ₩124,200</span></s><span class="mo">月額 ₩8,800</span><span class="yr">年額 ₩95,040</span></div><p class="who yr">月あたり約₩7,920</p><p class="regn">2027年4月1日から通常価格 <span class="mo">月額 ₩11,500</span><span class="yr">年額 ₩124,200</span></p>
 <p class="who">スマートフォンでPCまで操作したい方に</p>
 <ul>
 <li class="ic"><img alt="" class="fi" loading="lazy" src="pad-icons/white/ph-crown-bold.png"/>スタンダードのすべての機能</li>
@@ -976,7 +979,7 @@ input[type=range]::-moz-range-progress{background:#8C95FF}
 </div>
 </div>
 <p class="trial">正式リリース後、<strong>初めてログインして登録すると、プロを3日間無料</strong>で利用可能、カード登録は不要、3日たつと自動で無料（または支払い中のプラン）に戻る、ログインアカウントごとに1回、リリース前に登録した方もリリース日に同じく3日分友だちに招待コードを渡し、友だちが自分のPCでログインすると、あなたに<strong>プロ3日</strong>を追加（PC1台につき1回）</p>
-<p class="price-note" data-webpay-off="">有料プランはGoogle Playで支払う月額または年額の定期購入、年額20%割引、現在お支払いはAndroidのHitDeck Padアプリのみで、iPhoneやPCだけを使う方向けのお支払いは準備中、いつでも解約可能、同じアカウントのPCとスマートフォンで一緒に利用可能、詳しくは<a href="terms.html#ja">利用規約と返金ポリシー</a>を参照</p>
+<p class="price-note" data-webpay-off="">有料プランはGoogle Playで支払う月額または年額の定期購入、年額10%割引、現在の料金は発売記念価格で2027年4月1日から通常価格（スタンダード月額 ₩6,500・プロ月額 ₩11,500）を適用、ご契約中の方には30日前にお知らせし同意を得てから適用、現在お支払いはAndroidのHitDeck Padアプリのみで、iPhoneやPCだけを使う方向けのお支払いは準備中、いつでも解約可能、同じアカウントのPCとスマートフォンで一緒に利用可能、詳しくは<a href="terms.html#ja">利用規約と返金ポリシー</a>を参照</p>
 <p class="price-note" data-webpay="" hidden="">iPhoneやPCだけでも<a href="pay.html?lang=ja">ウェブサイトで支払う</a>ことが可能、カードで月額・年額プランを支払い、<a href="subscription.html?lang=ja">サブスクリプション管理</a>でいつでも解約可能、AndroidのHitDeck Padアプリではこれまでどおり Google Playで支払い</p>
 </div>
 </section>
