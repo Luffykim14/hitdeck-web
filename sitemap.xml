@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://hitdeck.sinabroad.com/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority>
+  <url><loc>https://hitdeck.sinabroad.com/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://hitdeck.sinabroad.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/"/>
   </url>
-  <url><loc>https://hitdeck.sinabroad.com/en/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority>
+  <url><loc>https://hitdeck.sinabroad.com/en/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://hitdeck.sinabroad.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/"/>
   </url>
-  <url><loc>https://hitdeck.sinabroad.com/ja/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority>
+  <url><loc>https://hitdeck.sinabroad.com/ja/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://hitdeck.sinabroad.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/"/>
@@ -77,4 +77,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/security"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/security"/>
   </url>
+  <url><loc>https://hitdeck.sinabroad.com/pc</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hitdeck.sinabroad.com/pc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/pc"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/pc"/>
+  </url>
+  <url><loc>https://hitdeck.sinabroad.com/en/pc</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hitdeck.sinabroad.com/pc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/pc"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/pc"/>
+  </url>
+  <url><loc>https://hitdeck.sinabroad.com/ja/pc</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hitdeck.sinabroad.com/pc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hitdeck.sinabroad.com/en/pc"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hitdeck.sinabroad.com/ja/pc"/>
+  </url>
+  <url><loc>https://hitdeck.sinabroad.com/oss</loc><lastmod>2026-12-18</lastmod><priority>0.2</priority></url>
 </urlset>
