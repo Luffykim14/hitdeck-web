@@ -1,7 +1,7 @@
 """홈페이지 exe 직접 다운로드 막기 (루피 결정 2026-12-15)
 - 지금(출시 전): exe 링크를 모두 '공개 준비 중' 버튼으로 (href 없음 → 눌러도 안 받아짐)
 - 출시 날: `python3 tools/launch/store_soon.py --launch` → exe 링크 24곳이 한 번에 Microsoft 스토어 버튼으로 + plans.json store_live=true
-  (12/18 리허설: 그날 main에서 24곳 전환, 남은 exe 링크는 pc.js(store_live 보고 스스로 바뀜)·tester.html(12/19 피클 S3-c: --launch 때 문장 바꾸기로 같이 스토어로))
+  (12/18 리허설: 그날 main에서 24곳 전환, 남은 exe 링크는 pc.js(store_live 보고 스스로 바뀜)·tester.html(12/19 피클 S3-c 2차: --launch 때 홈페이지로 넘기는 한 쪽으로 통째 바꿈))
 - PR #6을 병합하지 않고 이 파일 하나로 끝냄 (PR #6 브랜치는 12/15 기준이라 그 뒤 홈페이지와 충돌)
 문자열 치환만 씀 (tools/i18n build는 쓰지 않음)."""
 import re, sys, json
@@ -82,30 +82,27 @@ LAUNCH_TEXT = {
    '<li><b>PC 프로그램은 Microsoft 스토어에서 받아 주세요</b> 다른 곳에서 받은 HitDeck.exe는 우리가 만든 파일인지 확인할 수 없어요</li>')],
  'en/security.html': [("<li><b>The PC program isn't code-signed yet.</b> So Windows may show a warning the first time you run it. Download it only from this site.</li>",
    "<li><b>Get the PC program from Microsoft Store.</b> We can't vouch for a HitDeck.exe you got anywhere else.</li>")],
- # 12/19 피클 S3-c: 테스터 페이지도 출시 날 exe 직접 받기 → 스토어, 테스트 기간 문장·PC 보호 안내 빼기
- 'tester.html': [
-  ('<p class="lead" id="lead">출시 전 테스트 기간이라 이 초대 링크로 가입한 계정만 히트덱을 쓸 수 있어요</p>',
-   '<p class="lead" id="lead">정식으로 출시했어요, 초대 없이 누구나 히트덱을 쓸 수 있어요</p>'),
-  ('<a class="btn primary" id="dlBtn" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe" download>Windows PC 프로그램 받기</a>',
-   '<a class="btn primary" id="dlBtn" href="' + STORE + '" target="_blank" rel="noopener">Microsoft 스토어에서 받기</a>'),
-  ("설치한 뒤 PC 히트덱 오른쪽 위 [로그인]에서 같은 계정으로 로그인해 주세요. 처음 실행할 때 'Windows의 PC 보호' 창이 뜨면 [추가 정보] → [실행]을 누르면 돼요</p>",
-   '설치한 뒤 PC 히트덱 오른쪽 위 [로그인]에서 같은 계정으로 로그인해 주세요</p>'),
-  ("lead:'Pre-launch test period. Only accounts that join through this invite link can use HitDeck.'",
-   "lead:'HitDeck is officially out, anyone can use it without an invite'"),
-  ("dlBtn:'Download for Windows PC'",
-   "dlBtn:'Get it from Microsoft Store'"),
-  ('fine1:"After installing, sign in with the same account from [Sign in] at the top right of HitDeck on your PC. If \'Windows protected your PC\' appears the first time, choose [More info] → [Run anyway]."',
-   'fine1:"After installing, sign in with the same account from [Sign in] at the top right of HitDeck on your PC"'),
-  ("lead:'リリース前のテスト期間のため、この招待リンクで登録したアカウントだけがHitDeckを使えます'",
-   "lead:'正式リリースしました、招待なしで誰でもHitDeckを使えます'"),
-  ("dlBtn:'Windows PCアプリをダウンロード'",
-   "dlBtn:'Microsoft Storeで入手'"),
-  ("fine1:'インストール後、PCのHitDeck右上の[ログイン]から同じアカウントでログインしてください。初回に「WindowsによってPCが保護されました」と出たら、[詳細情報]→[実行]を押してください'",
-   "fine1:'インストール後、PCのHitDeck右上の[ログイン]から同じアカウントでログインしてください'"),
- ],
+ # 12/19 피클 S3-c 2차: tester.html은 문장을 바꾸지 않고 --launch 때 홈페이지로 넘기는 한 쪽짜리로 통째 바꿈 (TESTER_REDIRECT)
  'ja/security.html': [('<li><b>PCソフトにはまだコード署名がありません。</b>そのため初回の実行時にWindowsが警告を出すことがあります。ソフトはこのサイトからだけ入手してください</li>',
    '<li><b>PCソフトはMicrosoft Storeから入手してください</b>ほかの場所で入手したHitDeck.exeは、私たちが作ったものか確認できません</li>')],
 }
+TESTER_REDIRECT = """<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=./">
+<title>HitDeck</title>
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');var k=q||localStorage.getItem('hd_lang_pick')||localStorage.getItem('hd_lang')||(navigator.language||'ko').slice(0,2).toLowerCase();l=k==='ko'?'ko':(k==='ja'?'ja':'en');}catch(e){}location.replace(l==='ko'?'./':l+'/');})();</script>
+</head>
+<body><p><a href="./">HitDeck</a></p></body>
+</html>
+"""
+def tester_redirect():
+    # 12/19 피클 S3-c 2차: 출시 뒤 옛 초대 링크로 와도 '테스터 등록'·초대 코드 오류를 보지 않게 홈페이지(언어별)로 넘김
+    open('tester.html', 'w', encoding='utf-8').write(TESTER_REDIRECT); print('tester.html → 홈페이지로 넘기기')
+
 def launch_text():
     for p, pairs in LAUNCH_TEXT.items():
         s = open(p, encoding='utf-8').read(); n = 0
@@ -148,6 +145,7 @@ def _main():
         print(p, n)
     if mode in ('--open', '--launch'):
         launch_text()
+        tester_redirect()
     if mode == '--launch':   # 뮤즈 덧붙임 1 낮음 3: 1.0.0 글에 '스마트폰 앱은 구글 플레이에서'가 있어 스토어만 여는 --open에서는 공개하지 않음
         try:   # 12/19: 업데이트 기록 1.0.0 공개 (날짜는 오늘, 내용은 출시 날 실기기 ✅만 남겼는지 먼저 확인)
             import datetime
@@ -163,7 +161,7 @@ def _main():
     print('total', total)
 
 if __name__ == '__main__':
-    _snap(list(PAGES) + list(LAUNCH_TEXT) + ['releases.json', 'plans.json'])
+    _snap(list(PAGES) + list(LAUNCH_TEXT) + ['tester.html', 'releases.json', 'plans.json'])
     try:
         _main()
     except BaseException as e:
