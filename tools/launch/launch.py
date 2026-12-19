@@ -121,5 +121,23 @@ def main():
     print("→ 이제 main·gh-pages에 올리고, 라이브에서 plans.json·terms.html을 확인하세요.")
 
 
+
+# 12/19 뮤즈 S3: 중간에 멈추면 이 스크립트가 바꾼 파일을 모두 처음대로 되돌린다 (일부만 바뀐 채 남지 않게)
+import os as _os
+_SNAP = {}
+def _snap(paths):
+    for p in paths:
+        p = str(p); _SNAP[p] = open(p, 'rb').read() if _os.path.exists(p) else None
+def _restore():
+    for p, b in _SNAP.items():
+        if b is None:
+            if _os.path.exists(p): _os.remove(p)
+        else: open(p, 'wb').write(b)
+
 if __name__ == "__main__":
-    main()
+    _snap([PLANS, ADS, MKT, TERMS])
+    try:
+        main()
+    except BaseException as e:
+        if isinstance(e, SystemExit) and not e.code: raise
+        _restore(); print("멈춤 → 바꾼 파일을 모두 처음대로 되돌렸어요", file=sys.stderr); raise

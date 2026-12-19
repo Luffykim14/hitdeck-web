@@ -33,8 +33,7 @@ rules += [
 ]
 for pat, f in rules:
     s, n = re.subn(pat, f, s)
-    if n != 1: sys.exit(f'terms.html 못 찾음: {pat[:40]}')
-open('terms.html', 'w', encoding='utf-8').write(s)
+    if n != 1: sys.exit(f'terms.html 못 찾음: {pat[:40]} — 아무 파일도 안 고쳤어요')
 
 nj = json.load(open('notice.json', encoding='utf-8'))
 b = next(x for x in nj['notices'] if x['id'] == '2026-12-18-terms-operator')['body']
@@ -44,11 +43,12 @@ b['en'], n2 = re.subn(r"The under-14 and payments-by-minors clauses apply from \
                       f"The under-14 and payments-by-minors clauses apply from {en(EFF['u14'])}, and 'one smartphone per account' from {en(EFF['phone'])}", b['en'])
 b['ja'], n3 = re.subn(r"14歳未満・未成年者の支払いの条項は\d+月\d+日から、「1アカウントにスマートフォン1台」の条項は\d+月\d+日から",
                       f"14歳未満・未成年者の支払いの条項は{ja(EFF['u14'])}から、「1アカウントにスマートフォン1台」の条項は{ja(EFF['phone'])}から", b['ja'])
-if (n1, n2, n3) != (1, 1, 1): sys.exit(f'notice.json 못 찾음 {n1}{n2}{n3}')
+if (n1, n2, n3) != (1, 1, 1): sys.exit(f'notice.json 못 찾음 {n1}{n2}{n3} — 아무 파일도 안 고쳤어요')   # 12/19 뮤즈 S3: 다 찾은 뒤에만 두 파일을 씀
 if D > dt.date(2026, 12, 21):   # 뮤즈 Q4 낮음 1: 이미 지난 날짜를 앞으로의 일처럼 말하지 않게
     for k, a, c in [('ko', '12월 21일부터 새 이용약관이 적용돼요', '12월 21일부터 새 이용약관이 적용되고 있어요'),
                     ('en', 'New Terms of Service apply from December 21', 'New Terms of Service have applied since December 21'),
                     ('ja', '12月21日から新しい利用規約が適用されます', '12月21日から新しい利用規約が適用されています')]:
         b[k] = b[k].replace(a, c)
-json.dump(nj, open('notice.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); open('notice.json', 'a', encoding='utf-8').write('\n')
+open('terms.html', 'w', encoding='utf-8').write(s)
+open('notice.json', 'w', encoding='utf-8').write(json.dumps(nj, ensure_ascii=False, indent=1) + '\n')
 print(f"배포일 {D} → 만 14세 {EFF['u14']} 적용, 스마트폰 1대 {EFF['phone']} 적용 (둘 다 {D} 공지)")

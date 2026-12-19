@@ -1,7 +1,7 @@
 """홈페이지 exe 직접 다운로드 막기 (루피 결정 2026-12-15)
 - 지금(출시 전): exe 링크를 모두 '공개 준비 중' 버튼으로 (href 없음 → 눌러도 안 받아짐)
 - 출시 날: `python3 tools/launch/store_soon.py --launch` → exe 링크 24곳이 한 번에 Microsoft 스토어 버튼으로 + plans.json store_live=true
-  (12/18 리허설: 그날 main에서 24곳 전환, 남은 exe 링크는 pc.js(store_live 보고 스스로 바뀜)·tester.html(테스터 안내, 그대로)뿐)
+  (12/18 리허설: 그날 main에서 24곳 전환, 남은 exe 링크는 pc.js(store_live 보고 스스로 바뀜)·tester.html(12/19 피클 S3-c: --launch 때 문장 바꾸기로 같이 스토어로))
 - PR #6을 병합하지 않고 이 파일 하나로 끝냄 (PR #6 브랜치는 12/15 기준이라 그 뒤 홈페이지와 충돌)
 문자열 치환만 씀 (tools/i18n build는 쓰지 않음)."""
 import re, sys, json
@@ -82,6 +82,27 @@ LAUNCH_TEXT = {
    '<li><b>PC 프로그램은 Microsoft 스토어에서 받아 주세요</b> 다른 곳에서 받은 HitDeck.exe는 우리가 만든 파일인지 확인할 수 없어요</li>')],
  'en/security.html': [("<li><b>The PC program isn't code-signed yet.</b> So Windows may show a warning the first time you run it. Download it only from this site.</li>",
    "<li><b>Get the PC program from Microsoft Store.</b> We can't vouch for a HitDeck.exe you got anywhere else.</li>")],
+ # 12/19 피클 S3-c: 테스터 페이지도 출시 날 exe 직접 받기 → 스토어, 테스트 기간 문장·PC 보호 안내 빼기
+ 'tester.html': [
+  ('<p class="lead" id="lead">출시 전 테스트 기간이라 이 초대 링크로 가입한 계정만 히트덱을 쓸 수 있어요</p>',
+   '<p class="lead" id="lead">정식으로 출시했어요, 초대 없이 누구나 히트덱을 쓸 수 있어요</p>'),
+  ('<a class="btn primary" id="dlBtn" href="https://github.com/Luffykim14/hitdeck-web/releases/latest/download/HitDeck.exe" download>Windows PC 프로그램 받기</a>',
+   '<a class="btn primary" id="dlBtn" href="' + STORE + '" target="_blank" rel="noopener">Microsoft 스토어에서 받기</a>'),
+  ("설치한 뒤 PC 히트덱 오른쪽 위 [로그인]에서 같은 계정으로 로그인해 주세요. 처음 실행할 때 'Windows의 PC 보호' 창이 뜨면 [추가 정보] → [실행]을 누르면 돼요</p>",
+   '설치한 뒤 PC 히트덱 오른쪽 위 [로그인]에서 같은 계정으로 로그인해 주세요</p>'),
+  ("lead:'Pre-launch test period. Only accounts that join through this invite link can use HitDeck.'",
+   "lead:'HitDeck is officially out, anyone can use it without an invite'"),
+  ("dlBtn:'Download for Windows PC'",
+   "dlBtn:'Get it from Microsoft Store'"),
+  ('fine1:"After installing, sign in with the same account from [Sign in] at the top right of HitDeck on your PC. If \'Windows protected your PC\' appears the first time, choose [More info] → [Run anyway]."',
+   'fine1:"After installing, sign in with the same account from [Sign in] at the top right of HitDeck on your PC"'),
+  ("lead:'リリース前のテスト期間のため、この招待リンクで登録したアカウントだけがHitDeckを使えます'",
+   "lead:'正式リリースしました、招待なしで誰でもHitDeckを使えます'"),
+  ("dlBtn:'Windows PCアプリをダウンロード'",
+   "dlBtn:'Microsoft Storeで入手'"),
+  ("fine1:'インストール後、PCのHitDeck右上の[ログイン]から同じアカウントでログインしてください。初回に「WindowsによってPCが保護されました」と出たら、[詳細情報]→[実行]を押してください'",
+   "fine1:'インストール後、PCのHitDeck右上の[ログイン]から同じアカウントでログインしてください'"),
+ ],
  'ja/security.html': [('<li><b>PCソフトにはまだコード署名がありません。</b>そのため初回の実行時にWindowsが警告を出すことがあります。ソフトはこのサイトからだけ入手してください</li>',
    '<li><b>PCソフトはMicrosoft Storeから入手してください</b>ほかの場所で入手したHitDeck.exeは、私たちが作ったものか確認できません</li>')],
 }
@@ -91,10 +112,23 @@ def launch_text():
         for a, b in pairs:
             if a in s: s = s.replace(a, b, 1); n += 1
             elif b in s: n += 1   # 이미 바뀜
-            else: print(f'  ! {p}: 못 찾음 → {a[:40]}')
+            else: sys.exit(f'  ! {p}: 못 찾음 → {a[:40]} (멈춤, 12/19 뮤즈 S3: 못 찾으면 성공으로 끝내지 않음)')
         open(p, 'w', encoding='utf-8').write(s); print(p, '문장', n, '/', len(pairs))
 
-if __name__ == '__main__':
+
+# 12/19 뮤즈 S3: 중간에 멈추면 이 스크립트가 바꾼 파일을 모두 처음대로 되돌린다 (일부만 바뀐 채 남지 않게)
+import os as _os
+_SNAP = {}
+def _snap(paths):
+    for p in paths:
+        p = str(p); _SNAP[p] = open(p, 'rb').read() if _os.path.exists(p) else None
+def _restore():
+    for p, b in _SNAP.items():
+        if b is None:
+            if _os.path.exists(p): _os.remove(p)
+        else: open(p, 'wb').write(b)
+
+def _main():
     # 12/19 S3 리허설: 예전엔 인자가 없거나 틀려도(--help 포함) 'soon'으로 바로 파일을 고쳤음 → 모드를 꼭 하나 적게
     args = sys.argv[1:]
     if len(args) != 1 or args[0] not in ('--soon', '--launch', '--open'):
@@ -127,3 +161,11 @@ if __name__ == '__main__':
         pj = json.load(open('plans.json', encoding='utf-8')); pj['store_live'] = True
         open('plans.json', 'w', encoding='utf-8').write(json.dumps(pj, ensure_ascii=False, indent=2) + '\n')
     print('total', total)
+
+if __name__ == '__main__':
+    _snap(list(PAGES) + list(LAUNCH_TEXT) + ['releases.json', 'plans.json'])
+    try:
+        _main()
+    except BaseException as e:
+        if isinstance(e, SystemExit) and not e.code: raise
+        _restore(); print('멈춤 → 바꾼 파일을 모두 처음대로 되돌렸어요', file=sys.stderr); raise
