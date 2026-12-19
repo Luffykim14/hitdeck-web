@@ -94,6 +94,9 @@
   /* v0.31.4: Slider Name도 다른 Button Name과 같은 크기 (실제 크기는 syncSliderFont가 옆 Button Name에 Fit) */
   .btn.slider .sh { align-items:baseline; }
   .btn.slider .sh span:first-child { font-size:13px; }
+  /* 12/19 피클 메모: 1칸 슬라이더에서 이름이 'Vol…'처럼 잘리면 이름과 % 를 위아래 두 줄로 */
+  .btn.slider.stk .sh { flex-direction:column; align-items:center; gap:1px; margin-bottom:5px; text-align:center; }
+  .btn.slider.stk .sh span { max-width:100%; }
   .btn.slider input { width:100%; height:34px; accent-color:var(--accent); touch-action:none; }
   .btn.slider.v input { writing-mode:vertical-lr; direction:rtl; width:34px; height:70%; margin:0 auto; }
   /* v0.30.2 Preset 탭: 알약 Button 대신 Text + Underline (깔끔하게) */
@@ -662,6 +665,7 @@ function syncSliderFont() {
     const sp = el.querySelector('.sh span'); if (!sp) return;
     const fs = (parseFloat(el.dataset.fs || '1') || 1) * TXT[txt];
     sp.style.fontSize = Math.max(10, w * k * fs).toFixed(1) + 'px';
+    el.classList.remove('stk'); if (sp.scrollWidth > sp.clientWidth + 1) el.classList.add('stk');   // 12/19: 이름이 잘리면 두 줄로
   });
 }
 /* v0.32.3 Tablet(아이패드·갤럭시탭): 짧은 변 600px 이상이면 Button Maximum 크기를 키움.
