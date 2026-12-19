@@ -95,7 +95,11 @@ def launch_text():
         open(p, 'w', encoding='utf-8').write(s); print(p, '문장', n, '/', len(pairs))
 
 if __name__ == '__main__':
-    mode = '--launch' if '--launch' in sys.argv else '--open' if '--open' in sys.argv else 'soon'
+    # 12/19 S3 리허설: 예전엔 인자가 없거나 틀려도(--help 포함) 'soon'으로 바로 파일을 고쳤음 → 모드를 꼭 하나 적게
+    args = sys.argv[1:]
+    if len(args) != 1 or args[0] not in ('--soon', '--launch', '--open'):
+        sys.exit('쓰는 법: store_soon.py --launch (출시 날) | --soon (준비 중 버튼으로) | --open (준비 중 → 스토어). 아무 파일도 안 고쳤어요')
+    mode = 'soon' if args[0] == '--soon' else args[0]
     if mode == '--open' and 'data-soon=""' not in open('index.html', encoding='utf-8').read():
         sys.exit('--open은 준비 중(soon) 상태 페이지에서만 써요, 지금 저장소처럼 exe 링크가 그대로면 출시 날은 --launch 하나로')
     total = 0
@@ -116,7 +120,7 @@ if __name__ == '__main__':
             rj = json.load(open('releases.json', encoding='utf-8'))
             for it in rj.get('items', []):
                 if it.get('version') == '1.0.0' and not it.get('published'):
-                    it['published'] = True; it['date'] = it.get('date') or datetime.date.today().isoformat()
+                    it['published'] = True; it['date'] = it.get('date') or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()   # 한국 날짜 (아침 9시 전 UTC 전날 방지)
             open('releases.json', 'w', encoding='utf-8').write(json.dumps(rj, ensure_ascii=False, indent=2) + '\n'); print('releases.json 1.0.0 공개')
         except FileNotFoundError: pass
     if mode in ('--open', '--launch'):
