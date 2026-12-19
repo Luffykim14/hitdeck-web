@@ -32,7 +32,7 @@ SPEC = [
     ('web', 'index.html', '<small>월 8,800원</small>', '<small>월 11,500원</small>'),
     ('web', 'index.html',
      '지금 요금은 출시 기념가이고, 2027년 4월 1일부터 정상가(스탠다드 월 6,500원·프로 월 11,500원)가 적용돼요. 이미 구독 중이라면 바뀌기 30일 전에 알려 드리고, 동의를 받은 뒤 적용해요. ',
-     '출시 기념가는 2027년 3월 31일에 끝났어요. 출시 기념가로 구독 중이던 분은 미리 알려 드리고 동의를 받은 뒤 다음 갱신부터 정상가가 적용돼요. '),
+     '출시 기념가는 2027년 3월 31일에 끝났어요. 출시 기념가로 구독 중인 분은 미리 알려 드리고 동의를 받은 뒤 다음 갱신부터 정상가가 적용돼요. '),
     # ── 홈페이지 요금표 en ──
     ('web', 'en/index.html', '<p class="promo">Launch price · until March 31, 2027</p>', ''),
     ('web', 'en/index.html',
@@ -75,10 +75,10 @@ SPEC = [
     # ── 약관의 '바뀔 예정' 문장 (조항 자체는 그대로) ──
     ('web', 'terms.html', '지금 요금은 출시 기념가이며 2027년 4월 1일부터 정상가(스탠다드 월 6,500원·프로 월 11,500원)로 바뀔 예정입니다',
      '2027년 4월 1일부터 정상가(스탠다드 월 6,500원·프로 월 11,500원)가 적용됩니다'),
-    ('web', 'terms.html', 'Current prices are launch prices and are planned to change to the regular prices (Standard ₩6,500, Pro ₩11,500 a month) from April 1, 2027',
-     'The regular prices (Standard ₩6,500, Pro ₩11,500 a month) apply from April 1, 2027'),
-    ('web', 'terms.html', '現在の料金は発売記念価格で、2027年4月1日から通常価格（スタンダード月額 ₩6,500・プロ月額 ₩11,500）に変更する予定です',
-     '2027年4月1日から通常価格（スタンダード月額 ₩6,500・プロ月額 ₩11,500）が適用されます'),
+    ('web', 'terms.html', 'Current prices are launch prices and are planned to change to the regular prices (Standard ₩6,500, Pro ₩11,500 a month) from April 1, 2027. Until January 19, 2027, plans renew at the same price.',
+     'The regular prices (Standard ₩6,500, Pro ₩11,500 a month) apply from April 1, 2027.'),   # 피클 R5 후속 2: 지난 날짜 문장도 같이 지움
+    ('web', 'terms.html', '現在の料金は発売記念価格で、2027年4月1日から通常価格（スタンダード月額 ₩6,500・プロ月額 ₩11,500）に変更する予定です。2027年1月19日までは同じ料金で自動更新されます。',
+     '2027年4月1日から通常価格（スタンダード月額 ₩6,500・プロ月額 ₩11,500）が適用されます。'),
     # ── 스마트폰 패드 (PC 프로그램 안, 다음 PC 판에 실림) ──
     ('app', 'src/HitDeck/Services/PhonePadServer.cs',
      "const PRICE = { std_monthly: '₩4,800', pro_monthly: '₩8,800', std_yearly: '₩51,840', pro_yearly: '₩95,040' };",
@@ -109,7 +109,7 @@ def ads_change(text):
 
 
 # 다 바꾼 뒤 남아 있으면 안 되는 말 (빠진 자리 찾기). 기록 파일은 뺌
-LEFTOVER = ['4,800', '8,800', '51,840', '95,040', '4,320', '7,920', '2027년 3월 31일까지', 'until March 31, 2027', '2027年3月31日まで', '로 바뀔 예정입니다', 'planned to change to the regular', '変更する予定です']
+LEFTOVER = ['4,800', '8,800', '51,840', '95,040', '4,320', '7,920', '2027년 3월 31일까지', 'until March 31, 2027', '2027年3月31日まで', '로 바뀔 예정입니다', 'planned to change to the regular', '変更する予定です', 'Until January 19, 2027, plans renew', '2027年1月19日までは同じ料金']
 
 
 def main():
